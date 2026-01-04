@@ -1,4 +1,5 @@
 import { Mail, MessageCircle } from "lucide-react";
+import { motion } from "framer-motion";
 
 interface ContactProps {
   onRequestFreelancer: () => void;
@@ -10,19 +11,29 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
     <section id="kontakt" className="section-padding">
       <div className="container-custom">
         <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
+          <motion.div 
+            className="text-center mb-12"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.5 }}
+          >
             <span className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
               Kontakt
             </span>
             <h2 className="heading-lg mt-4">
               Hur kan vi hjälpa dig?
             </h2>
-          </div>
+          </motion.div>
 
           <div className="grid md:grid-cols-2 gap-6">
-            <a 
+            <motion.a 
               href="mailto:theoerixon@frilanshem.se"
               className="group bg-secondary/50 hover:bg-secondary rounded-2xl p-8 transition-colors hover-lift"
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5 }}
             >
               <Mail className="w-8 h-8 mb-4 text-muted-foreground group-hover:text-foreground transition-colors" strokeWidth={1.5} />
               <h3 className="text-xl font-semibold mb-2">Theo Erixon</h3>
@@ -32,11 +43,15 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
               <span className="text-foreground font-medium">
                 theoerixon@frilanshem.se
               </span>
-            </a>
+            </motion.a>
 
-            <a 
+            <motion.a 
               href="mailto:jonasenglund@frilanshem.se"
               className="group bg-secondary/50 hover:bg-secondary rounded-2xl p-8 transition-colors hover-lift"
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: 0.1 }}
             >
               <Mail className="w-8 h-8 mb-4 text-muted-foreground group-hover:text-foreground transition-colors" strokeWidth={1.5} />
               <h3 className="text-xl font-semibold mb-2">Jonas Englund</h3>
@@ -46,17 +61,29 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
               <span className="text-foreground font-medium">
                 jonasenglund@frilanshem.se
               </span>
-            </a>
+            </motion.a>
           </div>
 
-          <div className="mt-8 p-6 bg-secondary/30 rounded-2xl text-center">
+          <motion.div 
+            className="mt-8 p-6 bg-secondary/30 rounded-2xl text-center"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+          >
             <MessageCircle className="w-6 h-6 mx-auto mb-2 text-muted-foreground" strokeWidth={1.5} />
             <p className="text-muted-foreground text-sm">
               Kundservice: Måndag–fredag, 09:00–17:00
             </p>
-          </div>
+          </motion.div>
 
-          <div className="mt-12 text-center">
+          <motion.div 
+            className="mt-12 text-center"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+          >
             <p className="text-muted-foreground">
               Vill du ansöka om en frilansare eller gå med som frilansare?
             </p>
@@ -74,7 +101,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
                 Bli frilansare
               </button>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
