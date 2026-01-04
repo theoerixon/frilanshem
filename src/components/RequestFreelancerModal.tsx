@@ -1,0 +1,328 @@
+import { useState } from "react";
+import { z } from "zod";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { useToast } from "@/hooks/use-toast";
+
+const formSchema = z.object({
+  name: z.string().trim().min(2, "Ange ditt namn").max(100, "Max 100 tecken"),
+  email: z.string().trim().email("Ange en giltig e-postadress").max(255, "Max 255 tecken"),
+  phone: z.string().trim().min(6, "Ange ditt telefonnummer").max(20, "Max 20 tecken"),
+  company: z.string().trim().max(100, "Max 100 tecken").optional(),
+  category: z.string().min(1, "Välj en kategori"),
+  title: z.string().trim().min(5, "Ange en titel för uppdraget").max(100, "Max 100 tecken"),
+  description: z.string().trim().min(20, "Beskriv uppdraget mer utförligt (minst 20 tecken)").max(2000, "Max 2000 tecken"),
+  budget: z.string().min(1, "Välj en budget"),
+  timeline: z.string().min(1, "Välj en tidsram"),
+});
+
+type FormData = z.infer<typeof formSchema>;
+
+interface RequestFreelancerModalProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}
+
+const categories = [
+  { value: "webdev", label: "Webbutveckling" },
+  { value: "design", label: "Design & Grafik" },
+  { value: "marketing", label: "Marknadsföring" },
+  { value: "copywriting", label: "Copywriting & Text" },
+  { value: "video", label: "Video & Animation" },
+  { value: "photo", label: "Fotografi" },
+  { value: "consulting", label: "Konsulttjänster" },
+  { value: "other", label: "Övrigt" },
+];
+
+const budgets = [
+  { value: "5000", label: "Under 5 000 kr" },
+  { value: "15000", label: "5 000 - 15 000 kr" },
+  { value: "30000", label: "15 000 - 30 000 kr" },
+  { value: "50000", label: "30 000 - 50 000 kr" },
+  { value: "100000", label: "50 000 - 100 000 kr" },
+  { value: "100000+", label: "Över 100 000 kr" },
+];
+
+const timelines = [
+  { value: "asap", label: "Så snart som möjligt" },
+  { value: "1week", label: "Inom 1 vecka" },
+  { value: "2weeks", label: "Inom 2 veckor" },
+  { value: "1month", label: "Inom 1 månad" },
+  { value: "flexible", label: "Flexibelt" },
+];
+
+const RequestFreelancerModal = ({ open, onOpenChange }: RequestFreelancerModalProps) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { toast } = useToast();
+
+  const form = useForm<FormData>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      phone: "",
+      company: "",
+      category: "",
+      title: "",
+      description: "",
+      budget: "",
+      timeline: "",
+    },
+  });
+
+  const onSubmit = async (data: FormData) => {
+    setIsSubmitting(true);
+    
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    
+    toast({
+      title: "Tack för din förfrågan!",
+      description: "Vi återkommer till dig inom 24 timmar med förslag på frilansare.",
+    });
+    
+    form.reset();
+    onOpenChange(false);
+    setIsSubmitting(false);
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto bg-background">
+        <DialogHeader>
+          <DialogTitle className="text-2xl font-semibold">Ansök om frilansare</DialogTitle>
+          <DialogDescription className="text-muted-foreground">
+            Beskriv ditt projekt så matchar vi dig med rätt frilansare.
+          </DialogDescription>
+        </DialogHeader>
+
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 mt-4">
+            {/* Contact Information */}
+            <div className="space-y-4">
+              <h3 className="font-medium text-sm text-muted-foreground uppercase tracking-wider">
+                Kontaktuppgifter
+              </h3>
+              
+              <div className="grid sm:grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="name"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Namn *</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Ditt namn" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="company"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Företag</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Företagsnamn (valfritt)" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>E-post *</FormLabel>
+                      <FormControl>
+                        <Input type="email" placeholder="din@email.se" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="phone"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Telefon *</FormLabel>
+                      <FormControl>
+                        <Input type="tel" placeholder="070-123 45 67" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+            </div>
+
+            {/* Project Details */}
+            <div className="space-y-4 pt-4 border-t border-border">
+              <h3 className="font-medium text-sm text-muted-foreground uppercase tracking-wider">
+                Om uppdraget
+              </h3>
+
+              <FormField
+                control={form.control}
+                name="category"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Kategori *</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Välj kategori" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {categories.map((cat) => (
+                          <SelectItem key={cat.value} value={cat.value}>
+                            {cat.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="title"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Uppdragstitel *</FormLabel>
+                    <FormControl>
+                      <Input placeholder="T.ex. 'Ny webbplats för restaurang'" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="description"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Beskrivning *</FormLabel>
+                    <FormControl>
+                      <Textarea 
+                        placeholder="Beskriv vad du behöver hjälp med. Ju mer detaljer desto bättre kan vi matcha dig med rätt frilansare."
+                        className="min-h-[120px] resize-none"
+                        {...field} 
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="budget"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Budget *</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Välj budget" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {budgets.map((b) => (
+                            <SelectItem key={b.value} value={b.value}>
+                              {b.label}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="timeline"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Tidsram *</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Välj tidsram" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {timelines.map((t) => (
+                            <SelectItem key={t.value} value={t.value}>
+                              {t.label}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+            </div>
+
+            {/* Submit */}
+            <div className="pt-4 border-t border-border">
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full h-12 bg-primary text-primary-foreground font-medium rounded-full hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {isSubmitting ? "Skickar..." : "Skicka förfrågan"}
+              </button>
+              <p className="text-xs text-muted-foreground text-center mt-3">
+                Genom att skicka godkänner du våra villkor och integritetspolicy.
+              </p>
+            </div>
+          </form>
+        </Form>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+export default RequestFreelancerModal;

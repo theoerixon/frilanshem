@@ -1,6 +1,10 @@
 import { Mail, MessageCircle } from "lucide-react";
 
-const Contact = () => {
+interface ContactProps {
+  onRequestFreelancer: () => void;
+}
+
+const Contact = ({ onRequestFreelancer }: ContactProps) => {
   return (
     <section id="kontakt" className="section-padding">
       <div className="container-custom">
@@ -46,12 +50,12 @@ const Contact = () => {
               Vill du ansöka om en frilansare eller gå med som frilansare?
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center mt-6">
-              <a 
-                href="#"
+              <button 
+                onClick={onRequestFreelancer}
                 className="inline-flex items-center justify-center h-12 px-6 text-sm font-medium bg-primary text-primary-foreground rounded-full hover:opacity-90 transition-opacity"
               >
                 Ansök om frilansare
-              </a>
+              </button>
               <a 
                 href="#for-frilansare"
                 className="inline-flex items-center justify-center h-12 px-6 text-sm font-medium border-2 border-primary rounded-full hover:bg-primary hover:text-primary-foreground transition-colors"

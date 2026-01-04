@@ -18,7 +18,11 @@ const benefits = [
   },
 ];
 
-const ForCompanies = () => {
+interface ForCompaniesProps {
+  onRequestFreelancer: () => void;
+}
+
+const ForCompanies = ({ onRequestFreelancer }: ForCompaniesProps) => {
   return (
     <section id="for-foretag" className="section-padding">
       <div className="container-custom">
@@ -49,12 +53,12 @@ const ForCompanies = () => {
               ))}
             </div>
 
-            <a 
-              href="#kontakt"
+            <button 
+              onClick={onRequestFreelancer}
               className="inline-flex items-center justify-center h-12 px-6 mt-10 text-sm font-medium bg-primary text-primary-foreground rounded-full hover:opacity-90 transition-opacity hover-lift"
             >
               Kom igång idag
-            </a>
+            </button>
           </div>
 
           <div className="relative">
