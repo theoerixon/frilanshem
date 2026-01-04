@@ -1,6 +1,10 @@
 import logo from "@/assets/logo.png";
 
-const Header = () => {
+interface HeaderProps {
+  onRequestFreelancer: () => void;
+}
+
+const Header = ({ onRequestFreelancer }: HeaderProps) => {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
       <div className="container-custom flex items-center justify-between h-20">
@@ -31,12 +35,12 @@ const Header = () => {
           >
             Kontakt
           </a>
-          <a 
-            href="#for-frilansare"
+          <button 
+            onClick={onRequestFreelancer}
             className="inline-flex items-center justify-center h-10 px-5 text-sm font-medium bg-primary text-primary-foreground rounded-full hover:opacity-90 transition-opacity"
           >
-            Bli frilansare
-          </a>
+            Hitta frilansare
+          </button>
         </div>
       </div>
     </header>

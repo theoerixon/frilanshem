@@ -1,6 +1,10 @@
 import heroImage from "@/assets/hero-image.jpeg";
 
-const Hero = () => {
+interface HeroProps {
+  onRequestFreelancer: () => void;
+}
+
+const Hero = ({ onRequestFreelancer }: HeroProps) => {
   return (
     <section className="relative min-h-screen flex items-center pt-20">
       {/* Background Image */}
@@ -26,12 +30,12 @@ const Hero = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 mt-10 opacity-0 animate-fade-up animation-delay-200">
-            <a 
-              href="#kontakt"
+            <button 
+              onClick={onRequestFreelancer}
               className="inline-flex items-center justify-center h-14 px-8 text-base font-medium bg-primary text-primary-foreground rounded-full hover:opacity-90 transition-opacity hover-lift"
             >
               Ansök om frilansare
-            </a>
+            </button>
             <a 
               href="#for-frilansare"
               className="inline-flex items-center justify-center h-14 px-8 text-base font-medium border-2 border-primary text-foreground rounded-full hover:bg-primary hover:text-primary-foreground transition-colors hover-lift"
