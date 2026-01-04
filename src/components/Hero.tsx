@@ -23,7 +23,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
 
       {/* Content */}
       <div className="relative z-10 container-custom">
-        <div className="max-w-3xl">
+        <div className="max-w-3xl mx-auto text-center">
           <motion.h1 
             className="heading-xl"
             initial={{ opacity: 0, y: 30 }}
@@ -34,7 +34,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
           </motion.h1>
           
           <motion.p 
-            className="body-lg mt-6 max-w-xl"
+            className="body-lg mt-6 max-w-xl mx-auto"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
@@ -44,7 +44,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
           </motion.p>
 
           <motion.div 
-            className="flex flex-col sm:flex-row gap-4 mt-10"
+            className="flex flex-col sm:flex-row gap-4 mt-10 justify-center"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}

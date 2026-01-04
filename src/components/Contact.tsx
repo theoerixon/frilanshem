@@ -29,13 +29,13 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
           <div className="grid md:grid-cols-2 gap-6">
             <motion.a 
               href="mailto:theoerixon@frilanshem.se"
-              className="group bg-secondary/50 hover:bg-secondary rounded-2xl p-8 transition-colors hover-lift"
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              className="group bg-secondary/50 hover:bg-secondary rounded-2xl p-8 transition-colors hover-lift text-center"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5 }}
             >
-              <Mail className="w-8 h-8 mb-4 text-muted-foreground group-hover:text-foreground transition-colors" strokeWidth={1.5} />
+              <Mail className="w-8 h-8 mb-4 text-muted-foreground group-hover:text-foreground transition-colors mx-auto" strokeWidth={1.5} />
               <h3 className="text-xl font-semibold mb-2">Theo Erixon</h3>
               <p className="text-muted-foreground mb-4">
                 Skriv till oss så återkommer vi inom 24 timmar.
@@ -47,13 +47,13 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
 
             <motion.a 
               href="mailto:jonasenglund@frilanshem.se"
-              className="group bg-secondary/50 hover:bg-secondary rounded-2xl p-8 transition-colors hover-lift"
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              className="group bg-secondary/50 hover:bg-secondary rounded-2xl p-8 transition-colors hover-lift text-center"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: 0.1 }}
             >
-              <Mail className="w-8 h-8 mb-4 text-muted-foreground group-hover:text-foreground transition-colors" strokeWidth={1.5} />
+              <Mail className="w-8 h-8 mb-4 text-muted-foreground group-hover:text-foreground transition-colors mx-auto" strokeWidth={1.5} />
               <h3 className="text-xl font-semibold mb-2">Jonas Englund</h3>
               <p className="text-muted-foreground mb-4">
                 Skriv till oss så återkommer vi inom 24 timmar.
