@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import HowItWorks from "@/components/HowItWorks";
+
 import ForCompanies from "@/components/ForCompanies";
 import ForFreelancers from "@/components/ForFreelancers";
 import Testimonials from "@/components/Testimonials";
@@ -27,7 +27,7 @@ const Index = () => {
           onRequestFreelancer={() => setIsRequestModalOpen(true)} 
           onFreelancerSignup={() => setIsSignupModalOpen(true)}
         />
-        <HowItWorks />
+        
         <ForCompanies onRequestFreelancer={() => setIsRequestModalOpen(true)} />
         <ForFreelancers onFreelancerSignup={() => setIsSignupModalOpen(true)} />
         <Testimonials />
