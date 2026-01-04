@@ -1,10 +1,17 @@
+import { motion } from "framer-motion";
 import logo from "@/assets/logo.png";
 
 const Footer = () => {
   return (
     <footer className="bg-primary text-primary-foreground py-16">
       <div className="container-custom">
-        <div className="grid md:grid-cols-4 gap-12 md:gap-8">
+        <motion.div 
+          className="grid md:grid-cols-4 gap-12 md:gap-8"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.6 }}
+        >
           <div className="md:col-span-1">
             <a href="#" className="flex items-center gap-3">
               <img src={logo} alt="Frilanshem" className="h-10 w-10 object-contain invert" />
@@ -43,9 +50,15 @@ const Footer = () => {
               <li>Skövde, Sverige</li>
             </ul>
           </div>
-        </div>
+        </motion.div>
 
-        <div className="border-t border-primary-foreground/20 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <motion.div 
+          className="border-t border-primary-foreground/20 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+        >
           <p className="text-sm opacity-60">
             © {new Date().getFullYear()} Frilanshem. Alla rättigheter förbehållna.
           </p>
@@ -53,7 +66,7 @@ const Footer = () => {
             <a href="#" className="hover:opacity-100 transition-opacity">LinkedIn</a>
             <a href="#" className="hover:opacity-100 transition-opacity">Instagram</a>
           </div>
-        </div>
+        </motion.div>
       </div>
     </footer>
   );
