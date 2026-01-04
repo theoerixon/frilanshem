@@ -4,6 +4,7 @@ import Hero from "@/components/Hero";
 import HowItWorks from "@/components/HowItWorks";
 import ForCompanies from "@/components/ForCompanies";
 import ForFreelancers from "@/components/ForFreelancers";
+import Testimonials from "@/components/Testimonials";
 import About from "@/components/About";
 import FAQ from "@/components/FAQ";
 import Contact from "@/components/Contact";
@@ -29,6 +30,7 @@ const Index = () => {
         <HowItWorks />
         <ForCompanies onRequestFreelancer={() => setIsRequestModalOpen(true)} />
         <ForFreelancers onFreelancerSignup={() => setIsSignupModalOpen(true)} />
+        <Testimonials />
         <About />
         <FAQ />
         <Contact 
