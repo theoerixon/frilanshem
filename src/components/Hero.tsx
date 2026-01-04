@@ -9,12 +9,14 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
   return (
     <section className="relative min-h-screen flex items-center pt-20">
       {/* Background Image */}
-      <div className="absolute inset-0 z-0">
-        <img 
-          src={heroImage} 
-          alt="Frilansare vid laptop" 
-          className="w-full h-full object-cover"
-        />
+      <div 
+        className="absolute inset-0 z-0"
+        style={{
+          backgroundImage: `url(${heroImage})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
         <div className="absolute inset-0 bg-background/70 backdrop-blur-[2px]" />
       </div>
 
