@@ -18,7 +18,11 @@ const perks = [
   },
 ];
 
-const ForFreelancers = () => {
+interface ForFreelancersProps {
+  onFreelancerSignup: () => void;
+}
+
+const ForFreelancers = ({ onFreelancerSignup }: ForFreelancersProps) => {
   return (
     <section id="for-frilansare" className="section-padding bg-primary text-primary-foreground">
       <div className="container-custom">
@@ -62,12 +66,12 @@ const ForFreelancers = () => {
               </ol>
             </div>
 
-            <a 
-              href="#kontakt"
+            <button 
+              onClick={onFreelancerSignup}
               className="inline-flex items-center justify-center h-12 px-6 mt-8 text-sm font-medium bg-primary-foreground text-primary rounded-full hover:opacity-90 transition-opacity hover-lift"
             >
               Ansök nu
-            </a>
+            </button>
           </div>
         </div>
       </div>

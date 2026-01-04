@@ -9,27 +9,42 @@ import FAQ from "@/components/FAQ";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import RequestFreelancerModal from "@/components/RequestFreelancerModal";
+import FreelancerSignupModal from "@/components/FreelancerSignupModal";
 
 const Index = () => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
+  const [isSignupModalOpen, setIsSignupModalOpen] = useState(false);
 
   return (
     <div className="min-h-screen">
-      <Header onRequestFreelancer={() => setIsModalOpen(true)} />
+      <Header 
+        onRequestFreelancer={() => setIsRequestModalOpen(true)} 
+        onFreelancerSignup={() => setIsSignupModalOpen(true)}
+      />
       <main>
-        <Hero onRequestFreelancer={() => setIsModalOpen(true)} />
+        <Hero 
+          onRequestFreelancer={() => setIsRequestModalOpen(true)} 
+          onFreelancerSignup={() => setIsSignupModalOpen(true)}
+        />
         <HowItWorks />
-        <ForCompanies onRequestFreelancer={() => setIsModalOpen(true)} />
-        <ForFreelancers />
+        <ForCompanies onRequestFreelancer={() => setIsRequestModalOpen(true)} />
+        <ForFreelancers onFreelancerSignup={() => setIsSignupModalOpen(true)} />
         <About />
         <FAQ />
-        <Contact onRequestFreelancer={() => setIsModalOpen(true)} />
+        <Contact 
+          onRequestFreelancer={() => setIsRequestModalOpen(true)} 
+          onFreelancerSignup={() => setIsSignupModalOpen(true)}
+        />
       </main>
       <Footer />
       
       <RequestFreelancerModal 
-        open={isModalOpen} 
-        onOpenChange={setIsModalOpen} 
+        open={isRequestModalOpen} 
+        onOpenChange={setIsRequestModalOpen} 
+      />
+      <FreelancerSignupModal 
+        open={isSignupModalOpen} 
+        onOpenChange={setIsSignupModalOpen} 
       />
     </div>
   );
