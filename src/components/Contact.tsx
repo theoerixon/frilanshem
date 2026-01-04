@@ -2,9 +2,10 @@ import { Mail, MessageCircle } from "lucide-react";
 
 interface ContactProps {
   onRequestFreelancer: () => void;
+  onFreelancerSignup: () => void;
 }
 
-const Contact = ({ onRequestFreelancer }: ContactProps) => {
+const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
   return (
     <section id="kontakt" className="section-padding">
       <div className="container-custom">
@@ -20,29 +21,39 @@ const Contact = ({ onRequestFreelancer }: ContactProps) => {
 
           <div className="grid md:grid-cols-2 gap-6">
             <a 
-              href="mailto:hej@frilanshem.se"
+              href="mailto:theoerixon@frilanshem.se"
               className="group bg-secondary/50 hover:bg-secondary rounded-2xl p-8 transition-colors hover-lift"
             >
               <Mail className="w-8 h-8 mb-4 text-muted-foreground group-hover:text-foreground transition-colors" strokeWidth={1.5} />
-              <h3 className="text-xl font-semibold mb-2">E-post</h3>
+              <h3 className="text-xl font-semibold mb-2">Theo Erixon</h3>
               <p className="text-muted-foreground mb-4">
                 Skriv till oss så återkommer vi inom 24 timmar.
               </p>
               <span className="text-foreground font-medium">
-                hej@frilanshem.se
+                theoerixon@frilanshem.se
               </span>
             </a>
 
-            <div className="group bg-secondary/50 rounded-2xl p-8">
-              <MessageCircle className="w-8 h-8 mb-4 text-muted-foreground" strokeWidth={1.5} />
-              <h3 className="text-xl font-semibold mb-2">Kundservice</h3>
+            <a 
+              href="mailto:jonasenglund@frilanshem.se"
+              className="group bg-secondary/50 hover:bg-secondary rounded-2xl p-8 transition-colors hover-lift"
+            >
+              <Mail className="w-8 h-8 mb-4 text-muted-foreground group-hover:text-foreground transition-colors" strokeWidth={1.5} />
+              <h3 className="text-xl font-semibold mb-2">Jonas Englund</h3>
               <p className="text-muted-foreground mb-4">
-                Måndag–fredag, 09:00–17:00
+                Skriv till oss så återkommer vi inom 24 timmar.
               </p>
-              <span className="text-muted-foreground">
-                Vi finns här för att hjälpa
+              <span className="text-foreground font-medium">
+                jonasenglund@frilanshem.se
               </span>
-            </div>
+            </a>
+          </div>
+
+          <div className="mt-8 p-6 bg-secondary/30 rounded-2xl text-center">
+            <MessageCircle className="w-6 h-6 mx-auto mb-2 text-muted-foreground" strokeWidth={1.5} />
+            <p className="text-muted-foreground text-sm">
+              Kundservice: Måndag–fredag, 09:00–17:00
+            </p>
           </div>
 
           <div className="mt-12 text-center">
@@ -56,12 +67,12 @@ const Contact = ({ onRequestFreelancer }: ContactProps) => {
               >
                 Ansök om frilansare
               </button>
-              <a 
-                href="#for-frilansare"
+              <button 
+                onClick={onFreelancerSignup}
                 className="inline-flex items-center justify-center h-12 px-6 text-sm font-medium border-2 border-primary rounded-full hover:bg-primary hover:text-primary-foreground transition-colors"
               >
                 Bli frilansare
-              </a>
+              </button>
             </div>
           </div>
         </div>
