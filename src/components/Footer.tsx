@@ -1,5 +1,17 @@
 import { motion } from "framer-motion";
+import { Linkedin, Instagram } from "lucide-react";
 import logo from "@/assets/logo.png";
+
+const TikTokIcon = ({ className }: { className?: string }) => (
+  <svg 
+    xmlns="http://www.w3.org/2000/svg" 
+    viewBox="0 0 24 24" 
+    fill="currentColor" 
+    className={className}
+  >
+    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+  </svg>
+);
 
 const Footer = () => {
   return (
@@ -62,9 +74,34 @@ const Footer = () => {
           <p className="text-sm opacity-60">
             © {new Date().getFullYear()} Frilanshem. Alla rättigheter förbehållna.
           </p>
-          <div className="flex gap-6 text-sm opacity-60">
-            <a href="#" className="hover:opacity-100 transition-opacity">LinkedIn</a>
-            <a href="#" className="hover:opacity-100 transition-opacity">Instagram</a>
+          <div className="flex gap-4">
+            <a 
+              href="https://www.linkedin.com/company/frilanshem/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="opacity-60 hover:opacity-100 transition-opacity"
+              aria-label="LinkedIn"
+            >
+              <Linkedin className="h-5 w-5" />
+            </a>
+            <a 
+              href="https://www.instagram.com/frilanshem.se?igsh=MWM2czJieGdnNnYxbA==" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="opacity-60 hover:opacity-100 transition-opacity"
+              aria-label="Instagram"
+            >
+              <Instagram className="h-5 w-5" />
+            </a>
+            <a 
+              href="https://www.tiktok.com/@frilanshem?_r=1&_t=ZN-92ny1vCEHQM" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="opacity-60 hover:opacity-100 transition-opacity"
+              aria-label="TikTok"
+            >
+              <TikTokIcon className="h-5 w-5" />
+            </a>
           </div>
         </motion.div>
       </div>
