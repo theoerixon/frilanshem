@@ -1,5 +1,5 @@
-import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import { useRef, useState, useEffect } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef, useState } from "react";
 import heroVideo from "@/assets/hero-video.mp4";
 
 interface HeroProps {
@@ -7,21 +7,10 @@ interface HeroProps {
   onFreelancerSignup: () => void;
 }
 
-const freelancerTypes = [
-  "frilansare",
-  "webbutvecklare",
-  "designer",
-  "fotograf",
-  "skribent",
-  "marknadsförare",
-  "konsult",
-];
-
 const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isVideoLoaded, setIsVideoLoaded] = useState(false);
-  const [currentTypeIndex, setCurrentTypeIndex] = useState(0);
   
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -29,14 +18,6 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
   });
   
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentTypeIndex((prev) => (prev + 1) % freelancerTypes.length);
-    }, 2500);
-    
-    return () => clearInterval(interval);
-  }, []);
 
   return (
     <section ref={sectionRef} className="relative min-h-screen flex items-center pt-20 overflow-hidden">
@@ -74,20 +55,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
             Vi hjälper dig att hitta din
             <br className="md:hidden" />
             <span className="hidden md:inline"> </span>
-            <span className="italic inline-block min-w-[180px] md:min-w-[280px]">
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={freelancerTypes[currentTypeIndex]}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  transition={{ duration: 0.4, ease: "easeInOut" }}
-                  className="inline-block"
-                >
-                  {freelancerTypes[currentTypeIndex]}
-                </motion.span>
-              </AnimatePresence>
-            </span>
+            <span className="italic">frilansare</span>
           </motion.h1>
           
           <motion.p 
