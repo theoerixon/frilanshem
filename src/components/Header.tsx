@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Menu, X, LogIn } from "lucide-react";
 import logo from "@/assets/logo-small.png";
 
 interface HeaderProps {
@@ -104,6 +105,14 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
               >
                 Bli frilansare
               </button>
+              <Link
+                to="/frilansare/logga-in"
+                onClick={closeMobileMenu}
+                className="inline-flex items-center justify-center gap-2 h-12 px-6 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+              >
+                <LogIn className="w-4 h-4" />
+                Logga in som frilansare
+              </Link>
             </div>
           </nav>
         </div>
