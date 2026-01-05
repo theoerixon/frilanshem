@@ -24,7 +24,7 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
     <header className="fixed top-0 left-0 right-0 z-50 bg-transparent backdrop-blur-md">
       <div className="container-custom flex items-center justify-between h-20">
         <a href="#" className="flex items-center gap-3">
-          <img src={logo} alt="Frilanshem" className="h-10 w-10 object-contain" />
+          <img src={logo} alt="Frilanshem" className="h-10 w-10 object-contain" width={40} height={40} loading="eager" />
           <span className="text-xl font-semibold tracking-tight text-white">Frilanshem</span>
         </a>
         
