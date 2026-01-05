@@ -1,5 +1,4 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
 import heroImage from "@/assets/hero-image.jpeg";
 
 interface HeroProps {
@@ -8,28 +7,19 @@ interface HeroProps {
 }
 
 const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"]
-  });
-  
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
-
   return (
-    <section ref={sectionRef} className="relative min-h-screen flex items-center pt-20 overflow-hidden">
-      {/* Background Image with Parallax */}
-      <motion.div 
+    <section className="relative min-h-screen flex items-center pt-20">
+      {/* Background Image */}
+      <div 
         className="absolute inset-0 z-0"
         style={{
           backgroundImage: `url(${heroImage})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
-          y
         }}
       >
         <div className="absolute inset-0 bg-black/55 backdrop-blur-[2px]" />
-      </motion.div>
+      </div>
 
       {/* Content */}
       <div className="relative z-10 container-custom">
