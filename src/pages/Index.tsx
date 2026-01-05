@@ -1,16 +1,17 @@
-import { useState } from "react";
+import { useState, lazy, Suspense } from "react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 
-import ForCompanies from "@/components/ForCompanies";
-import ForFreelancers from "@/components/ForFreelancers";
-import Testimonials from "@/components/Testimonials";
-import About from "@/components/About";
-import FAQ from "@/components/FAQ";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import RequestFreelancerModal from "@/components/RequestFreelancerModal";
-import FreelancerSignupModal from "@/components/FreelancerSignupModal";
+// Lazy load below-the-fold components
+const ForCompanies = lazy(() => import("@/components/ForCompanies"));
+const ForFreelancers = lazy(() => import("@/components/ForFreelancers"));
+const Testimonials = lazy(() => import("@/components/Testimonials"));
+const About = lazy(() => import("@/components/About"));
+const FAQ = lazy(() => import("@/components/FAQ"));
+const Contact = lazy(() => import("@/components/Contact"));
+const Footer = lazy(() => import("@/components/Footer"));
+const RequestFreelancerModal = lazy(() => import("@/components/RequestFreelancerModal"));
+const FreelancerSignupModal = lazy(() => import("@/components/FreelancerSignupModal"));
 
 const Index = () => {
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
@@ -28,26 +29,33 @@ const Index = () => {
           onFreelancerSignup={() => setIsSignupModalOpen(true)}
         />
         
-        <ForCompanies onRequestFreelancer={() => setIsRequestModalOpen(true)} />
-        <ForFreelancers onFreelancerSignup={() => setIsSignupModalOpen(true)} />
-        <Testimonials />
-        <About />
-        <FAQ />
-        <Contact 
-          onRequestFreelancer={() => setIsRequestModalOpen(true)} 
-          onFreelancerSignup={() => setIsSignupModalOpen(true)}
-        />
+        <Suspense fallback={null}>
+          <ForCompanies onRequestFreelancer={() => setIsRequestModalOpen(true)} />
+          <ForFreelancers onFreelancerSignup={() => setIsSignupModalOpen(true)} />
+          <Testimonials />
+          <About />
+          <FAQ />
+          <Contact 
+            onRequestFreelancer={() => setIsRequestModalOpen(true)} 
+            onFreelancerSignup={() => setIsSignupModalOpen(true)}
+          />
+        </Suspense>
       </main>
-      <Footer />
       
-      <RequestFreelancerModal 
-        open={isRequestModalOpen} 
-        onOpenChange={setIsRequestModalOpen} 
-      />
-      <FreelancerSignupModal 
-        open={isSignupModalOpen} 
-        onOpenChange={setIsSignupModalOpen} 
-      />
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
+      
+      <Suspense fallback={null}>
+        <RequestFreelancerModal 
+          open={isRequestModalOpen} 
+          onOpenChange={setIsRequestModalOpen} 
+        />
+        <FreelancerSignupModal 
+          open={isSignupModalOpen} 
+          onOpenChange={setIsSignupModalOpen} 
+        />
+      </Suspense>
     </div>
   );
 };
