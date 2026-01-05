@@ -67,27 +67,25 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
       <div className="relative z-10 container-custom px-8 md:px-12">
         <div className="max-w-5xl mx-auto text-center">
           <motion.h1 
-            className="heading-hero text-white px-4"
+            className="heading-hero text-white px-4 leading-tight"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
           >
-            <span className="block text-white/90">Vi hjälper dig att hitta din</span>
-            <span className="block mt-2">
-              <span className="inline-block relative min-w-[280px] md:min-w-[320px] text-center">
-                <AnimatePresence mode="wait">
-                  <motion.span
-                    key={currentIndex}
-                    initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
-                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                    exit={{ opacity: 0, y: -20, filter: "blur(8px)" }}
-                    transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
-                    className="inline-block bg-gradient-to-r from-white to-white/80 bg-clip-text text-transparent"
-                  >
-                    {freelancerCategories[currentIndex]}
-                  </motion.span>
-                </AnimatePresence>
-              </span>
+            <span className="text-white/90">Vi hjälper dig att hitta din </span>
+            <span className="inline-block relative min-w-[280px] md:min-w-[320px]">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={currentIndex}
+                  initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, y: -20, filter: "blur(8px)" }}
+                  transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
+                  className="inline-block bg-gradient-to-r from-white to-white/80 bg-clip-text text-transparent"
+                >
+                  {freelancerCategories[currentIndex]}
+                </motion.span>
+              </AnimatePresence>
             </span>
           </motion.h1>
           
