@@ -24,7 +24,7 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
       <div className="container-custom flex items-center justify-between h-20">
         <a href="#" className="flex items-center gap-3">
           <img src={logo} alt="Frilanshem" className="h-10 w-10 object-contain" />
-          <span className="text-2xl font-semibold tracking-tight text-white">Frilanshem</span>
+          <span className="text-xl font-semibold tracking-tight">Frilanshem</span>
         </a>
         
         <nav className="hidden md:flex items-center gap-8">
@@ -32,7 +32,7 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
             <a
               key={link.href}
               href={link.href}
-              className="text-base font-medium text-white/80 hover:text-white transition-colors"
+              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
             >
               {link.label}
             </a>
@@ -42,7 +42,7 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
         <div className="hidden md:flex items-center gap-3">
           <a 
             href="#kontakt" 
-            className="text-base font-medium text-white/80 hover:text-white transition-colors"
+            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
           >
             Kontakt
           </a>
