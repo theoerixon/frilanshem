@@ -1,6 +1,6 @@
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
-import heroVideo from "@/assets/hero-video.mp4";
+import heroBackground from "@/assets/hero-background.jpeg";
 
 interface HeroProps {
   onRequestFreelancer: () => void;
@@ -20,8 +20,6 @@ const freelancerCategories = [
 
 const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
   const sectionRef = useRef<HTMLElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [isVideoLoaded, setIsVideoLoaded] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   
   const { scrollYProgress } = useScroll({
@@ -44,32 +42,18 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
       className="relative min-h-screen flex items-center pt-20 overflow-hidden"
       aria-label="Hjälte-sektion"
     >
-      {/* Background Video with Parallax */}
+      {/* Background Image with Parallax */}
       <motion.div 
         className="absolute inset-0 z-0"
         style={{ y }}
       >
-        {/* Fallback background while video loads */}
-        <div 
-          className={`absolute inset-0 bg-gradient-to-br from-gray-900 to-gray-800 transition-opacity duration-500 ${isVideoLoaded ? 'opacity-0' : 'opacity-100'}`} 
+        <img
+          src={heroBackground}
+          alt=""
+          className="w-full h-full object-cover"
           aria-hidden="true"
         />
-        
-        <video
-          ref={videoRef}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="none"
-          poster="/hero-poster.jpg"
-          onCanPlayThrough={() => setIsVideoLoaded(true)}
-          className={`w-full h-full object-cover transition-opacity duration-500 ${isVideoLoaded ? 'opacity-100' : 'opacity-0'}`}
-          aria-hidden="true"
-        >
-          <source src={heroVideo} type="video/mp4" />
-        </video>
-        <div className="absolute inset-0 bg-black/65 backdrop-blur-[1px]" aria-hidden="true" />
+        <div className="absolute inset-0 bg-black/50" aria-hidden="true" />
       </motion.div>
 
       {/* Content */}
