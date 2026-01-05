@@ -25,7 +25,7 @@ interface ForFreelancersProps {
 
 const ForFreelancers = ({ onFreelancerSignup }: ForFreelancersProps) => {
   return (
-    <section id="for-frilansare" className="section-padding bg-secondary text-foreground">
+    <section id="for-frilansare" className="section-padding bg-primary text-primary-foreground">
       <div className="container-custom">
         <div className="max-w-4xl mx-auto text-center">
           <motion.div
@@ -50,7 +50,7 @@ const ForFreelancers = ({ onFreelancerSignup }: ForFreelancersProps) => {
             {perks.map((perk, index) => (
               <motion.div 
                 key={perk.title}
-                className="bg-accent backdrop-blur-sm rounded-2xl p-6 hover-lift text-center"
+                className="bg-primary-foreground/10 backdrop-blur-sm rounded-2xl p-6 hover-lift text-center"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
@@ -64,7 +64,7 @@ const ForFreelancers = ({ onFreelancerSignup }: ForFreelancersProps) => {
           </div>
 
           <motion.div 
-            className="mt-10 p-6 bg-accent rounded-2xl border border-border max-w-xl mx-auto"
+            className="mt-10 p-6 bg-primary-foreground/10 rounded-2xl border border-primary-foreground/20 max-w-xl mx-auto"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
@@ -80,7 +80,7 @@ const ForFreelancers = ({ onFreelancerSignup }: ForFreelancersProps) => {
 
           <motion.button 
             onClick={onFreelancerSignup}
-            className="inline-flex items-center justify-center h-12 px-6 mt-8 text-sm font-medium bg-foreground text-background rounded-full hover:opacity-90 transition-opacity hover-lift"
+            className="inline-flex items-center justify-center h-12 px-6 mt-8 text-sm font-medium bg-primary-foreground text-primary rounded-full hover:opacity-90 transition-opacity hover-lift"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
