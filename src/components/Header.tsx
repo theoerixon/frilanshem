@@ -20,11 +20,11 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-transparent backdrop-blur-md">
       <div className="container-custom flex items-center justify-between h-20">
         <a href="#" className="flex items-center gap-3">
           <img src={logo} alt="Frilanshem" className="h-10 w-10 object-contain" />
-          <span className="text-xl font-semibold tracking-tight">Frilanshem</span>
+          <span className="text-xl font-semibold tracking-tight text-white">Frilanshem</span>
         </a>
         
         <nav className="hidden md:flex items-center gap-8">
@@ -32,7 +32,7 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+              className="text-sm font-medium text-white/80 hover:text-white transition-colors"
             >
               {link.label}
             </a>
@@ -42,7 +42,7 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
         <div className="hidden md:flex items-center gap-3">
           <a 
             href="#kontakt" 
-            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+            className="text-sm font-medium text-white/80 hover:text-white transition-colors"
           >
             Kontakt
           </a>
@@ -57,7 +57,7 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
         {/* Mobile menu button */}
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="md:hidden p-2 text-foreground"
+          className="md:hidden p-2 text-white"
           aria-label="Toggle menu"
         >
           {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
