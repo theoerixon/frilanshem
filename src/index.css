@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -89,6 +89,11 @@
 
   .heading-xl {
     @apply text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight leading-tight;
+  }
+
+  .heading-hero {
+    font-family: 'Playfair Display', serif;
+    @apply text-5xl md:text-7xl lg:text-8xl font-black tracking-tight leading-[1.1];
   }
 
   .heading-lg {
