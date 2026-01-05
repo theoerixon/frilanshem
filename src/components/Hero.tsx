@@ -32,7 +32,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
         >
           <source src={heroVideo} type="video/mp4" />
         </video>
-        <div className="absolute inset-0 bg-black/55" />
+        <div className="absolute inset-0 bg-black/65 backdrop-blur-[1px]" />
       </motion.div>
 
       {/* Content */}
