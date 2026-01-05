@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState } from "react";
 import heroVideo from "@/assets/hero-video.mp4";
 
 interface HeroProps {
@@ -19,18 +19,6 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
   
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
 
-  // Lazy load video after initial page render
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      if (videoRef.current) {
-        videoRef.current.src = heroVideo;
-        videoRef.current.load();
-      }
-    }, 100);
-    
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
     <section ref={sectionRef} className="relative min-h-screen flex items-center pt-20 overflow-hidden">
       {/* Background Video with Parallax */}
@@ -43,11 +31,12 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
         
         <video
           ref={videoRef}
+          src={heroVideo}
           autoPlay
           muted
           loop
           playsInline
-          preload="none"
+          preload="auto"
           onCanPlayThrough={() => setIsVideoLoaded(true)}
           className={`w-full h-full object-cover transition-opacity duration-500 ${isVideoLoaded ? 'opacity-100' : 'opacity-0'}`}
         />
