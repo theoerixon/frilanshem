@@ -39,14 +39,21 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative min-h-screen flex items-center pt-20 overflow-hidden">
+    <section 
+      ref={sectionRef} 
+      className="relative min-h-screen flex items-center pt-20 overflow-hidden"
+      aria-label="Hjälte-sektion"
+    >
       {/* Background Video with Parallax */}
       <motion.div 
         className="absolute inset-0 z-0"
         style={{ y }}
       >
         {/* Fallback background while video loads */}
-        <div className={`absolute inset-0 bg-gradient-to-br from-gray-900 to-gray-800 transition-opacity duration-500 ${isVideoLoaded ? 'opacity-0' : 'opacity-100'}`} />
+        <div 
+          className={`absolute inset-0 bg-gradient-to-br from-gray-900 to-gray-800 transition-opacity duration-500 ${isVideoLoaded ? 'opacity-0' : 'opacity-100'}`} 
+          aria-hidden="true"
+        />
         
         <video
           ref={videoRef}
@@ -54,13 +61,15 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
+          poster="/hero-poster.jpg"
           onCanPlayThrough={() => setIsVideoLoaded(true)}
           className={`w-full h-full object-cover transition-opacity duration-500 ${isVideoLoaded ? 'opacity-100' : 'opacity-0'}`}
+          aria-hidden="true"
         >
           <source src={heroVideo} type="video/mp4" />
         </video>
-        <div className="absolute inset-0 bg-black/65 backdrop-blur-[1px]" />
+        <div className="absolute inset-0 bg-black/65 backdrop-blur-[1px]" aria-hidden="true" />
       </motion.div>
 
       {/* Content */}

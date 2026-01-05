@@ -2,10 +2,10 @@
 <html lang="sv">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#0B0B0B" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -15,26 +15,31 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     
-    <!-- Preload critical fonts -->
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" as="style" />
+    <!-- Preload critical font -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" /></noscript>
     
-    <!-- DNS Prefetch for external resources -->
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
-    
-    <title>Frilanshem – Hitta Kvalitetsgranskade Frilansare | Snabbt & Tryggt</title>
-    <meta name="description" content="Frilanshem kopplar ihop företag och privatpersoner med kvalitetsgranskade frilansare. Hitta rätt kompetens snabbt, enkelt och tryggt. Ansök om frilansare idag!" />
+    <!-- Primary Meta Tags -->
+    <title>Frilanshem – Hitta Kvalitetsgranskade Frilansare i Sverige</title>
+    <meta name="title" content="Frilanshem – Hitta Kvalitetsgranskade Frilansare i Sverige" />
+    <meta name="description" content="Frilanshem kopplar ihop företag med kvalitetsgranskade frilansare. Webbutvecklare, grafiska designers, copywriters och mer. Snabbt, enkelt och tryggt." />
     <meta name="author" content="Frilanshem" />
-    <meta name="keywords" content="frilansare, frilans, hitta frilansare, anlita frilansare, kvalitetsgranskade frilansare, Sverige, företag, konsulter" />
-    <meta name="robots" content="index, follow" />
+    <meta name="keywords" content="frilansare, frilans, hitta frilansare, anlita frilansare, webbutvecklare, grafisk designer, copywriter, Sverige, Stockholm, Göteborg, Malmö" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="https://frilanshem.se/" />
+    
+    <!-- Geo Tags -->
+    <meta name="geo.region" content="SE" />
+    <meta name="geo.placename" content="Sverige" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://frilanshem.se/" />
     <meta property="og:title" content="Frilanshem – Hitta Kvalitetsgranskade Frilansare" />
-    <meta property="og:description" content="Vi kopplar ihop företag och privatpersoner med kvalitetsgranskade frilansare. Snabbt, enkelt och tryggt." />
+    <meta property="og:description" content="Vi kopplar ihop företag med kvalitetsgranskade frilansare. Webbutvecklare, designers, copywriters och mer. Snabbt och tryggt." />
     <meta property="og:image" content="https://frilanshem.se/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="sv_SE" />
     <meta property="og:site_name" content="Frilanshem" />
 
@@ -42,10 +47,10 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://frilanshem.se/" />
     <meta name="twitter:title" content="Frilanshem – Hitta Kvalitetsgranskade Frilansare" />
-    <meta name="twitter:description" content="Vi kopplar ihop företag och privatpersoner med kvalitetsgranskade frilansare. Snabbt, enkelt och tryggt." />
+    <meta name="twitter:description" content="Vi kopplar ihop företag med kvalitetsgranskade frilansare. Snabbt, enkelt och tryggt." />
     <meta name="twitter:image" content="https://frilanshem.se/og-image.png" />
 
-    <!-- Structured Data -->
+    <!-- Structured Data: Organization -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -53,7 +58,11 @@
       "name": "Frilanshem",
       "url": "https://frilanshem.se",
       "logo": "https://frilanshem.se/logo.png",
-      "description": "Vi kopplar ihop företag och privatpersoner med kvalitetsgranskade frilansare.",
+      "description": "Vi kopplar ihop företag och privatpersoner med kvalitetsgranskade frilansare i Sverige.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "SE"
+      },
       "sameAs": [
         "https://www.linkedin.com/company/frilanshem/",
         "https://www.instagram.com/frilanshem.se",
@@ -62,8 +71,37 @@
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "customer service",
-        "availableLanguage": "Swedish"
+        "availableLanguage": "Swedish",
+        "email": "kontakt@frilanshem.se"
       }
+    }
+    </script>
+
+    <!-- Structured Data: WebSite with SearchAction -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Frilanshem",
+      "url": "https://frilanshem.se",
+      "description": "Plattform för att hitta kvalitetsgranskade frilansare i Sverige",
+      "inLanguage": "sv-SE"
+    }
+    </script>
+
+    <!-- Structured Data: LocalBusiness -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "Frilanshem",
+      "description": "Förmedling av kvalitetsgranskade frilansare till företag och privatpersoner",
+      "url": "https://frilanshem.se",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Sverige"
+      },
+      "serviceType": ["Frilansförmedling", "Rekrytering", "Konsulttjänster"]
     }
     </script>
   </head>
