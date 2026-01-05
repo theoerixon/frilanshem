@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import heroVideo from "@/assets/hero-video.mp4";
 
 interface HeroProps {
@@ -9,12 +9,27 @@ interface HeroProps {
 
 const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
   const sectionRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isVideoLoaded, setIsVideoLoaded] = useState(false);
+  
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"]
   });
   
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
+
+  // Lazy load video after initial page render
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (videoRef.current) {
+        videoRef.current.src = heroVideo;
+        videoRef.current.load();
+      }
+    }, 100);
+    
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <section ref={sectionRef} className="relative min-h-screen flex items-center pt-20 overflow-hidden">
@@ -23,15 +38,19 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
         className="absolute inset-0 z-0"
         style={{ y }}
       >
+        {/* Fallback background while video loads */}
+        <div className={`absolute inset-0 bg-gradient-to-br from-gray-900 to-gray-800 transition-opacity duration-500 ${isVideoLoaded ? 'opacity-0' : 'opacity-100'}`} />
+        
         <video
+          ref={videoRef}
           autoPlay
           muted
           loop
           playsInline
-          className="w-full h-full object-cover"
-        >
-          <source src={heroVideo} type="video/mp4" />
-        </video>
+          preload="none"
+          onCanPlayThrough={() => setIsVideoLoaded(true)}
+          className={`w-full h-full object-cover transition-opacity duration-500 ${isVideoLoaded ? 'opacity-100' : 'opacity-0'}`}
+        />
         <div className="absolute inset-0 bg-black/65 backdrop-blur-[1px]" />
       </motion.div>
 
