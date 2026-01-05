@@ -67,19 +67,26 @@ const FreelancerAuth = () => {
 
         const { error } = await signIn(formData.email, formData.password);
         if (error) {
-          if (error.message.includes("Invalid login credentials")) {
-            toast({
-              title: "Fel vid inloggning",
-              description: "Felaktig e-post eller lösenord",
-              variant: "destructive",
-            });
-          } else {
-            toast({
-              title: "Fel vid inloggning",
-              description: error.message,
-              variant: "destructive",
-            });
+          // Map errors to safe user-facing messages (never expose raw error details)
+          const loginErrorMap: Record<string, string> = {
+            "Invalid login credentials": "Felaktig e-post eller lösenord",
+            "Email not confirmed": "Bekräfta din e-post först",
+            "Too many requests": "För många försök. Försök igen senare",
+          };
+
+          let userMessage = "Ett fel uppstod vid inloggning. Försök igen.";
+          for (const [pattern, message] of Object.entries(loginErrorMap)) {
+            if (error.message.includes(pattern)) {
+              userMessage = message;
+              break;
+            }
           }
+
+          toast({
+            title: "Fel vid inloggning",
+            description: userMessage,
+            variant: "destructive",
+          });
         }
       } else {
         const result = signupSchema.safeParse(formData);
@@ -97,19 +104,27 @@ const FreelancerAuth = () => {
 
         const { error } = await signUp(formData.email, formData.password, formData.fullName);
         if (error) {
-          if (error.message.includes("already registered")) {
-            toast({
-              title: "Kontot finns redan",
-              description: "Det finns redan ett konto med denna e-postadress",
-              variant: "destructive",
-            });
-          } else {
-            toast({
-              title: "Fel vid registrering",
-              description: error.message,
-              variant: "destructive",
-            });
+          // Map errors to safe user-facing messages (never expose raw error details)
+          const signupErrorMap: Record<string, string> = {
+            "already registered": "Det finns redan ett konto med denna e-postadress",
+            "Password should be at least": "Lösenordet måste vara minst 6 tecken",
+            "Invalid email": "Ogiltig e-postadress",
+            "Too many requests": "För många försök. Försök igen senare",
+          };
+
+          let userMessage = "Ett fel uppstod vid registrering. Försök igen.";
+          for (const [pattern, message] of Object.entries(signupErrorMap)) {
+            if (error.message.includes(pattern)) {
+              userMessage = message;
+              break;
+            }
           }
+
+          toast({
+            title: "Fel vid registrering",
+            description: userMessage,
+            variant: "destructive",
+          });
         } else {
           toast({
             title: "Konto skapat!",
