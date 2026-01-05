@@ -45,24 +45,25 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
 
       {/* Content */}
       <div className="relative z-10 container-custom">
-        <div className="max-w-3xl mx-auto text-center">
+        <div className="max-w-4xl mx-auto text-center">
           <motion.h1 
-            className="heading-xl text-white"
+            className="heading-hero text-white"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
           >
-            Hitta rätt frilansare för ditt projekt
+            Vi hjälper dig att hitta din
+            <br />
+            <span className="italic">frilansare</span>
           </motion.h1>
           
           <motion.p 
-            className="text-lg md:text-xl leading-relaxed mt-6 max-w-xl mx-auto text-white"
+            className="text-lg md:text-xl lg:text-2xl leading-relaxed mt-8 max-w-2xl mx-auto text-white/90"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
           >
-            Vi kopplar ihop företag och privatpersoner med kvalitetsgranskade frilansare. 
-            Snabbt, enkelt och tryggt.
+            Hemmaplatsen där du som företag eller privatperson kan hitta din frilansare som gör jobbet!
           </motion.p>
 
           <motion.div 
