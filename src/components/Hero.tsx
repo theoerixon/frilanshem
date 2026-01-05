@@ -52,7 +52,9 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
           >
-            Vi hjälper dig att hitta din{" "}
+            Vi hjälper dig att hitta din
+            <br className="md:hidden" />
+            <span className="hidden md:inline"> </span>
             <span className="italic">frilansare</span>
           </motion.h1>
           
