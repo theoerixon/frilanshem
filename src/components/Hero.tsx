@@ -1,6 +1,6 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import heroImage from "@/assets/hero-image.jpeg";
+import heroVideo from "@/assets/hero-video.mp4";
 
 interface HeroProps {
   onRequestFreelancer: () => void;
@@ -18,17 +18,21 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
 
   return (
     <section ref={sectionRef} className="relative min-h-screen flex items-center pt-20 overflow-hidden">
-      {/* Background Image with Parallax */}
+      {/* Background Video with Parallax */}
       <motion.div 
         className="absolute inset-0 z-0"
-        style={{
-          backgroundImage: `url(${heroImage})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          y
-        }}
+        style={{ y }}
       >
-        <div className="absolute inset-0 bg-black/55 backdrop-blur-[2px]" />
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="w-full h-full object-cover"
+        >
+          <source src={heroVideo} type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-black/55" />
       </motion.div>
 
       {/* Content */}
