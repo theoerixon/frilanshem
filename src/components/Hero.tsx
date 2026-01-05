@@ -18,7 +18,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
           backgroundPosition: 'center',
         }}
       >
-        <div className="absolute inset-0 bg-background/70 backdrop-blur-[2px]" />
+        <div className="absolute inset-0 bg-black/55 backdrop-blur-[2px]" />
       </div>
 
       {/* Content */}
@@ -44,7 +44,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
           </motion.p>
 
           <motion.div 
-            className="flex flex-col sm:flex-row gap-4 mt-10 justify-center"
+            className="flex justify-center mt-10"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
@@ -54,12 +54,6 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
               className="inline-flex items-center justify-center h-14 px-8 text-base font-medium bg-primary text-primary-foreground rounded-full hover:opacity-90 transition-opacity hover-lift"
             >
               Ansök om frilansare
-            </button>
-            <button 
-              onClick={onFreelancerSignup}
-              className="inline-flex items-center justify-center h-14 px-8 text-base font-medium border-2 border-primary text-foreground rounded-full hover:bg-primary hover:text-primary-foreground transition-colors hover-lift"
-            >
-              Skapa konto som frilansare
             </button>
           </motion.div>
         </div>
