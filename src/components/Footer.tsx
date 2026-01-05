@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Linkedin, Instagram } from "lucide-react";
+import { Link } from "react-router-dom";
 import logo from "@/assets/logo.png";
 
 const TikTokIcon = ({ className }: { className?: string }) => (
@@ -49,7 +50,7 @@ const Footer = () => {
             <ul className="space-y-3 text-sm opacity-70">
               <li><a href="#faq" className="hover:opacity-100 transition-opacity">FAQ</a></li>
               <li><a href="#kontakt" className="hover:opacity-100 transition-opacity">Kontakt</a></li>
-              <li><a href="#" className="hover:opacity-100 transition-opacity">Villkor</a></li>
+              <li><Link to="/villkor" className="hover:opacity-100 transition-opacity">Villkor</Link></li>
               <li><a href="#" className="hover:opacity-100 transition-opacity">Integritetspolicy</a></li>
             </ul>
           </div>
