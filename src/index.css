@@ -6,61 +6,45 @@
 
 @layer base {
   :root {
-    /* Frilanshem Design System */
-    --background: 40 23% 96%; /* #F6F5F2 warm off-white */
-    --foreground: 0 0% 4%; /* #0B0B0B primary black */
+    /* Frilanshem Dark Design System */
+    --background: 0 0% 4%; /* #0A0A0A deep black */
+    --foreground: 0 0% 95%; /* #F2F2F2 off-white */
 
-    --card: 40 23% 96%;
-    --card-foreground: 0 0% 4%;
+    --card: 0 0% 7%; /* #121212 slightly lighter black */
+    --card-foreground: 0 0% 95%;
 
-    --popover: 40 23% 96%;
-    --popover-foreground: 0 0% 4%;
+    --popover: 0 0% 9%; /* #171717 */
+    --popover-foreground: 0 0% 95%;
 
-    --primary: 0 0% 4%; /* #0B0B0B */
-    --primary-foreground: 40 23% 96%;
+    --primary: 0 0% 95%; /* Light text on dark */
+    --primary-foreground: 0 0% 4%;
 
-    --secondary: 40 8% 84%; /* #D6D3CC beige accent */
-    --secondary-foreground: 0 0% 4%;
+    --secondary: 0 0% 14%; /* #242424 dark gray accent */
+    --secondary-foreground: 0 0% 90%;
 
-    --muted: 40 12% 90%;
-    --muted-foreground: 0 0% 44%; /* #6F6F6F */
+    --muted: 0 0% 12%; /* #1F1F1F */
+    --muted-foreground: 0 0% 55%; /* #8C8C8C gray text */
 
-    --accent: 40 8% 84%;
-    --accent-foreground: 0 0% 4%;
+    --accent: 0 0% 18%; /* #2E2E2E */
+    --accent-foreground: 0 0% 95%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 0 62% 50%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 40 8% 84%;
-    --input: 40 8% 84%;
-    --ring: 0 0% 4%;
+    --border: 0 0% 18%; /* #2E2E2E subtle border */
+    --input: 0 0% 14%;
+    --ring: 0 0% 95%;
 
     --radius: 0.5rem;
 
     /* Custom tokens */
     --header-height: 80px;
     --section-padding: 120px;
-    --overlay: 0 0% 0% / 0.55;
+    --overlay: 0 0% 0% / 0.75;
   }
 
   .dark {
-    --background: 0 0% 4%;
-    --foreground: 40 23% 96%;
-    --card: 0 0% 8%;
-    --card-foreground: 40 23% 96%;
-    --popover: 0 0% 8%;
-    --popover-foreground: 40 23% 96%;
-    --primary: 40 23% 96%;
-    --primary-foreground: 0 0% 4%;
-    --secondary: 0 0% 15%;
-    --secondary-foreground: 40 23% 96%;
-    --muted: 0 0% 15%;
-    --muted-foreground: 40 8% 64%;
-    --accent: 0 0% 15%;
-    --accent-foreground: 40 23% 96%;
-    --border: 0 0% 20%;
-    --input: 0 0% 20%;
-    --ring: 40 23% 96%;
+    /* Already dark by default */
   }
 }
 
