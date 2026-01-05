@@ -74,7 +74,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
             <span className="block text-white/90">Vi hjälper dig att hitta</span>
             <span className="block mt-2">
               din{" "}
-              <span className="inline-block relative min-w-[280px] md:min-w-[320px] text-left">
+              <span className="inline-block relative min-w-[280px] md:min-w-[320px] text-center">
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={currentIndex}
