@@ -93,7 +93,9 @@
 
   .heading-hero {
     font-family: 'Inter', system-ui, sans-serif;
-    @apply text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight;
+    @apply text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight leading-tight;
+    text-shadow: 0 2px 40px rgba(0, 0, 0, 0.3);
+    letter-spacing: -0.02em;
   }
 
   .heading-lg {
