@@ -14,16 +14,234 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      assignments: {
+        Row: {
+          accepted_at: string | null
+          assigned_freelancer_id: string | null
+          budget_range: string | null
+          company_name: string
+          contact_email: string
+          contact_phone: string | null
+          created_at: string
+          deadline: string | null
+          declined_at: string | null
+          description: string
+          id: string
+          required_category: Database["public"]["Enums"]["freelancer_category"]
+          status: Database["public"]["Enums"]["assignment_status"]
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          accepted_at?: string | null
+          assigned_freelancer_id?: string | null
+          budget_range?: string | null
+          company_name: string
+          contact_email: string
+          contact_phone?: string | null
+          created_at?: string
+          deadline?: string | null
+          declined_at?: string | null
+          description: string
+          id?: string
+          required_category: Database["public"]["Enums"]["freelancer_category"]
+          status?: Database["public"]["Enums"]["assignment_status"]
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          accepted_at?: string | null
+          assigned_freelancer_id?: string | null
+          budget_range?: string | null
+          company_name?: string
+          contact_email?: string
+          contact_phone?: string | null
+          created_at?: string
+          deadline?: string | null
+          declined_at?: string | null
+          description?: string
+          id?: string
+          required_category?: Database["public"]["Enums"]["freelancer_category"]
+          status?: Database["public"]["Enums"]["assignment_status"]
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "assignments_assigned_freelancer_id_fkey"
+            columns: ["assigned_freelancer_id"]
+            isOneToOne: false
+            referencedRelation: "freelancer_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      freelancer_categories: {
+        Row: {
+          category: Database["public"]["Enums"]["freelancer_category"]
+          created_at: string
+          freelancer_id: string
+          id: string
+          is_verified: boolean
+          verified_at: string | null
+        }
+        Insert: {
+          category: Database["public"]["Enums"]["freelancer_category"]
+          created_at?: string
+          freelancer_id: string
+          id?: string
+          is_verified?: boolean
+          verified_at?: string | null
+        }
+        Update: {
+          category?: Database["public"]["Enums"]["freelancer_category"]
+          created_at?: string
+          freelancer_id?: string
+          id?: string
+          is_verified?: boolean
+          verified_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "freelancer_categories_freelancer_id_fkey"
+            columns: ["freelancer_id"]
+            isOneToOne: false
+            referencedRelation: "freelancer_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      freelancer_profiles: {
+        Row: {
+          avatar_url: string | null
+          bio: string | null
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          is_verified: boolean
+          phone: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string
+          email: string
+          full_name: string
+          id?: string
+          is_verified?: boolean
+          phone?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          is_verified?: boolean
+          phone?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      portfolio_items: {
+        Row: {
+          category: Database["public"]["Enums"]["freelancer_category"]
+          created_at: string
+          description: string | null
+          freelancer_id: string
+          id: string
+          image_url: string | null
+          project_url: string | null
+          title: string
+        }
+        Insert: {
+          category: Database["public"]["Enums"]["freelancer_category"]
+          created_at?: string
+          description?: string | null
+          freelancer_id: string
+          id?: string
+          image_url?: string | null
+          project_url?: string | null
+          title: string
+        }
+        Update: {
+          category?: Database["public"]["Enums"]["freelancer_category"]
+          created_at?: string
+          description?: string | null
+          freelancer_id?: string
+          id?: string
+          image_url?: string | null
+          project_url?: string | null
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portfolio_items_freelancer_id_fkey"
+            columns: ["freelancer_id"]
+            isOneToOne: false
+            referencedRelation: "freelancer_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      is_verified_for_category: {
+        Args: {
+          _category: Database["public"]["Enums"]["freelancer_category"]
+          _freelancer_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "freelancer"
+      assignment_status: "pending" | "accepted" | "declined" | "completed"
+      freelancer_category:
+        | "grafisk_designer"
+        | "webbutvecklare"
+        | "filmproducent"
+        | "projektledare"
+        | "marknadsforare"
+        | "copywriter"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +368,17 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "freelancer"],
+      assignment_status: ["pending", "accepted", "declined", "completed"],
+      freelancer_category: [
+        "grafisk_designer",
+        "webbutvecklare",
+        "filmproducent",
+        "projektledare",
+        "marknadsforare",
+        "copywriter",
+      ],
+    },
   },
 } as const
