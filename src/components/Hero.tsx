@@ -1,5 +1,5 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef, useState } from "react";
+import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
+import { useRef, useState, useEffect } from "react";
 import heroVideo from "@/assets/hero-video.mp4";
 
 interface HeroProps {
@@ -7,10 +7,22 @@ interface HeroProps {
   onFreelancerSignup: () => void;
 }
 
+const freelancerCategories = [
+  "webbutvecklare",
+  "grafisk designer",
+  "copywriter",
+  "fotograf",
+  "videograf",
+  "marknadsförare",
+  "illustratör",
+  "app-utvecklare",
+];
+
 const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isVideoLoaded, setIsVideoLoaded] = useState(false);
+  const [currentIndex, setCurrentIndex] = useState(0);
   
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -18,6 +30,13 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
   });
   
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % freelancerCategories.length);
+    }, 2500);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <section ref={sectionRef} className="relative min-h-screen flex items-center pt-20 overflow-hidden">
@@ -54,7 +73,21 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
           >
             Vi hjälper dig att hitta
             <br />
-            din frilansare
+            din{" "}
+            <span className="inline-block relative">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={currentIndex}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
+                  transition={{ duration: 0.4, ease: "easeOut" }}
+                  className="inline-block text-primary-foreground"
+                >
+                  {freelancerCategories[currentIndex]}
+                </motion.span>
+              </AnimatePresence>
+            </span>
           </motion.h1>
           
           <motion.p 
