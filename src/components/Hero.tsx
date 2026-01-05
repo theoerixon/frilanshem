@@ -50,15 +50,16 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
         
         <video
           ref={videoRef}
-          src={heroVideo}
           autoPlay
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
           onCanPlayThrough={() => setIsVideoLoaded(true)}
           className={`w-full h-full object-cover transition-opacity duration-500 ${isVideoLoaded ? 'opacity-100' : 'opacity-0'}`}
-        />
+        >
+          <source src={heroVideo} type="video/mp4" />
+        </video>
         <div className="absolute inset-0 bg-black/65 backdrop-blur-[1px]" />
       </motion.div>
 
