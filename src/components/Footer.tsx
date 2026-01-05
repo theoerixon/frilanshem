@@ -14,7 +14,7 @@ const Footer = () => {
         >
           <div className="md:col-span-1">
             <a href="#" className="flex items-center gap-3">
-              <img src={logo} alt="Frilanshem" className="h-10 w-10 object-contain invert" />
+              <img src={logo} alt="Frilanshem" className="h-10 w-10 object-contain" />
               <span className="text-xl font-semibold">Frilanshem</span>
             </a>
             <p className="text-sm opacity-60 mt-4 max-w-xs">
