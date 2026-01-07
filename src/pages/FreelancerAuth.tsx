@@ -5,6 +5,7 @@ import { Eye, EyeOff, ArrowLeft, Loader2 } from "lucide-react";
 import { z } from "zod";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
 import logo from "@/assets/logo.png";
 
 const loginSchema = z.object({
@@ -126,6 +127,21 @@ const FreelancerAuth = () => {
             variant: "destructive",
           });
         } else {
+          // Send admin notification email
+          try {
+            await supabase.functions.invoke("notify-admin-new-signup", {
+              body: {
+                freelancerName: formData.fullName,
+                freelancerEmail: formData.email,
+                registeredAt: new Date().toISOString(),
+              },
+            });
+            console.log("Admin notification sent");
+          } catch (notifyError) {
+            console.error("Failed to send admin notification:", notifyError);
+            // Don't show error to user, account was still created successfully
+          }
+
           toast({
             title: "Konto skapat!",
             description: "Välkommen till Frilanshem",
