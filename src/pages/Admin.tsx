@@ -135,7 +135,7 @@ const Admin = () => {
     link.click();
   };
 
-  const handleVerifyFreelancer = async (freelancerId: string, verified: boolean) => {
+  const handleVerifyFreelancer = async (freelancerId: string, verified: boolean, freelancerEmail?: string, freelancerName?: string) => {
     const { error } = await supabase
       .from("freelancer_profiles")
       .update({ is_verified: verified })
@@ -148,8 +148,25 @@ const Admin = () => {
         variant: "destructive",
       });
     } else {
+      // Send approval notification email when verifying
+      if (verified && freelancerEmail && freelancerName) {
+        try {
+          await supabase.functions.invoke("notify-freelancer-approved", {
+            body: {
+              freelancerName,
+              freelancerEmail,
+            },
+          });
+          console.log("Approval notification sent to:", freelancerEmail);
+        } catch (notifyError) {
+          console.error("Failed to send approval notification:", notifyError);
+          // Don't show error to admin, verification was still successful
+        }
+      }
+
       toast({
         title: verified ? "Frilansare verifierad" : "Verifiering borttagen",
+        description: verified ? `E-postbekräftelse skickad till ${freelancerEmail}` : undefined,
       });
       fetchData();
     }
@@ -302,7 +319,7 @@ const Admin = () => {
                                 </div>
 
                                 <button
-                                  onClick={() => handleVerifyFreelancer(freelancer.id, true)}
+                                  onClick={() => handleVerifyFreelancer(freelancer.id, true, freelancer.email, freelancer.full_name)}
                                   className="h-9 px-4 rounded-full text-sm font-medium bg-green-600 text-white hover:bg-green-700 transition-colors"
                                 >
                                   <CheckCircle2 className="w-4 h-4 inline mr-1" />
