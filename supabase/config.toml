@@ -2,3 +2,6 @@ project_id = "erepyjwzrwhyvrnttale"
 
 [functions.notify-admin-new-signup]
 verify_jwt = false
+
+[functions.notify-freelancer-approved]
+verify_jwt = false
