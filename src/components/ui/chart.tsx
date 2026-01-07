@@ -65,26 +65,50 @@ const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
     return null;
   }
 
-  return (
-    <style
-      dangerouslySetInnerHTML={{
-        __html: Object.entries(THEMES)
-          .map(
-            ([theme, prefix]) => `
-${prefix} [data-chart=${id}] {
-${colorConfig
-  .map(([key, itemConfig]) => {
-    const color = itemConfig.theme?.[theme as keyof typeof itemConfig.theme] || itemConfig.color;
-    return color ? `  --color-${key}: ${color};` : null;
-  })
-  .join("\n")}
-}
-`,
-          )
-          .join("\n"),
-      }}
-    />
-  );
+  const escapeCssAttrValue = (value: string) =>
+    value
+      .replace(/\\/g, "\\\\")
+      .replace(/\"/g, '\\"')
+      .replace(/[\n\r\f]/g, "");
+
+  const sanitizeCssVarName = (value: string) => value.replace(/[^a-zA-Z0-9_-]/g, "_");
+
+  const sanitizeCssColor = (value: string | undefined) => {
+    if (!value) return null;
+    const v = value.trim();
+
+    const allowed = [
+      /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/,
+      /^hsl\(var\(--[a-zA-Z0-9_-]+\)\)$/,
+      /^hsla\(var\(--[a-zA-Z0-9_-]+\)\)$/,
+      /^var\(--[a-zA-Z0-9_-]+\)$/,
+      /^(transparent|currentColor|inherit|initial|unset)$/i,
+    ];
+
+    return allowed.some((re) => re.test(v)) ? v : null;
+  };
+
+  const cssText = Object.entries(THEMES)
+    .map(([theme, prefix]) => {
+      const selector = `${prefix} [data-chart=\"${escapeCssAttrValue(id)}\"]`;
+      const vars = colorConfig
+        .map(([key, itemConfig]) => {
+          const rawColor = itemConfig.theme?.[theme as keyof typeof THEMES] ?? itemConfig.color;
+
+          const color = sanitizeCssColor(rawColor);
+          if (!color) return null;
+
+          return `  --color-${sanitizeCssVarName(key)}: ${color};`;
+        })
+        .filter(Boolean)
+        .join("\n");
+
+      return `${selector} {\n${vars}\n}`;
+    })
+    .join("\n");
+
+  // Render as a text node (no dangerouslySetInnerHTML) + sanitize values to prevent injection.
+  return <style>{cssText}</style>;
 };
 
 const ChartTooltip = RechartsPrimitive.Tooltip;
