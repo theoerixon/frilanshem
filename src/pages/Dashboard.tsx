@@ -56,7 +56,7 @@ const CATEGORY_LABELS: Record<string, string> = {
 };
 
 const Dashboard = () => {
-  const { user, profile, categories, isAdmin, loading, signOut } = useAuth();
+  const { user, profile, categories, isAdmin, loading, signOut, refreshProfile } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
   
@@ -391,6 +391,7 @@ const Dashboard = () => {
             verifiedCategories={verifiedCategories}
             pendingCategories={pendingCategories}
             categoryLabels={CATEGORY_LABELS}
+            onProfileUpdate={refreshProfile}
           />
         )}
       </div>
