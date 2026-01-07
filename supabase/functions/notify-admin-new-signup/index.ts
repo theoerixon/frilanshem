@@ -1,0 +1,131 @@
+import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+
+const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type",
+};
+
+interface NewSignupRequest {
+  freelancerName: string;
+  freelancerEmail: string;
+  registeredAt: string;
+}
+
+const handler = async (req: Request): Promise<Response> => {
+  console.log("notify-admin-new-signup function called");
+
+  // Handle CORS preflight requests
+  if (req.method === "OPTIONS") {
+    return new Response(null, { headers: corsHeaders });
+  }
+
+  try {
+    const { freelancerName, freelancerEmail, registeredAt }: NewSignupRequest = await req.json();
+    
+    console.log(`New signup notification for: ${freelancerName} (${freelancerEmail})`);
+
+    // Admin email - you can change this to your actual admin email
+    const adminEmail = Deno.env.get("ADMIN_EMAIL") || "admin@example.com";
+    
+    const formattedDate = new Date(registeredAt).toLocaleString("sv-SE", {
+      dateStyle: "long",
+      timeStyle: "short",
+    });
+
+    const emailHtml = `
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <meta charset="utf-8">
+        <style>
+          body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
+          .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+          .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: white; padding: 30px; border-radius: 12px 12px 0 0; }
+          .content { background: #f8f9fa; padding: 30px; border-radius: 0 0 12px 12px; }
+          .info-box { background: white; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #f59e0b; }
+          .label { font-size: 12px; color: #6b7280; text-transform: uppercase; margin-bottom: 4px; }
+          .value { font-size: 16px; font-weight: 500; color: #1f2937; }
+          .footer { text-align: center; margin-top: 20px; color: #6b7280; font-size: 14px; }
+        </style>
+      </head>
+      <body>
+        <div class="container">
+          <div class="header">
+            <h1 style="margin: 0; font-size: 24px;">🎉 Ny frilansare registrerad!</h1>
+          </div>
+          <div class="content">
+            <p>En ny frilansare har registrerat sig på Frilanshem och väntar på granskning.</p>
+            
+            <div class="info-box">
+              <div style="margin-bottom: 16px;">
+                <div class="label">Namn</div>
+                <div class="value">${freelancerName}</div>
+              </div>
+              <div style="margin-bottom: 16px;">
+                <div class="label">E-postadress</div>
+                <div class="value">${freelancerEmail}</div>
+              </div>
+              <div>
+                <div class="label">Registrerad</div>
+                <div class="value">${formattedDate}</div>
+              </div>
+            </div>
+            
+            <p>Gå till admin-panelen för att granska och godkänna kontot.</p>
+            
+            <div class="footer">
+              <p>Detta är ett automatiskt meddelande från Frilanshem.</p>
+            </div>
+          </div>
+        </div>
+      </body>
+      </html>
+    `;
+
+    // Send email using Resend API directly
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${RESEND_API_KEY}`,
+      },
+      body: JSON.stringify({
+        from: "Frilanshem <onboarding@resend.dev>",
+        to: [adminEmail],
+        subject: `Nytt frilansarkonto registrerat: ${freelancerName}`,
+        html: emailHtml,
+      }),
+    });
+
+    if (!res.ok) {
+      const errorText = await res.text();
+      console.error("Resend API error:", errorText);
+      throw new Error(`Failed to send email: ${errorText}`);
+    }
+
+    const emailResponse = await res.json();
+    console.log("Admin notification email sent successfully:", emailResponse);
+
+    return new Response(JSON.stringify({ success: true, emailResponse }), {
+      status: 200,
+      headers: {
+        "Content-Type": "application/json",
+        ...corsHeaders,
+      },
+    });
+  } catch (error: any) {
+    console.error("Error in notify-admin-new-signup function:", error);
+    return new Response(
+      JSON.stringify({ error: error.message }),
+      {
+        status: 500,
+        headers: { "Content-Type": "application/json", ...corsHeaders },
+      }
+    );
+  }
+};
+
+serve(handler);
