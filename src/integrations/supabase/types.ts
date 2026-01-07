@@ -191,6 +191,45 @@ export type Database = {
           },
         ]
       }
+      signatures: {
+        Row: {
+          created_at: string
+          document_reference: string
+          id: string
+          ip_address: string | null
+          signature_data: string
+          signed_at: string
+          signer_email: string | null
+          signer_name: string
+          user_agent: string | null
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          document_reference: string
+          id?: string
+          ip_address?: string | null
+          signature_data: string
+          signed_at?: string
+          signer_email?: string | null
+          signer_name: string
+          user_agent?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          document_reference?: string
+          id?: string
+          ip_address?: string | null
+          signature_data?: string
+          signed_at?: string
+          signer_email?: string | null
+          signer_name?: string
+          user_agent?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
