@@ -230,7 +230,12 @@ const Admin = () => {
             }`}
           >
             <Users className="w-4 h-4" />
-            Frilansare ({freelancers.length})
+            Frilansare
+            {freelancers.filter(f => !f.is_verified).length > 0 && (
+              <span className="ml-1 px-2 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
+                {freelancers.filter(f => !f.is_verified).length} nya
+              </span>
+            )}
           </button>
           <button
             onClick={() => setActiveTab("assignments")}
@@ -258,81 +263,185 @@ const Admin = () => {
 
         {/* Freelancers */}
         {activeTab === "freelancers" && (
-          <div className="space-y-4">
-            {freelancers.map((freelancer) => {
-              const freelancerCategories = getFreelancerCategories(freelancer.id);
+          <div className="space-y-8">
+            {/* Pending verification section */}
+            {(() => {
+              const pendingFreelancers = freelancers.filter(f => !f.is_verified);
+              const verifiedFreelancers = freelancers.filter(f => f.is_verified);
               
               return (
-                <div
-                  key={freelancer.id}
-                  className="bg-card rounded-xl p-6 border border-border"
-                >
-                  <div className="flex items-start justify-between gap-4 mb-4">
+                <>
+                  {/* Pending accounts */}
+                  {pendingFreelancers.length > 0 && (
                     <div>
-                      <div className="flex items-center gap-2 mb-1">
-                        <h3 className="text-lg font-semibold">{freelancer.full_name}</h3>
-                        {freelancer.is_verified && (
-                          <CheckCircle2 className="w-4 h-4 text-green-600" />
-                        )}
+                      <div className="flex items-center gap-2 mb-4">
+                        <Clock className="w-5 h-5 text-amber-600" />
+                        <h2 className="text-lg font-semibold">Nya konton att granska ({pendingFreelancers.length})</h2>
                       </div>
-                      <p className="text-sm text-muted-foreground">{freelancer.email}</p>
-                      <p className="text-xs text-muted-foreground mt-1">
-                        Registrerad: {new Date(freelancer.created_at).toLocaleDateString("sv-SE")}
-                      </p>
-                    </div>
-
-                    <button
-                      onClick={() => handleVerifyFreelancer(freelancer.id, !freelancer.is_verified)}
-                      className={`h-9 px-4 rounded-full text-sm font-medium transition-colors ${
-                        freelancer.is_verified
-                          ? "bg-red-100 text-red-700 hover:bg-red-200"
-                          : "bg-green-100 text-green-700 hover:bg-green-200"
-                      }`}
-                    >
-                      {freelancer.is_verified ? "Ta bort verifiering" : "Verifiera profil"}
-                    </button>
-                  </div>
-
-                  {/* Categories */}
-                  <div>
-                    <p className="text-sm font-medium text-muted-foreground mb-2">Kategorier:</p>
-                    {freelancerCategories.length === 0 ? (
-                      <p className="text-sm text-muted-foreground">Inga kategorier</p>
-                    ) : (
-                      <div className="flex flex-wrap gap-2">
-                        {freelancerCategories.map((cat) => (
-                          <div
-                            key={cat.id}
-                            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm ${
-                              cat.is_verified
-                                ? "bg-green-100 text-green-800"
-                                : "bg-amber-100 text-amber-800"
-                            }`}
-                          >
-                            {cat.is_verified ? (
-                              <CheckCircle2 className="w-3.5 h-3.5" />
-                            ) : (
-                              <Clock className="w-3.5 h-3.5" />
-                            )}
-                            {CATEGORY_LABELS[cat.category] || cat.category}
-                            <button
-                              onClick={() => handleVerifyCategory(cat.id, !cat.is_verified)}
-                              className="ml-1 hover:opacity-70"
+                      <div className="space-y-4">
+                        {pendingFreelancers.map((freelancer) => {
+                          const freelancerCategories = getFreelancerCategories(freelancer.id);
+                          
+                          return (
+                            <div
+                              key={freelancer.id}
+                              className="bg-amber-50 rounded-xl p-6 border border-amber-200"
                             >
-                              {cat.is_verified ? (
-                                <XCircle className="w-4 h-4" />
-                              ) : (
-                                <CheckCircle2 className="w-4 h-4" />
-                              )}
-                            </button>
-                          </div>
-                        ))}
+                              <div className="flex items-start justify-between gap-4 mb-4">
+                                <div>
+                                  <div className="flex items-center gap-2 mb-1">
+                                    <h3 className="text-lg font-semibold">{freelancer.full_name}</h3>
+                                    <span className="px-2 py-0.5 rounded text-xs font-medium bg-amber-100 text-amber-800">
+                                      Ny
+                                    </span>
+                                  </div>
+                                  <p className="text-sm text-muted-foreground">{freelancer.email}</p>
+                                  <p className="text-xs text-muted-foreground mt-1">
+                                    Registrerad: {new Date(freelancer.created_at).toLocaleDateString("sv-SE")}
+                                  </p>
+                                </div>
+
+                                <button
+                                  onClick={() => handleVerifyFreelancer(freelancer.id, true)}
+                                  className="h-9 px-4 rounded-full text-sm font-medium bg-green-600 text-white hover:bg-green-700 transition-colors"
+                                >
+                                  <CheckCircle2 className="w-4 h-4 inline mr-1" />
+                                  Godkänn konto
+                                </button>
+                              </div>
+
+                              {/* Categories */}
+                              <div>
+                                <p className="text-sm font-medium text-muted-foreground mb-2">Kategorier:</p>
+                                {freelancerCategories.length === 0 ? (
+                                  <p className="text-sm text-muted-foreground">Inga kategorier</p>
+                                ) : (
+                                  <div className="flex flex-wrap gap-2">
+                                    {freelancerCategories.map((cat) => (
+                                      <div
+                                        key={cat.id}
+                                        className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm ${
+                                          cat.is_verified
+                                            ? "bg-green-100 text-green-800"
+                                            : "bg-amber-100 text-amber-800"
+                                        }`}
+                                      >
+                                        {cat.is_verified ? (
+                                          <CheckCircle2 className="w-3.5 h-3.5" />
+                                        ) : (
+                                          <Clock className="w-3.5 h-3.5" />
+                                        )}
+                                        {CATEGORY_LABELS[cat.category] || cat.category}
+                                        <button
+                                          onClick={() => handleVerifyCategory(cat.id, !cat.is_verified)}
+                                          className="ml-1 hover:opacity-70"
+                                        >
+                                          {cat.is_verified ? (
+                                            <XCircle className="w-4 h-4" />
+                                          ) : (
+                                            <CheckCircle2 className="w-4 h-4" />
+                                          )}
+                                        </button>
+                                      </div>
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Verified accounts */}
+                  <div>
+                    <div className="flex items-center gap-2 mb-4">
+                      <CheckCircle2 className="w-5 h-5 text-green-600" />
+                      <h2 className="text-lg font-semibold">Verifierade frilansare ({verifiedFreelancers.length})</h2>
+                    </div>
+                    
+                    {verifiedFreelancers.length === 0 ? (
+                      <div className="text-center py-8 bg-card rounded-xl border border-border">
+                        <Users className="w-10 h-10 text-muted-foreground mx-auto mb-3" />
+                        <p className="text-muted-foreground">Inga verifierade frilansare ännu</p>
+                      </div>
+                    ) : (
+                      <div className="space-y-4">
+                        {verifiedFreelancers.map((freelancer) => {
+                          const freelancerCategories = getFreelancerCategories(freelancer.id);
+                          
+                          return (
+                            <div
+                              key={freelancer.id}
+                              className="bg-card rounded-xl p-6 border border-border"
+                            >
+                              <div className="flex items-start justify-between gap-4 mb-4">
+                                <div>
+                                  <div className="flex items-center gap-2 mb-1">
+                                    <h3 className="text-lg font-semibold">{freelancer.full_name}</h3>
+                                    <CheckCircle2 className="w-4 h-4 text-green-600" />
+                                  </div>
+                                  <p className="text-sm text-muted-foreground">{freelancer.email}</p>
+                                  <p className="text-xs text-muted-foreground mt-1">
+                                    Registrerad: {new Date(freelancer.created_at).toLocaleDateString("sv-SE")}
+                                  </p>
+                                </div>
+
+                                <button
+                                  onClick={() => handleVerifyFreelancer(freelancer.id, false)}
+                                  className="h-9 px-4 rounded-full text-sm font-medium bg-red-100 text-red-700 hover:bg-red-200 transition-colors"
+                                >
+                                  Ta bort verifiering
+                                </button>
+                              </div>
+
+                              {/* Categories */}
+                              <div>
+                                <p className="text-sm font-medium text-muted-foreground mb-2">Kategorier:</p>
+                                {freelancerCategories.length === 0 ? (
+                                  <p className="text-sm text-muted-foreground">Inga kategorier</p>
+                                ) : (
+                                  <div className="flex flex-wrap gap-2">
+                                    {freelancerCategories.map((cat) => (
+                                      <div
+                                        key={cat.id}
+                                        className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm ${
+                                          cat.is_verified
+                                            ? "bg-green-100 text-green-800"
+                                            : "bg-amber-100 text-amber-800"
+                                        }`}
+                                      >
+                                        {cat.is_verified ? (
+                                          <CheckCircle2 className="w-3.5 h-3.5" />
+                                        ) : (
+                                          <Clock className="w-3.5 h-3.5" />
+                                        )}
+                                        {CATEGORY_LABELS[cat.category] || cat.category}
+                                        <button
+                                          onClick={() => handleVerifyCategory(cat.id, !cat.is_verified)}
+                                          className="ml-1 hover:opacity-70"
+                                        >
+                                          {cat.is_verified ? (
+                                            <XCircle className="w-4 h-4" />
+                                          ) : (
+                                            <CheckCircle2 className="w-4 h-4" />
+                                          )}
+                                        </button>
+                                      </div>
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                          );
+                        })}
                       </div>
                     )}
                   </div>
-                </div>
+                </>
               );
-            })}
+            })()}
           </div>
         )}
 
