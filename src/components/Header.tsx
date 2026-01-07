@@ -40,13 +40,20 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden md:flex items-center gap-4">
           <a 
             href="#kontakt" 
             className="text-sm font-medium text-white/80 hover:text-white transition-colors"
           >
             Kontakt
           </a>
+          <Link
+            to="/frilansare/logga-in"
+            className="inline-flex items-center gap-2 text-sm font-medium text-white/80 hover:text-white transition-colors"
+          >
+            <LogIn className="w-4 h-4" />
+            Logga in
+          </Link>
           <button 
             onClick={onRequestFreelancer}
             className="inline-flex items-center justify-center h-10 px-5 text-sm font-medium bg-primary text-primary-foreground rounded-full hover:opacity-90 transition-opacity"
