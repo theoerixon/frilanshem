@@ -12,8 +12,10 @@ import {
   PenLine,
   Eye,
   Download,
-  Mail
+  Mail,
+  Search
 } from "lucide-react";
+import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -84,6 +86,17 @@ const Admin = () => {
   const [signatures, setSignatures] = useState<Signature[]>([]);
   const [loadingData, setLoadingData] = useState(true);
   const [selectedSignature, setSelectedSignature] = useState<Signature | null>(null);
+  const [signatureSearch, setSignatureSearch] = useState("");
+
+  const filteredSignatures = signatures.filter((sig) => {
+    if (!signatureSearch.trim()) return true;
+    const searchLower = signatureSearch.toLowerCase();
+    return (
+      sig.signer_name.toLowerCase().includes(searchLower) ||
+      (sig.signer_email?.toLowerCase().includes(searchLower) ?? false) ||
+      sig.document_reference.toLowerCase().includes(searchLower)
+    );
+  });
 
   useEffect(() => {
     if (!loading && (!user || !isAdmin)) {
@@ -379,14 +392,36 @@ const Admin = () => {
         {/* Signatures */}
         {activeTab === "signatures" && (
           <div className="space-y-4">
-            {signatures.length === 0 ? (
+            {/* Search */}
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              <Input
+                type="text"
+                placeholder="Sök på namn, e-post eller dokumentreferens..."
+                value={signatureSearch}
+                onChange={(e) => setSignatureSearch(e.target.value)}
+                className="pl-10"
+              />
+            </div>
+
+            {filteredSignatures.length === 0 ? (
               <div className="text-center py-12">
                 <PenLine className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-                <h3 className="text-lg font-medium mb-2">Inga signaturer</h3>
-                <p className="text-muted-foreground">Det finns inga signaturer i systemet ännu.</p>
+                <h3 className="text-lg font-medium mb-2">
+                  {signatures.length === 0 ? "Inga signaturer" : "Inga träffar"}
+                </h3>
+                <p className="text-muted-foreground">
+                  {signatures.length === 0
+                    ? "Det finns inga signaturer i systemet ännu."
+                    : "Inga signaturer matchar din sökning."}
+                </p>
               </div>
             ) : (
-              signatures.map((signature) => (
+              <>
+                <p className="text-sm text-muted-foreground">
+                  Visar {filteredSignatures.length} av {signatures.length} signaturer
+                </p>
+                {filteredSignatures.map((signature) => (
                 <div
                   key={signature.id}
                   className="bg-card rounded-xl p-6 border border-border"
@@ -440,7 +475,9 @@ const Admin = () => {
                     </div>
                   </div>
                 </div>
-              ))
+                ))
+              }
+              </>
             )}
           </div>
         )}
