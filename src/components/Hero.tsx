@@ -66,7 +66,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
             transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
           >
             <span className="text-white/90">Vi hjälper dig att hitta din </span>
-            <span className="inline-block relative min-w-[280px] md:min-w-[320px]">
+            <span className="inline-block relative min-w-[280px] md:min-w-[380px]">
               <AnimatePresence mode="wait">
                 <motion.span
                   key={currentIndex}
