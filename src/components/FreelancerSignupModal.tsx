@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/select";
 import { toast } from "sonner";
 import SignaturePad from "./SignaturePad";
+import { supabase } from "@/integrations/supabase/client";
 const freelancerSchema = z.object({
   firstName: z.string().min(2, "Förnamn måste vara minst 2 tecken"),
   lastName: z.string().min(2, "Efternamn måste vara minst 2 tecken"),
@@ -99,23 +100,48 @@ const FreelancerSignupModal = ({ open, onOpenChange }: FreelancerSignupModalProp
     }
 
     const validLinks = links.filter((link) => link.trim() !== "");
-    
-    console.log("Freelancer application:", {
-      ...data,
-      files: files.map((f) => f.name),
-      links: validLinks,
-      signature: signatureData ? "Signerad" : "Ej signerad",
-    });
 
-    toast.success("Din ansökan har skickats!", {
-      description: "Vi granskar din profil och återkommer inom 3-5 arbetsdagar.",
-    });
+    try {
+      // Save signature to database
+      const documentReference = `freelancer-application-${Date.now()}`;
+      const { error: signatureError } = await supabase
+        .from('signatures')
+        .insert({
+          user_id: null, // No user yet during registration
+          document_reference: documentReference,
+          signature_data: signatureData,
+          signer_name: `${data.firstName} ${data.lastName}`,
+          signer_email: data.email,
+          ip_address: null, // Will be captured server-side if needed
+          user_agent: navigator.userAgent,
+        });
 
-    reset();
-    setFiles([]);
-    setLinks([""]);
-    setSignatureData(null);
-    onOpenChange(false);
+      if (signatureError) {
+        console.error('Signature save error:', signatureError);
+        toast.error("Kunde inte spara signaturen. Försök igen.");
+        return;
+      }
+
+      console.log("Freelancer application submitted:", {
+        ...data,
+        files: files.map((f) => f.name),
+        links: validLinks,
+        documentReference,
+      });
+
+      toast.success("Din ansökan har skickats!", {
+        description: "Vi granskar din profil och återkommer inom 3-5 arbetsdagar.",
+      });
+
+      reset();
+      setFiles([]);
+      setLinks([""]);
+      setSignatureData(null);
+      onOpenChange(false);
+    } catch (error) {
+      console.error('Application submit error:', error);
+      toast.error("Något gick fel. Försök igen.");
+    }
   };
 
   const handleSignatureSave = (data: string) => {
