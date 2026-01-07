@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Menu, X, LogIn } from "lucide-react";
+import { Menu, X, LogIn, User } from "lucide-react";
 import logo from "@/assets/logo-small.png";
+import { useAuth } from "@/hooks/useAuth";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 interface HeaderProps {
   onRequestFreelancer: () => void;
@@ -10,6 +12,7 @@ interface HeaderProps {
 
 const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { user, profile } = useAuth();
 
   const navLinks = [
     { href: "#hur-det-fungerar", label: "Hur det fungerar" },
@@ -19,6 +22,15 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
   ];
 
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
+
+  const getInitials = (name: string) => {
+    return name
+      .split(" ")
+      .map((n) => n[0])
+      .join("")
+      .toUpperCase()
+      .slice(0, 2);
+  };
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-transparent backdrop-blur-md">
@@ -47,13 +59,28 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
           >
             Kontakt
           </a>
-          <Link
-            to="/frilansare/logga-in"
-            className="inline-flex items-center gap-2 text-sm font-medium text-white/80 hover:text-white transition-colors"
-          >
-            <LogIn className="w-4 h-4" />
-            Logga in
-          </Link>
+          {user && profile ? (
+            <Link
+              to="/dashboard"
+              className="inline-flex items-center gap-2 text-sm font-medium text-white/80 hover:text-white transition-colors"
+            >
+              <Avatar className="h-8 w-8 border border-white/20">
+                <AvatarImage src={profile.avatar_url || undefined} alt={profile.full_name} />
+                <AvatarFallback className="bg-primary text-primary-foreground text-xs">
+                  {getInitials(profile.full_name)}
+                </AvatarFallback>
+              </Avatar>
+              <span className="max-w-[120px] truncate">{profile.full_name}</span>
+            </Link>
+          ) : (
+            <Link
+              to="/frilansare/logga-in"
+              className="inline-flex items-center gap-2 text-sm font-medium text-white/80 hover:text-white transition-colors"
+            >
+              <LogIn className="w-4 h-4" />
+              Logga in
+            </Link>
+          )}
           <button 
             onClick={onRequestFreelancer}
             className="inline-flex items-center justify-center h-10 px-5 text-sm font-medium bg-primary text-primary-foreground rounded-full hover:opacity-90 transition-opacity"
@@ -103,23 +130,41 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
               >
                 Hitta frilansare
               </button>
-              <button 
-                onClick={() => {
-                  onFreelancerSignup();
-                  closeMobileMenu();
-                }}
-                className="inline-flex items-center justify-center h-12 px-6 text-sm font-medium border-2 border-primary rounded-full hover:bg-primary hover:text-primary-foreground transition-colors"
-              >
-                Bli frilansare
-              </button>
-              <Link
-                to="/frilansare/logga-in"
-                onClick={closeMobileMenu}
-                className="inline-flex items-center justify-center gap-2 h-12 px-6 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-              >
-                <LogIn className="w-4 h-4" />
-                Logga in som frilansare
-              </Link>
+              {user && profile ? (
+                <Link
+                  to="/dashboard"
+                  onClick={closeMobileMenu}
+                  className="inline-flex items-center justify-center gap-3 h-12 px-6 text-sm font-medium text-foreground bg-muted rounded-full"
+                >
+                  <Avatar className="h-7 w-7">
+                    <AvatarImage src={profile.avatar_url || undefined} alt={profile.full_name} />
+                    <AvatarFallback className="bg-primary text-primary-foreground text-xs">
+                      {getInitials(profile.full_name)}
+                    </AvatarFallback>
+                  </Avatar>
+                  <span className="truncate">{profile.full_name}</span>
+                </Link>
+              ) : (
+                <>
+                  <button 
+                    onClick={() => {
+                      onFreelancerSignup();
+                      closeMobileMenu();
+                    }}
+                    className="inline-flex items-center justify-center h-12 px-6 text-sm font-medium border-2 border-primary rounded-full hover:bg-primary hover:text-primary-foreground transition-colors"
+                  >
+                    Bli frilansare
+                  </button>
+                  <Link
+                    to="/frilansare/logga-in"
+                    onClick={closeMobileMenu}
+                    className="inline-flex items-center justify-center gap-2 h-12 px-6 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    <LogIn className="w-4 h-4" />
+                    Logga in som frilansare
+                  </Link>
+                </>
+              )}
             </div>
           </nav>
         </div>
