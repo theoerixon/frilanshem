@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { X, Upload, Plus, Trash2 } from "lucide-react";
+import { X, Upload, Plus, Trash2, PenLine } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -21,7 +21,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { toast } from "sonner";
-
+import SignaturePad from "./SignaturePad";
 const freelancerSchema = z.object({
   firstName: z.string().min(2, "Förnamn måste vara minst 2 tecken"),
   lastName: z.string().min(2, "Efternamn måste vara minst 2 tecken"),
@@ -57,6 +57,7 @@ const categories = [
 const FreelancerSignupModal = ({ open, onOpenChange }: FreelancerSignupModalProps) => {
   const [files, setFiles] = useState<File[]>([]);
   const [links, setLinks] = useState<string[]>([""]);
+  const [signatureData, setSignatureData] = useState<string | null>(null);
 
   const {
     register,
@@ -92,12 +93,18 @@ const FreelancerSignupModal = ({ open, onOpenChange }: FreelancerSignupModalProp
   };
 
   const onSubmit = async (data: FreelancerFormData) => {
+    if (!signatureData) {
+      toast.error("Du måste signera villkoren för att skicka ansökan");
+      return;
+    }
+
     const validLinks = links.filter((link) => link.trim() !== "");
     
     console.log("Freelancer application:", {
       ...data,
       files: files.map((f) => f.name),
       links: validLinks,
+      signature: signatureData ? "Signerad" : "Ej signerad",
     });
 
     toast.success("Din ansökan har skickats!", {
@@ -107,7 +114,17 @@ const FreelancerSignupModal = ({ open, onOpenChange }: FreelancerSignupModalProp
     reset();
     setFiles([]);
     setLinks([""]);
+    setSignatureData(null);
     onOpenChange(false);
+  };
+
+  const handleSignatureSave = (data: string) => {
+    setSignatureData(data);
+    toast.success("Signatur sparad!");
+  };
+
+  const handleSignatureClear = () => {
+    setSignatureData(null);
   };
 
   return (
@@ -354,6 +371,47 @@ const FreelancerSignupModal = ({ open, onOpenChange }: FreelancerSignupModalProp
             </Button>
           </div>
 
+          {/* Signature */}
+          <div className="space-y-4">
+            <h3 className="font-medium text-foreground flex items-center gap-2">
+              <PenLine className="w-4 h-4" />
+              Signera villkor *
+            </h3>
+            <p className="text-sm text-muted-foreground">
+              Genom att signera nedan godkänner du våra användarvillkor och bekräftar att uppgifterna är korrekta.
+            </p>
+            
+            {!signatureData ? (
+              <div className="flex justify-center">
+                <SignaturePad
+                  onSave={handleSignatureSave}
+                  onClear={handleSignatureClear}
+                  disabled={isSubmitting}
+                />
+              </div>
+            ) : (
+              <div className="p-4 bg-muted rounded-lg">
+                <div className="flex items-center justify-between mb-2">
+                  <h4 className="font-medium text-sm text-green-600">✓ Signatur bekräftad</h4>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={handleSignatureClear}
+                    className="text-muted-foreground hover:text-destructive"
+                  >
+                    Signera om
+                  </Button>
+                </div>
+                <img
+                  src={signatureData}
+                  alt="Din signatur"
+                  className="max-h-16 mx-auto border rounded bg-background p-2"
+                />
+              </div>
+            )}
+          </div>
+
           {/* Submit */}
           <div className="flex gap-4 pt-4">
             <Button
@@ -366,7 +424,7 @@ const FreelancerSignupModal = ({ open, onOpenChange }: FreelancerSignupModalProp
             </Button>
             <Button
               type="submit"
-              disabled={isSubmitting}
+              disabled={isSubmitting || !signatureData}
               className="flex-1 bg-primary hover:bg-primary/90"
             >
               {isSubmitting ? "Skickar..." : "Skicka ansökan"}
