@@ -8,12 +8,22 @@ import {
   ArrowLeft,
   Loader2,
   Shield,
-  Clock
+  Clock,
+  PenLine,
+  Eye,
+  Download,
+  Mail
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import logo from "@/assets/logo-small.png";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 interface FreelancerProfile {
   id: string;
@@ -40,6 +50,19 @@ interface Assignment {
   created_at: string;
 }
 
+interface Signature {
+  id: string;
+  user_id: string | null;
+  document_reference: string;
+  signature_data: string;
+  signer_name: string;
+  signer_email: string | null;
+  ip_address: string | null;
+  user_agent: string | null;
+  signed_at: string;
+  created_at: string;
+}
+
 const CATEGORY_LABELS: Record<string, string> = {
   grafisk_designer: "Grafisk designer",
   webbutvecklare: "Webbutvecklare",
@@ -54,11 +77,13 @@ const Admin = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
 
-  const [activeTab, setActiveTab] = useState<"freelancers" | "assignments">("freelancers");
+  const [activeTab, setActiveTab] = useState<"freelancers" | "assignments" | "signatures">("freelancers");
   const [freelancers, setFreelancers] = useState<FreelancerProfile[]>([]);
   const [categories, setCategories] = useState<FreelancerCategory[]>([]);
   const [assignments, setAssignments] = useState<Assignment[]>([]);
+  const [signatures, setSignatures] = useState<Signature[]>([]);
   const [loadingData, setLoadingData] = useState(true);
+  const [selectedSignature, setSelectedSignature] = useState<Signature | null>(null);
 
   useEffect(() => {
     if (!loading && (!user || !isAdmin)) {
@@ -75,17 +100,26 @@ const Admin = () => {
   const fetchData = async () => {
     setLoadingData(true);
     
-    const [freelancersRes, categoriesRes, assignmentsRes] = await Promise.all([
+    const [freelancersRes, categoriesRes, assignmentsRes, signaturesRes] = await Promise.all([
       supabase.from("freelancer_profiles").select("*").order("created_at", { ascending: false }),
       supabase.from("freelancer_categories").select("*"),
       supabase.from("assignments").select("*").order("created_at", { ascending: false }),
+      supabase.from("signatures").select("*").order("signed_at", { ascending: false }),
     ]);
 
     if (freelancersRes.data) setFreelancers(freelancersRes.data);
     if (categoriesRes.data) setCategories(categoriesRes.data);
     if (assignmentsRes.data) setAssignments(assignmentsRes.data);
+    if (signaturesRes.data) setSignatures(signaturesRes.data as Signature[]);
     
     setLoadingData(false);
+  };
+
+  const downloadSignature = (signature: Signature) => {
+    const link = document.createElement('a');
+    link.href = signature.signature_data;
+    link.download = `signatur-${signature.signer_name.replace(/\s+/g, '-')}-${new Date(signature.signed_at).toISOString().split('T')[0]}.png`;
+    link.click();
   };
 
   const handleVerifyFreelancer = async (freelancerId: string, verified: boolean) => {
@@ -195,6 +229,17 @@ const Admin = () => {
           >
             <Briefcase className="w-4 h-4" />
             Uppdrag ({assignments.length})
+          </button>
+          <button
+            onClick={() => setActiveTab("signatures")}
+            className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 -mb-px transition-colors ${
+              activeTab === "signatures"
+                ? "border-primary text-foreground"
+                : "border-transparent text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <PenLine className="w-4 h-4" />
+            Signaturer ({signatures.length})
           </button>
         </div>
 
@@ -330,7 +375,133 @@ const Admin = () => {
             )}
           </div>
         )}
+
+        {/* Signatures */}
+        {activeTab === "signatures" && (
+          <div className="space-y-4">
+            {signatures.length === 0 ? (
+              <div className="text-center py-12">
+                <PenLine className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
+                <h3 className="text-lg font-medium mb-2">Inga signaturer</h3>
+                <p className="text-muted-foreground">Det finns inga signaturer i systemet ännu.</p>
+              </div>
+            ) : (
+              signatures.map((signature) => (
+                <div
+                  key={signature.id}
+                  className="bg-card rounded-xl p-6 border border-border"
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-3 mb-2">
+                        <h3 className="text-lg font-semibold">{signature.signer_name}</h3>
+                        <span className="px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-800">
+                          <CheckCircle2 className="w-3 h-3 inline mr-1" />
+                          Signerad
+                        </span>
+                      </div>
+                      
+                      {signature.signer_email && (
+                        <p className="text-sm text-muted-foreground flex items-center gap-1 mb-1">
+                          <Mail className="w-3.5 h-3.5" />
+                          {signature.signer_email}
+                        </p>
+                      )}
+                      
+                      <p className="text-xs text-muted-foreground mb-2">
+                        Dokument: {signature.document_reference}
+                      </p>
+                      
+                      <div className="flex items-center gap-4 text-xs text-muted-foreground">
+                        <span>
+                          Signerad: {new Date(signature.signed_at).toLocaleString("sv-SE")}
+                        </span>
+                        {signature.ip_address && (
+                          <span>IP: {signature.ip_address}</span>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => setSelectedSignature(signature)}
+                        className="h-9 px-3 rounded-lg text-sm font-medium bg-secondary text-secondary-foreground hover:bg-secondary/80 transition-colors flex items-center gap-1"
+                      >
+                        <Eye className="w-4 h-4" />
+                        Visa
+                      </button>
+                      <button
+                        onClick={() => downloadSignature(signature)}
+                        className="h-9 px-3 rounded-lg text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors flex items-center gap-1"
+                      >
+                        <Download className="w-4 h-4" />
+                        Ladda ner
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        )}
       </div>
+
+      {/* Signature Detail Modal */}
+      <Dialog open={!!selectedSignature} onOpenChange={() => setSelectedSignature(null)}>
+        <DialogContent className="sm:max-w-lg">
+          <DialogHeader>
+            <DialogTitle>Signaturdetaljer</DialogTitle>
+          </DialogHeader>
+          
+          {selectedSignature && (
+            <div className="space-y-4 py-4">
+              <div className="p-4 bg-muted rounded-lg">
+                <h4 className="font-medium text-sm mb-2">Undertecknare</h4>
+                <p className="text-sm">{selectedSignature.signer_name}</p>
+                {selectedSignature.signer_email && (
+                  <p className="text-xs text-muted-foreground">{selectedSignature.signer_email}</p>
+                )}
+              </div>
+
+              <div className="p-4 bg-muted rounded-lg">
+                <h4 className="font-medium text-sm mb-2">Dokument</h4>
+                <p className="text-sm text-muted-foreground">{selectedSignature.document_reference}</p>
+              </div>
+
+              <div className="p-4 bg-muted rounded-lg">
+                <h4 className="font-medium text-sm mb-2">Signatur</h4>
+                <img
+                  src={selectedSignature.signature_data}
+                  alt="Signatur"
+                  className="max-h-32 mx-auto border rounded bg-background p-2"
+                />
+              </div>
+
+              <div className="p-4 bg-muted rounded-lg">
+                <h4 className="font-medium text-sm mb-2">Verifieringsdata</h4>
+                <div className="space-y-1 text-xs text-muted-foreground">
+                  <p><strong>Signerad:</strong> {new Date(selectedSignature.signed_at).toLocaleString("sv-SE")}</p>
+                  {selectedSignature.ip_address && (
+                    <p><strong>IP-adress:</strong> {selectedSignature.ip_address}</p>
+                  )}
+                  {selectedSignature.user_agent && (
+                    <p className="break-all"><strong>User Agent:</strong> {selectedSignature.user_agent}</p>
+                  )}
+                  <p><strong>ID:</strong> {selectedSignature.id}</p>
+                </div>
+              </div>
+
+              <button
+                onClick={() => downloadSignature(selectedSignature)}
+                className="w-full h-10 rounded-lg text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors flex items-center justify-center gap-2"
+              >
+                <Download className="w-4 h-4" />
+                Ladda ner signatur
+              </button>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
