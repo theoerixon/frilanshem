@@ -46,7 +46,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
             </motion.a>
 
             <motion.a 
-              href="mailto:jonasenglund@frilanshem.se"
+              href="mailto:support@frilanshem.se"
               className="group bg-secondary/50 hover:bg-secondary rounded-2xl p-8 transition-colors hover-lift text-center"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -54,12 +54,12 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
               transition={{ duration: 0.5, delay: 0.1 }}
             >
               <Mail className="w-8 h-8 mb-4 text-muted-foreground group-hover:text-foreground transition-colors mx-auto" strokeWidth={1.5} />
-              <h3 className="text-xl font-semibold mb-2">Jonas Englund</h3>
+              <h3 className="text-xl font-semibold mb-2">Support</h3>
               <p className="text-muted-foreground mb-4">
                 Skriv till oss så återkommer vi inom 24 timmar.
               </p>
               <span className="text-foreground font-medium">
-                jonasenglund@frilanshem.se
+                support@frilanshem.se
               </span>
             </motion.a>
           </div>
