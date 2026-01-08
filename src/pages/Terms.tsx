@@ -160,8 +160,8 @@ const Terms = () => {
                   </a>
                 </li>
                 <li>
-                  <a href="mailto:jonasenglund@frilanshem.se" className="text-primary hover:underline">
-                    jonasenglund@frilanshem.se
+                  <a href="mailto:support@frilanshem.se" className="text-primary hover:underline">
+                    support@frilanshem.se
                   </a>
                 </li>
               </ul>
