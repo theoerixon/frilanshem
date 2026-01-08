@@ -1,5 +1,5 @@
 import { FileText, Users, Briefcase, CheckCircle, ChevronDown } from "lucide-react";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const steps = [
@@ -71,9 +71,22 @@ const containerVariants = {
 const HowItWorks = () => {
   const [expandedStep, setExpandedStep] = useState<number | null>(null);
   const [hoveredStep, setHoveredStep] = useState<number | null>(null);
+  const stepRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const toggleStep = (index: number) => {
     setExpandedStep(expandedStep === index ? null : index);
+  };
+
+  const handleIndicatorClick = (index: number) => {
+    setExpandedStep(expandedStep === index ? null : index);
+    
+    // Scroll to the step card
+    if (stepRefs.current[index]) {
+      stepRefs.current[index]?.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+    }
   };
 
   return (
@@ -110,7 +123,7 @@ const HowItWorks = () => {
             {steps.map((step, index) => (
               <button
                 key={step.title}
-                onClick={() => toggleStep(index)}
+                onClick={() => handleIndicatorClick(index)}
                 className="flex items-center gap-2 group/indicator"
               >
                 <motion.div 
@@ -166,6 +179,7 @@ const HowItWorks = () => {
             return (
               <motion.div 
                 key={step.title}
+                ref={(el) => { stepRefs.current[index] = el; }}
                 className="relative group"
                 variants={containerVariants}
                 initial="hidden"
