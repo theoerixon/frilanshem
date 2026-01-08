@@ -155,8 +155,8 @@ const Terms = () => {
               </p>
               <ul className="space-y-1 text-muted-foreground body-text">
                 <li>
-                  <a href="mailto:theoerixon@frilanshem.se" className="text-primary hover:underline">
-                    theoerixon@frilanshem.se
+                  <a href="mailto:ekonomi@frilanshem.se" className="text-primary hover:underline">
+                    ekonomi@frilanshem.se
                   </a>
                 </li>
                 <li>

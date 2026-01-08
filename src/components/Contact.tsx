@@ -28,7 +28,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
 
           <div className="grid md:grid-cols-2 gap-6">
             <motion.a 
-              href="mailto:theoerixon@frilanshem.se"
+              href="mailto:ekonomi@frilanshem.se"
               className="group bg-secondary/50 hover:bg-secondary rounded-2xl p-8 transition-colors hover-lift text-center"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -36,12 +36,12 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
               transition={{ duration: 0.5 }}
             >
               <Mail className="w-8 h-8 mb-4 text-muted-foreground group-hover:text-foreground transition-colors mx-auto" strokeWidth={1.5} />
-              <h3 className="text-xl font-semibold mb-2">Theo Erixon</h3>
+              <h3 className="text-xl font-semibold mb-2">Faktura & Betalning</h3>
               <p className="text-muted-foreground mb-4">
                 Skriv till oss så återkommer vi inom 24 timmar.
               </p>
               <span className="text-foreground font-medium">
-                theoerixon@frilanshem.se
+                ekonomi@frilanshem.se
               </span>
             </motion.a>
 
