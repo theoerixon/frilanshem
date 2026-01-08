@@ -61,7 +61,6 @@ const Footer = () => {
             <ul className="space-y-3 text-sm opacity-70">
               <li>ekonomi@frilanshem.se</li>
               <li>support@frilanshem.se</li>
-              <li>Skövde, Sverige</li>
             </ul>
           </div>
         </motion.div>
