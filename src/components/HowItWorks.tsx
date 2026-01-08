@@ -49,8 +49,28 @@ const steps = [
   },
 ];
 
+const iconAnimations = {
+  initial: { scale: 1, rotate: 0 },
+  hover: { scale: 1.1, rotate: [0, -10, 10, -5, 5, 0] },
+  tap: { scale: 0.95 },
+};
+
+const containerVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: (index: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: {
+      delay: index * 0.15,
+      duration: 0.5,
+      ease: [0.25, 0.1, 0.25, 1] as const,
+    },
+  }),
+};
+
 const HowItWorks = () => {
   const [expandedStep, setExpandedStep] = useState<number | null>(null);
+  const [hoveredStep, setHoveredStep] = useState<number | null>(null);
 
   const toggleStep = (index: number) => {
     setExpandedStep(expandedStep === index ? null : index);
@@ -60,30 +80,86 @@ const HowItWorks = () => {
     <section id="hur-det-fungerar" className="section-padding bg-secondary/30">
       <div className="container-custom">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="heading-lg">Hur det fungerar</h2>
-          <p className="body-md mt-4">
+          <motion.h2 
+            className="heading-lg"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
+            Hur det fungerar
+          </motion.h2>
+          <motion.p 
+            className="body-md mt-4"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+          >
             Från ansökan till leverans – vi gör processen enkel och trygg för alla parter.
-          </p>
+          </motion.p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {steps.map((step, index) => (
-            <div 
-              key={step.title}
-              className="relative group"
-            >
-              {/* Connector line */}
-              {index < steps.length - 1 && (
-                <div className="hidden lg:block absolute top-10 left-[60%] w-full h-px bg-border" />
-              )}
-              
-              <div 
-                className="relative bg-background rounded-2xl p-8 hover-lift border border-border/50 cursor-pointer transition-all"
-                onClick={() => toggleStep(index)}
+          {steps.map((step, index) => {
+            const IconComponent = step.icon;
+            return (
+              <motion.div 
+                key={step.title}
+                className="relative group"
+                variants={containerVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                custom={index}
               >
-                <div className="w-16 h-16 rounded-full bg-primary/5 flex items-center justify-center mb-6">
-                  <step.icon className="w-7 h-7 text-foreground" strokeWidth={1.5} />
-                </div>
+                {/* Connector line */}
+                {index < steps.length - 1 && (
+                  <motion.div 
+                    className="hidden lg:block absolute top-10 left-[60%] w-full h-px bg-border"
+                    initial={{ scaleX: 0 }}
+                    whileInView={{ scaleX: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.15 + 0.3, duration: 0.5 }}
+                    style={{ originX: 0 }}
+                  />
+                )}
+                
+                <motion.div 
+                  className="relative bg-background rounded-2xl p-8 hover-lift border border-border/50 cursor-pointer transition-colors"
+                  onClick={() => toggleStep(index)}
+                  onHoverStart={() => setHoveredStep(index)}
+                  onHoverEnd={() => setHoveredStep(null)}
+                  whileHover={{ borderColor: "hsl(var(--primary) / 0.3)" }}
+                >
+                  <motion.div 
+                    className="w-16 h-16 rounded-full bg-primary/5 flex items-center justify-center mb-6 relative overflow-hidden"
+                    animate={hoveredStep === index ? { backgroundColor: "hsl(var(--primary) / 0.15)" } : {}}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <motion.div
+                      initial="initial"
+                      animate={hoveredStep === index ? "hover" : "initial"}
+                      whileTap="tap"
+                      variants={iconAnimations}
+                      transition={{ duration: 0.5 }}
+                    >
+                      <IconComponent className="w-7 h-7 text-foreground" strokeWidth={1.5} />
+                    </motion.div>
+                    
+                    {/* Pulse ring animation on hover */}
+                    <AnimatePresence>
+                      {hoveredStep === index && (
+                        <motion.div
+                          className="absolute inset-0 rounded-full border-2 border-primary/30"
+                          initial={{ scale: 0.8, opacity: 0 }}
+                          animate={{ scale: 1.3, opacity: 0 }}
+                          exit={{ opacity: 0 }}
+                          transition={{ duration: 0.6, repeat: Infinity }}
+                        />
+                      )}
+                    </AnimatePresence>
+                  </motion.div>
                 
                 <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Steg {index + 1}
@@ -106,38 +182,39 @@ const HowItWorks = () => {
                     <ChevronDown className="w-4 h-4 ml-1" />
                   </motion.div>
                 </div>
-              </div>
+                </motion.div>
 
-              <AnimatePresence>
-                {expandedStep === index && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="overflow-hidden"
-                  >
-                    <div className="mt-4 bg-background/80 backdrop-blur-sm rounded-xl p-6 border border-border/50">
-                      <ul className="space-y-3">
-                        {step.details.map((detail, detailIndex) => (
-                          <motion.li
-                            key={detailIndex}
-                            initial={{ opacity: 0, x: -10 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: detailIndex * 0.1 }}
-                            className="flex items-start gap-3 text-sm text-muted-foreground"
-                          >
-                            <CheckCircle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
-                            <span>{detail}</span>
-                          </motion.li>
-                        ))}
-                      </ul>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          ))}
+                <AnimatePresence>
+                  {expandedStep === index && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="mt-4 bg-background/80 backdrop-blur-sm rounded-xl p-6 border border-border/50">
+                        <ul className="space-y-3">
+                          {step.details.map((detail, detailIndex) => (
+                            <motion.li
+                              key={detailIndex}
+                              initial={{ opacity: 0, x: -10 }}
+                              animate={{ opacity: 1, x: 0 }}
+                              transition={{ delay: detailIndex * 0.1 }}
+                              className="flex items-start gap-3 text-sm text-muted-foreground"
+                            >
+                              <CheckCircle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
+                              <span>{detail}</span>
+                            </motion.li>
+                          ))}
+                        </ul>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>
