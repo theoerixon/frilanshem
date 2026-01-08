@@ -59,7 +59,7 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold mb-4">Kontakt</h4>
             <ul className="space-y-3 text-sm opacity-70">
-              <li>theoerixon@frilanshem.se</li>
+              <li>ekonomi@frilanshem.se</li>
               <li>support@frilanshem.se</li>
               <li>Skövde, Sverige</li>
             </ul>
