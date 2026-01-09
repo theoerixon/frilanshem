@@ -40,8 +40,8 @@ const Footer = () => {
             <ul className="space-y-3 text-sm opacity-70">
               <li><a href="#hur-det-fungerar" className="hover:opacity-100 transition-opacity">Hur det fungerar</a></li>
               <li><a href="#for-foretag" className="hover:opacity-100 transition-opacity">För företag</a></li>
-              <li><a href="#for-frilansare" className="hover:opacity-100 transition-opacity">För frilansare</a></li>
-              <li><a href="#om-oss" className="hover:opacity-100 transition-opacity">Om oss</a></li>
+              <li><Link to="/for-frilansare" className="hover:opacity-100 transition-opacity">För frilansare</Link></li>
+              <li><Link to="/om-oss" className="hover:opacity-100 transition-opacity">Om oss</Link></li>
             </ul>
           </div>
 
@@ -59,6 +59,7 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold mb-4">Kontakt</h4>
             <ul className="space-y-3 text-sm opacity-70">
+              <li><a href="tel:+46101234567" className="hover:opacity-100 transition-opacity">010-123 45 67</a></li>
               <li>ekonomi@frilanshem.se</li>
               <li>support@frilanshem.se</li>
             </ul>

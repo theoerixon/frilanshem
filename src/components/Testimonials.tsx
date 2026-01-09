@@ -8,6 +8,7 @@ const testimonials = [
     type: "Kund",
     content: "Frilanshem hjälpte oss hitta en fantastisk UX-designer på rekordtid. Processen var smidig och resultatet överträffade våra förväntningar.",
     rating: 5,
+    initials: "AL",
   },
   {
     name: "Erik Johansson",
@@ -15,6 +16,7 @@ const testimonials = [
     type: "Frilansare",
     content: "Som frilansare har Frilanshem gett mig tillgång till spännande projekt och seriösa kunder. Deras matchning är verkligen träffsäker.",
     rating: 5,
+    initials: "EJ",
   },
   {
     name: "Maria Bergqvist",
@@ -22,6 +24,7 @@ const testimonials = [
     type: "Kund",
     content: "Vi har anlitat frilansare genom Frilanshem vid flera tillfällen. Kvaliteten är alltid hög och supporten är exemplarisk.",
     rating: 5,
+    initials: "MB",
   },
   {
     name: "Johan Andersson",
@@ -29,6 +32,7 @@ const testimonials = [
     type: "Frilansare",
     content: "Äntligen en plattform som värdesätter kvalitet framför kvantitet. Jag känner mig trygg med att alla uppdrag är seriösa.",
     rating: 5,
+    initials: "JA",
   },
 ];
 
@@ -100,12 +104,17 @@ const Testimonials = () => {
               </p>
               
               <div className="flex items-center justify-between">
-                <div>
-                  <div className="font-medium text-foreground">
-                    {testimonial.name}
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                    <span className="text-sm font-semibold text-primary">{testimonial.initials}</span>
                   </div>
-                  <div className="text-sm text-muted-foreground">
-                    {testimonial.role}
+                  <div>
+                    <div className="font-medium text-foreground">
+                      {testimonial.name}
+                    </div>
+                    <div className="text-sm text-muted-foreground">
+                      {testimonial.role}
+                    </div>
                   </div>
                 </div>
                 <span className="text-xs font-medium px-3 py-1 rounded-full bg-accent text-muted-foreground">

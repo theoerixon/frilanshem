@@ -14,6 +14,8 @@ const CookiePolicy = lazy(() => import("./pages/CookiePolicy"));
 const FreelancerAuth = lazy(() => import("./pages/FreelancerAuth"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Admin = lazy(() => import("./pages/Admin"));
+const ForFreelancersPage = lazy(() => import("./pages/ForFreelancersPage"));
+const AboutUs = lazy(() => import("./pages/AboutUs"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const CookieBanner = lazy(() => import("./components/CookieBanner"));
 
@@ -39,6 +41,8 @@ const App = () => (
               <Route path="/villkor" element={<Terms />} />
               <Route path="/integritetspolicy" element={<PrivacyPolicy />} />
               <Route path="/cookiepolicy" element={<CookiePolicy />} />
+              <Route path="/for-frilansare" element={<ForFreelancersPage />} />
+              <Route path="/om-oss" element={<AboutUs />} />
               <Route path="/frilansare/logga-in" element={<FreelancerAuth />} />
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/admin" element={<Admin />} />
