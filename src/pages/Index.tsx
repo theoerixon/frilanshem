@@ -3,7 +3,6 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 
 // Lazy load below-the-fold components
-const TrustedBy = lazy(() => import("@/components/TrustedBy"));
 const HowItWorks = lazy(() => import("@/components/HowItWorks"));
 const Testimonials = lazy(() => import("@/components/Testimonials"));
 const FAQ = lazy(() => import("@/components/FAQ"));
@@ -34,7 +33,6 @@ const Index = () => {
         />
         
         <Suspense fallback={null}>
-          <TrustedBy />
           <HowItWorks onRequestFreelancer={handleOpenRequestModal} />
           <Testimonials />
           <FAQ />
