@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -76,7 +76,7 @@ const timelines = [
   { value: "flexible", label: "Flexibelt" },
 ];
 
-const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: RequestFreelancerModalProps) => {
+const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelancerModalProps>(({ open, onOpenChange, prefilledCategory }, ref) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
@@ -330,6 +330,8 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
       </DialogContent>
     </Dialog>
   );
-};
+});
+
+RequestFreelancerModal.displayName = "RequestFreelancerModal";
 
 export default RequestFreelancerModal;

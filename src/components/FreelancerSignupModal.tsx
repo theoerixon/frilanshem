@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -55,7 +55,7 @@ const categories = [
   "Annat",
 ];
 
-const FreelancerSignupModal = ({ open, onOpenChange }: FreelancerSignupModalProps) => {
+const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupModalProps>(({ open, onOpenChange }, ref) => {
   const [files, setFiles] = useState<File[]>([]);
   const [links, setLinks] = useState<string[]>([""]);
   const [signatureData, setSignatureData] = useState<string | null>(null);
@@ -460,6 +460,8 @@ const FreelancerSignupModal = ({ open, onOpenChange }: FreelancerSignupModalProp
       </DialogContent>
     </Dialog>
   );
-};
+});
+
+FreelancerSignupModal.displayName = "FreelancerSignupModal";
 
 export default FreelancerSignupModal;
