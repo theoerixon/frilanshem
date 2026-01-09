@@ -1,45 +1,54 @@
 import { motion } from "framer-motion";
-
-const companies = [
-  { name: "TechStart AB" },
-  { name: "Kreativa Byrån" },
-  { name: "Digital Innovation" },
-  { name: "Konsultgruppen" },
-  { name: "MediaHouse" },
-];
+import { Star } from "lucide-react";
 
 const TrustedBy = () => {
   return (
-    <section className="py-12 bg-muted/30 border-y border-border/30">
+    <section className="py-10 bg-muted/30 border-y border-border/30">
       <div className="container-custom">
-        <motion.div
-          className="text-center"
+        <motion.a
+          href="https://se.trustpilot.com/review/www.frilanshem.se"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 hover:opacity-80 transition-opacity"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <p className="text-sm text-muted-foreground uppercase tracking-wider mb-8">
-            Företag som använder Frilanshem
-          </p>
-          
-          <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12">
-            {companies.map((company, index) => (
-              <motion.div
-                key={company.name}
-                className="flex items-center justify-center"
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.1 }}
-              >
-                <span className="text-lg md:text-xl font-semibold text-muted-foreground/60 hover:text-muted-foreground transition-colors">
-                  {company.name}
-                </span>
-              </motion.div>
-            ))}
+          <div className="flex items-center gap-2">
+            <span className="text-sm text-muted-foreground">Utmärkt</span>
+            <div className="flex gap-0.5">
+              {[...Array(5)].map((_, i) => (
+                <div key={i} className="w-6 h-6 bg-[#00b67a] flex items-center justify-center">
+                  <Star className="w-4 h-4 fill-white text-white" />
+                </div>
+              ))}
+            </div>
           </div>
-        </motion.div>
+          
+          <div className="flex items-center gap-2">
+            <span className="text-sm text-muted-foreground">Betyg 5.0 på</span>
+            <svg 
+              xmlns="http://www.w3.org/2000/svg" 
+              viewBox="0 0 126 31" 
+              className="h-6 w-auto"
+              aria-label="Trustpilot"
+            >
+              <path 
+                fill="#00b67a" 
+                d="M30.141 11.07H18.63L15.07 0l-3.56 11.07H0l9.305 6.76-3.558 10.95 9.322-6.769 9.32 6.77-3.559-10.95 9.31-6.76z"
+              />
+              <path 
+                fill="#005128" 
+                d="m21.5 20.063-1.43-4.393-5 3.631 6.43.762z"
+              />
+              <path 
+                fill="#191919" 
+                d="M47.7 10.77h-4.805v14.105h2.312V19.51h2.32c2.949 0 5.086-1.64 5.086-4.372 0-2.731-1.965-4.37-4.912-4.37zm-.087 6.703h-2.406v-4.687h2.406c1.79 0 2.803.9 2.803 2.343 0 1.445-1.014 2.344-2.803 2.344zm13.747-2.139c-1.412 0-2.477.7-2.957 1.744v-1.571h-2.225v9.368h2.312V20.62c0-1.665.927-2.597 2.312-2.597.347 0 .781.057 1.072.144v-2.24a4.056 4.056 0 0 0-.514-.028v-.565zm6.203 9.685c2.659 0 4.333-1.383 4.333-3.575 0-2.02-1.414-2.847-3.466-3.286-1.413-.324-2.087-.593-2.087-1.264 0-.584.51-.979 1.412-.979 1.012 0 1.76.422 1.875 1.323h2.137c-.115-1.978-1.587-3.187-3.898-3.187-2.282 0-3.838 1.238-3.838 3.13 0 1.965 1.442 2.791 3.466 3.244 1.499.34 2.087.623 2.087 1.35 0 .685-.584 1.094-1.616 1.094-1.269 0-2.041-.517-2.17-1.492h-2.225c.143 2.15 1.847 3.642 3.99 3.642zm10.5 0c.76 0 1.405-.1 1.877-.242v-1.936a3.694 3.694 0 0 1-1.093.17c-.816 0-1.241-.353-1.241-1.222v-4.902h2.334v-1.778h-2.334v-2.663h-2.311v2.663h-1.587v1.778h1.587v5.217c0 1.878 1.125 2.915 2.768 2.915zm7.996 0c2.369 0 3.955-1.51 4.158-3.273H87.93c-.216.926-.97 1.452-1.87 1.452-1.226 0-2.053-.94-2.14-2.467h6.197v-.633c0-2.988-1.732-5.017-4.348-5.017-2.643 0-4.348 2.057-4.348 4.954 0 2.974 1.69 4.984 4.348 4.984zm-2.01-5.866c.173-1.236.913-2.085 2.01-2.085 1.111 0 1.848.805 2.008 2.085h-4.018zm11.65 5.866c2.37 0 3.957-1.51 4.16-3.273h-2.286c-.215.926-.97 1.452-1.87 1.452-1.225 0-2.053-.94-2.139-2.467h6.196v-.633c0-2.988-1.731-5.017-4.347-5.017-2.644 0-4.35 2.057-4.35 4.954 0 2.974 1.692 4.984 4.35 4.984h-.014zm-2.01-5.866c.173-1.236.913-2.085 2.01-2.085 1.112 0 1.85.805 2.01 2.085h-4.02zm10.405-6.38v4.234c.534-.867 1.517-1.496 2.888-1.496 2.428 0 3.856 1.988 3.856 4.925 0 2.933-1.428 4.983-3.856 4.983-1.371 0-2.354-.67-2.888-1.538v1.365h-2.224V10.773h2.224zm2.398 10.883c1.385 0 2.153-1.11 2.153-2.892 0-1.782-.768-2.864-2.153-2.864s-2.167 1.038-2.167 2.864c0 1.825.782 2.892 2.167 2.892zm8.016-11.13a1.402 1.402 0 1 0 0-2.804 1.402 1.402 0 0 0 0 2.804zm-1.155 14.349h2.311v-9.368h-2.311v9.368zm5.697 0h2.312V10.526h-2.312v14.349zm9.073.319c2.66 0 4.552-1.863 4.552-5.012s-1.892-4.926-4.552-4.926c-2.659 0-4.55 1.778-4.55 4.926 0 3.149 1.891 5.012 4.55 5.012zm0-1.894c-1.384 0-2.224-1.053-2.224-3.118 0-2.065.84-3.063 2.224-3.063 1.385 0 2.225.998 2.225 3.063 0 2.065-.84 3.118-2.225 3.118zm9.392 1.575c.76 0 1.405-.1 1.877-.242v-1.936a3.694 3.694 0 0 1-1.093.17c-.816 0-1.24-.353-1.24-1.222v-4.902h2.333v-1.778h-2.333v-2.663h-2.312v2.663h-1.586v1.778h1.586v5.217c0 1.878 1.126 2.915 2.768 2.915z"
+              />
+            </svg>
+          </div>
+        </motion.a>
       </div>
     </section>
   );
