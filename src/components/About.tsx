@@ -15,7 +15,7 @@ const About = () => {
             Frilanshem – Din väg till rätt frilansare
           </motion.h2>
           <motion.div 
-            className="body-md mt-6 space-y-4 text-left"
+            className="body-md mt-6 space-y-4"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
@@ -31,6 +31,26 @@ const About = () => {
               Vi står för enkelhet, transparens och excellens – och vårt mål är att göra din vardag lite enklare och mer produktiv.
             </p>
           </motion.div>
+          
+          <div className="grid grid-cols-3 gap-8 mt-16">
+            {[
+              { value: "150+", label: "Frilansare" },
+              { value: "500+", label: "Avslutade projekt" },
+              { value: "99%", label: "Nöjda kunder" },
+            ].map((stat, index) => (
+              <motion.div 
+                key={stat.label}
+                className="text-center"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
+              >
+                <div className="text-4xl md:text-5xl font-bold">{stat.value}</div>
+                <div className="text-sm text-muted-foreground mt-2">{stat.label}</div>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
