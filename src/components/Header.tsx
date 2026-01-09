@@ -21,6 +21,10 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
     { href: "/#faq", label: "FAQ" },
   ];
 
+  const mobileNavLinks = navLinks.filter(
+    (link) => link.href !== "/#for-foretag" && link.href !== "/#for-frilansare"
+  );
+
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
   const getInitials = (name: string) => {
@@ -103,7 +107,7 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
       {isMobileMenuOpen && (
         <div className="md:hidden bg-background border-b border-border">
           <nav className="container-custom py-4 flex flex-col gap-4">
-            {navLinks.map((link) => (
+            {mobileNavLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
