@@ -15,10 +15,10 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
   const { user, profile } = useAuth();
 
   const navLinks = [
-    { href: "#hur-det-fungerar", label: "Hur det fungerar" },
-    { href: "#for-foretag", label: "För företag" },
-    { href: "#for-frilansare", label: "För frilansare" },
-    { href: "#faq", label: "FAQ" },
+    { href: "/#hur-det-fungerar", label: "Hur det fungerar" },
+    { href: "/#for-foretag", label: "För företag" },
+    { href: "/#for-frilansare", label: "För frilansare" },
+    { href: "/#faq", label: "FAQ" },
   ];
 
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
@@ -54,7 +54,7 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
 
         <div className="hidden md:flex items-center gap-4">
           <a 
-            href="#kontakt" 
+            href="/#kontakt" 
             className="text-sm font-medium text-white/80 hover:text-white transition-colors"
           >
             Kontakt
@@ -114,7 +114,7 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
               </a>
             ))}
             <a 
-              href="#kontakt" 
+              href="/#kontakt" 
               onClick={closeMobileMenu}
               className="text-base font-medium text-muted-foreground hover:text-foreground transition-colors py-2"
             >
