@@ -1,0 +1,52 @@
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+
+interface StickyCTAProps {
+  onRequestFreelancer: () => void;
+}
+
+const StickyCTA = ({ onRequestFreelancer }: StickyCTAProps) => {
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      // Show after scrolling past hero (approximately 600px)
+      const heroHeight = 600;
+      const footerOffset = document.body.scrollHeight - window.innerHeight - 300;
+      const scrollY = window.scrollY;
+      
+      // Hide when near footer
+      const nearFooter = scrollY > footerOffset;
+      
+      setIsVisible(scrollY > heroHeight && !nearFooter);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  return (
+    <AnimatePresence>
+      {isVisible && (
+        <motion.div
+          className="fixed bottom-6 left-1/2 z-50"
+          initial={{ opacity: 0, y: 20, x: "-50%" }}
+          animate={{ opacity: 1, y: 0, x: "-50%" }}
+          exit={{ opacity: 0, y: 20, x: "-50%" }}
+          transition={{ duration: 0.3 }}
+        >
+          <button
+            onClick={onRequestFreelancer}
+            className="inline-flex items-center gap-2 h-12 px-6 text-sm font-medium bg-primary text-primary-foreground rounded-full shadow-lg hover:opacity-90 transition-all hover:scale-105"
+          >
+            Ansök om frilansare
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+};
+
+export default StickyCTA;

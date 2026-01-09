@@ -3,15 +3,15 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 
 // Lazy load below-the-fold components
+const TrustedBy = lazy(() => import("@/components/TrustedBy"));
 const FreelancerCategories = lazy(() => import("@/components/FreelancerCategories"));
 const HowItWorks = lazy(() => import("@/components/HowItWorks"));
 const ForCompanies = lazy(() => import("@/components/ForCompanies"));
-const ForFreelancers = lazy(() => import("@/components/ForFreelancers"));
 const Testimonials = lazy(() => import("@/components/Testimonials"));
-const About = lazy(() => import("@/components/About"));
 const FAQ = lazy(() => import("@/components/FAQ"));
 const Contact = lazy(() => import("@/components/Contact"));
 const Footer = lazy(() => import("@/components/Footer"));
+const StickyCTA = lazy(() => import("@/components/StickyCTA"));
 const RequestFreelancerModal = lazy(() => import("@/components/RequestFreelancerModal"));
 const FreelancerSignupModal = lazy(() => import("@/components/FreelancerSignupModal"));
 
@@ -43,12 +43,11 @@ const Index = () => {
         />
         
         <Suspense fallback={null}>
+          <TrustedBy />
           <FreelancerCategories onCategoryClick={handleCategoryClick} />
-          <HowItWorks />
+          <HowItWorks onRequestFreelancer={handleOpenRequestModal} />
           <ForCompanies onRequestFreelancer={handleOpenRequestModal} />
-          <ForFreelancers onFreelancerSignup={() => setIsSignupModalOpen(true)} />
           <Testimonials />
-          <About />
           <FAQ />
           <Contact 
             onRequestFreelancer={handleOpenRequestModal} 
@@ -59,6 +58,7 @@ const Index = () => {
       
       <Suspense fallback={null}>
         <Footer />
+        <StickyCTA onRequestFreelancer={handleOpenRequestModal} />
       </Suspense>
       
       <Suspense fallback={null}>

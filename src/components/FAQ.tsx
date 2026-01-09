@@ -8,24 +8,20 @@ import {
 
 const faqs = [
   {
+    question: "Är det verkligen gratis att söka frilansare?",
+    answer: "Ja! Det är helt kostnadsfritt att skicka in en förfrågan och få förslag på frilansare. Du betalar ingenting förrän uppdraget är genomfört och du är nöjd med resultatet.",
+  },
+  {
+    question: "Vad kostar det när uppdraget genomförs?",
+    answer: "Vid genomfört uppdrag tillkommer en serviceavgift som täcker matchning, administration och trygg betalningshantering. Avgiften varierar beroende på uppdragets omfattning och diskuteras alltid innan uppdraget påbörjas.",
+  },
+  {
     question: "Hur lång tid tar det att hitta en frilansare?",
-    answer: "Vanligtvis får du förslag på lämpliga frilansare inom 24-48 timmar efter att du skickat in din förfrågan. För mer specialiserade uppdrag kan det ta något längre.",
-  },
-  {
-    question: "Vad kostar det att använda Frilanshem?",
-    answer: "Det är helt gratis att skicka in en förfrågan och få förslag på frilansare. Vi tar en liten serviceavgift när uppdraget genomförs.",
-  },
-  {
-    question: "Hur granskas frilansarna?",
-    answer: "Alla frilansare genomgår en manuell granskning där vi kontrollerar portfolio, erfarenhet och referenser. Vi accepterar endast frilansare som uppfyller våra kvalitetskrav.",
+    answer: "Vanligtvis får du förslag på lämpliga frilansare inom 24 timmar efter att du skickat in din förfrågan.",
   },
   {
     question: "Hur fungerar betalningen?",
-    answer: "All betalning sker tryggt via vår plattform. Du betalar först när du godkänt leveransen. Vi hanterar fakturering så att allt blir enkelt för båda parter.",
-  },
-  {
-    question: "Kan jag som frilansare ansöka om att gå med?",
-    answer: "Absolut! Klicka på 'Bli frilansare' och fyll i din ansökan. Vi granskar alla ansökningar manuellt och återkommer inom 3-5 arbetsdagar.",
+    answer: "All betalning sker tryggt via vår plattform. Du betalar först när du godkänt leveransen – ingen förskottsbetalning krävs.",
   },
 ];
 

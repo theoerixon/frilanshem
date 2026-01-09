@@ -1,4 +1,4 @@
-import { Shield, Clock, Star } from "lucide-react";
+import { Shield, Clock, Star, CheckCircle } from "lucide-react";
 import { motion } from "framer-motion";
 
 const benefits = [
@@ -17,6 +17,12 @@ const benefits = [
     title: "Trygg process",
     description: "Säker betalning och tydliga avtal skyddar både dig och frilansaren.",
   },
+];
+
+const trustIndicators = [
+  "Nöjd kund-garanti – Fungerar inte matchningen hittar vi en ny frilansare",
+  "Ingen förskottsbetalning – Betala först när du är nöjd",
+  "Trygg betalning – Vi hanterar all fakturering",
 ];
 
 interface ForCompaniesProps {
@@ -64,13 +70,31 @@ const ForCompanies = ({ onRequestFreelancer }: ForCompaniesProps) => {
               ))}
             </div>
 
+            {/* Trust Indicators */}
+            <motion.div 
+              className="mt-12 bg-secondary/50 rounded-2xl p-6 max-w-xl mx-auto"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+            >
+              <ul className="space-y-3">
+                {trustIndicators.map((indicator, index) => (
+                  <li key={index} className="flex items-start gap-3 text-sm">
+                    <CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                    <span className="text-muted-foreground">{indicator}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+
             <motion.button 
               onClick={onRequestFreelancer}
               className="inline-flex items-center justify-center h-12 px-6 mt-10 text-sm font-medium bg-primary text-primary-foreground rounded-full hover:opacity-90 transition-opacity hover-lift"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: 0.3 }}
+              transition={{ duration: 0.5, delay: 0.4 }}
             >
               Kom igång idag
             </motion.button>
