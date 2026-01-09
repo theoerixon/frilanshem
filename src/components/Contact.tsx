@@ -1,4 +1,4 @@
-import { Mail, MessageCircle, Phone } from "lucide-react";
+import { Mail, MessageCircle } from "lucide-react";
 import { motion } from "framer-motion";
 
 interface ContactProps {
@@ -65,26 +65,17 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
           </div>
 
           <motion.div 
-            className="mt-8 grid md:grid-cols-2 gap-4"
+            className="mt-8 p-5 bg-secondary/30 rounded-2xl text-center max-w-md mx-auto"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            <div className="p-5 bg-secondary/30 rounded-2xl text-center">
-              <Phone className="w-6 h-6 mx-auto mb-2 text-muted-foreground" strokeWidth={1.5} />
-              <p className="font-medium mb-1">Ring oss</p>
-              <a href="tel:+46101234567" className="text-primary hover:underline">
-                010-123 45 67
-              </a>
-            </div>
-            <div className="p-5 bg-secondary/30 rounded-2xl text-center">
-              <MessageCircle className="w-6 h-6 mx-auto mb-2 text-muted-foreground" strokeWidth={1.5} />
-              <p className="font-medium mb-1">Kundservice</p>
-              <p className="text-sm text-muted-foreground">
-                Måndag–fredag, 09:00–17:00
-              </p>
-            </div>
+            <MessageCircle className="w-6 h-6 mx-auto mb-2 text-muted-foreground" strokeWidth={1.5} />
+            <p className="font-medium mb-1">Kundservice</p>
+            <p className="text-sm text-muted-foreground">
+              Måndag–fredag, 09:00–17:00
+            </p>
           </motion.div>
 
           <motion.div 
