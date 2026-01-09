@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 
 // Lazy load below-the-fold components
+const FreelancerCategories = lazy(() => import("@/components/FreelancerCategories"));
 const HowItWorks = lazy(() => import("@/components/HowItWorks"));
 const ForCompanies = lazy(() => import("@/components/ForCompanies"));
 const ForFreelancers = lazy(() => import("@/components/ForFreelancers"));
@@ -31,6 +32,7 @@ const Index = () => {
         />
         
         <Suspense fallback={null}>
+          <FreelancerCategories />
           <HowItWorks />
           <ForCompanies onRequestFreelancer={() => setIsRequestModalOpen(true)} />
           <ForFreelancers onFreelancerSignup={() => setIsSignupModalOpen(true)} />
