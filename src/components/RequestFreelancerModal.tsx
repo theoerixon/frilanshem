@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -45,6 +45,7 @@ type FormData = z.infer<typeof formSchema>;
 interface RequestFreelancerModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  prefilledCategory?: string;
 }
 
 const categories = [
@@ -75,7 +76,7 @@ const timelines = [
   { value: "flexible", label: "Flexibelt" },
 ];
 
-const RequestFreelancerModal = ({ open, onOpenChange }: RequestFreelancerModalProps) => {
+const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: RequestFreelancerModalProps) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
@@ -93,6 +94,12 @@ const RequestFreelancerModal = ({ open, onOpenChange }: RequestFreelancerModalPr
       timeline: "",
     },
   });
+
+  useEffect(() => {
+    if (prefilledCategory && open) {
+      form.setValue("category", prefilledCategory);
+    }
+  }, [prefilledCategory, open, form]);
 
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
