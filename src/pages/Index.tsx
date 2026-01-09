@@ -18,29 +18,40 @@ const FreelancerSignupModal = lazy(() => import("@/components/FreelancerSignupMo
 const Index = () => {
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
   const [isSignupModalOpen, setIsSignupModalOpen] = useState(false);
+  const [prefilledCategory, setPrefilledCategory] = useState<string | undefined>();
+
+  const handleCategoryClick = (categoryValue: string) => {
+    setPrefilledCategory(categoryValue);
+    setIsRequestModalOpen(true);
+  };
+
+  const handleOpenRequestModal = () => {
+    setPrefilledCategory(undefined);
+    setIsRequestModalOpen(true);
+  };
 
   return (
     <div className="min-h-screen">
       <Header 
-        onRequestFreelancer={() => setIsRequestModalOpen(true)} 
+        onRequestFreelancer={handleOpenRequestModal} 
         onFreelancerSignup={() => setIsSignupModalOpen(true)}
       />
       <main>
         <Hero 
-          onRequestFreelancer={() => setIsRequestModalOpen(true)} 
+          onRequestFreelancer={handleOpenRequestModal} 
           onFreelancerSignup={() => setIsSignupModalOpen(true)}
         />
         
         <Suspense fallback={null}>
-          <FreelancerCategories />
+          <FreelancerCategories onCategoryClick={handleCategoryClick} />
           <HowItWorks />
-          <ForCompanies onRequestFreelancer={() => setIsRequestModalOpen(true)} />
+          <ForCompanies onRequestFreelancer={handleOpenRequestModal} />
           <ForFreelancers onFreelancerSignup={() => setIsSignupModalOpen(true)} />
           <Testimonials />
           <About />
           <FAQ />
           <Contact 
-            onRequestFreelancer={() => setIsRequestModalOpen(true)} 
+            onRequestFreelancer={handleOpenRequestModal} 
             onFreelancerSignup={() => setIsSignupModalOpen(true)}
           />
         </Suspense>
@@ -53,7 +64,8 @@ const Index = () => {
       <Suspense fallback={null}>
         <RequestFreelancerModal 
           open={isRequestModalOpen} 
-          onOpenChange={setIsRequestModalOpen} 
+          onOpenChange={setIsRequestModalOpen}
+          prefilledCategory={prefilledCategory}
         />
         <FreelancerSignupModal 
           open={isSignupModalOpen} 

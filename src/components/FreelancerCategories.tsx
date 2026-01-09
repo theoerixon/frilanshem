@@ -2,17 +2,21 @@ import { motion } from "framer-motion";
 import { Code, Palette, PenTool, Camera, Video, TrendingUp, Brush, Smartphone } from "lucide-react";
 
 const categories = [
-  { name: "Webbutvecklare", icon: Code, description: "Hemsidor, webbappar och e-handel" },
-  { name: "Grafisk designer", icon: Palette, description: "Logotyper, varumärken och visuell identitet" },
-  { name: "Copywriter", icon: PenTool, description: "Texter som engagerar och säljer" },
-  { name: "Fotograf", icon: Camera, description: "Professionella bilder för alla ändamål" },
-  { name: "Videograf", icon: Video, description: "Filmproduktion och videoinnehåll" },
-  { name: "Marknadsförare", icon: TrendingUp, description: "Strategier för tillväxt och synlighet" },
-  { name: "Illustratör", icon: Brush, description: "Unika illustrationer och grafik" },
-  { name: "App-utvecklare", icon: Smartphone, description: "Mobilappar för iOS och Android" },
+  { name: "Webbutvecklare", icon: Code, description: "Hemsidor, webbappar och e-handel", formValue: "webdev" },
+  { name: "Grafisk designer", icon: Palette, description: "Logotyper, varumärken och visuell identitet", formValue: "design" },
+  { name: "Copywriter", icon: PenTool, description: "Texter som engagerar och säljer", formValue: "copywriting" },
+  { name: "Fotograf", icon: Camera, description: "Professionella bilder för alla ändamål", formValue: "photo" },
+  { name: "Videograf", icon: Video, description: "Filmproduktion och videoinnehåll", formValue: "video" },
+  { name: "Marknadsförare", icon: TrendingUp, description: "Strategier för tillväxt och synlighet", formValue: "marketing" },
+  { name: "Illustratör", icon: Brush, description: "Unika illustrationer och grafik", formValue: "design" },
+  { name: "App-utvecklare", icon: Smartphone, description: "Mobilappar för iOS och Android", formValue: "webdev" },
 ];
 
-const FreelancerCategories = () => {
+interface FreelancerCategoriesProps {
+  onCategoryClick?: (categoryValue: string) => void;
+}
+
+const FreelancerCategories = ({ onCategoryClick }: FreelancerCategoriesProps) => {
   return (
     <section className="py-20 bg-secondary/30">
       <div className="container mx-auto px-4">
@@ -35,11 +39,12 @@ const FreelancerCategories = () => {
             return (
               <motion.div
                 key={category.name}
-                className="bg-background rounded-xl p-6 text-center hover:shadow-lg transition-shadow duration-300 group"
+                className="bg-background rounded-xl p-6 text-center hover:shadow-lg transition-all duration-300 group cursor-pointer hover:scale-[1.02]"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
+                onClick={() => onCategoryClick?.(category.formValue)}
               >
                 <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-secondary flex items-center justify-center group-hover:bg-primary/10 transition-colors duration-300">
                   <Icon className="w-8 h-8 text-primary" />
