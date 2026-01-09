@@ -4,7 +4,6 @@ import Hero from "@/components/Hero";
 
 // Lazy load below-the-fold components
 const TrustedBy = lazy(() => import("@/components/TrustedBy"));
-const FreelancerCategories = lazy(() => import("@/components/FreelancerCategories"));
 const HowItWorks = lazy(() => import("@/components/HowItWorks"));
 const ForCompanies = lazy(() => import("@/components/ForCompanies"));
 const Testimonials = lazy(() => import("@/components/Testimonials"));
@@ -18,15 +17,8 @@ const FreelancerSignupModal = lazy(() => import("@/components/FreelancerSignupMo
 const Index = () => {
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
   const [isSignupModalOpen, setIsSignupModalOpen] = useState(false);
-  const [prefilledCategory, setPrefilledCategory] = useState<string | undefined>();
-
-  const handleCategoryClick = (categoryValue: string) => {
-    setPrefilledCategory(categoryValue);
-    setIsRequestModalOpen(true);
-  };
 
   const handleOpenRequestModal = () => {
-    setPrefilledCategory(undefined);
     setIsRequestModalOpen(true);
   };
 
@@ -44,8 +36,8 @@ const Index = () => {
         
         <Suspense fallback={null}>
           <TrustedBy />
-          <FreelancerCategories onCategoryClick={handleCategoryClick} />
           <HowItWorks onRequestFreelancer={handleOpenRequestModal} />
+          <ForCompanies onRequestFreelancer={handleOpenRequestModal} />
           <ForCompanies onRequestFreelancer={handleOpenRequestModal} />
           <Testimonials />
           <FAQ />
@@ -65,7 +57,6 @@ const Index = () => {
         <RequestFreelancerModal 
           open={isRequestModalOpen} 
           onOpenChange={setIsRequestModalOpen}
-          prefilledCategory={prefilledCategory}
         />
         <FreelancerSignupModal 
           open={isSignupModalOpen} 
