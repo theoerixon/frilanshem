@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Linkedin, Instagram } from "lucide-react";
+import { Linkedin, Instagram, Facebook } from "lucide-react";
 import { Link } from "react-router-dom";
 import logo from "@/assets/logo.png";
 
@@ -75,6 +75,15 @@ const Footer = () => {
             © {new Date().getFullYear()} Frilanshem. Alla rättigheter förbehållna.
           </p>
           <div className="flex gap-4">
+            <a 
+              href="https://www.facebook.com/frilanshem" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="opacity-60 hover:opacity-100 hover:scale-125 hover:text-[#1877F2] transition-all duration-200"
+              aria-label="Facebook"
+            >
+              <Facebook className="h-5 w-5" />
+            </a>
             <a 
               href="https://www.linkedin.com/company/frilanshem/" 
               target="_blank" 
