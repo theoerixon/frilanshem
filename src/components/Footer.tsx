@@ -76,8 +76,8 @@ const Footer = () => {
           </p>
           <div className="flex gap-4">
             <a 
-              href="https://www.facebook.com/frilanshem" 
-              target="_blank" 
+              href="https://www.facebook.com/share/1BwHEXjcRD/?mibextid=wwXIfr" 
+              target="_blank"
               rel="noopener noreferrer"
               className="opacity-60 hover:opacity-100 hover:scale-125 hover:text-[#1877F2] transition-all duration-200"
               aria-label="Facebook"
