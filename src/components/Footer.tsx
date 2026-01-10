@@ -79,7 +79,7 @@ const Footer = () => {
               href="https://www.linkedin.com/company/frilanshem/" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="opacity-60 hover:opacity-100 transition-opacity"
+              className="opacity-60 hover:opacity-100 hover:scale-125 transition-all duration-200"
               aria-label="LinkedIn"
             >
               <Linkedin className="h-5 w-5" />
@@ -88,7 +88,7 @@ const Footer = () => {
               href="https://www.instagram.com/frilanshem.se?igsh=MWM2czJieGdnNnYxbA==" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="opacity-60 hover:opacity-100 transition-opacity"
+              className="opacity-60 hover:opacity-100 hover:scale-125 transition-all duration-200"
               aria-label="Instagram"
             >
               <Instagram className="h-5 w-5" />
@@ -97,7 +97,7 @@ const Footer = () => {
               href="https://www.tiktok.com/@frilanshem?_r=1&_t=ZN-92ny1vCEHQM" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="opacity-60 hover:opacity-100 transition-opacity"
+              className="opacity-60 hover:opacity-100 hover:scale-125 transition-all duration-200"
               aria-label="TikTok"
             >
               <TikTokIcon className="h-5 w-5" />
