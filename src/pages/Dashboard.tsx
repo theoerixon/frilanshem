@@ -82,8 +82,9 @@ const Dashboard = () => {
 
   const fetchAssignments = async () => {
     setLoadingAssignments(true);
+    // Use the secure view that hides contact info until assigned
     const { data, error } = await supabase
-      .from("assignments")
+      .from("assignments_public")
       .select("*")
       .order("created_at", { ascending: false });
 
