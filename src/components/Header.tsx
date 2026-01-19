@@ -14,11 +14,7 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { user, profile } = useAuth();
 
-  const navLinks = [
-    { href: "/#hur-det-fungerar", label: "Hur det fungerar" },
-    { href: "/om-oss", label: "Om oss" },
-    { href: "/#faq", label: "FAQ" },
-  ];
+  const navLinks: { href: string; label: string }[] = [];
 
   const mobileNavLinks = navLinks.filter(
     (link) => link.href !== "/#for-foretag" && link.href !== "/#for-frilansare"
