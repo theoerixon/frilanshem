@@ -5,3 +5,6 @@ verify_jwt = false
 
 [functions.notify-freelancer-approved]
 verify_jwt = false
+
+[functions.chat]
+verify_jwt = false
