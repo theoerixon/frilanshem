@@ -101,7 +101,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
           >
-            Hemmaplatsen där du som företag eller privatperson kan hitta din frilansare som gör jobbet!
+            En plattform för företag och privatpersoner som vill hitta rätt frilansare för sitt uppdrag
           </motion.p>
 
           <motion.div 
