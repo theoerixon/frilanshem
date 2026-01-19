@@ -52,12 +52,6 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
         </nav>
 
         <div className="hidden md:flex items-center gap-4">
-          <a 
-            href="/#kontakt" 
-            className="text-sm font-medium text-white/80 hover:text-white transition-colors"
-          >
-            Kontakt
-          </a>
           {user && profile ? (
             <Link
               to="/dashboard"
@@ -112,13 +106,6 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
                 {link.label}
               </a>
             ))}
-            <a 
-              href="/#kontakt" 
-              onClick={closeMobileMenu}
-              className="text-base font-medium text-muted-foreground hover:text-foreground transition-colors py-2"
-            >
-              Kontakt
-            </a>
             <div className="flex flex-col gap-3 pt-4 border-t border-border">
               <button 
                 onClick={() => {
