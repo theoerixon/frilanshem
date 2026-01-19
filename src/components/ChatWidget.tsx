@@ -48,6 +48,33 @@ export default function ChatWidget() {
   const [showQuickReplies, setShowQuickReplies] = useState(() => loadMessages().length === 1);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const audioContextRef = useRef<AudioContext | null>(null);
+
+  // Play notification sound using Web Audio API
+  const playNotificationSound = useCallback(() => {
+    try {
+      if (!audioContextRef.current) {
+        audioContextRef.current = new AudioContext();
+      }
+      const ctx = audioContextRef.current;
+      const oscillator = ctx.createOscillator();
+      const gainNode = ctx.createGain();
+      
+      oscillator.connect(gainNode);
+      gainNode.connect(ctx.destination);
+      
+      oscillator.frequency.setValueAtTime(880, ctx.currentTime); // A5 note
+      oscillator.frequency.setValueAtTime(1320, ctx.currentTime + 0.1); // E6 note
+      
+      gainNode.gain.setValueAtTime(0.1, ctx.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+      
+      oscillator.start(ctx.currentTime);
+      oscillator.stop(ctx.currentTime + 0.3);
+    } catch {
+      // Ignore audio errors (e.g., if user hasn't interacted yet)
+    }
+  }, []);
 
   // Save messages to localStorage
   useEffect(() => {
@@ -168,6 +195,9 @@ export default function ChatWidget() {
           }
         }
       }
+
+      // Play notification sound when response is complete
+      playNotificationSound();
     } catch (error) {
       console.error("Chat error:", error);
       setMessages((prev) => [
@@ -180,7 +210,7 @@ export default function ChatWidget() {
     } finally {
       setIsLoading(false);
     }
-  }, [input, isLoading, messages]);
+  }, [input, isLoading, messages, playNotificationSound]);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Enter" && !e.shiftKey) {
