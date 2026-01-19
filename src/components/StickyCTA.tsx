@@ -36,13 +36,54 @@ const StickyCTA = ({ onRequestFreelancer }: StickyCTAProps) => {
           exit={{ opacity: 0, y: 20, x: "-50%" }}
           transition={{ duration: 0.3 }}
         >
-          <button
+          <motion.button
             onClick={onRequestFreelancer}
-            className="inline-flex items-center gap-2 h-12 px-6 text-sm font-medium bg-primary text-primary-foreground rounded-full shadow-lg hover:opacity-90 transition-all hover:scale-105"
+            className="relative inline-flex items-center gap-2 h-12 px-6 text-sm font-medium bg-primary text-primary-foreground rounded-full shadow-lg shadow-primary/25 overflow-hidden"
+            whileHover={{ scale: 1.05, boxShadow: "0 20px 40px -10px hsl(var(--primary) / 0.4)" }}
+            whileTap={{ scale: 0.98 }}
+            transition={{ type: "spring", stiffness: 400, damping: 17 }}
           >
-            Ansök om frilansare
-            <ArrowRight className="w-4 h-4" />
-          </button>
+            {/* Pulse ring animation */}
+            <motion.span
+              className="absolute inset-0 rounded-full bg-primary-foreground/20"
+              animate={{
+                scale: [1, 1.5, 1.5],
+                opacity: [0.4, 0, 0],
+              }}
+              transition={{
+                duration: 2,
+                repeat: Infinity,
+                ease: "easeOut",
+              }}
+            />
+            
+            {/* Shimmer effect */}
+            <motion.span
+              className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12"
+              animate={{
+                x: ["-200%", "200%"],
+              }}
+              transition={{
+                duration: 3,
+                repeat: Infinity,
+                ease: "easeInOut",
+                repeatDelay: 2,
+              }}
+            />
+            
+            <span className="relative z-10">Ansök om frilansare</span>
+            <motion.span
+              className="relative z-10"
+              animate={{ x: [0, 4, 0] }}
+              transition={{
+                duration: 1.5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            >
+              <ArrowRight className="w-4 h-4" />
+            </motion.span>
+          </motion.button>
         </motion.div>
       )}
     </AnimatePresence>
