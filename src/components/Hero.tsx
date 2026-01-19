@@ -50,7 +50,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
         <img
           src={heroBackground}
           alt=""
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover object-center md:object-[center_30%]"
           aria-hidden="true"
         />
         <div className="absolute inset-0 bg-black/50" aria-hidden="true" />
