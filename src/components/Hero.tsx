@@ -42,16 +42,24 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
       className="relative min-h-screen flex items-center pt-20 overflow-hidden"
       aria-label="Hjälte-sektion"
     >
-      {/* Background Image with Parallax */}
+      {/* Background Image with Parallax and Zoom */}
       <motion.div 
-        className="absolute inset-0 z-0"
+        className="absolute inset-0 z-0 overflow-hidden"
         style={{ y }}
       >
-        <img
+        <motion.img
           src={heroBackground}
           alt=""
           className="w-full h-full object-cover object-center md:object-[center_30%]"
           aria-hidden="true"
+          initial={{ scale: 1 }}
+          animate={{ scale: 1.1 }}
+          transition={{ 
+            duration: 20, 
+            ease: "linear",
+            repeat: Infinity,
+            repeatType: "reverse"
+          }}
         />
         <div className="absolute inset-0 bg-black/50" aria-hidden="true" />
       </motion.div>
