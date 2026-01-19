@@ -12,6 +12,13 @@ type Message = {
 
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat`;
 
+const QUICK_REPLIES = [
+  { label: "Hur fungerar det?", message: "Hur fungerar Frilanshem?" },
+  { label: "Vilka frilansare finns?", message: "Vilka typer av frilansare erbjuder ni?" },
+  { label: "Vad kostar det?", message: "Vad kostar det att anlita en frilansare?" },
+  { label: "Kom igång", message: "Hur kommer jag igång med att anlita en frilansare?" },
+];
+
 export default function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
@@ -22,6 +29,7 @@ export default function ChatWidget() {
   ]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [showQuickReplies, setShowQuickReplies] = useState(true);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -39,14 +47,16 @@ export default function ChatWidget() {
     }
   }, [isOpen]);
 
-  const sendMessage = useCallback(async () => {
-    if (!input.trim() || isLoading) return;
+  const sendMessage = useCallback(async (customMessage?: string) => {
+    const messageToSend = customMessage || input.trim();
+    if (!messageToSend || isLoading) return;
 
-    const userMessage: Message = { role: "user", content: input.trim() };
+    const userMessage: Message = { role: "user", content: messageToSend };
     const newMessages = [...messages, userMessage];
     setMessages(newMessages);
     setInput("");
     setIsLoading(true);
+    setShowQuickReplies(false);
 
     let assistantContent = "";
 
@@ -268,6 +278,26 @@ export default function ChatWidget() {
                     </div>
                   </motion.div>
                 )}
+
+                {/* Quick Replies */}
+                {showQuickReplies && messages.length === 1 && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="flex flex-wrap gap-2 mt-2"
+                  >
+                    {QUICK_REPLIES.map((reply) => (
+                      <button
+                        key={reply.label}
+                        onClick={() => sendMessage(reply.message)}
+                        disabled={isLoading}
+                        className="px-3 py-1.5 text-xs font-medium rounded-full border border-primary/30 bg-primary/5 text-primary hover:bg-primary/10 hover:border-primary/50 transition-colors disabled:opacity-50"
+                      >
+                        {reply.label}
+                      </button>
+                    ))}
+                  </motion.div>
+                )}
               </div>
             </ScrollArea>
 
@@ -284,7 +314,7 @@ export default function ChatWidget() {
                   className="flex-1 bg-muted/50 border-0 focus-visible:ring-1 focus-visible:ring-primary"
                 />
                 <Button
-                  onClick={sendMessage}
+                  onClick={() => sendMessage()}
                   disabled={!input.trim() || isLoading}
                   size="icon"
                   className="shrink-0"
