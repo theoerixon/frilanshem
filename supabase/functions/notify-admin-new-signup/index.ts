@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.2";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
 
@@ -14,6 +15,30 @@ interface NewSignupRequest {
   registeredAt: string;
 }
 
+// HTML escape function to prevent XSS in emails
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;')
+    .replace(/[\r\n]/g, ''); // Remove newlines to prevent header injection
+}
+
+// Email validation function
+function isValidEmail(email: string): boolean {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email) && !email.includes('\n') && !email.includes('\r') && email.length <= 255;
+}
+
+// Sanitize name field
+function sanitizeName(name: string): string {
+  return name
+    .replace(/[\r\n]/g, '')
+    .slice(0, 100);
+}
+
 const handler = async (req: Request): Promise<Response> => {
   console.log("notify-admin-new-signup function called");
 
@@ -23,9 +48,58 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
+    // Verify authentication - only authenticated users can trigger this
+    const authHeader = req.headers.get('Authorization');
+    if (!authHeader?.startsWith('Bearer ')) {
+      console.error("No authorization header provided");
+      return new Response(
+        JSON.stringify({ error: 'Unauthorized' }),
+        { status: 401, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    const supabaseClient = createClient(
+      Deno.env.get('SUPABASE_URL')!,
+      Deno.env.get('SUPABASE_ANON_KEY')!,
+      { global: { headers: { Authorization: authHeader } } }
+    );
+
+    const token = authHeader.replace('Bearer ', '');
+    const { data: claimsData, error: claimsError } = await supabaseClient.auth.getClaims(token);
+    
+    if (claimsError || !claimsData?.claims) {
+      console.error("Invalid token:", claimsError);
+      return new Response(
+        JSON.stringify({ error: 'Unauthorized' }),
+        { status: 401, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    const userId = claimsData.claims.sub;
+    console.log(`Authenticated user: ${userId}`);
+
     const { freelancerName, freelancerEmail, registeredAt }: NewSignupRequest = await req.json();
     
-    console.log(`New signup notification for: ${freelancerName} (${freelancerEmail})`);
+    // Validate inputs
+    if (!freelancerName || !freelancerEmail || !registeredAt) {
+      return new Response(
+        JSON.stringify({ error: 'Missing required fields' }),
+        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    if (!isValidEmail(freelancerEmail)) {
+      return new Response(
+        JSON.stringify({ error: 'Invalid email format' }),
+        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    // Sanitize inputs
+    const safeName = sanitizeName(freelancerName);
+    const safeEmail = freelancerEmail.trim().toLowerCase();
+
+    console.log(`New signup notification for: ${safeName} (${safeEmail})`);
 
     // Admin email - you can change this to your actual admin email
     const adminEmail = Deno.env.get("ADMIN_EMAIL") || "admin@example.com";
@@ -62,15 +136,15 @@ const handler = async (req: Request): Promise<Response> => {
             <div class="info-box">
               <div style="margin-bottom: 16px;">
                 <div class="label">Namn</div>
-                <div class="value">${freelancerName}</div>
+                <div class="value">${escapeHtml(safeName)}</div>
               </div>
               <div style="margin-bottom: 16px;">
                 <div class="label">E-postadress</div>
-                <div class="value">${freelancerEmail}</div>
+                <div class="value">${escapeHtml(safeEmail)}</div>
               </div>
               <div>
                 <div class="label">Registrerad</div>
-                <div class="value">${formattedDate}</div>
+                <div class="value">${escapeHtml(formattedDate)}</div>
               </div>
             </div>
             
@@ -95,7 +169,7 @@ const handler = async (req: Request): Promise<Response> => {
       body: JSON.stringify({
         from: "Frilanshem <onboarding@resend.dev>",
         to: [adminEmail],
-        subject: `Nytt frilansarkonto registrerat: ${freelancerName}`,
+        subject: `Nytt frilansarkonto registrerat: ${escapeHtml(safeName)}`,
         html: emailHtml,
       }),
     });
