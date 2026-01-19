@@ -27,7 +27,9 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
     offset: ["start start", "end start"]
   });
   
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
+  const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
+  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -45,7 +47,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
       {/* Background Image with Parallax and Zoom */}
       <motion.div 
         className="absolute inset-0 z-0 overflow-hidden"
-        style={{ y }}
+        style={{ y: backgroundY }}
       >
         <motion.img
           src={heroBackground}
@@ -64,8 +66,11 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
         <div className="absolute inset-0 bg-black/50" aria-hidden="true" />
       </motion.div>
 
-      {/* Content */}
-      <div className="relative z-10 container-custom px-8 md:px-12">
+      {/* Content with Parallax */}
+      <motion.div 
+        className="relative z-10 container-custom px-8 md:px-12"
+        style={{ y: contentY, opacity: contentOpacity }}
+      >
         <div className="max-w-5xl mx-auto text-center">
           <motion.h1 
             className="heading-hero text-white px-4 leading-tight"
@@ -113,7 +118,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
             </button>
           </motion.div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Scroll indicator */}
       <motion.div 
