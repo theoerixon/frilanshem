@@ -8,7 +8,7 @@ const Testimonials = lazy(() => import("@/components/Testimonials"));
 const FAQ = lazy(() => import("@/components/FAQ"));
 const Contact = lazy(() => import("@/components/Contact"));
 const Footer = lazy(() => import("@/components/Footer"));
-const StickyCTA = lazy(() => import("@/components/StickyCTA"));
+
 const ScrollToTop = lazy(() => import("@/components/ScrollToTop"));
 const RequestFreelancerModal = lazy(() => import("@/components/RequestFreelancerModal"));
 const FreelancerSignupModal = lazy(() => import("@/components/FreelancerSignupModal"));
@@ -46,7 +46,7 @@ const Index = () => {
       
       <Suspense fallback={null}>
         <Footer />
-        <StickyCTA onRequestFreelancer={handleOpenRequestModal} />
+        
         <ScrollToTop />
       </Suspense>
       
