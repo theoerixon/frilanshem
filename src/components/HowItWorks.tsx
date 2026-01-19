@@ -204,16 +204,17 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
                 )}
                 
                 <motion.div 
-                  className="relative bg-background rounded-2xl p-8 hover-lift border border-border/50 cursor-pointer transition-colors"
+                  className={`relative bg-background rounded-2xl p-8 hover-lift border cursor-pointer transition-colors ${
+                    hoveredStep === index ? "border-primary/30" : "border-border/50"
+                  }`}
                   onClick={() => toggleStep(index)}
                   onHoverStart={() => setHoveredStep(index)}
                   onHoverEnd={() => setHoveredStep(null)}
-                  whileHover={{ borderColor: "hsl(var(--primary) / 0.3)" }}
                 >
-                  <motion.div 
-                    className="w-16 h-16 rounded-full bg-primary/5 flex items-center justify-center mb-6 relative overflow-hidden"
-                    animate={hoveredStep === index ? { backgroundColor: "hsl(var(--primary) / 0.15)" } : {}}
-                    transition={{ duration: 0.3 }}
+                  <div 
+                    className={`w-16 h-16 rounded-full flex items-center justify-center mb-6 relative overflow-hidden transition-colors duration-300 ${
+                      hoveredStep === index ? "bg-primary/15" : "bg-primary/5"
+                    }`}
                   >
                     <motion.div
                       initial="initial"
@@ -237,7 +238,7 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
                         />
                       )}
                     </AnimatePresence>
-                  </motion.div>
+                  </div>
                 
                 <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Steg {index + 1}
