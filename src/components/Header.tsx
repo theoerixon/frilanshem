@@ -16,8 +16,6 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
 
   const navLinks = [
     { href: "/#hur-det-fungerar", label: "Hur det fungerar" },
-    { href: "/#for-foretag", label: "För företag" },
-    { href: "/#for-frilansare", label: "För frilansare" },
     { href: "/#faq", label: "FAQ" },
   ];
 
