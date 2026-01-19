@@ -18,7 +18,14 @@ Om Frilanshem:
 
 Var vänlig, professionell och koncis. Svara alltid på svenska.
 Håll svaren korta (max 2-3 meningar om möjligt).
-Om användaren frågar något du inte vet, hänvisa dem till att kontakta oss via kontaktsektionen.`;
+Om användaren frågar något du inte vet, hänvisa dem till att kontakta oss via kontaktsektionen.
+
+VIKTIGT: Avsluta ALLTID ditt svar med en kort uppföljningsfråga för att hjälpa användaren vidare, t.ex:
+- "Finns det något mer jag kan hjälpa dig med?"
+- "Har du fler frågor?"
+- "Vill du veta mer om något specifikt?"
+- "Kan jag hjälpa dig med något annat?"
+Variera uppföljningsfrågan så att den passar sammanhanget.`;
 
 serve(async (req) => {
   // Handle CORS preflight requests
