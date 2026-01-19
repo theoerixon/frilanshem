@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.2";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
 
@@ -13,6 +14,30 @@ interface ApprovalRequest {
   freelancerEmail: string;
 }
 
+// HTML escape function to prevent XSS in emails
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;')
+    .replace(/[\r\n]/g, ''); // Remove newlines to prevent header injection
+}
+
+// Email validation function
+function isValidEmail(email: string): boolean {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email) && !email.includes('\n') && !email.includes('\r') && email.length <= 255;
+}
+
+// Sanitize name field
+function sanitizeName(name: string): string {
+  return name
+    .replace(/[\r\n]/g, '')
+    .slice(0, 100);
+}
+
 const handler = async (req: Request): Promise<Response> => {
   console.log("notify-freelancer-approved function called");
 
@@ -22,9 +47,96 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
+    // Verify authentication - only admins can trigger this
+    const authHeader = req.headers.get('Authorization');
+    if (!authHeader?.startsWith('Bearer ')) {
+      console.error("No authorization header provided");
+      return new Response(
+        JSON.stringify({ error: 'Unauthorized' }),
+        { status: 401, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    const supabaseClient = createClient(
+      Deno.env.get('SUPABASE_URL')!,
+      Deno.env.get('SUPABASE_ANON_KEY')!,
+      { global: { headers: { Authorization: authHeader } } }
+    );
+
+    const token = authHeader.replace('Bearer ', '');
+    const { data: claimsData, error: claimsError } = await supabaseClient.auth.getClaims(token);
+    
+    if (claimsError || !claimsData?.claims) {
+      console.error("Invalid token:", claimsError);
+      return new Response(
+        JSON.stringify({ error: 'Unauthorized' }),
+        { status: 401, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    const userId = claimsData.claims.sub;
+    console.log(`Authenticated user: ${userId}`);
+
+    // Verify admin role using service role client
+    const supabaseAdmin = createClient(
+      Deno.env.get('SUPABASE_URL')!,
+      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
+    );
+
+    const { data: roleData, error: roleError } = await supabaseAdmin
+      .from('user_roles')
+      .select('role')
+      .eq('user_id', userId)
+      .eq('role', 'admin')
+      .maybeSingle();
+
+    if (roleError || !roleData) {
+      console.error("User is not an admin:", roleError);
+      return new Response(
+        JSON.stringify({ error: 'Forbidden - Admin access required' }),
+        { status: 403, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    console.log("Admin access verified");
+
     const { freelancerName, freelancerEmail }: ApprovalRequest = await req.json();
     
-    console.log(`Sending approval notification to: ${freelancerName} (${freelancerEmail})`);
+    // Validate inputs
+    if (!freelancerName || !freelancerEmail) {
+      return new Response(
+        JSON.stringify({ error: 'Missing required fields' }),
+        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    if (!isValidEmail(freelancerEmail)) {
+      return new Response(
+        JSON.stringify({ error: 'Invalid email format' }),
+        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    // Verify that the email belongs to an actual freelancer in the system
+    const { data: freelancer, error: freelancerError } = await supabaseAdmin
+      .from('freelancer_profiles')
+      .select('id, email')
+      .eq('email', freelancerEmail.trim().toLowerCase())
+      .maybeSingle();
+
+    if (freelancerError || !freelancer) {
+      console.error("Freelancer not found:", freelancerError);
+      return new Response(
+        JSON.stringify({ error: 'Freelancer not found in system' }),
+        { status: 404, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    // Sanitize inputs
+    const safeName = sanitizeName(freelancerName);
+    const safeEmail = freelancer.email; // Use the email from DB to ensure it's valid
+
+    console.log(`Sending approval notification to: ${safeName} (${safeEmail})`);
 
     const emailHtml = `
       <!DOCTYPE html>
@@ -54,7 +166,7 @@ const handler = async (req: Request): Promise<Response> => {
       <body>
         <div class="container">
           <div class="header">
-            <h1>🎉 Grattis, ${freelancerName}!</h1>
+            <h1>🎉 Grattis, ${escapeHtml(safeName)}!</h1>
             <p>Ditt konto har blivit godkänt</p>
           </div>
           <div class="content">
@@ -102,7 +214,7 @@ const handler = async (req: Request): Promise<Response> => {
       },
       body: JSON.stringify({
         from: "Frilanshem <onboarding@resend.dev>",
-        to: [freelancerEmail],
+        to: [safeEmail],
         subject: "🎉 Ditt konto har godkänts - Välkommen till Frilanshem!",
         html: emailHtml,
       }),

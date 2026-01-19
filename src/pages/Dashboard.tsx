@@ -112,21 +112,41 @@ const Dashboard = () => {
   const handleAcceptAssignment = async (assignmentId: string) => {
     if (!profile) return;
 
-    const { error } = await supabase
+    // Atomic update with conditions to prevent race conditions
+    const { data, error } = await supabase
       .from("assignments")
       .update({
         status: "accepted",
         assigned_freelancer_id: profile.id,
         accepted_at: new Date().toISOString(),
       })
-      .eq("id", assignmentId);
+      .eq("id", assignmentId)
+      .eq("status", "pending") // Only update if still pending
+      .is("assigned_freelancer_id", null) // Only if not already assigned
+      .select()
+      .single();
 
-    if (error) {
-      toast({
-        title: "Fel",
-        description: "Kunde inte acceptera uppdraget",
-        variant: "destructive",
-      });
+    if (error || !data) {
+      // Check if it was a race condition (assignment already taken)
+      const { data: currentAssignment } = await supabase
+        .from("assignments")
+        .select("status, assigned_freelancer_id")
+        .eq("id", assignmentId)
+        .single();
+
+      if (currentAssignment?.status === "accepted" && currentAssignment?.assigned_freelancer_id !== profile.id) {
+        toast({
+          title: "Uppdraget är redan taget",
+          description: "En annan frilansare har redan accepterat detta uppdrag.",
+          variant: "destructive",
+        });
+      } else {
+        toast({
+          title: "Fel",
+          description: "Kunde inte acceptera uppdraget",
+          variant: "destructive",
+        });
+      }
     } else {
       toast({
         title: "Uppdrag accepterat!",
