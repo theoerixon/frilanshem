@@ -11,6 +11,7 @@ type Message = {
 };
 
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat`;
+const STORAGE_KEY = "frilanshem_chat_history";
 
 const QUICK_REPLIES = [
   { label: "Hur fungerar det?", message: "Hur fungerar Frilanshem?" },
@@ -19,19 +20,43 @@ const QUICK_REPLIES = [
   { label: "Kom igång", message: "Hur kommer jag igång med att anlita en frilansare?" },
 ];
 
+const DEFAULT_MESSAGE: Message = {
+  role: "assistant",
+  content: "Hej! 👋 Jag är Frilanshem:s assistent. Hur kan jag hjälpa dig idag?",
+};
+
+const loadMessages = (): Message[] => {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed;
+      }
+    }
+  } catch {
+    // Ignore parse errors
+  }
+  return [DEFAULT_MESSAGE];
+};
+
 export default function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      role: "assistant",
-      content: "Hej! 👋 Jag är Frilanshem:s assistent. Hur kan jag hjälpa dig idag?",
-    },
-  ]);
+  const [messages, setMessages] = useState<Message[]>(loadMessages);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [showQuickReplies, setShowQuickReplies] = useState(true);
+  const [showQuickReplies, setShowQuickReplies] = useState(() => loadMessages().length === 1);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  // Save messages to localStorage
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [messages]);
 
   // Scroll to bottom when messages change
   useEffect(() => {
