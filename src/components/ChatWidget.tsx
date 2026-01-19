@@ -3,6 +3,17 @@ import { motion, AnimatePresence } from "framer-motion";
 import { MessageCircle, X, Send, Bot, User, Loader2, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 
 type Message = {
   role: "user" | "assistant";
@@ -307,19 +318,38 @@ export default function ChatWidget() {
                 </div>
               </div>
               <div className="flex items-center gap-1">
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={() => {
-                    setMessages([DEFAULT_MESSAGE]);
-                    setShowQuickReplies(true);
-                    localStorage.removeItem(STORAGE_KEY);
-                  }}
-                  className="h-8 w-8 text-primary-foreground hover:bg-primary-foreground/20"
-                  title="Rensa chatt"
-                >
-                  <RotateCcw className="w-4 h-4" />
-                </Button>
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-8 w-8 text-primary-foreground hover:bg-primary-foreground/20"
+                      title="Rensa chatt"
+                    >
+                      <RotateCcw className="w-4 h-4" />
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Rensa chatthistorik?</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        Detta kommer att radera hela din konversationshistorik. Denna åtgärd kan inte ångras.
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>Avbryt</AlertDialogCancel>
+                      <AlertDialogAction
+                        onClick={() => {
+                          setMessages([DEFAULT_MESSAGE]);
+                          setShowQuickReplies(true);
+                          localStorage.removeItem(STORAGE_KEY);
+                        }}
+                      >
+                        Rensa
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
                 <Button
                   variant="ghost"
                   size="icon"
