@@ -6,12 +6,6 @@ const Footer = lazy(() => import("@/components/Footer"));
 const FreelancerSignupModal = lazy(() => import("@/components/FreelancerSignupModal"));
 const RequestFreelancerModal = lazy(() => import("@/components/RequestFreelancerModal"));
 
-const stats = [
-  { value: "150+", label: "Frilansare" },
-  { value: "500+", label: "Avslutade projekt" },
-  { value: "99%", label: "Nöjda kunder" },
-];
-
 const AboutUs = () => {
   const [isSignupModalOpen, setIsSignupModalOpen] = useState(false);
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
@@ -52,27 +46,6 @@ const AboutUs = () => {
               >
                 Vi gör det enkelt att hitta rätt kompetens för ditt projekt.
               </motion.p>
-            </div>
-          </div>
-        </section>
-
-        {/* Stats Section */}
-        <section className="py-12 bg-secondary/30">
-          <div className="container-custom">
-            <div className="grid grid-cols-3 gap-8 max-w-2xl mx-auto">
-              {stats.map((stat, index) => (
-                <motion.div 
-                  key={stat.label}
-                  className="text-center"
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                >
-                  <div className="text-3xl md:text-4xl font-bold">{stat.value}</div>
-                  <div className="text-sm text-muted-foreground mt-2">{stat.label}</div>
-                </motion.div>
-              ))}
             </div>
           </div>
         </section>
