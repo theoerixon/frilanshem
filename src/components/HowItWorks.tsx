@@ -295,27 +295,6 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
           })}
         </div>
 
-        {/* CTA Section */}
-        {onRequestFreelancer && (
-          <motion.div 
-            className="text-center mt-16"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <h3 className="text-2xl font-semibold mb-4">Redo att hitta din frilansare?</h3>
-            <p className="text-muted-foreground mb-6 max-w-md mx-auto">
-              Det är helt gratis att söka och få förslag på frilansare.
-            </p>
-            <button
-              onClick={onRequestFreelancer}
-              className="inline-flex items-center justify-center h-12 px-8 text-sm font-medium bg-primary text-primary-foreground rounded-full hover:opacity-90 transition-opacity hover-lift"
-            >
-              Ansök nu - helt gratis
-            </button>
-          </motion.div>
-        )}
       </div>
     </section>
   );
