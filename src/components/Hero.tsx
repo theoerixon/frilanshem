@@ -52,7 +52,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
         <motion.img
           src={heroBackground}
           alt=""
-          className="w-full h-full object-cover object-[center_25%] md:object-[center_20%]"
+          className="w-full h-full object-cover object-center md:object-[center_30%]"
           aria-hidden="true"
           initial={{ scale: 1 }}
           animate={{ scale: 1.1 }}
