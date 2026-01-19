@@ -49,6 +49,18 @@ export default function ChatWidget() {
   const inputRef = useRef<HTMLInputElement>(null);
   const audioContextRef = useRef<AudioContext | null>(null);
 
+  // Haptic feedback for mobile devices
+  const triggerHapticFeedback = useCallback(() => {
+    try {
+      // Try Vibration API (Android, some iOS browsers)
+      if ("vibrate" in navigator) {
+        navigator.vibrate([50, 30, 50]); // Short double vibration pattern
+      }
+    } catch {
+      // Silently fail if vibration not supported
+    }
+  }, []);
+
   // Play notification sound using Web Audio API
   const playNotificationSound = useCallback(() => {
     try {
@@ -74,6 +86,12 @@ export default function ChatWidget() {
       // Ignore audio errors (e.g., if user hasn't interacted yet)
     }
   }, []);
+
+  // Combined notification feedback (sound + haptic)
+  const notifyUser = useCallback(() => {
+    playNotificationSound();
+    triggerHapticFeedback();
+  }, [playNotificationSound, triggerHapticFeedback]);
 
   // Save messages to localStorage
   useEffect(() => {
@@ -211,8 +229,8 @@ export default function ChatWidget() {
         }
       }
 
-      // Play notification sound when response is complete
-      playNotificationSound();
+      // Notify user when response is complete (sound + haptic)
+      notifyUser();
     } catch (error) {
       console.error("Chat error:", error);
       setMessages((prev) => [
@@ -225,7 +243,7 @@ export default function ChatWidget() {
     } finally {
       setIsLoading(false);
     }
-  }, [input, isLoading, messages, playNotificationSound]);
+  }, [input, isLoading, messages, notifyUser]);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Enter" && !e.shiftKey) {
