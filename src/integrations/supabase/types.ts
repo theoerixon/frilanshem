@@ -253,7 +253,74 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      assignments_public: {
+        Row: {
+          accepted_at: string | null
+          assigned_freelancer_id: string | null
+          budget_range: string | null
+          company_name: string | null
+          contact_email: string | null
+          contact_phone: string | null
+          created_at: string | null
+          deadline: string | null
+          declined_at: string | null
+          description: string | null
+          id: string | null
+          required_category:
+            | Database["public"]["Enums"]["freelancer_category"]
+            | null
+          status: Database["public"]["Enums"]["assignment_status"] | null
+          title: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          accepted_at?: string | null
+          assigned_freelancer_id?: string | null
+          budget_range?: string | null
+          company_name?: string | null
+          contact_email?: never
+          contact_phone?: never
+          created_at?: string | null
+          deadline?: string | null
+          declined_at?: string | null
+          description?: string | null
+          id?: string | null
+          required_category?:
+            | Database["public"]["Enums"]["freelancer_category"]
+            | null
+          status?: Database["public"]["Enums"]["assignment_status"] | null
+          title?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          accepted_at?: string | null
+          assigned_freelancer_id?: string | null
+          budget_range?: string | null
+          company_name?: string | null
+          contact_email?: never
+          contact_phone?: never
+          created_at?: string | null
+          deadline?: string | null
+          declined_at?: string | null
+          description?: string | null
+          id?: string | null
+          required_category?:
+            | Database["public"]["Enums"]["freelancer_category"]
+            | null
+          status?: Database["public"]["Enums"]["assignment_status"] | null
+          title?: string | null
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "assignments_assigned_freelancer_id_fkey"
+            columns: ["assigned_freelancer_id"]
+            isOneToOne: false
+            referencedRelation: "freelancer_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Functions: {
       has_role: {
