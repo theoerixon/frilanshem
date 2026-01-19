@@ -30,8 +30,6 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
   const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
   const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
-  const indicatorY = useTransform(scrollYProgress, [0, 0.3], ["0%", "100%"]);
-  const indicatorOpacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -122,16 +120,15 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
         </div>
       </motion.div>
 
-      {/* Scroll indicator with parallax */}
+      {/* Scroll indicator */}
       <motion.div 
         className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6, delay: 0.5 }}
-        style={{ y: indicatorY, opacity: indicatorOpacity }}
       >
-        <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center pt-2">
-          <div className="w-1 h-2 bg-white/50 rounded-full animate-bounce" />
+        <div className="w-6 h-10 border-2 border-foreground/30 rounded-full flex justify-center pt-2">
+          <div className="w-1 h-2 bg-foreground/50 rounded-full animate-bounce" />
         </div>
       </motion.div>
     </section>
