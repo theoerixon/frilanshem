@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, CheckCircle2, Mail, Clock } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -101,6 +101,8 @@ const getTimelineLabel = (value: string) => timelines.find(t => t.value === valu
 
 const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelancerModalProps>(({ open, onOpenChange, prefilledCategory }, ref) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submittedData, setSubmittedData] = useState<FormData | null>(null);
   const [currentStep, setCurrentStep] = useState(0);
   const { toast } = useToast();
   const isMobile = useIsMobile();
@@ -127,10 +129,12 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
     }
   }, [prefilledCategory, open, form]);
 
-  // Reset step when modal opens
+  // Reset state when modal opens
   useEffect(() => {
     if (open) {
       setCurrentStep(0);
+      setIsSubmitted(false);
+      setSubmittedData(null);
     }
   }, [open]);
 
@@ -140,16 +144,61 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
     // Simulate API call
     await new Promise(resolve => setTimeout(resolve, 1000));
     
-    toast({
-      title: "Tack för din förfrågan!",
-      description: "Vi återkommer till dig inom 24 timmar med förslag på frilansare.",
-    });
-    
-    form.reset();
-    setCurrentStep(0);
-    onOpenChange(false);
+    setSubmittedData(data);
+    setIsSubmitted(true);
     setIsSubmitting(false);
   };
+
+  const handleClose = () => {
+    form.reset();
+    setCurrentStep(0);
+    setIsSubmitted(false);
+    setSubmittedData(null);
+    onOpenChange(false);
+  };
+
+  const renderConfirmation = () => (
+    <div className="flex flex-col items-center justify-center text-center px-6 py-8 flex-1">
+      <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+        <CheckCircle2 className="w-10 h-10 text-primary" />
+      </div>
+      
+      <h2 className="text-2xl font-semibold mb-3">Tack för din förfrågan!</h2>
+      <p className="text-muted-foreground mb-8 max-w-sm">
+        Vi har tagit emot din förfrågan och börjar matcha dig med rätt frilansare direkt.
+      </p>
+      
+      <div className="w-full max-w-sm space-y-4 mb-8">
+        <div className="flex items-start gap-4 bg-muted/50 rounded-lg p-4 text-left">
+          <Mail className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+          <div>
+            <p className="font-medium text-sm">Bekräftelse skickad</p>
+            <p className="text-sm text-muted-foreground">
+              En bekräftelse har skickats till {submittedData?.email}
+            </p>
+          </div>
+        </div>
+        
+        <div className="flex items-start gap-4 bg-muted/50 rounded-lg p-4 text-left">
+          <Clock className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+          <div>
+            <p className="font-medium text-sm">Vad händer nu?</p>
+            <p className="text-sm text-muted-foreground">
+              Vi återkommer inom 24 timmar med förslag på matchande frilansare.
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <button
+        type="button"
+        onClick={handleClose}
+        className="w-full max-w-sm h-14 bg-primary text-primary-foreground font-medium rounded-full hover:opacity-90 transition-opacity"
+      >
+        Stäng
+      </button>
+    </div>
+  );
 
   const validateCurrentStep = async () => {
     const currentFields = mobileSteps[currentStep].fields as (keyof FormData)[];
@@ -441,6 +490,17 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
       </div>
     );
 
+    // Show confirmation page after successful submission
+    if (isSubmitted) {
+      return (
+        <Dialog open={open} onOpenChange={handleClose}>
+          <DialogContent className="max-w-full h-[100dvh] max-h-[100dvh] p-0 bg-background rounded-none sm:rounded-lg">
+            {renderConfirmation()}
+          </DialogContent>
+        </Dialog>
+      );
+    }
+
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogContent className="max-w-full h-[100dvh] max-h-[100dvh] p-0 bg-background rounded-none sm:rounded-lg">
@@ -528,7 +588,17 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
     );
   }
 
-  // Desktop version - all fields visible
+  // Show confirmation page after successful submission (desktop)
+  if (isSubmitted) {
+    return (
+      <Dialog open={open} onOpenChange={handleClose}>
+        <DialogContent className="max-w-md bg-background">
+          {renderConfirmation()}
+        </DialogContent>
+      </Dialog>
+    );
+  }
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto bg-background">
