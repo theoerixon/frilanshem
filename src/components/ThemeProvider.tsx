@@ -42,9 +42,18 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         resolved = theme;
       }
       
+      // Add transition class for smooth theme switching
+      root.style.setProperty("--theme-transition", "background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease");
+      root.classList.add("theme-transitioning");
+      
       root.classList.remove("light", "dark");
       root.classList.add(resolved);
       setResolvedTheme(resolved);
+      
+      // Remove transition class after animation completes
+      setTimeout(() => {
+        root.classList.remove("theme-transitioning");
+      }, 300);
     };
 
     applyTheme();
