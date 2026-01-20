@@ -29,6 +29,7 @@ type Message = {
 
 interface ChatWidgetProps {
   onOpenRequestForm?: () => void;
+  onOpenCustomerChat?: (code?: string) => void;
 }
 
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat`;
@@ -90,7 +91,7 @@ const loadMessages = (): Message[] => {
   return [DEFAULT_MESSAGE];
 };
 
-export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
+export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: ChatWidgetProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>(loadMessages);
   const [input, setInput] = useState("");
