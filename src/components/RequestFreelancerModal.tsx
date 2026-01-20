@@ -255,6 +255,27 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
 
       // Clear draft on successful submission
       clearDraft();
+
+      // Send admin notification (fire and forget - don't block UI)
+      supabase.functions.invoke('notify-admin-new-request', {
+        body: {
+          name: data.name,
+          email: data.email,
+          phone: data.phone,
+          company: data.company || undefined,
+          category: data.category,
+          title: data.title,
+          description: data.description,
+          budget: data.budget,
+          timeline: data.timeline,
+        },
+      }).then(({ error: notifyError }) => {
+        if (notifyError) {
+          console.error("Failed to send admin notification:", notifyError);
+        } else {
+          console.log("Admin notification sent successfully");
+        }
+      });
       
       setSubmittedData(data);
       setIsSubmitted(true);
