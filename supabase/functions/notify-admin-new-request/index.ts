@@ -1,0 +1,192 @@
+import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+
+const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type",
+};
+
+interface NewRequestNotification {
+  name: string;
+  email: string;
+  phone: string;
+  company?: string;
+  category: string;
+  title: string;
+  description: string;
+  budget: string;
+  timeline: string;
+}
+
+// HTML escape function to prevent XSS in emails
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+const CATEGORY_LABELS: Record<string, string> = {
+  webdev: "Webbutveckling",
+  design: "Design & Grafik",
+  marketing: "Marknadsföring",
+  copywriting: "Copywriting & Text",
+  video: "Video & Animation",
+  photo: "Fotografi",
+  consulting: "Konsulttjänster",
+  other: "Övrigt",
+};
+
+const BUDGET_LABELS: Record<string, string> = {
+  "5000": "Under 5 000 kr",
+  "15000": "5 000 - 15 000 kr",
+  "30000": "15 000 - 30 000 kr",
+  "50000": "30 000 - 50 000 kr",
+  "100000": "50 000 - 100 000 kr",
+  "100000+": "Över 100 000 kr",
+};
+
+const TIMELINE_LABELS: Record<string, string> = {
+  asap: "Så snart som möjligt",
+  "1week": "Inom 1 vecka",
+  "2weeks": "Inom 2 veckor",
+  "1month": "Inom 1 månad",
+  flexible: "Flexibelt",
+};
+
+const handler = async (req: Request): Promise<Response> => {
+  console.log("notify-admin-new-request function called");
+
+  // Handle CORS preflight requests
+  if (req.method === "OPTIONS") {
+    return new Response(null, { headers: corsHeaders });
+  }
+
+  try {
+    const data: NewRequestNotification = await req.json();
+    console.log("Received request data:", { name: data.name, email: data.email, title: data.title });
+
+    const adminEmail = Deno.env.get("ADMIN_EMAIL");
+    if (!adminEmail) {
+      console.error("ADMIN_EMAIL not configured");
+      return new Response(
+        JSON.stringify({ error: "Admin email not configured" }),
+        { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    if (!RESEND_API_KEY) {
+      console.error("RESEND_API_KEY not configured");
+      return new Response(
+        JSON.stringify({ error: "Resend API key not configured" }),
+        { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    const categoryLabel = CATEGORY_LABELS[data.category] || data.category;
+    const budgetLabel = BUDGET_LABELS[data.budget] || data.budget;
+    const timelineLabel = TIMELINE_LABELS[data.timeline] || data.timeline;
+
+    // Escape all user input
+    const safeName = escapeHtml(data.name);
+    const safeEmail = escapeHtml(data.email);
+    const safePhone = escapeHtml(data.phone);
+    const safeCompany = data.company ? escapeHtml(data.company) : null;
+    const safeTitle = escapeHtml(data.title);
+    const safeDescription = escapeHtml(data.description);
+
+    const emailHtml = `
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      </head>
+      <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; border-radius: 12px 12px 0 0; text-align: center;">
+          <h1 style="color: white; margin: 0; font-size: 24px;">🆕 Ny kundförfrågan</h1>
+        </div>
+        
+        <div style="background: #f8f9fa; padding: 30px; border: 1px solid #e9ecef; border-top: none;">
+          <h2 style="color: #333; margin-top: 0; font-size: 20px;">${safeTitle}</h2>
+          
+          <div style="background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+            <h3 style="color: #666; font-size: 14px; text-transform: uppercase; margin-top: 0;">Kontaktuppgifter</h3>
+            <p style="margin: 8px 0;"><strong>Namn:</strong> ${safeName}</p>
+            <p style="margin: 8px 0;"><strong>E-post:</strong> <a href="mailto:${safeEmail}" style="color: #667eea;">${safeEmail}</a></p>
+            <p style="margin: 8px 0;"><strong>Telefon:</strong> <a href="tel:${safePhone}" style="color: #667eea;">${safePhone}</a></p>
+            ${safeCompany ? `<p style="margin: 8px 0;"><strong>Företag:</strong> ${safeCompany}</p>` : ''}
+          </div>
+          
+          <div style="background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+            <h3 style="color: #666; font-size: 14px; text-transform: uppercase; margin-top: 0;">Uppdragsdetaljer</h3>
+            <p style="margin: 8px 0;"><strong>Kategori:</strong> ${escapeHtml(categoryLabel)}</p>
+            <p style="margin: 8px 0;"><strong>Beskrivning:</strong></p>
+            <p style="margin: 8px 0; background: #f8f9fa; padding: 15px; border-radius: 6px; white-space: pre-wrap;">${safeDescription}</p>
+          </div>
+          
+          <div style="background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+            <h3 style="color: #666; font-size: 14px; text-transform: uppercase; margin-top: 0;">Budget & Tidsram</h3>
+            <p style="margin: 8px 0;"><strong>Budget:</strong> ${escapeHtml(budgetLabel)}</p>
+            <p style="margin: 8px 0;"><strong>Tidsram:</strong> ${escapeHtml(timelineLabel)}</p>
+          </div>
+          
+          <div style="text-align: center; margin-top: 30px;">
+            <a href="https://frilanshem.lovable.app/admin" style="display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-weight: 600;">
+              Öppna adminpanelen
+            </a>
+          </div>
+        </div>
+        
+        <div style="text-align: center; padding: 20px; color: #999; font-size: 12px;">
+          <p>Detta är ett automatiskt meddelande från Frilanshem</p>
+        </div>
+      </body>
+      </html>
+    `;
+
+    // Send email using Resend API
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${RESEND_API_KEY}`,
+      },
+      body: JSON.stringify({
+        from: "Frilanshem <onboarding@resend.dev>",
+        to: [adminEmail],
+        subject: `🆕 Ny förfrågan: ${data.title.slice(0, 50)}`,
+        html: emailHtml,
+      }),
+    });
+
+    if (!res.ok) {
+      const errorText = await res.text();
+      console.error("Resend API error:", errorText);
+      throw new Error(`Failed to send email: ${errorText}`);
+    }
+
+    const emailResponse = await res.json();
+    console.log("Admin notification email sent successfully:", emailResponse);
+
+    return new Response(JSON.stringify({ success: true, data: emailResponse }), {
+      status: 200,
+      headers: { "Content-Type": "application/json", ...corsHeaders },
+    });
+  } catch (error: any) {
+    console.error("Error in notify-admin-new-request function:", error);
+    return new Response(
+      JSON.stringify({ error: error.message }),
+      {
+        status: 500,
+        headers: { "Content-Type": "application/json", ...corsHeaders },
+      }
+    );
+  }
+};
+
+serve(handler);
