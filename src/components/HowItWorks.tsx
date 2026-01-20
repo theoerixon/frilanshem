@@ -17,7 +17,7 @@ const steps = [
   {
     icon: Users,
     title: "Matchning",
-    description: "Vi väljer ut kvalitetsgranskade frilansare som passar ditt uppdrag.",
+    description: "Vi väljer ut 2-4 kvalitetssäkrade frilansare som har rätt erfarenhet och tillgänglighet. Du får deras profiler, portfolio och timpris direkt - välj den du gillar bäst eller be om fler alternativ.",
     details: [
       "Vi analyserar dina behov och matchar med våra verifierade frilansare",
       "Alla frilansare är noggrant kvalitetsgranskade och har bevisad erfarenhet",
