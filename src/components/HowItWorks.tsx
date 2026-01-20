@@ -39,7 +39,7 @@ const steps = [
   {
     icon: CheckCircle,
     title: "Leverans",
-    description: "Du godkänner resultatet och betalar tryggt via vår plattform.",
+    description: "Du granskar och godkänner resultatet. När du är 100 % nöjd frigörs betalningen tryggt via oss (ingen risk för förskottsbetalning till okänd part). Alla parter får tydlig faktura och kvitto.",
     details: [
       "Frilansaren levererar enligt överenskommen tidplan",
       "Du granskar och godkänner leveransen innan betalning slutförs",
