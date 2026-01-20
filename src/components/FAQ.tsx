@@ -9,19 +9,19 @@ import { motion } from "framer-motion";
 const faqs = [
   {
     question: "Är det verkligen gratis att söka frilansare?",
-    answer: "Ja! Det är helt kostnadsfritt att skicka in en förfrågan och få förslag på frilansare. Du betalar ingenting förrän uppdraget är genomfört och du är nöjd med resultatet.",
+    answer: "Ja, helt gratis för dig som kund! Du betalar ingenting för att ansöka, få matchningar eller prata med frilansare. Avgift tas bara ut när ett uppdrag genomförs (en liten provisionsavgift på slutsumman, tydligt angiven i förväg).",
   },
   {
     question: "Vad kostar det när uppdraget genomförs?",
-    answer: "Vid genomfört uppdrag tillkommer en serviceavgift som täcker matchning, administration och trygg betalningshantering. Avgiften varierar beroende på uppdragets omfattning och diskuteras alltid innan uppdraget påbörjas.",
+    answer: "Ingen fast avgift - vi tar en transparent provision på 8-12 % beroende på uppdragets storlek (lägre % vid större projekt). Du ser exakt kostnad innan du godkänner frilansaren. Inga dolda avgifter.",
   },
   {
     question: "Hur lång tid tar det att hitta en frilansare?",
-    answer: "Vanligtvis får du förslag på lämpliga frilansare inom 24 timmar efter att du skickat in din förfrågan.",
+    answer: "Oftast 1-2 arbetsdagar för de flesta uppdrag. Vid mer nischade behov (t.ex. avancerad 3D eller specifik tech-stack) kan det ta upp till 4-5 dagar. Vi jobbar snabbt för att du ska komma igång!",
   },
   {
     question: "Hur fungerar betalningen?",
-    answer: "All betalning sker tryggt via vår plattform. Du betalar först när du godkänt leveransen – ingen förskottsbetalning krävs.",
+    answer: "Du betalar tryggt via plattformen (kort, Swish, faktura eller banköverföring). Pengarna hålls i escrow tills du godkänner leveransen - då frigörs de till frilansaren. Full spårbarhet och moms-kvitto ingår alltid.",
   },
 ];
 
