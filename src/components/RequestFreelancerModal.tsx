@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -27,11 +28,13 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const formSchema = z.object({
   name: z.string().trim().min(2, "Ange ditt namn").max(100, "Max 100 tecken"),
   email: z.string().trim().email("Ange en giltig e-postadress").max(255, "Max 255 tecken"),
   phone: z.string().trim().min(6, "Ange ditt telefonnummer").max(20, "Max 20 tecken"),
+  personnummer: z.string().trim().min(10, "Ange ett giltigt personnummer").max(13, "Max 13 tecken").regex(/^(\d{6,8}[-+]?\d{4}|\d{10,12})$/, "Ange ett giltigt personnummer (ÅÅÅÅMMDD-XXXX eller ÅÅMMDD-XXXX)"),
   company: z.string().trim().max(100, "Max 100 tecken").optional(),
   category: z.string().min(1, "Välj en kategori"),
   title: z.string().trim().min(5, "Ange en titel för uppdraget").max(100, "Max 100 tecken"),
@@ -76,9 +79,25 @@ const timelines = [
   { value: "flexible", label: "Flexibelt" },
 ];
 
+// Mobile step configuration
+const mobileSteps = [
+  { fields: ["name"], title: "Vad heter du?", subtitle: "Ange ditt namn" },
+  { fields: ["email"], title: "Din e-postadress", subtitle: "Vi kontaktar dig här" },
+  { fields: ["phone"], title: "Ditt telefonnummer", subtitle: "För snabb kontakt" },
+  { fields: ["personnummer"], title: "Ditt personnummer", subtitle: "Krävs för verifiering" },
+  { fields: ["company"], title: "Företagsnamn", subtitle: "Valfritt" },
+  { fields: ["category"], title: "Vilken kategori?", subtitle: "Välj typ av uppdrag" },
+  { fields: ["title"], title: "Uppdragstitel", subtitle: "Beskriv uppdraget kort" },
+  { fields: ["description"], title: "Beskrivning", subtitle: "Berätta mer om uppdraget" },
+  { fields: ["budget"], title: "Din budget", subtitle: "Välj budgetintervall" },
+  { fields: ["timeline"], title: "Tidsram", subtitle: "När behöver du hjälp?" },
+];
+
 const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelancerModalProps>(({ open, onOpenChange, prefilledCategory }, ref) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [currentStep, setCurrentStep] = useState(0);
   const { toast } = useToast();
+  const isMobile = useIsMobile();
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -86,6 +105,7 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
       name: "",
       email: "",
       phone: "",
+      personnummer: "",
       company: "",
       category: "",
       title: "",
@@ -101,6 +121,13 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
     }
   }, [prefilledCategory, open, form]);
 
+  // Reset step when modal opens
+  useEffect(() => {
+    if (open) {
+      setCurrentStep(0);
+    }
+  }, [open]);
+
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
     
@@ -113,10 +140,320 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
     });
     
     form.reset();
+    setCurrentStep(0);
     onOpenChange(false);
     setIsSubmitting(false);
   };
 
+  const validateCurrentStep = async () => {
+    const currentFields = mobileSteps[currentStep].fields as (keyof FormData)[];
+    const result = await form.trigger(currentFields);
+    return result;
+  };
+
+  const handleNext = async () => {
+    const isValid = await validateCurrentStep();
+    if (isValid && currentStep < mobileSteps.length - 1) {
+      setCurrentStep(prev => prev + 1);
+    }
+  };
+
+  const handlePrev = () => {
+    if (currentStep > 0) {
+      setCurrentStep(prev => prev - 1);
+    }
+  };
+
+  const handleMobileSubmit = async () => {
+    const isValid = await form.trigger();
+    if (isValid) {
+      form.handleSubmit(onSubmit)();
+    }
+  };
+
+  const renderMobileField = (fieldName: string) => {
+    switch (fieldName) {
+      case "name":
+        return (
+          <FormField
+            control={form.control}
+            name="name"
+            render={({ field }) => (
+              <FormItem>
+                <FormControl>
+                  <Input placeholder="Ditt namn" className="h-14 text-lg" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        );
+      case "email":
+        return (
+          <FormField
+            control={form.control}
+            name="email"
+            render={({ field }) => (
+              <FormItem>
+                <FormControl>
+                  <Input type="email" placeholder="din@email.se" className="h-14 text-lg" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        );
+      case "phone":
+        return (
+          <FormField
+            control={form.control}
+            name="phone"
+            render={({ field }) => (
+              <FormItem>
+                <FormControl>
+                  <Input type="tel" placeholder="070-123 45 67" className="h-14 text-lg" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        );
+      case "personnummer":
+        return (
+          <FormField
+            control={form.control}
+            name="personnummer"
+            render={({ field }) => (
+              <FormItem>
+                <FormControl>
+                  <Input placeholder="ÅÅÅÅMMDD-XXXX" className="h-14 text-lg" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        );
+      case "company":
+        return (
+          <FormField
+            control={form.control}
+            name="company"
+            render={({ field }) => (
+              <FormItem>
+                <FormControl>
+                  <Input placeholder="Företagsnamn (valfritt)" className="h-14 text-lg" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        );
+      case "category":
+        return (
+          <FormField
+            control={form.control}
+            name="category"
+            render={({ field }) => (
+              <FormItem>
+                <Select onValueChange={field.onChange} value={field.value}>
+                  <FormControl>
+                    <SelectTrigger className="h-14 text-lg">
+                      <SelectValue placeholder="Välj kategori" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    {categories.map((cat) => (
+                      <SelectItem key={cat.value} value={cat.value}>
+                        {cat.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        );
+      case "title":
+        return (
+          <FormField
+            control={form.control}
+            name="title"
+            render={({ field }) => (
+              <FormItem>
+                <FormControl>
+                  <Input placeholder="T.ex. 'Ny webbplats för restaurang'" className="h-14 text-lg" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        );
+      case "description":
+        return (
+          <FormField
+            control={form.control}
+            name="description"
+            render={({ field }) => (
+              <FormItem>
+                <FormControl>
+                  <Textarea 
+                    placeholder="Beskriv vad du behöver hjälp med..."
+                    className="min-h-[150px] text-lg resize-none"
+                    {...field} 
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        );
+      case "budget":
+        return (
+          <FormField
+            control={form.control}
+            name="budget"
+            render={({ field }) => (
+              <FormItem>
+                <Select onValueChange={field.onChange} value={field.value}>
+                  <FormControl>
+                    <SelectTrigger className="h-14 text-lg">
+                      <SelectValue placeholder="Välj budget" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    {budgets.map((b) => (
+                      <SelectItem key={b.value} value={b.value}>
+                        {b.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        );
+      case "timeline":
+        return (
+          <FormField
+            control={form.control}
+            name="timeline"
+            render={({ field }) => (
+              <FormItem>
+                <Select onValueChange={field.onChange} value={field.value}>
+                  <FormControl>
+                    <SelectTrigger className="h-14 text-lg">
+                      <SelectValue placeholder="Välj tidsram" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    {timelines.map((t) => (
+                      <SelectItem key={t.value} value={t.value}>
+                        {t.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        );
+      default:
+        return null;
+    }
+  };
+
+  // Mobile version - step by step
+  if (isMobile) {
+    const step = mobileSteps[currentStep];
+    const isLastStep = currentStep === mobileSteps.length - 1;
+
+    return (
+      <Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent className="max-w-full h-[100dvh] max-h-[100dvh] p-0 bg-background rounded-none sm:rounded-lg">
+          <div className="flex flex-col h-full">
+            {/* Progress bar */}
+            <div className="w-full bg-muted h-1">
+              <div 
+                className="bg-primary h-1 transition-all duration-300"
+                style={{ width: `${((currentStep + 1) / mobileSteps.length) * 100}%` }}
+              />
+            </div>
+
+            {/* Header */}
+            <DialogHeader className="p-6 pb-4">
+              <p className="text-sm text-muted-foreground mb-2">
+                Steg {currentStep + 1} av {mobileSteps.length}
+              </p>
+              <DialogTitle className="text-2xl font-semibold">{step.title}</DialogTitle>
+              <DialogDescription className="text-muted-foreground">
+                {step.subtitle}
+              </DialogDescription>
+            </DialogHeader>
+
+            {/* Form content */}
+            <Form {...form}>
+              <form className="flex-1 flex flex-col px-6">
+                <div className="flex-1">
+                  {step.fields.map(fieldName => (
+                    <div key={fieldName}>
+                      {renderMobileField(fieldName)}
+                    </div>
+                  ))}
+                </div>
+
+                {/* Navigation */}
+                <div className="pb-6 pt-4 space-y-3">
+                  <div className="flex gap-3">
+                    {currentStep > 0 && (
+                      <button
+                        type="button"
+                        onClick={handlePrev}
+                        className="flex-1 h-14 border border-border rounded-full font-medium flex items-center justify-center gap-2 hover:bg-muted transition-colors"
+                      >
+                        <ChevronLeft className="w-5 h-5" />
+                        Tillbaka
+                      </button>
+                    )}
+                    
+                    {isLastStep ? (
+                      <button
+                        type="button"
+                        onClick={handleMobileSubmit}
+                        disabled={isSubmitting}
+                        className="flex-1 h-14 bg-primary text-primary-foreground font-medium rounded-full hover:opacity-90 transition-opacity disabled:opacity-50"
+                      >
+                        {isSubmitting ? "Skickar..." : "Skicka förfrågan"}
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={handleNext}
+                        className="flex-1 h-14 bg-primary text-primary-foreground font-medium rounded-full hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
+                      >
+                        Nästa
+                        <ChevronRight className="w-5 h-5" />
+                      </button>
+                    )}
+                  </div>
+                  
+                  {isLastStep && (
+                    <p className="text-xs text-muted-foreground text-center">
+                      Genom att skicka godkänner du våra villkor och integritetspolicy.
+                    </p>
+                  )}
+                </div>
+              </form>
+            </Form>
+          </div>
+        </DialogContent>
+      </Dialog>
+    );
+  }
+
+  // Desktop version - all fields visible
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto bg-background">
@@ -194,6 +531,20 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
                   )}
                 />
               </div>
+
+              <FormField
+                control={form.control}
+                name="personnummer"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Personnummer *</FormLabel>
+                    <FormControl>
+                      <Input placeholder="ÅÅÅÅMMDD-XXXX" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
             </div>
 
             {/* Project Details */}
@@ -208,7 +559,7 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Kategori *</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Välj kategori" />
@@ -266,7 +617,7 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Budget *</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <Select onValueChange={field.onChange} value={field.value}>
                         <FormControl>
                           <SelectTrigger>
                             <SelectValue placeholder="Välj budget" />
@@ -291,7 +642,7 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Tidsram *</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <Select onValueChange={field.onChange} value={field.value}>
                         <FormControl>
                           <SelectTrigger>
                             <SelectValue placeholder="Välj tidsram" />
