@@ -377,66 +377,64 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
     const isLastStep = currentStep === mobileSteps.length - 1;
     const formValues = form.getValues();
 
+    const SummaryRow = ({ label, value, stepIndex }: { label: string; value: string; stepIndex: number }) => (
+      <button
+        type="button"
+        onClick={() => setCurrentStep(stepIndex)}
+        className="w-full flex justify-between items-center py-1 px-2 -mx-2 rounded hover:bg-background/60 transition-colors group text-left"
+      >
+        <span className="text-muted-foreground">{label}:</span>
+        <span className="font-medium flex items-center gap-2">
+          {value}
+          <span className="text-primary opacity-0 group-hover:opacity-100 transition-opacity text-xs">Ändra</span>
+        </span>
+      </button>
+    );
+
+    const SummaryRowDescription = ({ label, value, stepIndex }: { label: string; value: string; stepIndex: number }) => (
+      <button
+        type="button"
+        onClick={() => setCurrentStep(stepIndex)}
+        className="w-full text-left py-1 px-2 -mx-2 rounded hover:bg-background/60 transition-colors group"
+      >
+        <div className="flex justify-between items-center">
+          <span className="text-muted-foreground">{label}:</span>
+          <span className="text-primary opacity-0 group-hover:opacity-100 transition-opacity text-xs">Ändra</span>
+        </div>
+        <p className="font-medium mt-1 text-sm">{value}</p>
+      </button>
+    );
+
     const renderSummary = () => (
       <div className="flex-1 overflow-y-auto">
         <div className="space-y-4">
           <div className="bg-muted/50 rounded-lg p-4">
             <h4 className="text-sm font-medium text-muted-foreground mb-2">Kontaktuppgifter</h4>
-            <div className="space-y-2">
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">Namn:</span>
-                <span className="font-medium">{formValues.name}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">E-post:</span>
-                <span className="font-medium">{formValues.email}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">Telefon:</span>
-                <span className="font-medium">{formValues.phone}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">Personnummer:</span>
-                <span className="font-medium">{formValues.personnummer}</span>
-              </div>
+            <div className="space-y-1">
+              <SummaryRow label="Namn" value={formValues.name} stepIndex={0} />
+              <SummaryRow label="E-post" value={formValues.email} stepIndex={1} />
+              <SummaryRow label="Telefon" value={formValues.phone} stepIndex={2} />
+              <SummaryRow label="Personnummer" value={formValues.personnummer} stepIndex={3} />
               {formValues.company && (
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Företag:</span>
-                  <span className="font-medium">{formValues.company}</span>
-                </div>
+                <SummaryRow label="Företag" value={formValues.company} stepIndex={4} />
               )}
             </div>
           </div>
 
           <div className="bg-muted/50 rounded-lg p-4">
             <h4 className="text-sm font-medium text-muted-foreground mb-2">Uppdragsdetaljer</h4>
-            <div className="space-y-2">
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">Kategori:</span>
-                <span className="font-medium">{getCategoryLabel(formValues.category)}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">Titel:</span>
-                <span className="font-medium">{formValues.title}</span>
-              </div>
-              <div>
-                <span className="text-muted-foreground">Beskrivning:</span>
-                <p className="font-medium mt-1 text-sm">{formValues.description}</p>
-              </div>
+            <div className="space-y-1">
+              <SummaryRow label="Kategori" value={getCategoryLabel(formValues.category)} stepIndex={5} />
+              <SummaryRow label="Titel" value={formValues.title} stepIndex={6} />
+              <SummaryRowDescription label="Beskrivning" value={formValues.description} stepIndex={7} />
             </div>
           </div>
 
           <div className="bg-muted/50 rounded-lg p-4">
             <h4 className="text-sm font-medium text-muted-foreground mb-2">Budget & Tidsram</h4>
-            <div className="space-y-2">
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">Budget:</span>
-                <span className="font-medium">{getBudgetLabel(formValues.budget)}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">Tidsram:</span>
-                <span className="font-medium">{getTimelineLabel(formValues.timeline)}</span>
-              </div>
+            <div className="space-y-1">
+              <SummaryRow label="Budget" value={getBudgetLabel(formValues.budget)} stepIndex={8} />
+              <SummaryRow label="Tidsram" value={getTimelineLabel(formValues.timeline)} stepIndex={9} />
             </div>
           </div>
         </div>
