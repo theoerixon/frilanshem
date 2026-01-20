@@ -28,7 +28,7 @@ const steps = [
   {
     icon: Briefcase,
     title: "Utförande",
-    description: "Frilansaren arbetar nära dig för att leverera bästa möjliga resultat.",
+    description: "Ni samarbetar nära via chatt, filer och möten i plattformen. Frilansaren levererar regelbundna uppdateringar så du alltid känner kontroll. Behöver ni justera? Inga problem - vi stöttar er hela vägen.",
     details: [
       "Tydlig projektplan och milstolpar sätts upp tillsammans",
       "Regelbunden kommunikation och statusuppdateringar under arbetets gång",
