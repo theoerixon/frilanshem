@@ -32,6 +32,17 @@ Fråga: [Din uppföljningsfråga här]
 4: [Svarsalternativ 4 - valfritt]
 ---END---
 
+ÖPPNA FORMULÄR-KNAPP:
+När användaren verkar redo att komma igång, vill anlita en frilansare, eller frågar hur de börjar, lägg till denna markör FÖRE uppföljningen:
+---OPEN_FORM---
+
+Detta visar en knapp som öppnar ansökningsformuläret direkt. Använd det när:
+- Användaren säger de vill komma igång
+- Användaren frågar hur de anlitar en frilansare
+- Användaren verkar övertygad och redo att ta nästa steg
+- Användaren specifikt frågar om formuläret
+- Du uppmuntrar dem att ta kontakt
+
 Exempel på bra uppföljningar baserat på kontext:
 - Om de frågat om frilansare: "Vilken typ av frilansare är du mest intresserad av?" med alternativ för olika kategorier
 - Om de frågat om pris: "Vill du veta mer om processen eller är du redo att komma igång?" med alternativ

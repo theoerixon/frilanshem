@@ -49,7 +49,7 @@ const Index = () => {
         <Footer />
         
         <StickyCTA onRequestFreelancer={handleOpenRequestModal} />
-        <ChatWidget />
+        <ChatWidget onOpenRequestForm={handleOpenRequestModal} />
       </Suspense>
       
       <Suspense fallback={null}>

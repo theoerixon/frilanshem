@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { MessageCircle, X, Send, Bot, User, Loader2, RotateCcw } from "lucide-react";
+import { MessageCircle, X, Send, Bot, User, Loader2, RotateCcw, FileEdit } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -24,19 +24,28 @@ type Message = {
   role: "user" | "assistant";
   content: string;
   followUp?: FollowUp;
+  showFormButton?: boolean;
 };
+
+interface ChatWidgetProps {
+  onOpenRequestForm?: () => void;
+}
 
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat`;
 const STORAGE_KEY = "frilanshem_chat_history";
 
-// Parse follow-up questions and options from message
-const parseFollowUp = (content: string): { cleanContent: string; followUp?: FollowUp } => {
-  const followUpMatch = content.match(/---FOLLOWUP---([\s\S]*?)---END---/);
+// Parse follow-up questions, options, and form button from message
+const parseFollowUp = (content: string): { cleanContent: string; followUp?: FollowUp; showFormButton?: boolean } => {
+  // Check for form button marker
+  const hasFormButton = content.includes("---OPEN_FORM---");
+  let cleanedContent = content.replace(/---OPEN_FORM---/g, "").trim();
+  
+  const followUpMatch = cleanedContent.match(/---FOLLOWUP---([\s\S]*?)---END---/);
   if (!followUpMatch) {
-    return { cleanContent: content.trim() };
+    return { cleanContent: cleanedContent, showFormButton: hasFormButton };
   }
 
-  const cleanContent = content.replace(/---FOLLOWUP---[\s\S]*?---END---/, "").trim();
+  cleanedContent = cleanedContent.replace(/---FOLLOWUP---[\s\S]*?---END---/, "").trim();
   const followUpBlock = followUpMatch[1].trim();
   
   const questionMatch = followUpBlock.match(/Fråga:\s*(.+)/);
@@ -51,10 +60,10 @@ const parseFollowUp = (content: string): { cleanContent: string; followUp?: Foll
   }
 
   if (question && options.length > 0) {
-    return { cleanContent, followUp: { question, options } };
+    return { cleanContent: cleanedContent, followUp: { question, options }, showFormButton: hasFormButton };
   }
   
-  return { cleanContent: content.trim() };
+  return { cleanContent: cleanedContent, showFormButton: hasFormButton };
 };
 
 const DEFAULT_MESSAGE: Message = {
@@ -81,7 +90,7 @@ const loadMessages = (): Message[] => {
   return [DEFAULT_MESSAGE];
 };
 
-export default function ChatWidget() {
+export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>(loadMessages);
   const [input, setInput] = useState("");
@@ -272,7 +281,7 @@ export default function ChatWidget() {
       }
 
       // Parse follow-up from final content and update message
-      const { cleanContent, followUp } = parseFollowUp(assistantContent);
+      const { cleanContent, followUp, showFormButton } = parseFollowUp(assistantContent);
       setMessages((prev) => {
         const updated = [...prev];
         const lastIndex = updated.length - 1;
@@ -281,6 +290,7 @@ export default function ChatWidget() {
             ...updated[lastIndex],
             content: cleanContent,
             followUp,
+            showFormButton,
           };
         }
         return updated;
@@ -476,6 +486,30 @@ export default function ChatWidget() {
                         transition={{ duration: 0.6, repeat: Infinity, delay: 0.4 }}
                       />
                     </div>
+                  </motion.div>
+                )}
+
+                {/* Open Form Button - show when AI suggests it */}
+                {!isLoading && messages.length > 0 && messages[messages.length - 1]?.role === "assistant" && messages[messages.length - 1]?.showFormButton && onOpenRequestForm && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.15 }}
+                    className="ml-9"
+                  >
+                    <motion.button
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ delay: 0.25 }}
+                      onClick={() => {
+                        onOpenRequestForm();
+                        setIsOpen(false);
+                      }}
+                      className="flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 hover:scale-105 active:scale-95 transition-all shadow-md"
+                    >
+                      <FileEdit className="w-4 h-4" />
+                      Öppna ansökningsformulär
+                    </motion.button>
                   </motion.div>
                 )}
 
