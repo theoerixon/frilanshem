@@ -18,7 +18,8 @@ import {
   Phone,
   Building2,
   Calendar,
-  Trash2
+  Trash2,
+  ArrowRight
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/useAuth";
@@ -132,6 +133,18 @@ const STATUS_LABELS: Record<string, { label: string; color: string }> = {
   cancelled: { label: "Avbruten", color: "bg-red-100 text-red-800" },
 };
 
+// Mapping from request categories to assignment categories
+const REQUEST_TO_ASSIGNMENT_CATEGORY: Record<string, string> = {
+  webdev: "webbutvecklare",
+  design: "grafisk_designer",
+  marketing: "marknadsforare",
+  copywriting: "copywriter",
+  video: "filmproducent",
+  photo: "grafisk_designer",
+  consulting: "projektledare",
+  other: "projektledare",
+};
+
 const Admin = () => {
   const { user, isAdmin, loading } = useAuth();
   const navigate = useNavigate();
@@ -234,6 +247,44 @@ const Admin = () => {
       });
     } else {
       toast({ title: "Förfrågan borttagen" });
+      setSelectedRequest(null);
+      fetchData();
+    }
+  };
+
+  const handleConvertToAssignment = async (request: FreelancerRequest) => {
+    const requiredCategory = REQUEST_TO_ASSIGNMENT_CATEGORY[request.category] || "projektledare";
+    
+    const { error } = await supabase
+      .from("assignments")
+      .insert({
+        title: request.title,
+        description: request.description,
+        company_name: request.company || request.name,
+        contact_email: request.email,
+        contact_phone: request.phone,
+        budget_range: request.budget,
+        required_category: requiredCategory as "grafisk_designer" | "webbutvecklare" | "filmproducent" | "projektledare" | "marknadsforare" | "copywriter",
+        status: "pending" as const,
+      });
+
+    if (error) {
+      toast({
+        title: "Fel",
+        description: "Kunde inte skapa uppdrag: " + error.message,
+        variant: "destructive",
+      });
+    } else {
+      // Update request status to completed
+      await supabase
+        .from("freelancer_requests")
+        .update({ status: "completed" })
+        .eq("id", request.id);
+
+      toast({
+        title: "Uppdrag skapat",
+        description: `"${request.title}" har konverterats till ett uppdrag`,
+      });
       setSelectedRequest(null);
       fetchData();
     }
@@ -980,6 +1031,15 @@ const Admin = () => {
                 <p>Skapad: {new Date(selectedRequest.created_at).toLocaleString("sv-SE")}</p>
                 <p>ID: {selectedRequest.id}</p>
               </div>
+
+              {/* Convert to assignment button */}
+              <button
+                onClick={() => handleConvertToAssignment(selectedRequest)}
+                className="w-full h-10 rounded-lg text-sm font-medium bg-green-600 text-white hover:bg-green-700 transition-colors flex items-center justify-center gap-2"
+              >
+                <ArrowRight className="w-4 h-4" />
+                Konvertera till uppdrag
+              </button>
 
               <div className="flex gap-2 pt-2">
                 <a
