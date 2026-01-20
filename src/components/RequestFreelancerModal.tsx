@@ -81,17 +81,23 @@ const timelines = [
 
 // Mobile step configuration
 const mobileSteps = [
-  { fields: ["name"], title: "Vad heter du?", subtitle: "Ange ditt namn" },
-  { fields: ["email"], title: "Din e-postadress", subtitle: "Vi kontaktar dig här" },
-  { fields: ["phone"], title: "Ditt telefonnummer", subtitle: "För snabb kontakt" },
-  { fields: ["personnummer"], title: "Ditt personnummer", subtitle: "Krävs för verifiering" },
-  { fields: ["company"], title: "Företagsnamn", subtitle: "Valfritt" },
-  { fields: ["category"], title: "Vilken kategori?", subtitle: "Välj typ av uppdrag" },
-  { fields: ["title"], title: "Uppdragstitel", subtitle: "Beskriv uppdraget kort" },
-  { fields: ["description"], title: "Beskrivning", subtitle: "Berätta mer om uppdraget" },
-  { fields: ["budget"], title: "Din budget", subtitle: "Välj budgetintervall" },
-  { fields: ["timeline"], title: "Tidsram", subtitle: "När behöver du hjälp?" },
+  { fields: ["name"], title: "Vad heter du?", subtitle: "Ange ditt namn", isSummary: false },
+  { fields: ["email"], title: "Din e-postadress", subtitle: "Vi kontaktar dig här", isSummary: false },
+  { fields: ["phone"], title: "Ditt telefonnummer", subtitle: "För snabb kontakt", isSummary: false },
+  { fields: ["personnummer"], title: "Ditt personnummer", subtitle: "Krävs för verifiering", isSummary: false },
+  { fields: ["company"], title: "Företagsnamn", subtitle: "Valfritt", isSummary: false },
+  { fields: ["category"], title: "Vilken kategori?", subtitle: "Välj typ av uppdrag", isSummary: false },
+  { fields: ["title"], title: "Uppdragstitel", subtitle: "Beskriv uppdraget kort", isSummary: false },
+  { fields: ["description"], title: "Beskrivning", subtitle: "Berätta mer om uppdraget", isSummary: false },
+  { fields: ["budget"], title: "Din budget", subtitle: "Välj budgetintervall", isSummary: false },
+  { fields: ["timeline"], title: "Tidsram", subtitle: "När behöver du hjälp?", isSummary: false },
+  { fields: [], title: "Granska dina svar", subtitle: "Kontrollera att allt stämmer", isSummary: true },
 ];
+
+// Helper functions for displaying values
+const getCategoryLabel = (value: string) => categories.find(c => c.value === value)?.label || value;
+const getBudgetLabel = (value: string) => budgets.find(b => b.value === value)?.label || value;
+const getTimelineLabel = (value: string) => timelines.find(t => t.value === value)?.label || value;
 
 const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelancerModalProps>(({ open, onOpenChange, prefilledCategory }, ref) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -369,6 +375,73 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
   if (isMobile) {
     const step = mobileSteps[currentStep];
     const isLastStep = currentStep === mobileSteps.length - 1;
+    const formValues = form.getValues();
+
+    const renderSummary = () => (
+      <div className="flex-1 overflow-y-auto">
+        <div className="space-y-4">
+          <div className="bg-muted/50 rounded-lg p-4">
+            <h4 className="text-sm font-medium text-muted-foreground mb-2">Kontaktuppgifter</h4>
+            <div className="space-y-2">
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Namn:</span>
+                <span className="font-medium">{formValues.name}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">E-post:</span>
+                <span className="font-medium">{formValues.email}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Telefon:</span>
+                <span className="font-medium">{formValues.phone}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Personnummer:</span>
+                <span className="font-medium">{formValues.personnummer}</span>
+              </div>
+              {formValues.company && (
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Företag:</span>
+                  <span className="font-medium">{formValues.company}</span>
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="bg-muted/50 rounded-lg p-4">
+            <h4 className="text-sm font-medium text-muted-foreground mb-2">Uppdragsdetaljer</h4>
+            <div className="space-y-2">
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Kategori:</span>
+                <span className="font-medium">{getCategoryLabel(formValues.category)}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Titel:</span>
+                <span className="font-medium">{formValues.title}</span>
+              </div>
+              <div>
+                <span className="text-muted-foreground">Beskrivning:</span>
+                <p className="font-medium mt-1 text-sm">{formValues.description}</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-muted/50 rounded-lg p-4">
+            <h4 className="text-sm font-medium text-muted-foreground mb-2">Budget & Tidsram</h4>
+            <div className="space-y-2">
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Budget:</span>
+                <span className="font-medium">{getBudgetLabel(formValues.budget)}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Tidsram:</span>
+                <span className="font-medium">{getTimelineLabel(formValues.timeline)}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
 
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
@@ -395,14 +468,18 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
 
             {/* Form content */}
             <Form {...form}>
-              <form className="flex-1 flex flex-col px-6">
-                <div className="flex-1">
-                  {step.fields.map(fieldName => (
-                    <div key={fieldName}>
-                      {renderMobileField(fieldName)}
-                    </div>
-                  ))}
-                </div>
+              <form className="flex-1 flex flex-col px-6 overflow-hidden">
+                {step.isSummary ? (
+                  renderSummary()
+                ) : (
+                  <div className="flex-1">
+                    {step.fields.map(fieldName => (
+                      <div key={fieldName}>
+                        {renderMobileField(fieldName)}
+                      </div>
+                    ))}
+                  </div>
+                )}
 
                 {/* Navigation */}
                 <div className="pb-6 pt-4 space-y-3">
