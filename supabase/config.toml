@@ -8,3 +8,9 @@ verify_jwt = false
 
 [functions.chat]
 verify_jwt = false
+
+[functions.conversation-api]
+verify_jwt = false
+
+[functions.send-conversation-code]
+verify_jwt = false

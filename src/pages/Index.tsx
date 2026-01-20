@@ -13,13 +13,21 @@ const StickyCTA = lazy(() => import("@/components/StickyCTA"));
 const ChatWidget = lazy(() => import("@/components/ChatWidget"));
 const RequestFreelancerModal = lazy(() => import("@/components/RequestFreelancerModal"));
 const FreelancerSignupModal = lazy(() => import("@/components/FreelancerSignupModal"));
+const CustomerChatModal = lazy(() => import("@/components/CustomerChatModal"));
 
 const Index = () => {
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
   const [isSignupModalOpen, setIsSignupModalOpen] = useState(false);
+  const [isCustomerChatOpen, setIsCustomerChatOpen] = useState(false);
+  const [customerChatCode, setCustomerChatCode] = useState("");
 
   const handleOpenRequestModal = () => {
     setIsRequestModalOpen(true);
+  };
+
+  const handleOpenCustomerChat = (code?: string) => {
+    if (code) setCustomerChatCode(code);
+    setIsCustomerChatOpen(true);
   };
 
   return (
@@ -49,7 +57,10 @@ const Index = () => {
         <Footer />
         
         <StickyCTA onRequestFreelancer={handleOpenRequestModal} />
-        <ChatWidget onOpenRequestForm={handleOpenRequestModal} />
+        <ChatWidget 
+          onOpenRequestForm={handleOpenRequestModal} 
+          onOpenCustomerChat={handleOpenCustomerChat}
+        />
       </Suspense>
       
       <Suspense fallback={null}>
@@ -60,6 +71,11 @@ const Index = () => {
         <FreelancerSignupModal 
           open={isSignupModalOpen} 
           onOpenChange={setIsSignupModalOpen} 
+        />
+        <CustomerChatModal
+          open={isCustomerChatOpen}
+          onOpenChange={setIsCustomerChatOpen}
+          initialCode={customerChatCode}
         />
       </Suspense>
     </div>

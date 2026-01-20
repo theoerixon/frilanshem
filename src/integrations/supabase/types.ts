@@ -552,7 +552,76 @@ export type Database = {
       }
     }
     Functions: {
+      accept_proposal: {
+        Args: { p_acceptor_type: string; p_code: string; p_signature?: string }
+        Returns: string
+      }
+      add_message_by_code: {
+        Args: {
+          p_code: string
+          p_content: string
+          p_sender_name: string
+          p_sender_type: string
+        }
+        Returns: string
+      }
+      create_conversation_for_assignment: {
+        Args: {
+          p_assignment_id: string
+          p_customer_email: string
+          p_customer_name: string
+          p_freelancer_id: string
+        }
+        Returns: {
+          conversation_id: string
+          unique_code: string
+        }[]
+      }
+      create_price_proposal: {
+        Args: { p_amount: number; p_code: string; p_proposed_by: string }
+        Returns: string
+      }
       generate_conversation_code: { Args: never; Returns: string }
+      get_conversation_by_code: {
+        Args: { p_code: string }
+        Returns: {
+          assignment_description: string
+          assignment_id: string
+          assignment_title: string
+          created_at: string
+          customer_email: string
+          customer_name: string
+          freelancer_id: string
+          freelancer_name: string
+          id: string
+          status: string
+        }[]
+      }
+      get_messages_by_code: {
+        Args: { p_code: string }
+        Returns: {
+          content: string
+          created_at: string
+          id: string
+          sender_name: string
+          sender_type: string
+        }[]
+      }
+      get_negotiation_status: {
+        Args: { p_code: string }
+        Returns: {
+          agreement_id: string
+          agreement_status: string
+          amount: number
+          created_at: string
+          customer_agreed: boolean
+          final_amount: number
+          freelancer_agreed: boolean
+          negotiation_id: string
+          proposed_by: string
+          status: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
