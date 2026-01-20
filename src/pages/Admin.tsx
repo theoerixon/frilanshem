@@ -19,7 +19,8 @@ import {
   Building2,
   Calendar,
   Trash2,
-  ArrowRight
+  ArrowRight,
+  BarChart3
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/useAuth";
@@ -42,6 +43,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import AdminStats from "@/components/dashboard/AdminStats";
 
 interface FreelancerProfile {
   id: string;
@@ -160,7 +162,7 @@ const Admin = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
 
-  const [activeTab, setActiveTab] = useState<"requests" | "freelancers" | "assignments" | "signatures">("requests");
+  const [activeTab, setActiveTab] = useState<"stats" | "requests" | "freelancers" | "assignments" | "signatures">("stats");
   const [freelancers, setFreelancers] = useState<FreelancerProfile[]>([]);
   const [categories, setCategories] = useState<FreelancerCategory[]>([]);
   const [assignments, setAssignments] = useState<Assignment[]>([]);
@@ -411,6 +413,17 @@ const Admin = () => {
         {/* Tabs */}
         <div className="flex flex-wrap gap-2 mb-6 border-b border-border">
           <button
+            onClick={() => setActiveTab("stats")}
+            className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 -mb-px transition-colors ${
+              activeTab === "stats"
+                ? "border-primary text-foreground"
+                : "border-transparent text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <BarChart3 className="w-4 h-4" />
+            Statistik
+          </button>
+          <button
             onClick={() => setActiveTab("requests")}
             className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 -mb-px transition-colors ${
               activeTab === "requests"
@@ -465,6 +478,15 @@ const Admin = () => {
             Signaturer ({signatures.length})
           </button>
         </div>
+
+        {/* Stats Tab */}
+        {activeTab === "stats" && (
+          <AdminStats 
+            requests={requests} 
+            freelancers={freelancers} 
+            assignments={assignments} 
+          />
+        )}
 
         {/* Requests Tab */}
         {activeTab === "requests" && (
