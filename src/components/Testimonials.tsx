@@ -47,12 +47,14 @@ const containerVariants = {
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 40, scale: 0.95, rotateX: 10 },
   visible: {
     opacity: 1,
     y: 0,
+    scale: 1,
+    rotateX: 0,
     transition: {
-      duration: 0.5,
+      duration: 0.6,
       ease: [0.25, 0.1, 0.25, 1] as const,
     },
   },
@@ -92,6 +94,12 @@ const Testimonials = () => {
               key={index}
               variants={itemVariants}
               className="bg-background p-8 rounded-2xl border border-border/50 hover-lift transition-all duration-300"
+              whileHover={{ 
+                y: -5, 
+                boxShadow: "0 20px 40px -15px rgba(0,0,0,0.1)",
+                borderColor: "hsl(var(--primary) / 0.3)"
+              }}
+              style={{ perspective: "1000px" }}
             >
               <div className="flex gap-1 mb-4">
                 {[...Array(testimonial.rating)].map((_, i) => (
