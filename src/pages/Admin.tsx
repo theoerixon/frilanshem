@@ -20,7 +20,8 @@ import {
   Calendar,
   Trash2,
   ArrowRight,
-  BarChart3
+  BarChart3,
+  Handshake
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/useAuth";
@@ -44,6 +45,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import AdminStats from "@/components/dashboard/AdminStats";
+import AdminNegotiations from "@/components/dashboard/AdminNegotiations";
 
 interface FreelancerProfile {
   id: string;
@@ -162,7 +164,7 @@ const Admin = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
 
-  const [activeTab, setActiveTab] = useState<"stats" | "requests" | "freelancers" | "assignments" | "signatures">("stats");
+  const [activeTab, setActiveTab] = useState<"stats" | "requests" | "freelancers" | "assignments" | "signatures" | "negotiations">("stats");
   const [freelancers, setFreelancers] = useState<FreelancerProfile[]>([]);
   const [categories, setCategories] = useState<FreelancerCategory[]>([]);
   const [assignments, setAssignments] = useState<Assignment[]>([]);
@@ -477,6 +479,17 @@ const Admin = () => {
             <PenLine className="w-4 h-4" />
             Signaturer ({signatures.length})
           </button>
+          <button
+            onClick={() => setActiveTab("negotiations")}
+            className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 -mb-px transition-colors ${
+              activeTab === "negotiations"
+                ? "border-primary text-foreground"
+                : "border-transparent text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <Handshake className="w-4 h-4" />
+            Förhandlingar
+          </button>
         </div>
 
         {/* Stats Tab */}
@@ -486,6 +499,11 @@ const Admin = () => {
             freelancers={freelancers} 
             assignments={assignments} 
           />
+        )}
+
+        {/* Negotiations Tab */}
+        {activeTab === "negotiations" && (
+          <AdminNegotiations />
         )}
 
         {/* Requests Tab */}
