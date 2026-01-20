@@ -14,3 +14,6 @@ verify_jwt = false
 
 [functions.send-conversation-code]
 verify_jwt = false
+
+[functions.notify-negotiation]
+verify_jwt = false

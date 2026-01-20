@@ -25,16 +25,54 @@ const escapeHtml = (text: string): string => {
     .replace(/'/g, '&#039;');
 };
 
+// Helper to send notification email (fire and forget)
+const sendNegotiationNotification = async (
+  supabaseUrl: string,
+  supabaseKey: string,
+  payload: {
+    type: "price_proposed" | "price_accepted" | "counter_offer" | "agreement_signed";
+    recipientEmail: string;
+    recipientName: string;
+    senderName: string;
+    senderType: "customer" | "freelancer";
+    amount: number;
+    assignmentTitle: string;
+    conversationCode?: string;
+    chatUrl?: string;
+  }
+) => {
+  try {
+    const response = await fetch(`${supabaseUrl}/functions/v1/notify-negotiation`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${supabaseKey}`,
+      },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      const error = await response.text();
+      console.error("Failed to send notification:", error);
+    } else {
+      console.log("Notification sent successfully for:", payload.type);
+    }
+  } catch (error) {
+    console.error("Error sending notification:", error);
+  }
+};
+
 const handler = async (req: Request): Promise<Response> => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
-    const supabase = createClient(
-      Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
-    );
+    const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
+    const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const supabaseAnonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
+
+    const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
     const body: ConversationRequest = await req.json();
     const { action, code } = body;
@@ -144,6 +182,17 @@ const handler = async (req: Request): Promise<Response> => {
           );
         }
 
+        // Get conversation details for notification
+        const { data: convData } = await supabase.rpc("get_conversation_by_code", {
+          p_code: sanitizedCode,
+        });
+
+        // Check if there's an existing pending proposal (counter offer)
+        const { data: existingNeg } = await supabase.rpc("get_negotiation_status", {
+          p_code: sanitizedCode,
+        });
+        const isCounterOffer = existingNeg && existingNeg[0]?.status === "pending";
+
         const { data, error } = await supabase.rpc("create_price_proposal", {
           p_code: sanitizedCode,
           p_proposed_by: senderType,
@@ -156,6 +205,46 @@ const handler = async (req: Request): Promise<Response> => {
             JSON.stringify({ error: "Failed to create proposal" }),
             { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
           );
+        }
+
+        // Send notification to the other party (fire and forget)
+        if (convData && convData[0]) {
+          const conv = convData[0];
+          const recipientIsCustomer = senderType === "freelancer";
+          
+          if (recipientIsCustomer) {
+            // Notify customer
+            sendNegotiationNotification(supabaseUrl, supabaseAnonKey, {
+              type: isCounterOffer ? "counter_offer" : "price_proposed",
+              recipientEmail: conv.customer_email,
+              recipientName: conv.customer_name,
+              senderName: conv.freelancer_name,
+              senderType: "freelancer",
+              amount,
+              assignmentTitle: conv.assignment_title,
+              conversationCode: sanitizedCode,
+              chatUrl: `https://frilanshem.lovable.app/?chat=${sanitizedCode}`,
+            });
+          } else {
+            // Notify freelancer
+            const { data: fpData } = await supabase
+              .from("freelancer_profiles")
+              .select("email, full_name")
+              .eq("id", conv.freelancer_id)
+              .single();
+
+            if (fpData) {
+              sendNegotiationNotification(supabaseUrl, supabaseAnonKey, {
+                type: isCounterOffer ? "counter_offer" : "price_proposed",
+                recipientEmail: fpData.email,
+                recipientName: fpData.full_name,
+                senderName: conv.customer_name,
+                senderType: "customer",
+                amount,
+                assignmentTitle: conv.assignment_title,
+              });
+            }
+          }
         }
 
         return new Response(
@@ -174,6 +263,14 @@ const handler = async (req: Request): Promise<Response> => {
           );
         }
 
+        // Get conversation and negotiation details before accepting
+        const { data: convData } = await supabase.rpc("get_conversation_by_code", {
+          p_code: sanitizedCode,
+        });
+        const { data: negData } = await supabase.rpc("get_negotiation_status", {
+          p_code: sanitizedCode,
+        });
+
         const { data, error } = await supabase.rpc("accept_proposal", {
           p_code: sanitizedCode,
           p_acceptor_type: senderType,
@@ -186,6 +283,77 @@ const handler = async (req: Request): Promise<Response> => {
             JSON.stringify({ error: "Failed to accept proposal" }),
             { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
           );
+        }
+
+        // Check if agreement is now fully signed
+        const { data: updatedNeg } = await supabase.rpc("get_negotiation_status", {
+          p_code: sanitizedCode,
+        });
+        const isFullySigned = updatedNeg && updatedNeg[0]?.agreement_status === "signed";
+
+        // Send notifications (fire and forget)
+        if (convData && convData[0] && negData && negData[0]) {
+          const conv = convData[0];
+          const amount = negData[0].amount;
+          
+          // Get freelancer email
+          const { data: fpData } = await supabase
+            .from("freelancer_profiles")
+            .select("email, full_name")
+            .eq("id", conv.freelancer_id)
+            .single();
+
+          if (isFullySigned) {
+            // Notify both parties about signed agreement
+            sendNegotiationNotification(supabaseUrl, supabaseAnonKey, {
+              type: "agreement_signed",
+              recipientEmail: conv.customer_email,
+              recipientName: conv.customer_name,
+              senderName: conv.freelancer_name,
+              senderType: "freelancer",
+              amount,
+              assignmentTitle: conv.assignment_title,
+            });
+
+            if (fpData) {
+              sendNegotiationNotification(supabaseUrl, supabaseAnonKey, {
+                type: "agreement_signed",
+                recipientEmail: fpData.email,
+                recipientName: fpData.full_name,
+                senderName: conv.customer_name,
+                senderType: "customer",
+                amount,
+                assignmentTitle: conv.assignment_title,
+              });
+            }
+          } else {
+            // Notify the other party that they need to sign
+            const recipientIsCustomer = senderType === "freelancer";
+            
+            if (recipientIsCustomer) {
+              sendNegotiationNotification(supabaseUrl, supabaseAnonKey, {
+                type: "price_accepted",
+                recipientEmail: conv.customer_email,
+                recipientName: conv.customer_name,
+                senderName: conv.freelancer_name,
+                senderType: "freelancer",
+                amount,
+                assignmentTitle: conv.assignment_title,
+                conversationCode: sanitizedCode,
+                chatUrl: `https://frilanshem.lovable.app/?chat=${sanitizedCode}`,
+              });
+            } else if (fpData) {
+              sendNegotiationNotification(supabaseUrl, supabaseAnonKey, {
+                type: "price_accepted",
+                recipientEmail: fpData.email,
+                recipientName: fpData.full_name,
+                senderName: conv.customer_name,
+                senderType: "customer",
+                amount,
+                assignmentTitle: conv.assignment_title,
+              });
+            }
+          }
         }
 
         return new Response(
