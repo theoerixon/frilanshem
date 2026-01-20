@@ -256,24 +256,45 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
       // Clear draft on successful submission
       clearDraft();
 
-      // Send admin notification (fire and forget - don't block UI)
+      // Send notifications (fire and forget - don't block UI)
+      const notificationPayload = {
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        company: data.company || undefined,
+        category: data.category,
+        title: data.title,
+        description: data.description,
+        budget: data.budget,
+        timeline: data.timeline,
+      };
+
+      // Send admin notification
       supabase.functions.invoke('notify-admin-new-request', {
-        body: {
-          name: data.name,
-          email: data.email,
-          phone: data.phone,
-          company: data.company || undefined,
-          category: data.category,
-          title: data.title,
-          description: data.description,
-          budget: data.budget,
-          timeline: data.timeline,
-        },
+        body: notificationPayload,
       }).then(({ error: notifyError }) => {
         if (notifyError) {
           console.error("Failed to send admin notification:", notifyError);
         } else {
           console.log("Admin notification sent successfully");
+        }
+      });
+
+      // Send customer confirmation email
+      supabase.functions.invoke('notify-customer-confirmation', {
+        body: {
+          name: data.name,
+          email: data.email,
+          title: data.title,
+          category: data.category,
+          budget: data.budget,
+          timeline: data.timeline,
+        },
+      }).then(({ error: confirmError }) => {
+        if (confirmError) {
+          console.error("Failed to send customer confirmation:", confirmError);
+        } else {
+          console.log("Customer confirmation sent successfully");
         }
       });
       
