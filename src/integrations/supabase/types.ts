@@ -150,6 +150,57 @@ export type Database = {
         }
         Relationships: []
       }
+      freelancer_requests: {
+        Row: {
+          budget: string
+          category: string
+          company: string | null
+          created_at: string
+          description: string
+          email: string
+          id: string
+          name: string
+          personnummer: string
+          phone: string
+          status: string
+          timeline: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          budget: string
+          category: string
+          company?: string | null
+          created_at?: string
+          description: string
+          email: string
+          id?: string
+          name: string
+          personnummer: string
+          phone: string
+          status?: string
+          timeline: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          budget?: string
+          category?: string
+          company?: string | null
+          created_at?: string
+          description?: string
+          email?: string
+          id?: string
+          name?: string
+          personnummer?: string
+          phone?: string
+          status?: string
+          timeline?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       portfolio_items: {
         Row: {
           category: Database["public"]["Enums"]["freelancer_category"]
