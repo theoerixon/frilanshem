@@ -6,7 +6,7 @@ const steps = [
   {
     icon: FileText,
     title: "Ansökan",
-    description: "Beskriv ditt projekt och dina behov. Vi matchar dig med rätt kompetens.",
+    description: "Berätta om ditt projekt i ett enkelt formulär - vad behöver du, när och vilken budget? Vi analyserar dina behov och matchar dig med de frilansare som passar bäst. Inga felaktiga förslag - bara relevanta proffs.",
     details: [
       "Fyll i vårt enkla formulär med information om ditt projekt",
       "Beskriv vilken typ av kompetens du söker och projektets omfattning",
