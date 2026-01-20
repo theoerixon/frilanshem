@@ -13,7 +13,12 @@ import {
   Eye,
   Download,
   Mail,
-  Search
+  Search,
+  FileText,
+  Phone,
+  Building2,
+  Calendar,
+  Trash2
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/useAuth";
@@ -65,6 +70,23 @@ interface Signature {
   created_at: string;
 }
 
+interface FreelancerRequest {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  personnummer: string;
+  company: string | null;
+  category: string;
+  title: string;
+  description: string;
+  budget: string;
+  timeline: string;
+  status: string;
+  created_at: string;
+  updated_at: string;
+}
+
 const CATEGORY_LABELS: Record<string, string> = {
   grafisk_designer: "Grafisk designer",
   webbutvecklare: "Webbutvecklare",
@@ -74,19 +96,58 @@ const CATEGORY_LABELS: Record<string, string> = {
   copywriter: "Copywriter",
 };
 
+const BUDGET_LABELS: Record<string, string> = {
+  "5000": "Under 5 000 kr",
+  "15000": "5 000 - 15 000 kr",
+  "30000": "15 000 - 30 000 kr",
+  "50000": "30 000 - 50 000 kr",
+  "100000": "50 000 - 100 000 kr",
+  "100000+": "Över 100 000 kr",
+};
+
+const TIMELINE_LABELS: Record<string, string> = {
+  "asap": "Så snart som möjligt",
+  "1week": "Inom 1 vecka",
+  "2weeks": "Inom 2 veckor",
+  "1month": "Inom 1 månad",
+  "flexible": "Flexibelt",
+};
+
+const REQUEST_CATEGORY_LABELS: Record<string, string> = {
+  webdev: "Webbutveckling",
+  design: "Design & Grafik",
+  marketing: "Marknadsföring",
+  copywriting: "Copywriting & Text",
+  video: "Video & Animation",
+  photo: "Fotografi",
+  consulting: "Konsulttjänster",
+  other: "Övrigt",
+};
+
+const STATUS_LABELS: Record<string, { label: string; color: string }> = {
+  new: { label: "Ny", color: "bg-blue-100 text-blue-800" },
+  contacted: { label: "Kontaktad", color: "bg-amber-100 text-amber-800" },
+  in_progress: { label: "Pågående", color: "bg-purple-100 text-purple-800" },
+  completed: { label: "Klar", color: "bg-green-100 text-green-800" },
+  cancelled: { label: "Avbruten", color: "bg-red-100 text-red-800" },
+};
+
 const Admin = () => {
   const { user, isAdmin, loading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
 
-  const [activeTab, setActiveTab] = useState<"freelancers" | "assignments" | "signatures">("freelancers");
+  const [activeTab, setActiveTab] = useState<"requests" | "freelancers" | "assignments" | "signatures">("requests");
   const [freelancers, setFreelancers] = useState<FreelancerProfile[]>([]);
   const [categories, setCategories] = useState<FreelancerCategory[]>([]);
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [signatures, setSignatures] = useState<Signature[]>([]);
+  const [requests, setRequests] = useState<FreelancerRequest[]>([]);
   const [loadingData, setLoadingData] = useState(true);
   const [selectedSignature, setSelectedSignature] = useState<Signature | null>(null);
+  const [selectedRequest, setSelectedRequest] = useState<FreelancerRequest | null>(null);
   const [signatureSearch, setSignatureSearch] = useState("");
+  const [requestSearch, setRequestSearch] = useState("");
 
   const filteredSignatures = signatures.filter((sig) => {
     if (!signatureSearch.trim()) return true;
@@ -95,6 +156,17 @@ const Admin = () => {
       sig.signer_name.toLowerCase().includes(searchLower) ||
       (sig.signer_email?.toLowerCase().includes(searchLower) ?? false) ||
       sig.document_reference.toLowerCase().includes(searchLower)
+    );
+  });
+
+  const filteredRequests = requests.filter((req) => {
+    if (!requestSearch.trim()) return true;
+    const searchLower = requestSearch.toLowerCase();
+    return (
+      req.name.toLowerCase().includes(searchLower) ||
+      req.email.toLowerCase().includes(searchLower) ||
+      req.title.toLowerCase().includes(searchLower) ||
+      (req.company?.toLowerCase().includes(searchLower) ?? false)
     );
   });
 
@@ -113,19 +185,58 @@ const Admin = () => {
   const fetchData = async () => {
     setLoadingData(true);
     
-    const [freelancersRes, categoriesRes, assignmentsRes, signaturesRes] = await Promise.all([
+    const [freelancersRes, categoriesRes, assignmentsRes, signaturesRes, requestsRes] = await Promise.all([
       supabase.from("freelancer_profiles").select("*").order("created_at", { ascending: false }),
       supabase.from("freelancer_categories").select("*"),
       supabase.from("assignments").select("*").order("created_at", { ascending: false }),
       supabase.from("signatures").select("*").order("signed_at", { ascending: false }),
+      supabase.from("freelancer_requests").select("*").order("created_at", { ascending: false }),
     ]);
 
     if (freelancersRes.data) setFreelancers(freelancersRes.data);
     if (categoriesRes.data) setCategories(categoriesRes.data);
     if (assignmentsRes.data) setAssignments(assignmentsRes.data);
     if (signaturesRes.data) setSignatures(signaturesRes.data as Signature[]);
+    if (requestsRes.data) setRequests(requestsRes.data as FreelancerRequest[]);
     
     setLoadingData(false);
+  };
+
+  const handleUpdateRequestStatus = async (requestId: string, newStatus: string) => {
+    const { error } = await supabase
+      .from("freelancer_requests")
+      .update({ status: newStatus })
+      .eq("id", requestId);
+
+    if (error) {
+      toast({
+        title: "Fel",
+        description: "Kunde inte uppdatera status",
+        variant: "destructive",
+      });
+    } else {
+      toast({ title: "Status uppdaterad" });
+      fetchData();
+    }
+  };
+
+  const handleDeleteRequest = async (requestId: string) => {
+    const { error } = await supabase
+      .from("freelancer_requests")
+      .delete()
+      .eq("id", requestId);
+
+    if (error) {
+      toast({
+        title: "Fel",
+        description: "Kunde inte ta bort förfrågan",
+        variant: "destructive",
+      });
+    } else {
+      toast({ title: "Förfrågan borttagen" });
+      setSelectedRequest(null);
+      fetchData();
+    }
   };
 
   const downloadSignature = (signature: Signature) => {
@@ -237,7 +348,23 @@ const Admin = () => {
         <h1 className="heading-lg mb-8">Administrationspanel</h1>
 
         {/* Tabs */}
-        <div className="flex gap-2 mb-6 border-b border-border">
+        <div className="flex flex-wrap gap-2 mb-6 border-b border-border">
+          <button
+            onClick={() => setActiveTab("requests")}
+            className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 -mb-px transition-colors ${
+              activeTab === "requests"
+                ? "border-primary text-foreground"
+                : "border-transparent text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <FileText className="w-4 h-4" />
+            Förfrågningar
+            {requests.filter(r => r.status === "new").length > 0 && (
+              <span className="ml-1 px-2 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                {requests.filter(r => r.status === "new").length} nya
+              </span>
+            )}
+          </button>
           <button
             onClick={() => setActiveTab("freelancers")}
             className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 -mb-px transition-colors ${
@@ -277,6 +404,114 @@ const Admin = () => {
             Signaturer ({signatures.length})
           </button>
         </div>
+
+        {/* Requests Tab */}
+        {activeTab === "requests" && (
+          <div className="space-y-6">
+            {/* Search */}
+            <div className="relative max-w-md">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              <Input
+                placeholder="Sök på namn, e-post, titel..."
+                value={requestSearch}
+                onChange={(e) => setRequestSearch(e.target.value)}
+                className="pl-10"
+              />
+            </div>
+
+            {/* New requests */}
+            {(() => {
+              const newRequests = filteredRequests.filter(r => r.status === "new");
+              const otherRequests = filteredRequests.filter(r => r.status !== "new");
+
+              return (
+                <>
+                  {newRequests.length > 0 && (
+                    <div>
+                      <div className="flex items-center gap-2 mb-4">
+                        <Clock className="w-5 h-5 text-blue-600" />
+                        <h2 className="text-lg font-semibold">Nya förfrågningar ({newRequests.length})</h2>
+                      </div>
+                      <div className="space-y-4">
+                        {newRequests.map((request) => (
+                          <div
+                            key={request.id}
+                            className="bg-blue-50 rounded-xl p-6 border border-blue-200 cursor-pointer hover:border-blue-300 transition-colors"
+                            onClick={() => setSelectedRequest(request)}
+                          >
+                            <div className="flex items-start justify-between gap-4 mb-3">
+                              <div>
+                                <div className="flex items-center gap-2 mb-1">
+                                  <h3 className="text-lg font-semibold">{request.title}</h3>
+                                  <span className={`px-2 py-0.5 rounded text-xs font-medium ${STATUS_LABELS[request.status]?.color || "bg-gray-100 text-gray-800"}`}>
+                                    {STATUS_LABELS[request.status]?.label || request.status}
+                                  </span>
+                                </div>
+                                <p className="text-sm text-muted-foreground">{request.name} • {request.email}</p>
+                              </div>
+                              <p className="text-xs text-muted-foreground whitespace-nowrap">
+                                {new Date(request.created_at).toLocaleDateString("sv-SE")}
+                              </p>
+                            </div>
+                            <div className="flex flex-wrap gap-2 text-xs">
+                              <span className="px-2 py-1 rounded bg-background/80">{REQUEST_CATEGORY_LABELS[request.category] || request.category}</span>
+                              <span className="px-2 py-1 rounded bg-background/80">{BUDGET_LABELS[request.budget] || request.budget}</span>
+                              <span className="px-2 py-1 rounded bg-background/80">{TIMELINE_LABELS[request.timeline] || request.timeline}</span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <div>
+                    <div className="flex items-center gap-2 mb-4">
+                      <FileText className="w-5 h-5 text-muted-foreground" />
+                      <h2 className="text-lg font-semibold">Alla förfrågningar ({otherRequests.length})</h2>
+                    </div>
+                    
+                    {otherRequests.length === 0 && newRequests.length === 0 ? (
+                      <div className="text-center py-12 bg-card rounded-xl border border-border">
+                        <FileText className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
+                        <p className="text-muted-foreground">Inga förfrågningar ännu</p>
+                      </div>
+                    ) : otherRequests.length === 0 ? null : (
+                      <div className="space-y-4">
+                        {otherRequests.map((request) => (
+                          <div
+                            key={request.id}
+                            className="bg-card rounded-xl p-6 border border-border cursor-pointer hover:border-primary/30 transition-colors"
+                            onClick={() => setSelectedRequest(request)}
+                          >
+                            <div className="flex items-start justify-between gap-4 mb-3">
+                              <div>
+                                <div className="flex items-center gap-2 mb-1">
+                                  <h3 className="text-lg font-semibold">{request.title}</h3>
+                                  <span className={`px-2 py-0.5 rounded text-xs font-medium ${STATUS_LABELS[request.status]?.color || "bg-gray-100 text-gray-800"}`}>
+                                    {STATUS_LABELS[request.status]?.label || request.status}
+                                  </span>
+                                </div>
+                                <p className="text-sm text-muted-foreground">{request.name} • {request.email}</p>
+                              </div>
+                              <p className="text-xs text-muted-foreground whitespace-nowrap">
+                                {new Date(request.created_at).toLocaleDateString("sv-SE")}
+                              </p>
+                            </div>
+                            <div className="flex flex-wrap gap-2 text-xs">
+                              <span className="px-2 py-1 rounded bg-muted">{REQUEST_CATEGORY_LABELS[request.category] || request.category}</span>
+                              <span className="px-2 py-1 rounded bg-muted">{BUDGET_LABELS[request.budget] || request.budget}</span>
+                              <span className="px-2 py-1 rounded bg-muted">{TIMELINE_LABELS[request.timeline] || request.timeline}</span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </>
+              );
+            })()}
+          </div>
+        )}
 
         {/* Freelancers */}
         {activeTab === "freelancers" && (
@@ -661,6 +896,107 @@ const Admin = () => {
                 <Download className="w-4 h-4" />
                 Ladda ner signatur
               </button>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Request Detail Dialog */}
+      <Dialog open={!!selectedRequest} onOpenChange={() => setSelectedRequest(null)}>
+        <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Förfrågningsdetaljer</DialogTitle>
+          </DialogHeader>
+          {selectedRequest && (
+            <div className="space-y-4 py-4">
+              {/* Status selector */}
+              <div className="flex items-center gap-2">
+                <span className="text-sm font-medium">Status:</span>
+                <select
+                  value={selectedRequest.status}
+                  onChange={(e) => handleUpdateRequestStatus(selectedRequest.id, e.target.value)}
+                  className="text-sm border rounded-lg px-3 py-1.5 bg-background"
+                >
+                  <option value="new">Ny</option>
+                  <option value="contacted">Kontaktad</option>
+                  <option value="in_progress">Pågående</option>
+                  <option value="completed">Klar</option>
+                  <option value="cancelled">Avbruten</option>
+                </select>
+              </div>
+
+              <div className="p-4 bg-muted rounded-lg">
+                <h4 className="font-medium text-sm mb-3">Kontaktuppgifter</h4>
+                <div className="space-y-2 text-sm">
+                  <p className="flex items-center gap-2">
+                    <Users className="w-4 h-4 text-muted-foreground" />
+                    {selectedRequest.name}
+                  </p>
+                  <p className="flex items-center gap-2">
+                    <Mail className="w-4 h-4 text-muted-foreground" />
+                    <a href={`mailto:${selectedRequest.email}`} className="text-primary hover:underline">
+                      {selectedRequest.email}
+                    </a>
+                  </p>
+                  <p className="flex items-center gap-2">
+                    <Phone className="w-4 h-4 text-muted-foreground" />
+                    <a href={`tel:${selectedRequest.phone}`} className="text-primary hover:underline">
+                      {selectedRequest.phone}
+                    </a>
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Personnummer: {selectedRequest.personnummer}
+                  </p>
+                  {selectedRequest.company && (
+                    <p className="flex items-center gap-2">
+                      <Building2 className="w-4 h-4 text-muted-foreground" />
+                      {selectedRequest.company}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <div className="p-4 bg-muted rounded-lg">
+                <h4 className="font-medium text-sm mb-3">Uppdragsdetaljer</h4>
+                <div className="space-y-2 text-sm">
+                  <p><strong>Titel:</strong> {selectedRequest.title}</p>
+                  <p><strong>Kategori:</strong> {REQUEST_CATEGORY_LABELS[selectedRequest.category] || selectedRequest.category}</p>
+                  <p className="text-muted-foreground">{selectedRequest.description}</p>
+                </div>
+              </div>
+
+              <div className="p-4 bg-muted rounded-lg">
+                <h4 className="font-medium text-sm mb-3">Budget & Tidsram</h4>
+                <div className="space-y-2 text-sm">
+                  <p><strong>Budget:</strong> {BUDGET_LABELS[selectedRequest.budget] || selectedRequest.budget}</p>
+                  <p className="flex items-center gap-2">
+                    <Calendar className="w-4 h-4 text-muted-foreground" />
+                    {TIMELINE_LABELS[selectedRequest.timeline] || selectedRequest.timeline}
+                  </p>
+                </div>
+              </div>
+
+              <div className="text-xs text-muted-foreground">
+                <p>Skapad: {new Date(selectedRequest.created_at).toLocaleString("sv-SE")}</p>
+                <p>ID: {selectedRequest.id}</p>
+              </div>
+
+              <div className="flex gap-2 pt-2">
+                <a
+                  href={`mailto:${selectedRequest.email}?subject=Angående din förfrågan: ${encodeURIComponent(selectedRequest.title)}`}
+                  className="flex-1 h-10 rounded-lg text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors flex items-center justify-center gap-2"
+                >
+                  <Mail className="w-4 h-4" />
+                  Skicka e-post
+                </a>
+                <button
+                  onClick={() => handleDeleteRequest(selectedRequest.id)}
+                  className="h-10 px-4 rounded-lg text-sm font-medium bg-red-100 text-red-700 hover:bg-red-200 transition-colors flex items-center justify-center gap-2"
+                >
+                  <Trash2 className="w-4 h-4" />
+                  Ta bort
+                </button>
+              </div>
             </div>
           )}
         </DialogContent>
