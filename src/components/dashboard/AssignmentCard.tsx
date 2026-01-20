@@ -1,5 +1,5 @@
-import { Calendar, Building2, Mail, Phone, DollarSign, CheckCircle2, XCircle, AlertTriangle } from "lucide-react";
-import { useState } from "react";
+import { Calendar, Building2, Mail, Phone, DollarSign, CheckCircle2, XCircle, AlertTriangle, MessageCircle, Copy } from "lucide-react";
+import { useState, useEffect } from "react";
 import {
   Dialog,
   DialogContent,
@@ -8,6 +8,10 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+import FreelancerChatPanel from "./FreelancerChatPanel";
 
 interface Assignment {
   id: string;
@@ -21,6 +25,15 @@ interface Assignment {
   deadline: string | null;
   status: string;
   created_at: string;
+  assigned_freelancer_id?: string;
+}
+
+interface Conversation {
+  id: string;
+  unique_code: string;
+  customer_name: string;
+  customer_email: string;
+  status: string;
 }
 
 interface AssignmentCardProps {
@@ -29,6 +42,8 @@ interface AssignmentCardProps {
   onAccept?: () => void;
   onDecline?: () => void;
   isAccepted?: boolean;
+  freelancerId?: string;
+  freelancerName?: string;
 }
 
 const AssignmentCard = ({
@@ -37,16 +52,79 @@ const AssignmentCard = ({
   onAccept,
   onDecline,
   isAccepted = false,
+  freelancerId,
+  freelancerName,
 }: AssignmentCardProps) => {
   const [confirmDialog, setConfirmDialog] = useState<"accept" | "decline" | null>(null);
+  const [conversation, setConversation] = useState<Conversation | null>(null);
+  const [isChatOpen, setIsChatOpen] = useState(false);
+  const [isLoadingConversation, setIsLoadingConversation] = useState(false);
 
-  const handleConfirm = () => {
+  useEffect(() => {
+    if (isAccepted && assignment.id) {
+      fetchConversation();
+    }
+  }, [isAccepted, assignment.id]);
+
+  const fetchConversation = async () => {
+    try {
+      const { data, error } = await supabase
+        .from("conversations")
+        .select("*")
+        .eq("assignment_id", assignment.id)
+        .maybeSingle();
+
+      if (!error && data) {
+        setConversation(data);
+      }
+    } catch (err) {
+      console.error("Error fetching conversation:", err);
+    }
+  };
+
+  const handleConfirm = async () => {
     if (confirmDialog === "accept" && onAccept) {
       onAccept();
+      
+      // Create conversation and send code after accepting
+      if (freelancerId) {
+        setIsLoadingConversation(true);
+        try {
+          const { data, error } = await supabase.functions.invoke("send-conversation-code", {
+            body: {
+              assignmentId: assignment.id,
+              freelancerId: freelancerId,
+              customerEmail: assignment.contact_email,
+              customerName: assignment.company_name,
+              assignmentTitle: assignment.title,
+              freelancerName: freelancerName || "Frilansare",
+            },
+          });
+
+          if (error) {
+            console.error("Error creating conversation:", error);
+          } else {
+            toast.success("Konversationskod skickad till kunden!");
+            // Fetch the new conversation
+            setTimeout(fetchConversation, 1000);
+          }
+        } catch (err) {
+          console.error("Error sending conversation code:", err);
+        } finally {
+          setIsLoadingConversation(false);
+        }
+      }
     } else if (confirmDialog === "decline" && onDecline) {
       onDecline();
     }
     setConfirmDialog(null);
+  };
+
+  const copyCode = () => {
+    if (conversation?.unique_code) {
+      navigator.clipboard.writeText(conversation.unique_code);
+      toast.success("Kod kopierad!");
+    }
   };
 
   return (
@@ -102,6 +180,39 @@ const AssignmentCard = ({
           )}
         </div>
 
+        {/* Conversation section for accepted assignments */}
+        {isAccepted && conversation && (
+          <div className="mt-4 p-4 bg-primary/5 rounded-lg border border-primary/20">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-sm font-medium flex items-center gap-2">
+                <MessageCircle className="w-4 h-4 text-primary" />
+                Konversationskod
+              </span>
+              <Button variant="ghost" size="sm" onClick={copyCode}>
+                <Copy className="w-3.5 h-3.5 mr-1" />
+                Kopiera
+              </Button>
+            </div>
+            <div className="font-mono text-lg font-bold text-primary tracking-widest mb-3">
+              {conversation.unique_code}
+            </div>
+            <Button
+              size="sm"
+              onClick={() => setIsChatOpen(true)}
+              className="w-full"
+            >
+              <MessageCircle className="w-4 h-4 mr-2" />
+              Öppna chatt med kund
+            </Button>
+          </div>
+        )}
+
+        {isAccepted && !conversation && isLoadingConversation && (
+          <div className="mt-4 p-4 bg-muted rounded-lg text-center text-sm text-muted-foreground">
+            Skapar konversation...
+          </div>
+        )}
+
         {!isAccepted && onAccept && onDecline && (
           <div className="flex gap-3 pt-4 border-t border-border">
             <button
@@ -133,10 +244,10 @@ const AssignmentCard = ({
             <DialogDescription>
               {confirmDialog === "accept" ? (
                 <>
-                  <strong className="text-foreground">Detta är ett bindande avtal.</strong>
+                  <strong className="text-foreground">En unik kod skickas till kunden.</strong>
                   <br /><br />
-                  Genom att acceptera detta uppdrag ingår du ett bindande avtal med uppdragsgivaren. 
-                  Du förväntas slutföra uppdraget enligt beskrivningen.
+                  Genom att acceptera detta uppdrag kommer kunden att få en unik konversationskod via e-post. 
+                  Ni kan sedan diskutera uppdraget och komma överens om ett pris.
                 </>
               ) : (
                 <>
@@ -166,6 +277,17 @@ const AssignmentCard = ({
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      {/* Chat Panel */}
+      {conversation && (
+        <FreelancerChatPanel
+          open={isChatOpen}
+          onOpenChange={setIsChatOpen}
+          conversation={conversation}
+          assignmentTitle={assignment.title}
+          freelancerName={freelancerName || "Du"}
+        />
+      )}
     </>
   );
 };
