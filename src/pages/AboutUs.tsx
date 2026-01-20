@@ -1,10 +1,35 @@
 import { useState, lazy, Suspense } from "react";
 import Header from "@/components/Header";
+import ScrollReveal from "@/components/ScrollReveal";
 import { motion } from "framer-motion";
+import { CheckCircle, Shield, Zap, Heart } from "lucide-react";
 
 const Footer = lazy(() => import("@/components/Footer"));
 const FreelancerSignupModal = lazy(() => import("@/components/FreelancerSignupModal"));
 const RequestFreelancerModal = lazy(() => import("@/components/RequestFreelancerModal"));
+
+const coreValues = [
+  {
+    icon: CheckCircle,
+    title: "Kvalitet före kvantitet",
+    description: "bara de bästa får plats"
+  },
+  {
+    icon: Shield,
+    title: "Trygghet i fokus",
+    description: "säkra betalningar, tydliga avtal, inga obehagliga överraskningar"
+  },
+  {
+    icon: Zap,
+    title: "Snabbhet utan stress",
+    description: "från första kontakt till start inom dagar, inte veckor"
+  },
+  {
+    icon: Heart,
+    title: "Äkta relationer",
+    description: "vi bygger broar mellan människor, inte bara transaktioner"
+  }
+];
 
 const AboutUs = () => {
   const [isSignupModalOpen, setIsSignupModalOpen] = useState(false);
@@ -21,7 +46,7 @@ const AboutUs = () => {
         {/* Hero Section */}
         <section className="pt-32 pb-20">
           <div className="container-custom">
-            <div className="max-w-3xl mx-auto text-center">
+            <div className="max-w-4xl mx-auto text-center">
               <motion.span
                 className="text-sm font-medium text-muted-foreground uppercase tracking-wider"
                 initial={{ opacity: 0, y: 20 }}
@@ -36,77 +61,138 @@ const AboutUs = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.1 }}
               >
-                Frilanshem – Din väg till rätt frilansare
+                Om oss – Frilanshem
               </motion.h1>
               <motion.p 
-                className="text-lg md:text-xl text-muted-foreground mt-6"
+                className="text-lg md:text-xl text-muted-foreground mt-6 leading-relaxed"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.2 }}
               >
-                Vi gör det enkelt att hitta rätt kompetens för ditt projekt.
+                Vi är Frilanshem – Sveriges smidigaste och mest pålitliga mötesplats där kvalitetsgranskade frilansare och ambitiösa uppdragsgivare hittar varandra snabbt, tryggt och effektivt.
               </motion.p>
             </div>
           </div>
         </section>
 
         {/* Story Section */}
+        <section className="section-padding bg-secondary/30">
+          <div className="container-custom">
+            <div className="max-w-4xl mx-auto">
+              <ScrollReveal variant="fadeUp">
+                <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
+                  Bakom plattformen står ett litet, passionerat team av entreprenörer, designers och tech-entusiaster som själva har jobbat som frilansare i många år. Vi vet precis hur frustrerande det kan vara att lägga timmar på att söka rätt kompetens – eller att som frilansare hamna i oseriösa uppdrag med osäkra betalningar. Därför byggde vi Frilanshem: en plats där kvalitet alltid går före kvantitet.
+                </p>
+              </ScrollReveal>
+            </div>
+          </div>
+        </section>
+
+        {/* For Companies Section */}
         <section className="section-padding">
           <div className="container-custom">
-            <div className="max-w-3xl mx-auto">
-              <motion.div 
-                className="prose prose-lg mx-auto"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-              >
-                <h2 className="text-2xl font-bold mb-6">Vår historia</h2>
-                <p className="text-muted-foreground mb-6">
-                  Frilanshem grundades med en enkel vision: att göra det så smidigt som möjligt 
-                  för företag att hitta rätt frilansare – och för frilansare att hitta rätt uppdrag.
+            <div className="max-w-4xl mx-auto">
+              <div className="grid md:grid-cols-2 gap-12 lg:gap-16">
+                <ScrollReveal variant="fadeLeft" delay={0.1}>
+                  <div className="space-y-6">
+                    <h2 className="text-2xl md:text-3xl font-bold">För uppdragsgivare</h2>
+                    <p className="text-muted-foreground leading-relaxed">
+                      Du får tillgång till en handplockad grupp av verifierade proffs inom grafisk design, UX/UI, webbutveckling, copywriting och mycket mer. Inga timslånga sökningar på Upwork eller LinkedIn.
+                    </p>
+                    <div className="bg-secondary/50 rounded-2xl p-6 space-y-3">
+                      <p className="font-medium">Så här enkelt är det:</p>
+                      <ol className="space-y-2 text-muted-foreground">
+                        <li className="flex items-start gap-3">
+                          <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-medium">1</span>
+                          <span>Du beskriver ditt projekt</span>
+                        </li>
+                        <li className="flex items-start gap-3">
+                          <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-medium">2</span>
+                          <span>Vi matchar dig med 2–5 perfekta kandidater</span>
+                        </li>
+                        <li className="flex items-start gap-3">
+                          <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-medium">3</span>
+                          <span>Du väljer → projektet levereras</span>
+                        </li>
+                      </ol>
+                    </div>
+                    <p className="text-muted-foreground leading-relaxed">
+                      Enkelt, transparent och med fokus på resultat som överträffar förväntningarna.
+                    </p>
+                  </div>
+                </ScrollReveal>
+
+                <ScrollReveal variant="fadeRight" delay={0.2}>
+                  <div className="space-y-6">
+                    <h2 className="text-2xl md:text-3xl font-bold">För frilansare</h2>
+                    <p className="text-muted-foreground leading-relaxed">
+                      Här slipper du tävla i race-to-the-bottom med hundratals bud på varje gig. Istället får du seriösa, välbetalda uppdrag från företag och privatpersoner som värderar kvalitet och långsiktiga relationer.
+                    </p>
+                    <p className="text-muted-foreground leading-relaxed">
+                      Vi granskar varje frilansare noga – portfolio, referenser, tidigare arbete – så att du hamnar i sammanhang där dina skills verkligen efterfrågas.
+                    </p>
+                    <div className="bg-primary text-primary-foreground rounded-2xl p-6">
+                      <p className="font-medium">
+                        Bättre matchning = högre timtaxor och nöjdare kunder.
+                      </p>
+                    </div>
+                  </div>
+                </ScrollReveal>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Core Values Section */}
+        <section className="section-padding bg-secondary/30">
+          <div className="container-custom">
+            <div className="max-w-4xl mx-auto">
+              <ScrollReveal variant="fadeUp">
+                <h2 className="text-2xl md:text-3xl font-bold text-center mb-4">
+                  Våra kärnvärden
+                </h2>
+                <p className="text-muted-foreground text-center mb-12">
+                  är desamma idag som när vi startade
                 </p>
-                <p className="text-muted-foreground mb-6">
-                  Vi såg att marknaden var fragmenterad och att det var svårt för företag att 
-                  hitta pålitliga frilansare med rätt kompetens. Samtidigt kämpade duktiga 
-                  frilansare med att nå ut till seriösa kunder.
-                </p>
-                <p className="text-muted-foreground mb-6">
-                  Därför skapade vi Frilanshem – en plattform där kvalitet går före kvantitet. 
-                  Alla frilansare granskas manuellt och vi matchar företag med rätt kompetens 
-                  baserat på deras specifika behov.
-                </p>
-              </motion.div>
+              </ScrollReveal>
               
-              <motion.div 
-                className="mt-16"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-              >
-                <h2 className="text-2xl font-bold mb-6">Våra värderingar</h2>
-                <div className="grid md:grid-cols-3 gap-6">
-                  <div className="bg-secondary/50 rounded-xl p-6">
-                    <h3 className="font-semibold text-lg mb-2">Enkelhet</h3>
-                    <p className="text-muted-foreground text-sm">
-                      Vi gör processen så smidig som möjligt för alla parter.
-                    </p>
-                  </div>
-                  <div className="bg-secondary/50 rounded-xl p-6">
-                    <h3 className="font-semibold text-lg mb-2">Transparens</h3>
-                    <p className="text-muted-foreground text-sm">
-                      Tydliga villkor och öppen kommunikation i alla led.
-                    </p>
-                  </div>
-                  <div className="bg-secondary/50 rounded-xl p-6">
-                    <h3 className="font-semibold text-lg mb-2">Kvalitet</h3>
-                    <p className="text-muted-foreground text-sm">
-                      Endast verifierade frilansare med bevisad erfarenhet.
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
+              <div className="grid sm:grid-cols-2 gap-6">
+                {coreValues.map((value, index) => (
+                  <ScrollReveal key={value.title} variant="scale" delay={0.1 * index}>
+                    <motion.div 
+                      className="bg-background rounded-2xl p-6 flex items-start gap-4 h-full border border-border/50"
+                      whileHover={{ y: -4, boxShadow: "0 20px 40px -20px rgba(0,0,0,0.1)" }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                        <value.icon className="w-6 h-6 text-primary" />
+                      </div>
+                      <div>
+                        <h3 className="font-semibold text-lg">{value.title}</h3>
+                        <p className="text-muted-foreground text-sm mt-1">{value.description}</p>
+                      </div>
+                    </motion.div>
+                  </ScrollReveal>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Closing Section */}
+        <section className="section-padding">
+          <div className="container-custom">
+            <div className="max-w-3xl mx-auto text-center">
+              <ScrollReveal variant="blur">
+                <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-8">
+                  Oavsett om du är ett växande bolag som behöver en vass UX-designer imorgon, en startup som vill ha en snygg hemsida utan att spräcka budgeten, eller en erfaren frilansare som är trött på plattformar som känns som auktionssajter – du är hemma hos oss.
+                </p>
+              </ScrollReveal>
+              <ScrollReveal variant="fadeUp" delay={0.2}>
+                <p className="text-2xl md:text-3xl font-bold">
+                  Välkommen till Frilanshem.
+                </p>
+              </ScrollReveal>
             </div>
           </div>
         </section>
@@ -115,45 +201,33 @@ const AboutUs = () => {
         <section className="section-padding bg-primary text-primary-foreground">
           <div className="container-custom">
             <div className="max-w-2xl mx-auto text-center">
-              <motion.h2 
-                className="text-3xl md:text-4xl font-bold mb-6"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-              >
-                Redo att komma igång?
-              </motion.h2>
-              <motion.p 
-                className="text-lg opacity-80 mb-8"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-              >
-                Oavsett om du söker en frilansare eller vill bli en del av vårt nätverk – 
-                vi finns här för att hjälpa dig.
-              </motion.p>
-              <motion.div 
-                className="flex flex-col sm:flex-row gap-4 justify-center"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-              >
-                <button 
-                  onClick={() => setIsRequestModalOpen(true)}
-                  className="inline-flex items-center justify-center h-12 px-6 text-sm font-medium bg-primary-foreground text-primary rounded-full hover:opacity-90 transition-opacity"
-                >
-                  Ansök om frilansare
-                </button>
-                <button 
-                  onClick={() => setIsSignupModalOpen(true)}
-                  className="inline-flex items-center justify-center h-12 px-6 text-sm font-medium border-2 border-primary-foreground rounded-full hover:bg-primary-foreground hover:text-primary transition-colors"
-                >
-                  Bli frilansare
-                </button>
-              </motion.div>
+              <ScrollReveal variant="slideUp">
+                <h2 className="text-3xl md:text-4xl font-bold mb-6">
+                  Redo att komma igång?
+                </h2>
+                <p className="text-lg opacity-80 mb-8">
+                  Oavsett om du söker en frilansare eller vill bli en del av vårt nätverk – 
+                  vi finns här för att hjälpa dig.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                  <motion.button 
+                    onClick={() => setIsRequestModalOpen(true)}
+                    className="inline-flex items-center justify-center h-12 px-6 text-sm font-medium bg-primary-foreground text-primary rounded-full hover:opacity-90 transition-opacity"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    Ansök om frilansare
+                  </motion.button>
+                  <motion.button 
+                    onClick={() => setIsSignupModalOpen(true)}
+                    className="inline-flex items-center justify-center h-12 px-6 text-sm font-medium border-2 border-primary-foreground rounded-full hover:bg-primary-foreground hover:text-primary transition-colors"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    Bli frilansare
+                  </motion.button>
+                </div>
+              </ScrollReveal>
             </div>
           </div>
         </section>
