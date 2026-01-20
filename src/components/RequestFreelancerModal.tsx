@@ -29,6 +29,7 @@ import {
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { supabase } from "@/integrations/supabase/client";
 
 const formSchema = z.object({
   name: z.string().trim().min(2, "Ange ditt namn").max(100, "Max 100 tecken"),
@@ -225,15 +226,48 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
     
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    // Clear draft on successful submission
-    clearDraft();
-    
-    setSubmittedData(data);
-    setIsSubmitted(true);
-    setIsSubmitting(false);
+    try {
+      const { error } = await supabase
+        .from('freelancer_requests')
+        .insert({
+          name: data.name,
+          email: data.email,
+          phone: data.phone,
+          personnummer: data.personnummer,
+          company: data.company || null,
+          category: data.category,
+          title: data.title,
+          description: data.description,
+          budget: data.budget,
+          timeline: data.timeline,
+        });
+
+      if (error) {
+        console.error("Error submitting request:", error);
+        toast({
+          title: "Något gick fel",
+          description: "Kunde inte skicka din förfrågan. Försök igen.",
+          variant: "destructive",
+        });
+        setIsSubmitting(false);
+        return;
+      }
+
+      // Clear draft on successful submission
+      clearDraft();
+      
+      setSubmittedData(data);
+      setIsSubmitted(true);
+    } catch (err) {
+      console.error("Unexpected error:", err);
+      toast({
+        title: "Något gick fel",
+        description: "Ett oväntat fel uppstod. Försök igen.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleClose = () => {
