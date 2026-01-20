@@ -99,13 +99,49 @@ const getCategoryLabel = (value: string) => categories.find(c => c.value === val
 const getBudgetLabel = (value: string) => budgets.find(b => b.value === value)?.label || value;
 const getTimelineLabel = (value: string) => timelines.find(t => t.value === value)?.label || value;
 
+const STORAGE_KEY = "freelancer_request_draft";
+
 const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelancerModalProps>(({ open, onOpenChange, prefilledCategory }, ref) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submittedData, setSubmittedData] = useState<FormData | null>(null);
   const [currentStep, setCurrentStep] = useState(0);
+  const [hasDraft, setHasDraft] = useState(false);
   const { toast } = useToast();
   const isMobile = useIsMobile();
+
+  // Load saved draft from localStorage
+  const loadDraft = (): Partial<FormData> | null => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return parsed.data || null;
+      }
+    } catch (e) {
+      console.error("Failed to load draft:", e);
+    }
+    return null;
+  };
+
+  // Save draft to localStorage
+  const saveDraft = (data: Partial<FormData>, step: number) => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ data, step, timestamp: Date.now() }));
+    } catch (e) {
+      console.error("Failed to save draft:", e);
+    }
+  };
+
+  // Clear draft from localStorage
+  const clearDraft = () => {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+      setHasDraft(false);
+    } catch (e) {
+      console.error("Failed to clear draft:", e);
+    }
+  };
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -123,20 +159,68 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
     },
   });
 
+  // Check for existing draft on mount
+  useEffect(() => {
+    const draft = loadDraft();
+    if (draft && Object.values(draft).some(v => v)) {
+      setHasDraft(true);
+    }
+  }, []);
+
+  // Load draft when modal opens
+  useEffect(() => {
+    if (open && !isSubmitted) {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (parsed.data) {
+            Object.entries(parsed.data).forEach(([key, value]) => {
+              if (value) {
+                form.setValue(key as keyof FormData, value as string);
+              }
+            });
+            if (typeof parsed.step === "number") {
+              setCurrentStep(parsed.step);
+            }
+          }
+        } catch (e) {
+          console.error("Failed to restore draft:", e);
+        }
+      }
+      setIsSubmitted(false);
+      setSubmittedData(null);
+    }
+  }, [open, form, isSubmitted]);
+
+  // Save draft when form values change
+  useEffect(() => {
+    if (open && !isSubmitted) {
+      const subscription = form.watch((values) => {
+        if (Object.values(values).some(v => v)) {
+          saveDraft(values as Partial<FormData>, currentStep);
+          setHasDraft(true);
+        }
+      });
+      return () => subscription.unsubscribe();
+    }
+  }, [open, form, currentStep, isSubmitted]);
+
+  // Save step changes
+  useEffect(() => {
+    if (open && !isSubmitted) {
+      const values = form.getValues();
+      if (Object.values(values).some(v => v)) {
+        saveDraft(values, currentStep);
+      }
+    }
+  }, [currentStep, open, form, isSubmitted]);
+
   useEffect(() => {
     if (prefilledCategory && open) {
       form.setValue("category", prefilledCategory);
     }
   }, [prefilledCategory, open, form]);
-
-  // Reset state when modal opens
-  useEffect(() => {
-    if (open) {
-      setCurrentStep(0);
-      setIsSubmitted(false);
-      setSubmittedData(null);
-    }
-  }, [open]);
 
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
@@ -144,13 +228,25 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
     // Simulate API call
     await new Promise(resolve => setTimeout(resolve, 1000));
     
+    // Clear draft on successful submission
+    clearDraft();
+    
     setSubmittedData(data);
     setIsSubmitted(true);
     setIsSubmitting(false);
   };
 
   const handleClose = () => {
+    // Don't clear draft on close - user might want to continue later
+    setCurrentStep(0);
+    setIsSubmitted(false);
+    setSubmittedData(null);
+    onOpenChange(false);
+  };
+
+  const handleClearAndClose = () => {
     form.reset();
+    clearDraft();
     setCurrentStep(0);
     setIsSubmitted(false);
     setSubmittedData(null);
