@@ -1,8 +1,8 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { X, Upload, Plus, Trash2, PenLine } from "lucide-react";
+import { X, Upload, Plus, Trash2, PenLine, ArrowLeft, ArrowRight, Check } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -23,15 +23,21 @@ import {
 import { toast } from "sonner";
 import SignaturePad from "./SignaturePad";
 import { supabase } from "@/integrations/supabase/client";
+import { useIsMobile } from "@/hooks/use-mobile";
+
+// Swedish personnummer validation (YYYYMMDD-XXXX or YYMMDD-XXXX)
+const personnummerRegex = /^(\d{6}|\d{8})[-]?\d{4}$/;
+
 const freelancerSchema = z.object({
-  firstName: z.string().min(2, "Förnamn måste vara minst 2 tecken"),
-  lastName: z.string().min(2, "Efternamn måste vara minst 2 tecken"),
-  email: z.string().email("Ogiltig e-postadress"),
-  phone: z.string().min(10, "Ogiltigt telefonnummer"),
-  city: z.string().min(2, "Ange din stad"),
+  firstName: z.string().trim().min(2, "Förnamn måste vara minst 2 tecken").max(50, "Förnamn får vara max 50 tecken"),
+  lastName: z.string().trim().min(2, "Efternamn måste vara minst 2 tecken").max(50, "Efternamn får vara max 50 tecken"),
+  personnummer: z.string().regex(personnummerRegex, "Ogiltigt personnummer (format: YYYYMMDD-XXXX eller YYMMDD-XXXX)"),
+  email: z.string().trim().email("Ogiltig e-postadress").max(255, "E-post får vara max 255 tecken"),
+  phone: z.string().min(10, "Ogiltigt telefonnummer").max(20, "Telefonnummer får vara max 20 tecken"),
+  city: z.string().trim().min(2, "Ange din stad").max(100, "Stad får vara max 100 tecken"),
   category: z.string().min(1, "Välj en kategori"),
   experience: z.string().min(1, "Ange antal års erfarenhet"),
-  bio: z.string().min(50, "Beskriv dig själv med minst 50 tecken"),
+  bio: z.string().trim().min(50, "Beskriv dig själv med minst 50 tecken").max(2000, "Beskrivning får vara max 2000 tecken"),
   portfolioUrl: z.string().url("Ogiltig URL").optional().or(z.literal("")),
 });
 
@@ -55,20 +61,45 @@ const categories = [
   "Annat",
 ];
 
+// Mobile steps configuration
+const mobileSteps = [
+  { id: 1, title: "Personuppgifter", fields: ["firstName", "lastName", "personnummer"] },
+  { id: 2, title: "Kontaktuppgifter", fields: ["email", "phone", "city"] },
+  { id: 3, title: "Profession", fields: ["category", "experience"] },
+  { id: 4, title: "Om dig", fields: ["bio", "portfolioUrl"] },
+  { id: 5, title: "Dokument", fields: [] },
+  { id: 6, title: "Signatur", fields: [] },
+  { id: 7, title: "Bekräftelse", fields: [] },
+];
+
 const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupModalProps>(({ open, onOpenChange }, ref) => {
   const [files, setFiles] = useState<File[]>([]);
   const [links, setLinks] = useState<string[]>([""]);
   const [signatureData, setSignatureData] = useState<string | null>(null);
+  const [currentStep, setCurrentStep] = useState(1);
+  const isMobile = useIsMobile();
 
   const {
     register,
     handleSubmit,
     setValue,
+    watch,
+    trigger,
     formState: { errors, isSubmitting },
     reset,
   } = useForm<FreelancerFormData>({
     resolver: zodResolver(freelancerSchema),
+    mode: "onChange",
   });
+
+  const formValues = watch();
+
+  // Reset step when modal closes
+  useEffect(() => {
+    if (!open) {
+      setCurrentStep(1);
+    }
+  }, [open]);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
@@ -107,12 +138,12 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
       const { error: signatureError } = await supabase
         .from('signatures')
         .insert({
-          user_id: null, // No user yet during registration
+          user_id: null,
           document_reference: documentReference,
           signature_data: signatureData,
           signer_name: `${data.firstName} ${data.lastName}`,
           signer_email: data.email,
-          ip_address: null, // Will be captured server-side if needed
+          ip_address: null,
           user_agent: navigator.userAgent,
         });
 
@@ -137,6 +168,7 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
       setFiles([]);
       setLinks([""]);
       setSignatureData(null);
+      setCurrentStep(1);
       onOpenChange(false);
     } catch (error) {
       console.error('Application submit error:', error);
@@ -153,6 +185,438 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
     setSignatureData(null);
   };
 
+  // Mobile step navigation
+  const validateCurrentStep = async (): Promise<boolean> => {
+    const step = mobileSteps[currentStep - 1];
+    if (step.fields.length === 0) return true;
+    
+    const result = await trigger(step.fields as (keyof FreelancerFormData)[]);
+    return result;
+  };
+
+  const handleNext = async () => {
+    const isValid = await validateCurrentStep();
+    if (isValid) {
+      setCurrentStep((prev) => Math.min(prev + 1, mobileSteps.length));
+    }
+  };
+
+  const handlePrev = () => {
+    setCurrentStep((prev) => Math.max(prev - 1, 1));
+  };
+
+  const getCategoryLabel = (value: string) => value || "Inte valt";
+  const getExperienceLabel = (value: string) => {
+    const labels: Record<string, string> = {
+      "0-1": "0-1 år",
+      "1-3": "1-3 år",
+      "3-5": "3-5 år",
+      "5-10": "5-10 år",
+      "10+": "10+ år",
+    };
+    return labels[value] || "Inte valt";
+  };
+
+  // Render mobile step content
+  const renderMobileStep = () => {
+    switch (currentStep) {
+      case 1:
+        return (
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="firstName">Förnamn *</Label>
+              <Input
+                id="firstName"
+                {...register("firstName")}
+                placeholder="Ditt förnamn"
+              />
+              {errors.firstName && (
+                <p className="text-sm text-destructive">{errors.firstName.message}</p>
+              )}
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="lastName">Efternamn *</Label>
+              <Input
+                id="lastName"
+                {...register("lastName")}
+                placeholder="Ditt efternamn"
+              />
+              {errors.lastName && (
+                <p className="text-sm text-destructive">{errors.lastName.message}</p>
+              )}
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="personnummer">Personnummer *</Label>
+              <Input
+                id="personnummer"
+                {...register("personnummer")}
+                placeholder="YYYYMMDD-XXXX"
+              />
+              <p className="text-xs text-muted-foreground">Format: YYYYMMDD-XXXX eller YYMMDD-XXXX</p>
+              {errors.personnummer && (
+                <p className="text-sm text-destructive">{errors.personnummer.message}</p>
+              )}
+            </div>
+          </div>
+        );
+      case 2:
+        return (
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="email">E-post *</Label>
+              <Input
+                id="email"
+                type="email"
+                {...register("email")}
+                placeholder="din@email.se"
+              />
+              {errors.email && (
+                <p className="text-sm text-destructive">{errors.email.message}</p>
+              )}
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="phone">Telefon *</Label>
+              <Input
+                id="phone"
+                {...register("phone")}
+                placeholder="070-123 45 67"
+              />
+              {errors.phone && (
+                <p className="text-sm text-destructive">{errors.phone.message}</p>
+              )}
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="city">Stad *</Label>
+              <Input
+                id="city"
+                {...register("city")}
+                placeholder="Var bor du?"
+              />
+              {errors.city && (
+                <p className="text-sm text-destructive">{errors.city.message}</p>
+              )}
+            </div>
+          </div>
+        );
+      case 3:
+        return (
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="category">Kategori *</Label>
+              <Select onValueChange={(value) => setValue("category", value, { shouldValidate: true })} value={formValues.category}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Välj kategori" />
+                </SelectTrigger>
+                <SelectContent>
+                  {categories.map((cat) => (
+                    <SelectItem key={cat} value={cat}>
+                      {cat}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              {errors.category && (
+                <p className="text-sm text-destructive">{errors.category.message}</p>
+              )}
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="experience">Erfarenhet *</Label>
+              <Select onValueChange={(value) => setValue("experience", value, { shouldValidate: true })} value={formValues.experience}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Antal år" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="0-1">0-1 år</SelectItem>
+                  <SelectItem value="1-3">1-3 år</SelectItem>
+                  <SelectItem value="3-5">3-5 år</SelectItem>
+                  <SelectItem value="5-10">5-10 år</SelectItem>
+                  <SelectItem value="10+">10+ år</SelectItem>
+                </SelectContent>
+              </Select>
+              {errors.experience && (
+                <p className="text-sm text-destructive">{errors.experience.message}</p>
+              )}
+            </div>
+          </div>
+        );
+      case 4:
+        return (
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="bio">Om dig *</Label>
+              <Textarea
+                id="bio"
+                {...register("bio")}
+                placeholder="Berätta om din erfarenhet, specialområden och vad du erbjuder..."
+                rows={5}
+              />
+              {errors.bio && (
+                <p className="text-sm text-destructive">{errors.bio.message}</p>
+              )}
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="portfolioUrl">Portfolio-länk (valfritt)</Label>
+              <Input
+                id="portfolioUrl"
+                {...register("portfolioUrl")}
+                placeholder="https://din-portfolio.se"
+              />
+              {errors.portfolioUrl && (
+                <p className="text-sm text-destructive">{errors.portfolioUrl.message}</p>
+              )}
+            </div>
+          </div>
+        );
+      case 5:
+        return (
+          <div className="space-y-4">
+            <p className="text-sm text-muted-foreground">
+              Ladda upp CV, portfolio eller andra relevanta dokument (valfritt).
+            </p>
+            
+            <div className="border-2 border-dashed border-border rounded-xl p-6 text-center hover:border-primary/50 transition-colors">
+              <input
+                type="file"
+                id="files-mobile"
+                multiple
+                onChange={handleFileChange}
+                className="hidden"
+                accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.gif"
+              />
+              <label
+                htmlFor="files-mobile"
+                className="cursor-pointer flex flex-col items-center gap-2"
+              >
+                <Upload className="w-8 h-8 text-muted-foreground" />
+                <span className="text-sm text-muted-foreground">
+                  Klicka för att ladda upp
+                </span>
+              </label>
+            </div>
+
+            {files.length > 0 && (
+              <div className="space-y-2">
+                {files.map((file, index) => (
+                  <div
+                    key={index}
+                    className="flex items-center justify-between bg-secondary/50 rounded-lg px-4 py-2"
+                  >
+                    <span className="text-sm truncate">{file.name}</span>
+                    <button
+                      type="button"
+                      onClick={() => removeFile(index)}
+                      className="text-muted-foreground hover:text-destructive transition-colors"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <div className="space-y-3 pt-4">
+              <p className="text-sm font-medium">Länkar till tidigare arbeten</p>
+              {links.map((link, index) => (
+                <div key={index} className="flex gap-2">
+                  <Input
+                    value={link}
+                    onChange={(e) => updateLink(index, e.target.value)}
+                    placeholder="https://..."
+                    className="flex-1"
+                  />
+                  {links.length > 1 && (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => removeLink(index)}
+                      className="text-muted-foreground hover:text-destructive"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </Button>
+                  )}
+                </div>
+              ))}
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={addLink}
+                className="gap-2"
+              >
+                <Plus className="w-4 h-4" />
+                Lägg till länk
+              </Button>
+            </div>
+          </div>
+        );
+      case 6:
+        return (
+          <div className="space-y-4">
+            <p className="text-sm text-muted-foreground">
+              Genom att signera godkänner du våra användarvillkor och bekräftar att uppgifterna är korrekta.
+            </p>
+            
+            {!signatureData ? (
+              <div className="flex justify-center">
+                <SignaturePad
+                  onSave={handleSignatureSave}
+                  onClear={handleSignatureClear}
+                  disabled={isSubmitting}
+                />
+              </div>
+            ) : (
+              <div className="p-4 bg-muted rounded-lg">
+                <div className="flex items-center justify-between mb-2">
+                  <h4 className="font-medium text-sm text-green-600">✓ Signatur bekräftad</h4>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={handleSignatureClear}
+                    className="text-muted-foreground hover:text-destructive"
+                  >
+                    Signera om
+                  </Button>
+                </div>
+                <img
+                  src={signatureData}
+                  alt="Din signatur"
+                  className="max-h-16 mx-auto border rounded bg-background p-2"
+                />
+              </div>
+            )}
+          </div>
+        );
+      case 7:
+        return (
+          <div className="space-y-4">
+            <div className="bg-muted/50 rounded-lg p-4 space-y-3">
+              <h4 className="font-medium">Granska dina uppgifter</h4>
+              
+              <div className="grid gap-2 text-sm">
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Namn:</span>
+                  <span>{formValues.firstName} {formValues.lastName}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Personnummer:</span>
+                  <span>{formValues.personnummer}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">E-post:</span>
+                  <span>{formValues.email}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Telefon:</span>
+                  <span>{formValues.phone}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Stad:</span>
+                  <span>{formValues.city}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Kategori:</span>
+                  <span>{getCategoryLabel(formValues.category)}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Erfarenhet:</span>
+                  <span>{getExperienceLabel(formValues.experience)}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Filer:</span>
+                  <span>{files.length} st</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Signatur:</span>
+                  <span>{signatureData ? "✓ Signerad" : "Ej signerad"}</span>
+                </div>
+              </div>
+            </div>
+
+            {!signatureData && (
+              <p className="text-sm text-destructive">Du måste signera innan du kan skicka ansökan.</p>
+            )}
+          </div>
+        );
+      default:
+        return null;
+    }
+  };
+
+  // Mobile view
+  if (isMobile) {
+    return (
+      <Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent className="max-w-full h-[100dvh] max-h-[100dvh] p-0 rounded-none">
+          <div className="flex flex-col h-full">
+            {/* Header */}
+            <div className="flex items-center justify-between p-4 border-b">
+              <DialogTitle className="text-lg font-semibold">
+                {mobileSteps[currentStep - 1].title}
+              </DialogTitle>
+              <span className="text-sm text-muted-foreground">
+                Steg {currentStep} av {mobileSteps.length}
+              </span>
+            </div>
+
+            {/* Progress bar */}
+            <div className="px-4 py-2">
+              <div className="h-2 bg-secondary rounded-full overflow-hidden">
+                <div 
+                  className="h-full bg-primary transition-all duration-300"
+                  style={{ width: `${(currentStep / mobileSteps.length) * 100}%` }}
+                />
+              </div>
+            </div>
+
+            {/* Content */}
+            <form onSubmit={handleSubmit(onSubmit)} className="flex-1 overflow-y-auto p-4">
+              {renderMobileStep()}
+            </form>
+
+            {/* Navigation */}
+            <div className="p-4 border-t flex gap-3">
+              {currentStep > 1 && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={handlePrev}
+                  className="flex-1"
+                >
+                  <ArrowLeft className="w-4 h-4 mr-2" />
+                  Tillbaka
+                </Button>
+              )}
+              
+              {currentStep < mobileSteps.length ? (
+                <Button
+                  type="button"
+                  onClick={handleNext}
+                  className="flex-1"
+                >
+                  Nästa
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+              ) : (
+                <Button
+                  type="button"
+                  onClick={handleSubmit(onSubmit)}
+                  disabled={isSubmitting || !signatureData}
+                  className="flex-1"
+                >
+                  <Check className="w-4 h-4 mr-2" />
+                  {isSubmitting ? "Skickar..." : "Skicka ansökan"}
+                </Button>
+              )}
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+    );
+  }
+
+  // Desktop view (full form)
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
@@ -193,6 +657,19 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
                   <p className="text-sm text-destructive">{errors.lastName.message}</p>
                 )}
               </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="personnummer">Personnummer *</Label>
+              <Input
+                id="personnummer"
+                {...register("personnummer")}
+                placeholder="YYYYMMDD-XXXX"
+              />
+              <p className="text-xs text-muted-foreground">Format: YYYYMMDD-XXXX eller YYMMDD-XXXX</p>
+              {errors.personnummer && (
+                <p className="text-sm text-destructive">{errors.personnummer.message}</p>
+              )}
             </div>
 
             <div className="grid grid-cols-2 gap-4">
@@ -241,7 +718,7 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="category">Kategori *</Label>
-                <Select onValueChange={(value) => setValue("category", value)}>
+                <Select onValueChange={(value) => setValue("category", value, { shouldValidate: true })}>
                   <SelectTrigger>
                     <SelectValue placeholder="Välj kategori" />
                   </SelectTrigger>
@@ -259,7 +736,7 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
               </div>
               <div className="space-y-2">
                 <Label htmlFor="experience">Erfarenhet *</Label>
-                <Select onValueChange={(value) => setValue("experience", value)}>
+                <Select onValueChange={(value) => setValue("experience", value, { shouldValidate: true })}>
                   <SelectTrigger>
                     <SelectValue placeholder="Antal år" />
                   </SelectTrigger>
