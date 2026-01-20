@@ -15,7 +15,7 @@ export default defineConfig(({ mode }) => ({
     mode === "development" && componentTagger(),
     VitePWA({
       registerType: "autoUpdate",
-      injectRegister: null,
+      injectRegister: "script-defer",
       includeAssets: ["favicon.png", "apple-touch-icon.png"],
       manifest: {
         name: "Frilanshem – Hitta Kvalitetsgranskade Frilansare",
