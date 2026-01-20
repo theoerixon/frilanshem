@@ -32,6 +32,16 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 interface FreelancerProfile {
   id: string;
@@ -161,7 +171,7 @@ const Admin = () => {
   const [selectedRequest, setSelectedRequest] = useState<FreelancerRequest | null>(null);
   const [signatureSearch, setSignatureSearch] = useState("");
   const [requestSearch, setRequestSearch] = useState("");
-
+  const [requestToConvert, setRequestToConvert] = useState<FreelancerRequest | null>(null);
   const filteredSignatures = signatures.filter((sig) => {
     if (!signatureSearch.trim()) return true;
     const searchLower = signatureSearch.toLowerCase();
@@ -1034,7 +1044,7 @@ const Admin = () => {
 
               {/* Convert to assignment button */}
               <button
-                onClick={() => handleConvertToAssignment(selectedRequest)}
+                onClick={() => setRequestToConvert(selectedRequest)}
                 className="w-full h-10 rounded-lg text-sm font-medium bg-green-600 text-white hover:bg-green-700 transition-colors flex items-center justify-center gap-2"
               >
                 <ArrowRight className="w-4 h-4" />
@@ -1061,6 +1071,33 @@ const Admin = () => {
           )}
         </DialogContent>
       </Dialog>
+
+      {/* Convert to Assignment Confirmation Dialog */}
+      <AlertDialog open={!!requestToConvert} onOpenChange={() => setRequestToConvert(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Konvertera till uppdrag?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Detta kommer att skapa ett nytt uppdrag baserat på förfrågan "{requestToConvert?.title}" 
+              och markera förfrågan som klar. Är du säker på att du vill fortsätta?
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Avbryt</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => {
+                if (requestToConvert) {
+                  handleConvertToAssignment(requestToConvert);
+                  setRequestToConvert(null);
+                }
+              }}
+              className="bg-green-600 hover:bg-green-700"
+            >
+              Konvertera
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 };
