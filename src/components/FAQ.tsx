@@ -36,11 +36,10 @@ const containerVariants = {
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 20, scale: 0.98 },
+  hidden: { opacity: 0, transform: "translateY(20px) scale(0.98)" },
   visible: {
     opacity: 1,
-    y: 0,
-    scale: 1,
+    transform: "translateY(0px) scale(1)",
     transition: {
       duration: 0.5,
       ease: [0.25, 0.1, 0.25, 1] as const,
@@ -54,34 +53,34 @@ const FAQ = () => {
       <div className="container-custom">
         <div className="max-w-3xl mx-auto">
           <motion.div 
-            className="text-center mb-12"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            className="text-center mb-12 will-change-transform"
+            initial={{ opacity: 0, transform: "translateY(30px)" }}
+            whileInView={{ opacity: 1, transform: "translateY(0px)" }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
           >
             <motion.span 
-              className="text-sm font-medium text-muted-foreground uppercase tracking-wider inline-block"
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              className="text-sm font-medium text-muted-foreground uppercase tracking-wider inline-block will-change-transform"
+              initial={{ opacity: 0, transform: "translateY(10px)" }}
+              whileInView={{ opacity: 1, transform: "translateY(0px)" }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: 0.1 }}
             >
               FAQ
             </motion.span>
             <motion.h2 
-              className="heading-lg mt-4"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              className="heading-lg mt-4 will-change-transform"
+              initial={{ opacity: 0, transform: "translateY(20px)" }}
+              whileInView={{ opacity: 1, transform: "translateY(0px)" }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
               Vanliga frågor
             </motion.h2>
             <motion.p 
-              className="body-md mt-4"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              className="body-md mt-4 will-change-transform"
+              initial={{ opacity: 0, transform: "translateY(20px)" }}
+              whileInView={{ opacity: 1, transform: "translateY(0px)" }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.3 }}
             >
@@ -100,6 +99,7 @@ const FAQ = () => {
                 <motion.div
                   key={index}
                   variants={itemVariants}
+                  className="will-change-transform"
                 >
                   <AccordionItem 
                     value={`item-${index}`}

@@ -43,7 +43,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
     >
       {/* Background Image with Parallax and Zoom */}
       <motion.div 
-        className="absolute inset-0 z-0 overflow-hidden"
+        className="absolute inset-0 z-0 overflow-hidden will-change-transform"
         style={{ y: backgroundY }}
       >
         <motion.img
@@ -65,14 +65,14 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
 
       {/* Content with Parallax */}
       <motion.div 
-        className="relative z-10 container-custom px-8 md:px-12"
+        className="relative z-10 container-custom px-8 md:px-12 will-change-transform"
         style={{ y: contentY, opacity: contentOpacity }}
       >
         <div className="max-w-5xl mx-auto text-center">
           <motion.h1 
-            className="heading-hero text-white px-4 leading-tight"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
+            className="heading-hero text-white px-4 leading-tight will-change-transform"
+            initial={{ opacity: 0, transform: "translateY(30px)" }}
+            animate={{ opacity: 1, transform: "translateY(0px)" }}
             transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
           >
             <span className="text-white/90">Vi hjälper dig att hitta din </span>
@@ -80,9 +80,9 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
               <AnimatePresence mode="wait">
                 <motion.span
                   key={currentIndex}
-                  initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, y: -20, filter: "blur(8px)" }}
+                  initial={{ opacity: 0, transform: "translateY(20px)", filter: "blur(8px)" }}
+                  animate={{ opacity: 1, transform: "translateY(0px)", filter: "blur(0px)" }}
+                  exit={{ opacity: 0, transform: "translateY(-20px)", filter: "blur(8px)" }}
                   transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
                   className="inline-block bg-gradient-to-r from-white to-white/80 bg-clip-text text-transparent"
                 >
@@ -93,18 +93,18 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
           </motion.h1>
           
           <motion.p 
-            className="text-lg md:text-xl leading-relaxed mt-8 max-w-2xl mx-auto text-white/90 px-4"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
+            className="text-lg md:text-xl leading-relaxed mt-8 max-w-2xl mx-auto text-white/90 px-4 will-change-transform"
+            initial={{ opacity: 0, transform: "translateY(30px)" }}
+            animate={{ opacity: 1, transform: "translateY(0px)" }}
             transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
           >
             En plattform för företag och privatpersoner som vill hitta rätt frilansare för sitt uppdrag
           </motion.p>
 
           <motion.div 
-            className="flex justify-center mt-10"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
+            className="flex justify-center mt-10 will-change-transform"
+            initial={{ opacity: 0, transform: "translateY(30px)" }}
+            animate={{ opacity: 1, transform: "translateY(0px)" }}
             transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
           >
             <button 
