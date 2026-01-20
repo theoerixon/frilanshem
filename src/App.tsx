@@ -5,7 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/hooks/useAuth";
-
+import { ThemeProvider } from "@/components/ThemeProvider";
 // Lazy load pages for better initial load performance
 const Index = lazy(() => import("./pages/Index"));
 const Terms = lazy(() => import("./pages/Terms"));
@@ -30,30 +30,32 @@ const PageLoader = () => (
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <AuthProvider>
-          <Suspense fallback={<PageLoader />}>
-            <Routes>
-              <Route path="/" element={<Index />} />
-              <Route path="/villkor" element={<Terms />} />
-              <Route path="/integritetspolicy" element={<PrivacyPolicy />} />
-              <Route path="/cookiepolicy" element={<CookiePolicy />} />
-              <Route path="/for-frilansare" element={<ForFreelancersPage />} />
-              <Route path="/om-oss" element={<AboutUs />} />
-              <Route path="/frilansare/logga-in" element={<FreelancerAuth />} />
-              <Route path="/dashboard" element={<Dashboard />} />
-              <Route path="/admin" element={<Admin />} />
-              {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-            <CookieBanner />
-          </Suspense>
-        </AuthProvider>
-      </BrowserRouter>
-    </TooltipProvider>
+    <ThemeProvider>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <AuthProvider>
+            <Suspense fallback={<PageLoader />}>
+              <Routes>
+                <Route path="/" element={<Index />} />
+                <Route path="/villkor" element={<Terms />} />
+                <Route path="/integritetspolicy" element={<PrivacyPolicy />} />
+                <Route path="/cookiepolicy" element={<CookiePolicy />} />
+                <Route path="/for-frilansare" element={<ForFreelancersPage />} />
+                <Route path="/om-oss" element={<AboutUs />} />
+                <Route path="/frilansare/logga-in" element={<FreelancerAuth />} />
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/admin" element={<Admin />} />
+                {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+              <CookieBanner />
+            </Suspense>
+          </AuthProvider>
+        </BrowserRouter>
+      </TooltipProvider>
+    </ThemeProvider>
   </QueryClientProvider>
 );
 
