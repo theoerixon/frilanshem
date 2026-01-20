@@ -8,14 +8,11 @@ interface HeroProps {
 }
 
 const freelancerCategories = [
-  "webbutvecklare",
-  "grafisk designer",
-  "copywriter",
   "fotograf",
-  "videograf",
-  "marknadsförare",
-  "illustratör",
-  "app-utvecklare",
+  "målare",
+  "webbutvecklare",
+  "bröllopsfixare",
+  "grafisk designer",
 ];
 
 const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
