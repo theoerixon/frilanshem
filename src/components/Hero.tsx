@@ -51,6 +51,9 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
           alt=""
           className="w-full h-full object-cover object-center md:object-[center_30%]"
           aria-hidden="true"
+          fetchPriority="high"
+          loading="eager"
+          decoding="async"
           initial={{ scale: 1 }}
           animate={{ scale: 1.1 }}
           transition={{ 
