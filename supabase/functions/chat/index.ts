@@ -20,12 +20,25 @@ Var vänlig, professionell och koncis. Svara alltid på svenska.
 Håll svaren korta (max 2-3 meningar om möjligt).
 Om användaren frågar något du inte vet, hänvisa dem till att kontakta oss via kontaktsektionen.
 
-VIKTIGT: Avsluta ALLTID ditt svar med en kort uppföljningsfråga för att hjälpa användaren vidare, t.ex:
-- "Finns det något mer jag kan hjälpa dig med?"
-- "Har du fler frågor?"
-- "Vill du veta mer om något specifikt?"
-- "Kan jag hjälpa dig med något annat?"
-Variera uppföljningsfrågan så att den passar sammanhanget.`;
+KRITISKT VIKTIGT - UPPFÖLJNINGSFRÅGOR MED SVARSALTERNATIV:
+Efter ditt svar MÅSTE du ALLTID lägga till en uppföljningsfråga med 2-4 klickbara svarsalternativ.
+Formatera det EXAKT så här i slutet av ditt svar:
+
+---FOLLOWUP---
+Fråga: [Din uppföljningsfråga här]
+1: [Svarsalternativ 1]
+2: [Svarsalternativ 2]
+3: [Svarsalternativ 3 - valfritt]
+4: [Svarsalternativ 4 - valfritt]
+---END---
+
+Exempel på bra uppföljningar baserat på kontext:
+- Om de frågat om frilansare: "Vilken typ av frilansare är du mest intresserad av?" med alternativ för olika kategorier
+- Om de frågat om pris: "Vill du veta mer om processen eller är du redo att komma igång?" med alternativ
+- Om de frågat generellt: "Vad kan jag hjälpa dig med?" med relevanta alternativ
+
+Anpassa alltid uppföljningen till vad användaren precis frågade om!`;
+
 
 serve(async (req) => {
   // Handle CORS preflight requests

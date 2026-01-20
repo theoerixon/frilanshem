@@ -15,24 +15,55 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 
+type FollowUp = {
+  question: string;
+  options: string[];
+};
+
 type Message = {
   role: "user" | "assistant";
   content: string;
+  followUp?: FollowUp;
 };
 
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat`;
 const STORAGE_KEY = "frilanshem_chat_history";
 
-const QUICK_REPLIES = [
-  { label: "Hur fungerar det?", message: "Hur fungerar Frilanshem?" },
-  { label: "Vilka frilansare finns?", message: "Vilka typer av frilansare erbjuder ni?" },
-  { label: "Vad kostar det?", message: "Vad kostar det att anlita en frilansare?" },
-  { label: "Kom igång", message: "Hur kommer jag igång med att anlita en frilansare?" },
-];
+// Parse follow-up questions and options from message
+const parseFollowUp = (content: string): { cleanContent: string; followUp?: FollowUp } => {
+  const followUpMatch = content.match(/---FOLLOWUP---([\s\S]*?)---END---/);
+  if (!followUpMatch) {
+    return { cleanContent: content.trim() };
+  }
+
+  const cleanContent = content.replace(/---FOLLOWUP---[\s\S]*?---END---/, "").trim();
+  const followUpBlock = followUpMatch[1].trim();
+  
+  const questionMatch = followUpBlock.match(/Fråga:\s*(.+)/);
+  const question = questionMatch ? questionMatch[1].trim() : "";
+  
+  const options: string[] = [];
+  const optionMatches = followUpBlock.matchAll(/^\d+:\s*(.+)$/gm);
+  for (const match of optionMatches) {
+    if (match[1]?.trim()) {
+      options.push(match[1].trim());
+    }
+  }
+
+  if (question && options.length > 0) {
+    return { cleanContent, followUp: { question, options } };
+  }
+  
+  return { cleanContent: content.trim() };
+};
 
 const DEFAULT_MESSAGE: Message = {
   role: "assistant",
   content: "Hej! 👋 Jag är Frilanshem:s assistent. Hur kan jag hjälpa dig idag?",
+  followUp: {
+    question: "Vad vill du veta mer om?",
+    options: ["Hur fungerar det?", "Vilka frilansare finns?", "Vad kostar det?", "Kom igång"],
+  },
 };
 
 const loadMessages = (): Message[] => {
@@ -240,6 +271,21 @@ export default function ChatWidget() {
         }
       }
 
+      // Parse follow-up from final content and update message
+      const { cleanContent, followUp } = parseFollowUp(assistantContent);
+      setMessages((prev) => {
+        const updated = [...prev];
+        const lastIndex = updated.length - 1;
+        if (updated[lastIndex]?.role === "assistant") {
+          updated[lastIndex] = {
+            ...updated[lastIndex],
+            content: cleanContent,
+            followUp,
+          };
+        }
+        return updated;
+      });
+
       // Notify user when response is complete (sound + haptic)
       notifyUser();
     } catch (error) {
@@ -433,27 +479,61 @@ export default function ChatWidget() {
                   </motion.div>
                 )}
 
-                {/* Quick Replies */}
-                {showQuickReplies && messages.length === 1 && (
+                {/* Dynamic Follow-up Options - show for last assistant message */}
+                {!isLoading && messages.length > 1 && messages[messages.length - 1]?.role === "assistant" && messages[messages.length - 1]?.followUp && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.2 }}
+                    className="ml-9 space-y-2"
+                  >
+                    <p className="text-xs text-muted-foreground font-medium">
+                      {messages[messages.length - 1].followUp?.question}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {messages[messages.length - 1].followUp?.options.map((option, i) => (
+                        <motion.button
+                          key={option}
+                          initial={{ opacity: 0, scale: 0.9 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          transition={{ delay: 0.3 + i * 0.08 }}
+                          onClick={() => sendMessage(option)}
+                          disabled={isLoading}
+                          className="px-3 py-1.5 text-xs font-medium rounded-full border border-primary/30 bg-primary/5 text-primary hover:bg-primary/10 hover:border-primary/50 hover:scale-105 active:scale-95 transition-all disabled:opacity-50"
+                        >
+                          {option}
+                        </motion.button>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+
+                {/* Initial Quick Replies - only for first message */}
+                {showQuickReplies && messages.length === 1 && messages[0]?.followUp && (
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.3 }}
-                    className="flex flex-wrap gap-2 mt-3"
+                    className="ml-9 space-y-2"
                   >
-                    {QUICK_REPLIES.map((reply, i) => (
-                      <motion.button
-                        key={reply.label}
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: 0.4 + i * 0.1 }}
-                        onClick={() => sendMessage(reply.message)}
-                        disabled={isLoading}
-                        className="px-3 py-1.5 text-xs font-medium rounded-full border border-primary/30 bg-primary/5 text-primary hover:bg-primary/10 hover:border-primary/50 hover:scale-105 active:scale-95 transition-all disabled:opacity-50"
-                      >
-                        {reply.label}
-                      </motion.button>
-                    ))}
+                    <p className="text-xs text-muted-foreground font-medium">
+                      {messages[0].followUp.question}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {messages[0].followUp.options.map((option, i) => (
+                        <motion.button
+                          key={option}
+                          initial={{ opacity: 0, scale: 0.9 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          transition={{ delay: 0.4 + i * 0.1 }}
+                          onClick={() => sendMessage(option)}
+                          disabled={isLoading}
+                          className="px-3 py-1.5 text-xs font-medium rounded-full border border-primary/30 bg-primary/5 text-primary hover:bg-primary/10 hover:border-primary/50 hover:scale-105 active:scale-95 transition-all disabled:opacity-50"
+                        >
+                          {option}
+                        </motion.button>
+                      ))}
+                    </div>
                   </motion.div>
                 )}
                 
