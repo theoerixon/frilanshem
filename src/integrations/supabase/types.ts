@@ -76,6 +76,143 @@ export type Database = {
           },
         ]
       }
+      binding_agreements: {
+        Row: {
+          conversation_id: string
+          created_at: string
+          customer_agreed_at: string | null
+          customer_signature: string | null
+          final_amount: number
+          freelancer_agreed_at: string | null
+          freelancer_signature: string | null
+          id: string
+          status: string
+        }
+        Insert: {
+          conversation_id: string
+          created_at?: string
+          customer_agreed_at?: string | null
+          customer_signature?: string | null
+          final_amount: number
+          freelancer_agreed_at?: string | null
+          freelancer_signature?: string | null
+          id?: string
+          status?: string
+        }
+        Update: {
+          conversation_id?: string
+          created_at?: string
+          customer_agreed_at?: string | null
+          customer_signature?: string | null
+          final_amount?: number
+          freelancer_agreed_at?: string | null
+          freelancer_signature?: string | null
+          id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "binding_agreements_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "conversations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      conversation_messages: {
+        Row: {
+          content: string
+          conversation_id: string
+          created_at: string
+          id: string
+          sender_name: string
+          sender_type: string
+        }
+        Insert: {
+          content: string
+          conversation_id: string
+          created_at?: string
+          id?: string
+          sender_name: string
+          sender_type: string
+        }
+        Update: {
+          content?: string
+          conversation_id?: string
+          created_at?: string
+          id?: string
+          sender_name?: string
+          sender_type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "conversation_messages_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "conversations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      conversations: {
+        Row: {
+          assignment_id: string
+          created_at: string
+          customer_email: string
+          customer_name: string
+          freelancer_id: string
+          id: string
+          status: string
+          unique_code: string
+          updated_at: string
+        }
+        Insert: {
+          assignment_id: string
+          created_at?: string
+          customer_email: string
+          customer_name: string
+          freelancer_id: string
+          id?: string
+          status?: string
+          unique_code: string
+          updated_at?: string
+        }
+        Update: {
+          assignment_id?: string
+          created_at?: string
+          customer_email?: string
+          customer_name?: string
+          freelancer_id?: string
+          id?: string
+          status?: string
+          unique_code?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "conversations_assignment_id_fkey"
+            columns: ["assignment_id"]
+            isOneToOne: false
+            referencedRelation: "assignments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "conversations_assignment_id_fkey"
+            columns: ["assignment_id"]
+            isOneToOne: false
+            referencedRelation: "assignments_public"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "conversations_freelancer_id_fkey"
+            columns: ["freelancer_id"]
+            isOneToOne: false
+            referencedRelation: "freelancer_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       freelancer_categories: {
         Row: {
           category: Database["public"]["Enums"]["freelancer_category"]
@@ -242,6 +379,47 @@ export type Database = {
           },
         ]
       }
+      price_negotiations: {
+        Row: {
+          amount: number
+          conversation_id: string
+          created_at: string
+          id: string
+          proposed_by: string
+          responded_at: string | null
+          response_message: string | null
+          status: string
+        }
+        Insert: {
+          amount: number
+          conversation_id: string
+          created_at?: string
+          id?: string
+          proposed_by: string
+          responded_at?: string | null
+          response_message?: string | null
+          status?: string
+        }
+        Update: {
+          amount?: number
+          conversation_id?: string
+          created_at?: string
+          id?: string
+          proposed_by?: string
+          responded_at?: string | null
+          response_message?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "price_negotiations_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "conversations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       signatures: {
         Row: {
           created_at: string
@@ -374,6 +552,7 @@ export type Database = {
       }
     }
     Functions: {
+      generate_conversation_code: { Args: never; Returns: string }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
