@@ -72,12 +72,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
         style={{ y: contentY, opacity: contentOpacity }}
       >
         <div className="max-w-5xl mx-auto text-center">
-          <motion.h1 
-            className="heading-hero text-white px-4 leading-tight will-change-transform"
-            initial={{ opacity: 0, transform: "translateY(30px)" }}
-            animate={{ opacity: 1, transform: "translateY(0px)" }}
-            transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
-          >
+          <h1 className="heading-hero text-white px-4 leading-tight">
             <span className="text-white/90">Vi hjälper dig att hitta din </span>
             <span className="inline-block relative min-w-[260px] md:min-w-[420px]">
               <AnimatePresence mode="wait">
@@ -93,7 +88,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
                 </motion.span>
               </AnimatePresence>
             </span>
-          </motion.h1>
+          </h1>
           
           <motion.p 
             className="text-lg md:text-xl leading-relaxed mt-8 max-w-2xl mx-auto text-white/90 px-4 will-change-transform"
