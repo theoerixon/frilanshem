@@ -1,4 +1,5 @@
 import { useState, lazy, Suspense } from "react";
+import PageTransition from "@/components/PageTransition";
 import Header from "@/components/Header";
 import { UserCheck, TrendingUp, Wallet, CheckCircle, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
@@ -38,8 +39,9 @@ const ForFreelancersPage = () => {
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
 
   return (
-    <div className="min-h-screen">
-      <Header 
+    <PageTransition>
+      <div className="min-h-screen">
+        <Header
         onRequestFreelancer={() => setIsRequestModalOpen(true)} 
         onFreelancerSignup={() => setIsSignupModalOpen(true)}
       />
@@ -213,6 +215,7 @@ const ForFreelancersPage = () => {
         />
       </Suspense>
     </div>
+    </PageTransition>
   );
 };
 

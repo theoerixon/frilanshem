@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { 
+import PageTransition from "@/components/PageTransition";
+import {
   User, 
   Briefcase, 
   FolderOpen, 
@@ -200,7 +200,8 @@ const Dashboard = () => {
   const acceptedAssignments = assignments.filter((a) => a.status === "accepted");
 
   return (
-    <div className="min-h-screen bg-background">
+    <PageTransition>
+      <div className="min-h-screen bg-background">
       {/* Header */}
       <header className="sticky top-0 z-50 bg-background border-b border-border">
         <div className="container-custom flex items-center justify-between h-16">
@@ -235,18 +236,14 @@ const Dashboard = () => {
 
       <div className="container-custom py-8">
         {/* Welcome section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-8"
-        >
+        <div className="mb-8">
           <h1 className="heading-lg mb-2">Välkommen, {profile.full_name.split(" ")[0]}!</h1>
           <p className="text-muted-foreground">
             {profile.is_verified 
               ? "Du är verifierad och kan ta emot uppdrag inom dina kategorier."
               : "Din profil väntar på verifiering. Du kan redan se uppdrag inom dina valda kategorier."}
           </p>
-        </motion.div>
+        </div>
 
         {/* Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
@@ -425,6 +422,7 @@ const Dashboard = () => {
         onSuccess={fetchPortfolioItems}
       />
     </div>
+    </PageTransition>
   );
 };
 

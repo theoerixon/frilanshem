@@ -1,4 +1,5 @@
 import { useState, lazy, Suspense } from "react";
+import PageTransition from "@/components/PageTransition";
 import Header from "@/components/Header";
 import ScrollReveal from "@/components/ScrollReveal";
 import { motion } from "framer-motion";
@@ -36,8 +37,9 @@ const AboutUs = () => {
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
 
   return (
-    <div className="min-h-screen">
-      <Header 
+    <PageTransition>
+      <div className="min-h-screen">
+        <Header
         onRequestFreelancer={() => setIsRequestModalOpen(true)} 
         onFreelancerSignup={() => setIsSignupModalOpen(true)}
       />
@@ -245,6 +247,7 @@ const AboutUs = () => {
         />
       </Suspense>
     </div>
+    </PageTransition>
   );
 };
 

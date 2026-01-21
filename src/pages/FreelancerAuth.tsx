@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
 import { Eye, EyeOff, ArrowLeft, Loader2 } from "lucide-react";
 import { z } from "zod";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import PageTransition from "@/components/PageTransition";
 import logo from "@/assets/logo.png";
 
 const loginSchema = z.object({
@@ -214,7 +214,8 @@ const FreelancerAuth = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <PageTransition>
+      <div className="min-h-screen bg-background flex flex-col">
       {/* Header */}
       <header className="py-6 px-6 md:px-12">
         <a href="/" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors">
@@ -225,12 +226,7 @@ const FreelancerAuth = () => {
 
       {/* Main content */}
       <div className="flex-1 flex items-center justify-center px-6 pb-12">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="w-full max-w-md"
-        >
+        <div className="w-full max-w-md">
           {/* Logo */}
           <div className="flex justify-center mb-8">
             <img src={logo} alt="Frilanshem" className="h-12 w-auto" />
@@ -401,9 +397,10 @@ const FreelancerAuth = () => {
               </div>
             </>
           )}
-        </motion.div>
+        </div>
       </div>
     </div>
+    </PageTransition>
   );
 };
 
