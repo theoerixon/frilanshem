@@ -1,11 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Menu, X, LogIn, Sun, Moon } from "lucide-react";
+import { Menu, X, LogIn } from "lucide-react";
 import logo from "@/assets/logo-small.png";
 import { useAuth } from "@/hooks/useAuth";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { useTheme } from "@/components/ThemeProvider";
-import { Button } from "@/components/ui/button";
 
 interface HeaderProps {
   onRequestFreelancer: () => void;
@@ -15,11 +13,6 @@ interface HeaderProps {
 const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { user, profile } = useAuth();
-  const { resolvedTheme, setTheme } = useTheme();
-
-  const toggleTheme = () => {
-    setTheme(resolvedTheme === "dark" ? "light" : "dark");
-  };
 
   const navLinks: { href: string; label: string }[] = [];
 
@@ -59,19 +52,6 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
         </nav>
 
         <div className="hidden md:flex items-center gap-4">
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={toggleTheme}
-            className="text-white/80 hover:text-white hover:bg-white/10"
-            aria-label={resolvedTheme === "dark" ? "Byt till ljust läge" : "Byt till mörkt läge"}
-          >
-            {resolvedTheme === "dark" ? (
-              <Sun className="h-5 w-5" />
-            ) : (
-              <Moon className="h-5 w-5" />
-            )}
-          </Button>
           {user && profile ? (
             <Link
               to="/dashboard"
@@ -127,28 +107,7 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
               </a>
             ))}
             <div className="flex flex-col gap-3 pt-4 border-t border-border">
-              <div className="flex items-center justify-between py-2">
-                <span className="text-sm font-medium text-foreground">Tema</span>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={toggleTheme}
-                  className="gap-2"
-                >
-                  {resolvedTheme === "dark" ? (
-                    <>
-                      <Sun className="h-4 w-4" />
-                      Ljust läge
-                    </>
-                  ) : (
-                    <>
-                      <Moon className="h-4 w-4" />
-                      Mörkt läge
-                    </>
-                  )}
-                </Button>
-              </div>
-              <button 
+              <button
                 onClick={() => {
                   onRequestFreelancer();
                   closeMobileMenu();
