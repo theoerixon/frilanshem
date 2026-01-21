@@ -333,13 +333,13 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => setIsOpen(true)}
-            className="fixed bottom-24 right-8 z-50 w-14 h-14 flex items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 transition-shadow duration-300"
+            className="fixed bottom-24 right-8 z-50 w-14 h-14 flex items-center justify-center rounded-full bg-[#111118] text-white border border-white/20 shadow-lg shadow-black/40 hover:shadow-xl hover:border-white/40 transition-all duration-300"
             aria-label="Öppna chatt"
           >
             <MessageCircle className="w-6 h-6" />
             {/* Pulse animation */}
             <motion.span
-              className="absolute inset-0 rounded-full bg-primary/40"
+              className="absolute inset-0 rounded-full bg-white/10"
               animate={{
                 scale: [1, 1.3, 1.3],
                 opacity: [0.5, 0, 0],
