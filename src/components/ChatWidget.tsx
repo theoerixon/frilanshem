@@ -367,12 +367,12 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
             {/* Header */}
             <div className="flex items-center justify-between px-4 py-3 bg-[#111118] border-b border-white/10">
               <div className="flex items-center gap-2">
-                <div className="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 ring-2 ring-cyan-400/30">
+                <div className="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 ring-2 ring-blue-500/30">
                   <img src={chatbotAvatar} alt="Frilanshem Assistent" className="w-full h-full object-cover" />
                 </div>
                 <div>
                   <p className="font-semibold text-sm text-white">Frilanshem Assistent</p>
-                  <p className="text-xs text-cyan-400">Online</p>
+                  <p className="text-xs text-blue-400">Online</p>
                 </div>
               </div>
               <div className="flex items-center gap-1">
@@ -473,17 +473,17 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
                     </div>
                     <div className="bg-[#1a1a24] border border-white/5 px-4 py-3 rounded-2xl rounded-tl-sm flex items-center gap-1">
                       <motion.span 
-                        className="w-2 h-2 bg-cyan-400/60 rounded-full"
+                        className="w-2 h-2 bg-blue-500/60 rounded-full"
                         animate={{ scale: [1, 1.2, 1] }}
                         transition={{ duration: 0.6, repeat: Infinity, delay: 0 }}
                       />
                       <motion.span 
-                        className="w-2 h-2 bg-cyan-400/60 rounded-full"
+                        className="w-2 h-2 bg-blue-500/60 rounded-full"
                         animate={{ scale: [1, 1.2, 1] }}
                         transition={{ duration: 0.6, repeat: Infinity, delay: 0.2 }}
                       />
                       <motion.span 
-                        className="w-2 h-2 bg-cyan-400/60 rounded-full"
+                        className="w-2 h-2 bg-blue-500/60 rounded-full"
                         animate={{ scale: [1, 1.2, 1] }}
                         transition={{ duration: 0.6, repeat: Infinity, delay: 0.4 }}
                       />
@@ -535,7 +535,7 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
                           transition={{ delay: 0.3 + i * 0.08 }}
                           onClick={() => sendMessage(option)}
                           disabled={isLoading}
-                          className="px-3 py-1.5 text-xs font-medium rounded-full border border-cyan-400/30 bg-cyan-400/5 text-cyan-400 hover:bg-cyan-400/10 hover:border-cyan-400/50 hover:scale-105 active:scale-95 transition-all disabled:opacity-50"
+                          className="px-3 py-1.5 text-xs font-medium rounded-full border border-blue-500/30 bg-blue-500/5 text-blue-400 hover:bg-blue-500/10 hover:border-blue-500/50 hover:scale-105 active:scale-95 transition-all disabled:opacity-50"
                         >
                           {option}
                         </motion.button>
@@ -564,7 +564,7 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
                           transition={{ delay: 0.4 + i * 0.1 }}
                           onClick={() => sendMessage(option)}
                           disabled={isLoading}
-                          className="px-3 py-1.5 text-xs font-medium rounded-full border border-cyan-400/30 bg-cyan-400/5 text-cyan-400 hover:bg-cyan-400/10 hover:border-cyan-400/50 hover:scale-105 active:scale-95 transition-all disabled:opacity-50"
+                          className="px-3 py-1.5 text-xs font-medium rounded-full border border-blue-500/30 bg-blue-500/5 text-blue-400 hover:bg-blue-500/10 hover:border-blue-500/50 hover:scale-105 active:scale-95 transition-all disabled:opacity-50"
                         >
                           {option}
                         </motion.button>
@@ -588,7 +588,7 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
                   onKeyDown={handleKeyDown}
                   placeholder="Skriv ett meddelande..."
                   disabled={isLoading}
-                  className="flex-1 bg-[#1a1a24] border-white/10 text-white placeholder:text-white/40 focus-visible:ring-1 focus-visible:ring-cyan-400"
+                  className="flex-1 bg-[#1a1a24] border-white/10 text-white placeholder:text-white/40 focus-visible:ring-1 focus-visible:ring-blue-500"
                 />
                 <Button
                   onClick={() => sendMessage()}
