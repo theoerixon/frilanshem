@@ -98,6 +98,7 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [showQuickReplies, setShowQuickReplies] = useState(() => loadMessages().length === 1);
+  const [showWelcomeBubble, setShowWelcomeBubble] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const audioContextRef = useRef<AudioContext | null>(null);
@@ -154,6 +155,28 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
       // Ignore storage errors
     }
   }, [messages]);
+
+  // Show welcome bubble after 4 seconds if chat is not open
+  useEffect(() => {
+    const hasSeenWelcome = sessionStorage.getItem("frilanshem_welcome_shown");
+    if (hasSeenWelcome) return;
+    
+    const timer = setTimeout(() => {
+      if (!isOpen) {
+        setShowWelcomeBubble(true);
+        sessionStorage.setItem("frilanshem_welcome_shown", "true");
+      }
+    }, 4000);
+    
+    return () => clearTimeout(timer);
+  }, [isOpen]);
+
+  // Hide welcome bubble when chat opens
+  useEffect(() => {
+    if (isOpen) {
+      setShowWelcomeBubble(false);
+    }
+  }, [isOpen]);
 
   // Scroll to bottom when messages change with smooth animation
   const scrollToBottom = useCallback((behavior: ScrollBehavior = "smooth") => {
@@ -323,6 +346,38 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
 
   return (
     <>
+      {/* Welcome Bubble */}
+      <AnimatePresence>
+        {showWelcomeBubble && !isOpen && (
+          <motion.div
+            initial={{ opacity: 0, x: 20, scale: 0.8 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            exit={{ opacity: 0, x: 10, scale: 0.9 }}
+            transition={{ type: "spring", damping: 20, stiffness: 300 }}
+            className="fixed bottom-[6.5rem] right-24 z-50 max-w-[200px]"
+          >
+            <div className="relative bg-[#111118] border border-white/20 rounded-2xl rounded-br-sm px-4 py-3 shadow-xl">
+              <p className="text-white text-sm font-medium">
+                👋 Hej! Behöver du hjälp?
+              </p>
+              <p className="text-white/60 text-xs mt-1">
+                Klicka för att chatta med mig!
+              </p>
+              {/* Close button */}
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setShowWelcomeBubble(false);
+                }}
+                className="absolute -top-2 -right-2 w-5 h-5 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-white/60 hover:text-white transition-colors"
+              >
+                <X className="w-3 h-3" />
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Chat Button */}
       <AnimatePresence>
         {!isOpen && (
