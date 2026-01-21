@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { X, Send, Loader2, MessageCircle, DollarSign, Check, AlertTriangle } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -42,7 +42,8 @@ interface CustomerChatModalProps {
   initialCode?: string;
 }
 
-export default function CustomerChatModal({ open, onOpenChange, initialCode = "" }: CustomerChatModalProps) {
+const CustomerChatModal = React.forwardRef<HTMLDivElement, CustomerChatModalProps>(
+  ({ open, onOpenChange, initialCode = "" }, ref) => {
   const [code, setCode] = useState(initialCode);
   const [isConnected, setIsConnected] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -477,4 +478,8 @@ export default function CustomerChatModal({ open, onOpenChange, initialCode = ""
       </DialogContent>
     </Dialog>
   );
-}
+});
+
+CustomerChatModal.displayName = "CustomerChatModal";
+
+export default CustomerChatModal;

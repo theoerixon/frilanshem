@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { MessageCircle, X, Send, User, RotateCcw, FileEdit } from "lucide-react";
+import { X, Send, User, RotateCcw, FileEdit } from "lucide-react";
 import chatbotAvatar from "@/assets/chatbot-avatar.png";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -400,20 +400,15 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => setIsOpen(true)}
-            className="group fixed bottom-24 right-8 z-50 w-14 h-14 flex items-center justify-center rounded-full bg-[#111118] text-white border border-white/20 shadow-lg shadow-black/40 hover:shadow-xl hover:border-white/40 transition-all duration-300 overflow-hidden"
+            className="fixed bottom-24 right-8 z-50 w-14 h-14 flex items-center justify-center rounded-full bg-[#111118] border border-white/20 shadow-lg shadow-black/40 hover:shadow-xl hover:border-white/40 transition-all duration-300 overflow-hidden"
             aria-label="Öppna chatt"
           >
-            {/* Icon - visible by default, hidden on hover */}
-            <MessageCircle className="w-6 h-6 transition-all duration-300 group-hover:opacity-0 group-hover:scale-75" />
-            
-            {/* Avatar - hidden by default, visible on hover */}
-            <div className="absolute inset-0 flex items-center justify-center opacity-0 scale-75 transition-all duration-300 group-hover:opacity-100 group-hover:scale-100">
-              <img 
-                src={chatbotAvatar} 
-                alt="Frilanshem Assistent" 
-                className="w-full h-full object-cover rounded-full"
-              />
-            </div>
+            {/* Avatar - always visible */}
+            <img 
+              src={chatbotAvatar} 
+              alt="Frilanshem Assistent" 
+              className="w-full h-full object-cover rounded-full"
+            />
             
             {/* Pulse animation */}
             <motion.span
