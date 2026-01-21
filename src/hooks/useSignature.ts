@@ -38,16 +38,9 @@ export function useSignature() {
       // Get user agent
       const userAgent = navigator.userAgent;
 
-      // Try to get IP address (this will be the client's visible IP)
-      let ipAddress: string | null = null;
-      try {
-        const ipResponse = await fetch('https://api.ipify.org?format=json');
-        const ipData = await ipResponse.json();
-        ipAddress = ipData.ip;
-      } catch {
-        // IP fetch failed, continue without it
-        console.warn('Could not fetch IP address');
-      }
+      // Note: IP address should be captured server-side for reliability and privacy
+      // The edge function will capture the client IP from headers
+      const ipAddress: string | null = null;
 
       const { data, error } = await supabase
         .from('signatures')

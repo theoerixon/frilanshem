@@ -20,6 +20,35 @@ interface NewRequestNotification {
   timeline: string;
 }
 
+// Simple in-memory rate limiter (resets on function cold start)
+const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
+const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000; // 1 hour
+const MAX_REQUESTS_PER_WINDOW = 5;
+
+function getRateLimitKey(req: Request): string {
+  // Use IP from headers or fall back to a generic key
+  const forwarded = req.headers.get("x-forwarded-for");
+  const realIp = req.headers.get("x-real-ip");
+  return forwarded?.split(",")[0]?.trim() || realIp || "unknown";
+}
+
+function isRateLimited(key: string): boolean {
+  const now = Date.now();
+  const record = rateLimitMap.get(key);
+
+  if (!record || now > record.resetAt) {
+    rateLimitMap.set(key, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    return false;
+  }
+
+  if (record.count >= MAX_REQUESTS_PER_WINDOW) {
+    return true;
+  }
+
+  record.count++;
+  return false;
+}
+
 // HTML escape function to prevent XSS in emails
 function escapeHtml(text: string): string {
   return text
@@ -28,6 +57,18 @@ function escapeHtml(text: string): string {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#039;');
+}
+
+// Email validation
+function isValidEmail(email: string): boolean {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email) && !email.includes('\n') && !email.includes('\r') && email.length <= 255;
+}
+
+// Phone validation (basic)
+function isValidPhone(phone: string): boolean {
+  const phoneRegex = /^[+]?[\d\s\-()]{6,20}$/;
+  return phoneRegex.test(phone);
 }
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -67,7 +108,42 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
+    // Rate limiting check
+    const rateLimitKey = getRateLimitKey(req);
+    if (isRateLimited(rateLimitKey)) {
+      console.warn(`Rate limit exceeded for: ${rateLimitKey}`);
+      return new Response(
+        JSON.stringify({ error: "Too many requests. Please try again later." }),
+        { status: 429, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
     const data: NewRequestNotification = await req.json();
+
+    // Validate required fields
+    if (!data.name || !data.email || !data.phone || !data.title || !data.description) {
+      return new Response(
+        JSON.stringify({ error: "Missing required fields" }),
+        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    // Validate email format
+    if (!isValidEmail(data.email)) {
+      return new Response(
+        JSON.stringify({ error: "Invalid email format" }),
+        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    // Validate phone format
+    if (!isValidPhone(data.phone)) {
+      return new Response(
+        JSON.stringify({ error: "Invalid phone format" }),
+        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
     console.log("Received request data:", { name: data.name, email: data.email, title: data.title });
 
     const adminEmail = Deno.env.get("ADMIN_EMAIL");
@@ -91,13 +167,13 @@ const handler = async (req: Request): Promise<Response> => {
     const budgetLabel = BUDGET_LABELS[data.budget] || data.budget;
     const timelineLabel = TIMELINE_LABELS[data.timeline] || data.timeline;
 
-    // Escape all user input
-    const safeName = escapeHtml(data.name);
-    const safeEmail = escapeHtml(data.email);
-    const safePhone = escapeHtml(data.phone);
-    const safeCompany = data.company ? escapeHtml(data.company) : null;
-    const safeTitle = escapeHtml(data.title);
-    const safeDescription = escapeHtml(data.description);
+    // Escape all user input and limit lengths
+    const safeName = escapeHtml(data.name.slice(0, 100));
+    const safeEmail = escapeHtml(data.email.slice(0, 255));
+    const safePhone = escapeHtml(data.phone.slice(0, 30));
+    const safeCompany = data.company ? escapeHtml(data.company.slice(0, 100)) : null;
+    const safeTitle = escapeHtml(data.title.slice(0, 200));
+    const safeDescription = escapeHtml(data.description.slice(0, 5000));
 
     const emailHtml = `
       <!DOCTYPE html>
@@ -159,7 +235,7 @@ const handler = async (req: Request): Promise<Response> => {
       body: JSON.stringify({
         from: "Frilanshem <onboarding@resend.dev>",
         to: [adminEmail],
-        subject: `🆕 Ny förfrågan: ${data.title.slice(0, 50)}`,
+        subject: `🆕 Ny förfrågan: ${safeTitle.slice(0, 50)}`,
         html: emailHtml,
       }),
     });
