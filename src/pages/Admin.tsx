@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import PageTransition from "@/components/PageTransition";
 import { 
   Users, 
   Briefcase, 
@@ -388,7 +389,8 @@ const Admin = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <PageTransition>
+      <div className="min-h-screen bg-background">
       {/* Header */}
       <header className="sticky top-0 z-50 bg-background border-b border-border">
         <div className="container-custom flex items-center justify-between h-16">
@@ -1139,6 +1141,7 @@ const Admin = () => {
         </AlertDialogContent>
       </AlertDialog>
     </div>
+    </PageTransition>
   );
 };
 

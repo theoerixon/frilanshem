@@ -1,16 +1,13 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import { motion } from "framer-motion";
+import PageTransition from "@/components/PageTransition";
 
 const PrivacyPolicy = () => {
   return (
-    <div className="min-h-screen bg-background">
-      <div className="container-custom py-12 md:py-20">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
+    <PageTransition>
+      <div className="min-h-screen bg-background">
+        <div className="container-custom py-12 md:py-20">
+          <div>
           <Link 
             to="/" 
             className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-8"
@@ -166,9 +163,10 @@ const PrivacyPolicy = () => {
               </p>
             </section>
           </div>
-        </motion.div>
+        </div>
       </div>
     </div>
+    </PageTransition>
   );
 };
 

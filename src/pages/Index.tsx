@@ -1,4 +1,5 @@
 import { useState, lazy, Suspense } from "react";
+import PageTransition from "@/components/PageTransition";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 
@@ -31,8 +32,9 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen">
-      <Header 
+    <PageTransition>
+      <div className="min-h-screen">
+        <Header
         onRequestFreelancer={handleOpenRequestModal} 
         onFreelancerSignup={() => setIsSignupModalOpen(true)}
       />
@@ -79,6 +81,7 @@ const Index = () => {
         />
       </Suspense>
     </div>
+    </PageTransition>
   );
 };
 
