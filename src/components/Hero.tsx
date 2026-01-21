@@ -54,6 +54,8 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
           fetchPriority="high"
           loading="eager"
           decoding="async"
+          width={1920}
+          height={1080}
           initial={{ scale: 1 }}
           animate={{ scale: 1.1 }}
           transition={{ 

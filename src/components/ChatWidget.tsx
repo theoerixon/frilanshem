@@ -408,6 +408,10 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
               src={chatbotAvatar} 
               alt="Frilanshem Assistent" 
               className="w-full h-full object-cover rounded-full"
+              width={56}
+              height={56}
+              loading="lazy"
+              decoding="async"
             />
             
             {/* Pulse animation */}
@@ -483,7 +487,7 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
                       ease: "easeInOut",
                     }}
                   >
-                    <img src={chatbotAvatar} alt="Frilanshem Assistent" className="w-full h-full object-cover" />
+                    <img src={chatbotAvatar} alt="Frilanshem Assistent" className="w-full h-full object-cover" width={40} height={40} loading="eager" decoding="async" />
                   </motion.div>
                 </div>
                 <div>
