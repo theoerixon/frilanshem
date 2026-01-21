@@ -367,12 +367,48 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
             {/* Header */}
             <div className="flex items-center justify-between px-4 py-3 bg-[#111118] border-b border-white/10">
               <div className="flex items-center gap-2">
-                <div className="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 ring-2 ring-white/20">
-                  <img src={chatbotAvatar} alt="Frilanshem Assistent" className="w-full h-full object-cover" />
+                <div className="relative w-10 h-10 flex-shrink-0">
+                  {/* Pulsing glow animation */}
+                  <motion.div
+                    className="absolute inset-0 rounded-full bg-white/20"
+                    animate={{
+                      scale: [1, 1.2, 1],
+                      opacity: [0.4, 0, 0.4],
+                    }}
+                    transition={{
+                      duration: 2.5,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                  />
+                  <motion.div
+                    className="absolute inset-0 rounded-full overflow-hidden ring-2 ring-white/30"
+                    animate={{
+                      boxShadow: [
+                        "0 0 0px rgba(255,255,255,0.2)",
+                        "0 0 15px rgba(255,255,255,0.4)",
+                        "0 0 0px rgba(255,255,255,0.2)",
+                      ],
+                    }}
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                  >
+                    <img src={chatbotAvatar} alt="Frilanshem Assistent" className="w-full h-full object-cover" />
+                  </motion.div>
                 </div>
                 <div>
                   <p className="font-semibold text-sm text-white">Frilanshem Assistent</p>
-                  <p className="text-xs text-white/60">Online</p>
+                  <p className="text-xs text-white/60 flex items-center gap-1">
+                    <motion.span 
+                      className="w-1.5 h-1.5 rounded-full bg-green-400"
+                      animate={{ opacity: [1, 0.4, 1] }}
+                      transition={{ duration: 1.5, repeat: Infinity }}
+                    />
+                    Online
+                  </p>
                 </div>
               </div>
               <div className="flex items-center gap-1">
