@@ -383,18 +383,18 @@ const FreelancerAuth = () => {
                   </button>
                 )}
 
-                {(viewMode === "login" || viewMode === "signup") && (
+                {viewMode === "signup" && (
                   <p className="text-muted-foreground">
-                    {viewMode === "login" ? "Har du inget konto?" : "Har du redan ett konto?"}
+                    Har du redan ett konto?
                     <button
                       type="button"
                       onClick={() => {
-                        setViewMode(viewMode === "login" ? "signup" : "login");
+                        setViewMode("login");
                         resetForm();
                       }}
                       className="ml-2 text-foreground font-medium hover:underline"
                     >
-                      {viewMode === "login" ? "Registrera dig" : "Logga in"}
+                      Logga in
                     </button>
                   </p>
                 )}
