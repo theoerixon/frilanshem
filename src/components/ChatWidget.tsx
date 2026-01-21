@@ -99,6 +99,7 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
   const [isLoading, setIsLoading] = useState(false);
   const [showQuickReplies, setShowQuickReplies] = useState(() => loadMessages().length === 1);
   const [showWelcomeBubble, setShowWelcomeBubble] = useState(false);
+  const [unreadCount, setUnreadCount] = useState(0);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const audioContextRef = useRef<AudioContext | null>(null);
@@ -171,12 +172,23 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
     return () => clearTimeout(timer);
   }, [isOpen]);
 
-  // Hide welcome bubble when chat opens
+  // Hide welcome bubble and reset unread count when chat opens
   useEffect(() => {
     if (isOpen) {
       setShowWelcomeBubble(false);
+      setUnreadCount(0);
     }
   }, [isOpen]);
+
+  // Track unread messages when chat is closed
+  useEffect(() => {
+    if (!isOpen && messages.length > 1) {
+      const lastMessage = messages[messages.length - 1];
+      if (lastMessage.role === "assistant") {
+        setUnreadCount(prev => prev + 1);
+      }
+    }
+  }, [messages.length, isOpen]);
 
   // Scroll to bottom when messages change with smooth animation
   const scrollToBottom = useCallback((behavior: ScrollBehavior = "smooth") => {
@@ -416,6 +428,20 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
                 ease: "easeOut",
               }}
             />
+            
+            {/* Unread notification badge */}
+            <AnimatePresence>
+              {unreadCount > 0 && (
+                <motion.div
+                  initial={{ scale: 0, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0, opacity: 0 }}
+                  className="absolute -top-1 -right-1 min-w-5 h-5 px-1.5 bg-white text-[#111118] text-xs font-bold rounded-full flex items-center justify-center shadow-lg"
+                >
+                  {unreadCount > 9 ? "9+" : unreadCount}
+                </motion.div>
+              )}
+            </AnimatePresence>
           </motion.button>
         )}
       </AnimatePresence>
