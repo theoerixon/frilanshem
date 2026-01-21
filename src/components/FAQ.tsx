@@ -42,16 +42,15 @@ const FadeInOnView = memo(({
     const element = ref.current;
     if (!element) return;
 
-    // Use requestAnimationFrame to batch the observer setup
+    let observer: IntersectionObserver | null = null;
+    
+    // Single RAF to avoid nested calls that can cause reflow
     const rafId = requestAnimationFrame(() => {
-      const observer = new IntersectionObserver(
+      observer = new IntersectionObserver(
         ([entry]) => {
           if (entry.isIntersecting) {
-            // Use requestAnimationFrame to avoid forced reflow
-            requestAnimationFrame(() => {
-              setIsVisible(true);
-            });
-            observer.disconnect();
+            setIsVisible(true);
+            observer?.disconnect();
           }
         },
         { threshold: 0.1, rootMargin: "-50px" }
@@ -61,6 +60,7 @@ const FadeInOnView = memo(({
 
     return () => {
       cancelAnimationFrame(rafId);
+      observer?.disconnect();
     };
   }, []);
 
