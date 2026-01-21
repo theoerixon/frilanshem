@@ -569,6 +569,10 @@ export type Database = {
         Args: { assignment_id: string }
         Returns: boolean
       }
+      can_view_full_assignment: {
+        Args: { p_assignment_id: string }
+        Returns: boolean
+      }
       create_conversation_for_assignment: {
         Args: {
           p_assignment_id: string
