@@ -68,12 +68,22 @@ const parseFollowUp = (content: string): { cleanContent: string; followUp?: Foll
   return { cleanContent: cleanedContent, showFormButton: hasFormButton };
 };
 
+// Check if a message is a valid conversation code (8 characters, A-Z without I/O, 2-9)
+const isConversationCode = (message: string): boolean => {
+  const trimmed = message.trim().toUpperCase();
+  // Must be exactly 8 characters
+  if (trimmed.length !== 8) return false;
+  // Only allowed characters: A-Z (except I and O) and 2-9
+  const validChars = /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]+$/;
+  return validChars.test(trimmed);
+};
+
 const DEFAULT_MESSAGE: Message = {
   role: "assistant",
   content: "Hej! 👋 Jag är Frilanshem:s assistent. Hur kan jag hjälpa dig idag?",
   followUp: {
     question: "Vad vill du veta mer om?",
-    options: ["Hur fungerar det?", "Vilka frilansare finns?", "Vad kostar det?", "Kom igång"],
+    options: ["Hur fungerar det?", "Vilka frilansare finns?", "Vad kostar det?", "Har du en kod?"],
   },
 };
 
@@ -206,6 +216,27 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
   const sendMessage = useCallback(async (customMessage?: string) => {
     const messageToSend = customMessage || input.trim();
     if (!messageToSend || isLoading) return;
+
+    // Check if the message is a conversation code
+    if (isConversationCode(messageToSend)) {
+      const code = messageToSend.trim().toUpperCase();
+      // Add user message showing the code was entered
+      setMessages(prev => [...prev, { role: "user", content: messageToSend }]);
+      setInput("");
+      // Add assistant response confirming the code
+      setMessages(prev => [...prev, { 
+        role: "assistant", 
+        content: `Perfekt! Jag öppnar din konversation med kod ${code}...` 
+      }]);
+      // Open the customer chat modal with the code
+      if (onOpenCustomerChat) {
+        setTimeout(() => {
+          onOpenCustomerChat(code);
+          setIsOpen(false);
+        }, 800);
+      }
+      return;
+    }
 
     const userMessage: Message = { role: "user", content: messageToSend };
     const newMessages = [...messages, userMessage];
