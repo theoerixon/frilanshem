@@ -9,7 +9,7 @@ interface HeroProps {
 
 const freelancerCategories = [
   "fotograf",
-  "målare",
+  "hantverkare",
   "webbutvecklare",
   "bröllopsfixare",
   "grafisk designer",
