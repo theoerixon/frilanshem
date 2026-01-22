@@ -153,9 +153,13 @@ const handler = async (req: Request): Promise<Response> => {
 
         if (error) {
           console.error("Error sending message:", error);
+          const errorMessage = error.message?.includes("not found or closed")
+            ? "Konversationen hittades inte eller är stängd"
+            : "Kunde inte skicka meddelandet";
+          const statusCode = error.message?.includes("not found or closed") ? 404 : 500;
           return new Response(
-            JSON.stringify({ error: "Failed to send message" }),
-            { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+            JSON.stringify({ error: errorMessage }),
+            { status: statusCode, headers: { ...corsHeaders, "Content-Type": "application/json" } }
           );
         }
 
