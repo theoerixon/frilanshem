@@ -599,6 +599,7 @@ export type Database = {
           created_at: string
           customer_email: string
           customer_name: string
+          freelancer_avatar: string
           freelancer_id: string
           freelancer_name: string
           id: string
