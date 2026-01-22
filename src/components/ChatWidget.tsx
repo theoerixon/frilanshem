@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Send, User, RotateCcw, FileEdit } from "lucide-react";
+import { X, Send, User, RotateCcw, FileEdit, CheckCircle2, Sparkles } from "lucide-react";
 import chatbotAvatar from "@/assets/chatbot-avatar.png";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -109,6 +109,8 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
   const [isLoading, setIsLoading] = useState(false);
   const [showQuickReplies, setShowQuickReplies] = useState(() => loadMessages().length === 1);
   const [unreadCount, setUnreadCount] = useState(0);
+  const [showCodeConfirmation, setShowCodeConfirmation] = useState(false);
+  const [detectedCode, setDetectedCode] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const audioContextRef = useRef<AudioContext | null>(null);
@@ -148,6 +150,37 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
       oscillator.stop(ctx.currentTime + 0.3);
     } catch {
       // Ignore audio errors (e.g., if user hasn't interacted yet)
+    }
+  }, []);
+
+  // Play success sound for code confirmation (higher pitched, celebratory)
+  const playSuccessSound = useCallback(() => {
+    try {
+      if (!audioContextRef.current) {
+        audioContextRef.current = new AudioContext();
+      }
+      const ctx = audioContextRef.current;
+      
+      // Play a cheerful ascending arpeggio
+      const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+      notes.forEach((freq, i) => {
+        const oscillator = ctx.createOscillator();
+        const gainNode = ctx.createGain();
+        
+        oscillator.connect(gainNode);
+        gainNode.connect(ctx.destination);
+        
+        oscillator.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.1);
+        oscillator.type = "sine";
+        
+        gainNode.gain.setValueAtTime(0.15, ctx.currentTime + i * 0.1);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + i * 0.1 + 0.2);
+        
+        oscillator.start(ctx.currentTime + i * 0.1);
+        oscillator.stop(ctx.currentTime + i * 0.1 + 0.2);
+      });
+    } catch {
+      // Ignore audio errors
     }
   }, []);
 
@@ -223,17 +256,23 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
       // Add user message showing the code was entered
       setMessages(prev => [...prev, { role: "user", content: messageToSend }]);
       setInput("");
-      // Add assistant response confirming the code
-      setMessages(prev => [...prev, { 
-        role: "assistant", 
-        content: `Perfekt! Jag öppnar din konversation med kod ${code}...` 
-      }]);
-      // Open the customer chat modal with the code
+      
+      // Show the confirmation animation
+      setDetectedCode(code);
+      setShowCodeConfirmation(true);
+      
+      // Play success sound
+      playSuccessSound();
+      triggerHapticFeedback();
+      
+      // Open the customer chat modal with the code after animation
       if (onOpenCustomerChat) {
         setTimeout(() => {
+          setShowCodeConfirmation(false);
+          setDetectedCode(null);
           onOpenCustomerChat(code);
           setIsOpen(false);
-        }, 800);
+        }, 2000);
       }
       return;
     }
@@ -527,6 +566,134 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
                 </Button>
               </div>
             </div>
+
+            {/* Code Confirmation Overlay */}
+            <AnimatePresence>
+              {showCodeConfirmation && detectedCode && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="absolute inset-0 z-10 flex items-center justify-center bg-[#0a0a0f]/95 backdrop-blur-sm"
+                >
+                  <motion.div
+                    initial={{ scale: 0, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    exit={{ scale: 0.8, opacity: 0 }}
+                    transition={{ type: "spring", damping: 15, stiffness: 300 }}
+                    className="flex flex-col items-center gap-4 p-8"
+                  >
+                    {/* Animated checkmark with rings */}
+                    <div className="relative">
+                      {/* Outer pulsing ring */}
+                      <motion.div
+                        className="absolute inset-0 rounded-full bg-green-500/20"
+                        initial={{ scale: 1 }}
+                        animate={{ scale: [1, 1.5, 1.5], opacity: [0.5, 0, 0] }}
+                        transition={{ duration: 1, repeat: Infinity, ease: "easeOut" }}
+                        style={{ width: 80, height: 80, margin: -12 }}
+                      />
+                      {/* Middle ring */}
+                      <motion.div
+                        className="absolute inset-0 rounded-full bg-green-500/30"
+                        initial={{ scale: 1 }}
+                        animate={{ scale: [1, 1.3, 1.3], opacity: [0.6, 0, 0] }}
+                        transition={{ duration: 1, repeat: Infinity, ease: "easeOut", delay: 0.2 }}
+                        style={{ width: 80, height: 80, margin: -12 }}
+                      />
+                      {/* Main circle */}
+                      <motion.div
+                        initial={{ scale: 0 }}
+                        animate={{ scale: 1 }}
+                        transition={{ type: "spring", damping: 10, stiffness: 200, delay: 0.1 }}
+                        className="w-14 h-14 rounded-full bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center shadow-lg shadow-green-500/30"
+                      >
+                        <motion.div
+                          initial={{ scale: 0, rotate: -45 }}
+                          animate={{ scale: 1, rotate: 0 }}
+                          transition={{ type: "spring", damping: 10, stiffness: 200, delay: 0.3 }}
+                        >
+                          <CheckCircle2 className="w-8 h-8 text-white" strokeWidth={2.5} />
+                        </motion.div>
+                      </motion.div>
+                      {/* Sparkles */}
+                      {[...Array(6)].map((_, i) => (
+                        <motion.div
+                          key={i}
+                          className="absolute"
+                          initial={{ scale: 0, opacity: 0 }}
+                          animate={{ 
+                            scale: [0, 1, 0],
+                            opacity: [0, 1, 0],
+                            x: [0, (i % 2 === 0 ? 1 : -1) * (20 + Math.random() * 20)],
+                            y: [0, (i < 3 ? -1 : 1) * (15 + Math.random() * 15)]
+                          }}
+                          transition={{ duration: 0.8, delay: 0.4 + i * 0.1 }}
+                          style={{ 
+                            left: '50%', 
+                            top: '50%',
+                            marginLeft: -6,
+                            marginTop: -6
+                          }}
+                        >
+                          <Sparkles className="w-3 h-3 text-yellow-400" />
+                        </motion.div>
+                      ))}
+                    </div>
+                    
+                    {/* Text content */}
+                    <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.4 }}
+                      className="text-center"
+                    >
+                      <motion.p 
+                        className="text-lg font-semibold text-white mb-1"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 0.5 }}
+                      >
+                        Kod bekräftad!
+                      </motion.p>
+                      <motion.p 
+                        className="text-sm text-white/60 mb-3"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 0.6 }}
+                      >
+                        Öppnar din konversation...
+                      </motion.p>
+                      <motion.div
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: 0.7 }}
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 border border-white/20"
+                      >
+                        <span className="font-mono font-bold text-white tracking-wider">{detectedCode}</span>
+                      </motion.div>
+                    </motion.div>
+                    
+                    {/* Loading dots */}
+                    <motion.div 
+                      className="flex gap-1.5 mt-2"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 0.8 }}
+                    >
+                      {[0, 1, 2].map((i) => (
+                        <motion.div
+                          key={i}
+                          className="w-2 h-2 rounded-full bg-green-400"
+                          animate={{ scale: [1, 1.3, 1], opacity: [0.5, 1, 0.5] }}
+                          transition={{ duration: 0.6, repeat: Infinity, delay: i * 0.15 }}
+                        />
+                      ))}
+                    </motion.div>
+                  </motion.div>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             {/* Messages */}
             <div 
