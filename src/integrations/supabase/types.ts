@@ -388,6 +388,54 @@ export type Database = {
         }
         Relationships: []
       }
+      freelancer_reviews: {
+        Row: {
+          conversation_id: string
+          created_at: string
+          customer_email: string
+          customer_name: string
+          freelancer_id: string
+          id: string
+          rating: number
+          review_text: string | null
+        }
+        Insert: {
+          conversation_id: string
+          created_at?: string
+          customer_email: string
+          customer_name: string
+          freelancer_id: string
+          id?: string
+          rating: number
+          review_text?: string | null
+        }
+        Update: {
+          conversation_id?: string
+          created_at?: string
+          customer_email?: string
+          customer_name?: string
+          freelancer_id?: string
+          id?: string
+          rating?: number
+          review_text?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "freelancer_reviews_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: true
+            referencedRelation: "conversations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "freelancer_reviews_freelancer_id_fkey"
+            columns: ["freelancer_id"]
+            isOneToOne: false
+            referencedRelation: "freelancer_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       portfolio_items: {
         Row: {
           category: Database["public"]["Enums"]["freelancer_category"]
@@ -667,6 +715,13 @@ export type Database = {
           status: string
         }[]
       }
+      get_freelancer_rating: {
+        Args: { p_freelancer_id: string }
+        Returns: {
+          average_rating: number
+          total_reviews: number
+        }[]
+      }
       get_messages_by_code: {
         Args: { p_code: string }
         Returns: {
@@ -714,6 +769,15 @@ export type Database = {
           status: string
         }[]
       }
+      get_review_by_code: {
+        Args: { p_code: string }
+        Returns: {
+          created_at: string
+          id: string
+          rating: number
+          review_text: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -727,6 +791,10 @@ export type Database = {
           _freelancer_id: string
         }
         Returns: boolean
+      }
+      submit_review: {
+        Args: { p_code: string; p_rating: number; p_review_text?: string }
+        Returns: string
       }
     }
     Enums: {

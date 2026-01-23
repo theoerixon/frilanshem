@@ -16,6 +16,8 @@ interface PortalRequest {
   attachmentUrl?: string;
   attachmentType?: string;
   attachmentName?: string;
+  rating?: number;
+  reviewText?: string;
 }
 
 const escapeHtml = (text: string): string => {
@@ -376,6 +378,55 @@ const handler = async (req: Request): Promise<Response> => {
               signedAt: agreementData.freelancer_agreed_at || agreementData.customer_agreed_at,
             },
           }),
+          { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+
+      case "submit_review": {
+        const { rating, reviewText } = body as { rating?: number; reviewText?: string };
+        
+        if (!rating || rating < 1 || rating > 5) {
+          return new Response(
+            JSON.stringify({ error: "Rating must be between 1 and 5" }),
+            { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+          );
+        }
+
+        const { data, error } = await supabase.rpc("submit_review", {
+          p_code: sanitizedCode,
+          p_rating: rating,
+          p_review_text: reviewText || null,
+        });
+
+        if (error) {
+          console.error("Error submitting review:", error);
+          return new Response(
+            JSON.stringify({ error: error.message || "Failed to submit review" }),
+            { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+          );
+        }
+
+        return new Response(
+          JSON.stringify({ success: true, reviewId: data }),
+          { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+
+      case "get_review": {
+        const { data, error } = await supabase.rpc("get_review_by_code", {
+          p_code: sanitizedCode,
+        });
+
+        if (error) {
+          console.error("Error fetching review:", error);
+          return new Response(
+            JSON.stringify({ review: null }),
+            { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+          );
+        }
+
+        return new Response(
+          JSON.stringify({ review: data?.[0] || null }),
           { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
         );
       }
