@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ChevronLeft, ChevronRight, CheckCircle2, Mail, Clock } from "lucide-react";
+import { ChevronLeft, ChevronRight, CheckCircle2, Mail, Clock, Search } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -30,6 +30,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { supabase } from "@/integrations/supabase/client";
+import { freelancerCategories, getCategoryLabel } from "@/data/freelancerCategories";
 
 const formSchema = z.object({
   name: z.string().trim().min(2, "Ange ditt namn").max(100, "Max 100 tecken"),
@@ -51,17 +52,6 @@ interface RequestFreelancerModalProps {
   onOpenChange: (open: boolean) => void;
   prefilledCategory?: string;
 }
-
-const categories = [
-  { value: "webdev", label: "Webbutveckling" },
-  { value: "design", label: "Design & Grafik" },
-  { value: "marketing", label: "Marknadsföring" },
-  { value: "copywriting", label: "Copywriting & Text" },
-  { value: "video", label: "Video & Animation" },
-  { value: "photo", label: "Fotografi" },
-  { value: "consulting", label: "Konsulttjänster" },
-  { value: "other", label: "Övrigt" },
-];
 
 const budgets = [
   { value: "5000", label: "Under 5 000 kr" },
@@ -96,7 +86,6 @@ const mobileSteps = [
 ];
 
 // Helper functions for displaying values
-const getCategoryLabel = (value: string) => categories.find(c => c.value === value)?.label || value;
 const getBudgetLabel = (value: string) => budgets.find(b => b.value === value)?.label || value;
 const getTimelineLabel = (value: string) => timelines.find(t => t.value === value)?.label || value;
 
@@ -492,8 +481,8 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
                       <SelectValue placeholder="Välj kategori" />
                     </SelectTrigger>
                   </FormControl>
-                  <SelectContent>
-                    {categories.map((cat) => (
+                  <SelectContent className="max-h-[300px]">
+                    {freelancerCategories.map((cat) => (
                       <SelectItem key={cat.value} value={cat.value}>
                         {cat.label}
                       </SelectItem>
@@ -886,8 +875,8 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
                           <SelectValue placeholder="Välj kategori" />
                         </SelectTrigger>
                       </FormControl>
-                      <SelectContent>
-                        {categories.map((cat) => (
+                      <SelectContent className="max-h-[300px]">
+                        {freelancerCategories.map((cat) => (
                           <SelectItem key={cat.value} value={cat.value}>
                             {cat.label}
                           </SelectItem>

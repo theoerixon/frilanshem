@@ -38,14 +38,14 @@ const StickyCTA = ({ onRequestFreelancer }: StickyCTAProps) => {
         >
           <motion.button
             onClick={onRequestFreelancer}
-            className="relative inline-flex items-center gap-2 h-12 px-6 text-sm font-medium bg-gradient-to-r from-gold to-gold-light text-primary-foreground rounded-full shadow-lg shadow-gold/30 overflow-hidden"
-            whileHover={{ scale: 1.05, boxShadow: "0 20px 40px -10px hsl(43 74% 49% / 0.5)" }}
+            className="relative inline-flex items-center gap-2 h-12 px-6 text-sm font-medium bg-white text-black rounded-full shadow-lg shadow-black/20 overflow-hidden"
+            whileHover={{ scale: 1.05, boxShadow: "0 20px 40px -10px rgba(255,255,255,0.3)" }}
             whileTap={{ scale: 0.98 }}
             transition={{ type: "spring", stiffness: 400, damping: 17 }}
           >
             {/* Pulse ring animation */}
             <motion.span
-              className="absolute inset-0 rounded-full bg-gold-light/30"
+              className="absolute inset-0 rounded-full bg-white/30"
               animate={{
                 scale: [1, 1.5, 1.5],
                 opacity: [0.4, 0, 0],

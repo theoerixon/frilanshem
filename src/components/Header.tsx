@@ -65,7 +65,7 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup, onOpenCustomerPortal 
           {/* Customer Portal Button */}
           <button
             onClick={onOpenCustomerPortal}
-            className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium border border-gold/30 text-gold rounded-full hover:bg-gold/10 transition-all"
+            className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium border border-white/30 text-white rounded-full hover:bg-white/10 transition-all"
           >
             <KeyRound className="w-4 h-4" />
             Ange din kod
@@ -78,7 +78,7 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup, onOpenCustomerPortal 
             >
               <Avatar className="h-8 w-8 border border-white/20">
                 <AvatarImage src={profile.avatar_url || undefined} alt={profile.full_name} />
-                <AvatarFallback className="bg-primary text-primary-foreground text-xs">
+                <AvatarFallback className="bg-white text-black text-xs">
                   {getInitials(profile.full_name)}
                 </AvatarFallback>
               </Avatar>
@@ -95,7 +95,7 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup, onOpenCustomerPortal 
           )}
           <button 
             onClick={onRequestFreelancer}
-            className="inline-flex items-center justify-center h-10 px-5 text-sm font-medium bg-gradient-to-r from-gold to-gold-light text-primary-foreground rounded-full hover:opacity-90 transition-all shadow-[0_4px_16px_rgba(212,164,24,0.25)] hover:shadow-[0_6px_24px_rgba(212,164,24,0.35)]"
+            className="inline-flex items-center justify-center h-10 px-5 text-sm font-medium bg-white text-black rounded-full hover:bg-white/90 transition-all shadow-[0_4px_16px_rgba(255,255,255,0.15)]"
           >
             Hitta frilansare
           </button>
@@ -132,19 +132,10 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup, onOpenCustomerPortal 
                   onOpenCustomerPortal?.();
                   closeMobileMenu();
                 }}
-                className="inline-flex items-center justify-center gap-2 h-12 px-6 text-sm font-medium border border-gold/30 text-gold rounded-full hover:bg-gold/10 transition-colors"
+                className="inline-flex items-center justify-center gap-2 h-12 px-6 text-sm font-medium border border-foreground/30 text-foreground rounded-full hover:bg-foreground/10 transition-colors"
               >
                 <KeyRound className="w-4 h-4" />
                 Ange din kod
-              </button>
-              <button
-                onClick={() => {
-                  onRequestFreelancer();
-                  closeMobileMenu();
-                }}
-                className="inline-flex items-center justify-center h-12 px-6 text-sm font-medium bg-gradient-to-r from-gold to-gold-light text-primary-foreground rounded-full hover:opacity-90 transition-all shadow-[0_4px_16px_rgba(212,164,24,0.25)]"
-              >
-                Hitta frilansare
               </button>
               {user && profile ? (
                 <button
@@ -169,7 +160,7 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup, onOpenCustomerPortal 
                       onFreelancerSignup();
                       closeMobileMenu();
                     }}
-                    className="inline-flex items-center justify-center h-12 px-6 text-sm font-medium border-2 border-gold text-gold rounded-full hover:bg-gold hover:text-primary-foreground transition-colors"
+                    className="inline-flex items-center justify-center h-12 px-6 text-sm font-medium border-2 border-foreground text-foreground rounded-full hover:bg-foreground hover:text-background transition-colors"
                   >
                     Bli frilansare
                   </button>
