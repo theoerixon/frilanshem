@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { X, Send, Loader2, MessageCircle, DollarSign, Check, AlertTriangle, Clock, User, Copy, CheckCircle2, Download, Bell } from "lucide-react";
+import { X, Send, Loader2, MessageCircle, DollarSign, Check, AlertTriangle, Clock, User, Copy, CheckCircle2, Download, Bell, Star } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -11,7 +11,8 @@ import ChatFileUpload from "./chat/ChatFileUpload";
 import ChatMessage from "./chat/ChatMessage";
 import { useRealtimeAssignment, useRealtimeConversation } from "@/hooks/useRealtimeAssignment";
 import { generateAgreementPdf } from "@/lib/generateAgreementPdf";
-
+import ReviewForm from "./ReviewForm";
+import ReviewDisplay from "./ReviewDisplay";
 interface Message {
   id: string;
   sender_type: string;
@@ -52,6 +53,13 @@ interface NegotiationStatus {
   customer_agreed: boolean;
   freelancer_agreed: boolean;
   final_amount: number | null;
+}
+
+interface ReviewData {
+  id: string;
+  rating: number;
+  review_text: string | null;
+  created_at: string;
 }
 
 interface CustomerPortalProps {
@@ -105,6 +113,7 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
     const [activeTab, setActiveTab] = useState<"status" | "chat">("status");
     const [codeCopied, setCodeCopied] = useState(false);
     const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
+    const [review, setReview] = useState<ReviewData | null>(null);
     const messagesEndRef = useRef<HTMLDivElement>(null);
     const pollIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -180,6 +189,7 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
         if (data.request.conversationCode) {
           await fetchMessages();
           await fetchNegotiationStatus();
+          await fetchReview();
         }
       } catch (err) {
         console.error("Connect error:", err);
@@ -228,6 +238,44 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
         }
       } catch (err) {
         console.error("Fetch negotiation error:", err);
+      }
+    };
+
+    const fetchReview = async () => {
+      try {
+        const { data, error } = await supabase.functions.invoke("customer-portal-api", {
+          body: { action: "get_review", code: code.trim() },
+        });
+
+        if (!error && data?.review) {
+          setReview(data.review);
+        }
+      } catch (err) {
+        console.error("Fetch review error:", err);
+      }
+    };
+
+    const handleSubmitReview = async (rating: number, reviewText: string) => {
+      try {
+        const { data, error } = await supabase.functions.invoke("customer-portal-api", {
+          body: {
+            action: "submit_review",
+            code: code.trim(),
+            rating,
+            reviewText,
+          },
+        });
+
+        if (error || data?.error) {
+          toast.error(data?.error || "Kunde inte skicka recensionen");
+          return;
+        }
+
+        toast.success("Tack för din recension!");
+        await fetchReview();
+      } catch (err) {
+        console.error("Submit review error:", err);
+        toast.error("Något gick fel");
       }
     };
 
@@ -375,6 +423,7 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
       setRequestStatus(null);
       setMessages([]);
       setNegotiation(null);
+      setReview(null);
       setActiveTab("status");
       if (pollIntervalRef.current) {
         clearInterval(pollIntervalRef.current);
@@ -622,6 +671,23 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
                         Vi meddelar dig så snart en frilansare har tagit sig an ditt uppdrag
                       </p>
                     </div>
+                  )}
+
+                  {/* Review Section - Show when agreement is signed */}
+                  {negotiation?.agreement_status === "signed" && requestStatus?.freelancerName && (
+                    review ? (
+                      <ReviewDisplay
+                        rating={review.rating}
+                        reviewText={review.review_text}
+                        createdAt={review.created_at}
+                        freelancerName={requestStatus.freelancerName}
+                      />
+                    ) : (
+                      <ReviewForm
+                        onSubmit={handleSubmitReview}
+                        freelancerName={requestStatus.freelancerName}
+                      />
+                    )
                   )}
                 </div>
               ) : (
