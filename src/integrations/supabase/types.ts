@@ -395,6 +395,8 @@ export type Database = {
           customer_email: string
           customer_name: string
           freelancer_id: string
+          freelancer_responded_at: string | null
+          freelancer_response: string | null
           id: string
           rating: number
           review_text: string | null
@@ -405,6 +407,8 @@ export type Database = {
           customer_email: string
           customer_name: string
           freelancer_id: string
+          freelancer_responded_at?: string | null
+          freelancer_response?: string | null
           id?: string
           rating: number
           review_text?: string | null
@@ -415,6 +419,8 @@ export type Database = {
           customer_email?: string
           customer_name?: string
           freelancer_id?: string
+          freelancer_responded_at?: string | null
+          freelancer_response?: string | null
           id?: string
           rating?: number
           review_text?: string | null
@@ -791,6 +797,14 @@ export type Database = {
           _freelancer_id: string
         }
         Returns: boolean
+      }
+      respond_to_review: {
+        Args: {
+          p_freelancer_id: string
+          p_response: string
+          p_review_id: string
+        }
+        Returns: Json
       }
       submit_review: {
         Args: { p_code: string; p_rating: number; p_review_text?: string }

@@ -36,7 +36,7 @@ const ReviewForm: React.FC<ReviewFormProps> = ({ onSubmit, freelancerName }) => 
   ];
 
   return (
-    <div className="bg-gradient-to-br from-gold/10 to-gold/5 border border-gold/30 rounded-lg p-5">
+    <div className="bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/20 rounded-lg p-5">
       <h4 className="font-semibold text-sm mb-2">Betygsätt din upplevelse</h4>
       <p className="text-xs text-muted-foreground mb-4">
         Hur upplevde du samarbetet med {freelancerName}?
@@ -59,7 +59,7 @@ const ReviewForm: React.FC<ReviewFormProps> = ({ onSubmit, freelancerName }) => 
               <Star
                 className={`w-8 h-8 transition-colors ${
                   star <= (hoveredRating || rating)
-                    ? "fill-gold text-gold"
+                    ? "fill-primary text-primary"
                     : "text-muted-foreground/30"
                 }`}
               />
@@ -70,7 +70,7 @@ const ReviewForm: React.FC<ReviewFormProps> = ({ onSubmit, freelancerName }) => 
           <motion.span 
             initial={{ opacity: 0, y: -5 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-sm text-gold font-medium"
+            className="text-sm text-primary font-medium"
           >
             {ratingLabels[hoveredRating || rating]}
           </motion.span>
@@ -82,14 +82,14 @@ const ReviewForm: React.FC<ReviewFormProps> = ({ onSubmit, freelancerName }) => 
         value={reviewText}
         onChange={(e) => setReviewText(e.target.value)}
         placeholder="Berätta mer om din upplevelse (valfritt)..."
-        className="mb-4 min-h-[80px] border-gold/30 focus:border-gold resize-none"
+        className="mb-4 min-h-[80px] border-border focus:border-primary resize-none"
         maxLength={500}
       />
       
       <Button
         onClick={handleSubmit}
         disabled={rating === 0 || isSubmitting}
-        className="w-full bg-gradient-to-r from-gold to-gold-light text-primary-foreground hover:opacity-90"
+        className="w-full"
       >
         {isSubmitting ? (
           <>

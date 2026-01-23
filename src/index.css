@@ -6,42 +6,42 @@
 
 @layer base {
   :root {
-    /* Frilanshem Premium Design System */
-    --background: 40 23% 96%; /* #F6F5F2 warm off-white */
-    --foreground: 0 0% 4%; /* #0B0B0B primary black */
+    /* Frilanshem Monochrome Premium Design System */
+    --background: 0 0% 98%; /* Pure off-white */
+    --foreground: 0 0% 4%; /* Deep black */
 
-    --card: 40 23% 96%;
+    --card: 0 0% 98%;
     --card-foreground: 0 0% 4%;
 
-    --popover: 40 23% 96%;
+    --popover: 0 0% 98%;
     --popover-foreground: 0 0% 4%;
 
-    --primary: 43 74% 49%; /* Premium Gold #D4A418 */
-    --primary-foreground: 0 0% 4%;
+    --primary: 0 0% 8%; /* Near black */
+    --primary-foreground: 0 0% 98%;
 
-    --secondary: 40 8% 84%; /* #D6D3CC beige accent */
+    --secondary: 0 0% 92%; /* Light gray */
     --secondary-foreground: 0 0% 4%;
 
-    --muted: 40 12% 90%;
-    --muted-foreground: 0 0% 44%; /* #6F6F6F */
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 40%;
 
-    --accent: 43 74% 49%; /* Gold accent */
-    --accent-foreground: 0 0% 4%;
+    --accent: 0 0% 8%;
+    --accent-foreground: 0 0% 98%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 40 8% 84%;
-    --input: 40 8% 84%;
-    --ring: 43 74% 49%;
+    --border: 0 0% 88%;
+    --input: 0 0% 88%;
+    --ring: 0 0% 8%;
 
     --radius: 0.5rem;
 
-    /* Premium Gold Palette */
-    --gold: 43 74% 49%; /* #D4A418 Primary Gold */
-    --gold-light: 45 80% 58%; /* #E8C547 Light Gold */
-    --gold-dark: 40 70% 38%; /* #A47F12 Dark Gold */
-    --gold-muted: 43 30% 65%; /* Subtle gold */
+    /* Premium Monochrome Palette */
+    --gold: 0 0% 15%; /* Replace gold with dark gray */
+    --gold-light: 0 0% 25%; /* Light gray accent */
+    --gold-dark: 0 0% 8%; /* Near black */
+    --gold-muted: 0 0% 60%; /* Muted gray */
 
     /* Custom tokens */
     --header-height: 80px;
@@ -50,29 +50,29 @@
   }
 
   .dark {
-    --background: 0 0% 4%; /* #0A0A0A Deep Black */
-    --foreground: 40 23% 96%;
-    --card: 0 0% 7%; /* Slightly lighter card */
-    --card-foreground: 40 23% 96%;
-    --popover: 0 0% 7%;
-    --popover-foreground: 40 23% 96%;
-    --primary: 43 74% 49%; /* Premium Gold */
-    --primary-foreground: 0 0% 4%;
+    --background: 0 0% 3%; /* Pure black */
+    --foreground: 0 0% 96%; /* Off-white */
+    --card: 0 0% 6%; /* Slightly lighter card */
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 0 0% 96%; /* White */
+    --primary-foreground: 0 0% 3%;
     --secondary: 0 0% 12%;
-    --secondary-foreground: 40 23% 96%;
+    --secondary-foreground: 0 0% 96%;
     --muted: 0 0% 12%;
-    --muted-foreground: 40 8% 55%;
-    --accent: 43 74% 49%; /* Gold accent */
-    --accent-foreground: 0 0% 4%;
-    --border: 43 30% 18%; /* Subtle gold-tinted border */
+    --muted-foreground: 0 0% 55%;
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 3%;
+    --border: 0 0% 18%;
     --input: 0 0% 14%;
-    --ring: 43 74% 49%;
+    --ring: 0 0% 96%;
 
-    /* Premium Gold Palette - Dark Mode */
-    --gold: 43 74% 49%;
-    --gold-light: 45 80% 58%;
-    --gold-dark: 40 70% 38%;
-    --gold-muted: 43 20% 30%;
+    /* Premium Monochrome Palette - Dark Mode */
+    --gold: 0 0% 96%; /* White replaces gold */
+    --gold-light: 0 0% 85%; /* Light gray */
+    --gold-dark: 0 0% 75%; /* Medium gray */
+    --gold-muted: 0 0% 35%; /* Muted gray */
   }
 }
 
