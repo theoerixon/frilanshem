@@ -105,15 +105,15 @@ const AboutUs = () => {
                       <p className="font-medium">Så här enkelt är det:</p>
                       <ol className="space-y-2 text-muted-foreground">
                         <li className="flex items-start gap-3">
-                          <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-medium">1</span>
+                          <span className="flex-shrink-0 w-6 h-6 rounded-full bg-gradient-to-br from-gold to-gold-dark text-primary-foreground flex items-center justify-center text-sm font-medium">1</span>
                           <span>Du beskriver ditt projekt</span>
                         </li>
                         <li className="flex items-start gap-3">
-                          <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-medium">2</span>
+                          <span className="flex-shrink-0 w-6 h-6 rounded-full bg-gradient-to-br from-gold to-gold-dark text-primary-foreground flex items-center justify-center text-sm font-medium">2</span>
                           <span>Vi matchar dig med 2–5 perfekta kandidater</span>
                         </li>
                         <li className="flex items-start gap-3">
-                          <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-medium">3</span>
+                          <span className="flex-shrink-0 w-6 h-6 rounded-full bg-gradient-to-br from-gold to-gold-dark text-primary-foreground flex items-center justify-center text-sm font-medium">3</span>
                           <span>Du väljer → projektet levereras</span>
                         </li>
                       </ol>
@@ -133,7 +133,7 @@ const AboutUs = () => {
                     <p className="text-muted-foreground leading-relaxed">
                       Vi granskar varje frilansare noga – portfolio, referenser, tidigare arbete – så att du hamnar i sammanhang där dina skills verkligen efterfrågas.
                     </p>
-                    <div className="bg-primary text-primary-foreground rounded-2xl p-6">
+                    <div className="bg-gradient-to-r from-gold to-gold-light text-primary-foreground rounded-2xl p-6">
                       <p className="font-medium">
                         Bättre matchning = högre timtaxor och nöjdare kunder.
                       </p>
@@ -163,11 +163,11 @@ const AboutUs = () => {
                   <ScrollReveal key={value.title} variant="scale" delay={0.1 * index}>
                     <motion.div 
                       className="bg-background rounded-2xl p-6 flex items-start gap-4 h-full border border-border/50"
-                      whileHover={{ y: -4, boxShadow: "0 20px 40px -20px rgba(0,0,0,0.1)" }}
+                      whileHover={{ y: -4, boxShadow: "0 20px 40px -20px rgba(212,164,24,0.2)" }}
                       transition={{ duration: 0.2 }}
                     >
-                      <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                        <value.icon className="w-6 h-6 text-primary" />
+                      <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-gold/15 flex items-center justify-center">
+                        <value.icon className="w-6 h-6 text-gold" />
                       </div>
                       <div>
                         <h3 className="font-semibold text-lg">{value.title}</h3>
@@ -200,7 +200,7 @@ const AboutUs = () => {
         </section>
 
         {/* CTA Section */}
-        <section className="section-padding bg-primary text-primary-foreground">
+        <section className="section-padding bg-gradient-to-br from-[#0c0c0f] via-[#0a0a0c] to-[#0c0c0f] text-foreground border-t border-gold/10">
           <div className="container-custom">
             <div className="max-w-2xl mx-auto text-center">
               <ScrollReveal variant="slideUp">
@@ -214,7 +214,7 @@ const AboutUs = () => {
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <motion.button 
                     onClick={() => setIsRequestModalOpen(true)}
-                    className="inline-flex items-center justify-center h-12 px-6 text-sm font-medium bg-primary-foreground text-primary rounded-full hover:opacity-90 transition-opacity"
+                    className="inline-flex items-center justify-center h-12 px-6 text-sm font-medium bg-gradient-to-r from-gold to-gold-light text-primary-foreground rounded-full hover:opacity-90 transition-all shadow-[0_4px_16px_rgba(212,164,24,0.25)]"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                   >
@@ -222,7 +222,7 @@ const AboutUs = () => {
                   </motion.button>
                   <motion.button 
                     onClick={() => setIsSignupModalOpen(true)}
-                    className="inline-flex items-center justify-center h-12 px-6 text-sm font-medium border-2 border-primary-foreground rounded-full hover:bg-primary-foreground hover:text-primary transition-colors"
+                    className="inline-flex items-center justify-center h-12 px-6 text-sm font-medium border-2 border-gold text-gold rounded-full hover:bg-gold hover:text-primary-foreground transition-colors"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                   >

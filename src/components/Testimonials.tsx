@@ -96,14 +96,14 @@ const Testimonials = () => {
               className="bg-background p-8 rounded-2xl border border-border/50 hover-lift transition-all duration-300"
               whileHover={{ 
                 y: -5, 
-                boxShadow: "0 20px 40px -15px rgba(0,0,0,0.1)",
-                borderColor: "hsl(var(--primary) / 0.3)"
+                boxShadow: "0 20px 40px -15px rgba(212,164,24,0.15)",
+                borderColor: "hsl(43 74% 49% / 0.3)"
               }}
               style={{ perspective: "1000px" }}
             >
               <div className="flex gap-1 mb-4">
                 {[...Array(testimonial.rating)].map((_, i) => (
-                  <Star key={i} className="w-5 h-5 fill-primary text-primary" />
+                  <Star key={i} className="w-5 h-5 fill-gold text-gold" />
                 ))}
               </div>
               
@@ -113,8 +113,8 @@ const Testimonials = () => {
               
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                    <span className="text-sm font-semibold text-primary">{testimonial.initials}</span>
+                  <div className="w-10 h-10 rounded-full bg-gold/15 flex items-center justify-center">
+                    <span className="text-sm font-semibold text-gold">{testimonial.initials}</span>
                   </div>
                   <div>
                     <div className="font-medium text-foreground">
@@ -125,7 +125,7 @@ const Testimonials = () => {
                     </div>
                   </div>
                 </div>
-                <span className="text-xs font-medium px-3 py-1 rounded-full bg-accent text-muted-foreground">
+                <span className="text-xs font-medium px-3 py-1 rounded-full bg-gold/10 text-gold border border-gold/20">
                   {testimonial.type}
                 </span>
               </div>

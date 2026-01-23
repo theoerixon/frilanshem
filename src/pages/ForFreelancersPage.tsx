@@ -48,7 +48,7 @@ const ForFreelancersPage = () => {
       
       <main>
         {/* Hero Section */}
-        <section className="pt-32 pb-20 bg-primary text-primary-foreground">
+        <section className="pt-32 pb-20 bg-gradient-to-br from-[#0c0c0f] via-[#0a0a0c] to-[#0c0c0f] text-foreground border-b border-gold/10">
           <div className="container-custom">
             <div className="max-w-3xl mx-auto text-center">
               <motion.span
@@ -78,7 +78,7 @@ const ForFreelancersPage = () => {
               </motion.p>
               <motion.button
                 onClick={() => setIsSignupModalOpen(true)}
-                className="inline-flex items-center gap-2 h-14 px-8 mt-8 text-base font-medium bg-primary-foreground text-primary rounded-full hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-2 h-14 px-8 mt-8 text-base font-medium bg-gradient-to-r from-gold to-gold-light text-primary-foreground rounded-full hover:opacity-90 transition-all shadow-[0_8px_32px_rgba(212,164,24,0.3)]"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.3 }}
@@ -134,7 +134,7 @@ const ForFreelancersPage = () => {
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: index * 0.1 }}
                   >
-                    <CheckCircle className="w-6 h-6 text-primary flex-shrink-0 mt-0.5" />
+                    <CheckCircle className="w-6 h-6 text-gold flex-shrink-0 mt-0.5" />
                     <span className="text-lg">{benefit}</span>
                   </motion.li>
                 ))}
@@ -157,7 +157,7 @@ const ForFreelancersPage = () => {
                   viewport={{ once: true }}
                   transition={{ duration: 0.5 }}
                 >
-                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-primary-foreground font-bold mb-4">1</span>
+                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-br from-gold to-gold-dark text-primary-foreground font-bold mb-4">1</span>
                   <h3 className="font-semibold text-lg mb-2">Fyll i din ansökan</h3>
                   <p className="text-muted-foreground">Berätta om din erfarenhet, kompetens och bifoga din portfolio.</p>
                 </motion.div>
@@ -169,7 +169,7 @@ const ForFreelancersPage = () => {
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.1 }}
                 >
-                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-primary-foreground font-bold mb-4">2</span>
+                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-br from-gold to-gold-dark text-primary-foreground font-bold mb-4">2</span>
                   <h3 className="font-semibold text-lg mb-2">Vi granskar din profil</h3>
                   <p className="text-muted-foreground">Inom 3-5 arbetsdagar granskar vi din ansökan och portfolio.</p>
                 </motion.div>
@@ -181,7 +181,7 @@ const ForFreelancersPage = () => {
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.2 }}
                 >
-                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-primary-foreground font-bold mb-4">3</span>
+                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-br from-gold to-gold-dark text-primary-foreground font-bold mb-4">3</span>
                   <h3 className="font-semibold text-lg mb-2">Börja ta emot uppdrag</h3>
                   <p className="text-muted-foreground">När du är godkänd får du tillgång till plattformen och uppdrag som matchar din kompetens.</p>
                 </motion.div>
@@ -189,7 +189,7 @@ const ForFreelancersPage = () => {
               
               <motion.button
                 onClick={() => setIsSignupModalOpen(true)}
-                className="inline-flex items-center gap-2 h-12 px-6 mt-10 text-sm font-medium bg-primary text-primary-foreground rounded-full hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-2 h-12 px-6 mt-10 text-sm font-medium bg-gradient-to-r from-gold to-gold-light text-primary-foreground rounded-full hover:opacity-90 transition-all shadow-[0_4px_16px_rgba(212,164,24,0.25)]"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}

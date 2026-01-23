@@ -124,13 +124,13 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
             <div className="flex flex-col sm:flex-row gap-4 justify-center mt-6">
               <button 
                 onClick={onRequestFreelancer}
-                className="inline-flex items-center justify-center h-12 px-6 text-sm font-medium bg-primary text-primary-foreground rounded-full hover:opacity-90 transition-opacity"
+                className="inline-flex items-center justify-center h-12 px-6 text-sm font-medium bg-gradient-to-r from-gold to-gold-light text-primary-foreground rounded-full hover:opacity-90 transition-all shadow-[0_4px_16px_rgba(212,164,24,0.25)] hover:shadow-[0_6px_24px_rgba(212,164,24,0.35)]"
               >
                 Ansök om frilansare
               </button>
               <button 
                 onClick={onFreelancerSignup}
-                className="inline-flex items-center justify-center h-12 px-6 text-sm font-medium border-2 border-primary rounded-full hover:bg-primary hover:text-primary-foreground transition-colors"
+                className="inline-flex items-center justify-center h-12 px-6 text-sm font-medium border-2 border-gold text-gold rounded-full hover:bg-gold hover:text-primary-foreground transition-all"
               >
                 Bli frilansare
               </button>

@@ -29,12 +29,12 @@ const ScrollToTop = () => {
           whileHover={{ y: -2 }}
           whileTap={{ scale: 0.95 }}
           transition={{ duration: 0.25, ease: "easeOut" }}
-          className="fixed bottom-8 right-8 z-50 w-11 h-11 flex items-center justify-center rounded-full bg-primary/90 text-primary-foreground shadow-lg shadow-primary/20 hover:bg-primary hover:shadow-xl hover:shadow-primary/30 transition-all duration-300"
+          className="fixed bottom-8 right-8 z-50 w-11 h-11 flex items-center justify-center rounded-full bg-gradient-to-br from-gold to-gold-dark text-primary-foreground shadow-lg shadow-gold/25 hover:shadow-xl hover:shadow-gold/35 transition-all duration-300"
           aria-label="Tillbaka till toppen"
         >
           {/* Pulse ring */}
           <motion.span
-            className="absolute inset-0 rounded-full bg-primary/40"
+            className="absolute inset-0 rounded-full bg-gold/40"
             animate={{
               scale: [1, 1.4, 1.4],
               opacity: [0.6, 0, 0],
