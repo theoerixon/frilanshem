@@ -17,3 +17,12 @@ verify_jwt = false
 
 [functions.notify-negotiation]
 verify_jwt = false
+
+[functions.notify-admin-new-request]
+verify_jwt = false
+
+[functions.notify-customer-confirmation]
+verify_jwt = false
+
+[functions.customer-portal-api]
+verify_jwt = false

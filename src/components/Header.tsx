@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { Menu, X, LogIn } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { Menu, X, LogIn, KeyRound } from "lucide-react";
 import logo from "@/assets/logo-small.png";
 import { useAuth } from "@/hooks/useAuth";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -8,11 +8,13 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 interface HeaderProps {
   onRequestFreelancer: () => void;
   onFreelancerSignup: () => void;
+  onOpenCustomerPortal?: () => void;
 }
 
-const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
+const Header = ({ onRequestFreelancer, onFreelancerSignup, onOpenCustomerPortal }: HeaderProps) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { user, profile } = useAuth();
+  const { user, profile, isAdmin } = useAuth();
+  const navigate = useNavigate();
 
   const navLinks: { href: string; label: string }[] = [];
 
@@ -29,6 +31,14 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
       .join("")
       .toUpperCase()
       .slice(0, 2);
+  };
+
+  const handleDashboardClick = () => {
+    if (isAdmin) {
+      navigate("/admin");
+    } else {
+      navigate("/dashboard");
+    }
   };
 
   return (
@@ -51,10 +61,19 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-4">
+        <div className="hidden md:flex items-center gap-3">
+          {/* Customer Portal Button */}
+          <button
+            onClick={onOpenCustomerPortal}
+            className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium border border-gold/30 text-gold rounded-full hover:bg-gold/10 transition-all"
+          >
+            <KeyRound className="w-4 h-4" />
+            Ange din kod
+          </button>
+          
           {user && profile ? (
-            <Link
-              to="/dashboard"
+            <button
+              onClick={handleDashboardClick}
               className="inline-flex items-center gap-2 text-sm font-medium text-white/80 hover:text-white transition-colors"
             >
               <Avatar className="h-8 w-8 border border-white/20">
@@ -64,7 +83,7 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
                 </AvatarFallback>
               </Avatar>
               <span className="max-w-[120px] truncate">{profile.full_name}</span>
-            </Link>
+            </button>
           ) : (
             <Link
               to="/frilansare/logga-in"
@@ -107,6 +126,17 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
               </a>
             ))}
             <div className="flex flex-col gap-3 pt-4 border-t border-border">
+              {/* Customer Portal Button - Mobile */}
+              <button
+                onClick={() => {
+                  onOpenCustomerPortal?.();
+                  closeMobileMenu();
+                }}
+                className="inline-flex items-center justify-center gap-2 h-12 px-6 text-sm font-medium border border-gold/30 text-gold rounded-full hover:bg-gold/10 transition-colors"
+              >
+                <KeyRound className="w-4 h-4" />
+                Ange din kod
+              </button>
               <button
                 onClick={() => {
                   onRequestFreelancer();
@@ -117,9 +147,11 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
                 Hitta frilansare
               </button>
               {user && profile ? (
-                <Link
-                  to="/dashboard"
-                  onClick={closeMobileMenu}
+                <button
+                  onClick={() => {
+                    handleDashboardClick();
+                    closeMobileMenu();
+                  }}
                   className="inline-flex items-center justify-center gap-3 h-12 px-6 text-sm font-medium text-foreground bg-muted rounded-full"
                 >
                   <Avatar className="h-7 w-7">
@@ -129,7 +161,7 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup }: HeaderProps) => {
                     </AvatarFallback>
                   </Avatar>
                   <span className="truncate">{profile.full_name}</span>
-                </Link>
+                </button>
               ) : (
                 <>
                   <button 
