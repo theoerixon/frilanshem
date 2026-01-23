@@ -524,7 +524,7 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            className="fixed bottom-24 right-8 z-50 w-[380px] max-w-[calc(100vw-2rem)] h-[560px] max-h-[calc(100vh-8rem)] flex flex-col rounded-3xl bg-gradient-to-b from-[#0d0d14] to-[#080810] border border-white/[0.08] shadow-[0_24px_80px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.03)_inset] overflow-hidden backdrop-blur-xl"
+            className="fixed bottom-24 right-8 z-50 w-[380px] max-w-[calc(100vw-2rem)] h-[560px] max-h-[calc(100vh-8rem)] flex flex-col rounded-3xl bg-[#0a0a0c] border border-white/[0.08] shadow-[0_24px_80px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.03)_inset] overflow-hidden"
           >
             {/* Header */}
             <div className="flex items-center justify-between px-5 py-4 bg-[#12121a]/80 backdrop-blur-xl border-b border-white/[0.06] shadow-[0_4px_24px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.05)]">
@@ -792,8 +792,8 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
                     <div
                       className={`max-w-[78%] px-4 py-3 text-[14px] leading-relaxed whitespace-pre-wrap break-words tracking-[-0.01em] ${
                         message.role === "user"
-                          ? "bg-white text-[#0a0a0f] rounded-2xl rounded-tr-md shadow-[0_2px_12px_rgba(255,255,255,0.1)]"
-                          : "bg-[#16161e] text-white/90 rounded-2xl rounded-tl-md border border-white/[0.06] shadow-[0_2px_8px_rgba(0,0,0,0.3)]"
+                          ? "bg-white text-[#0a0a0c] rounded-2xl rounded-tr-md shadow-[0_2px_12px_rgba(255,255,255,0.1)]"
+                          : "bg-[#141416] text-white/90 rounded-2xl rounded-tl-md border border-white/[0.06] shadow-[0_2px_8px_rgba(0,0,0,0.3)]"
                       }`}
                     >
                       {message.content}
@@ -811,7 +811,7 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
                     <div className="w-8 h-8 rounded-xl overflow-hidden flex-shrink-0 ring-1 ring-white/10 shadow-lg">
                       <img src={chatbotAvatar} alt="" className="w-full h-full object-cover scale-125" />
                     </div>
-                    <div className="bg-[#16161e] border border-white/[0.06] px-5 py-3 rounded-2xl rounded-tl-md flex items-center gap-1.5 shadow-[0_2px_8px_rgba(0,0,0,0.3)]">
+                    <div className="bg-[#141416] border border-white/[0.06] px-5 py-3 rounded-2xl rounded-tl-md flex items-center gap-1.5 shadow-[0_2px_8px_rgba(0,0,0,0.3)]">
                       <motion.span 
                         className="w-2 h-2 bg-white/40 rounded-full"
                         animate={{ scale: [1, 1.3, 1], opacity: [0.4, 0.8, 0.4] }}
@@ -919,7 +919,7 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
             </div>
 
             {/* Input */}
-            <div className="p-4 border-t border-white/[0.06] bg-gradient-to-r from-[#12121a] via-[#14141e] to-[#12121a]">
+            <div className="p-4 border-t border-white/[0.06] bg-[#0e0e10]/80 backdrop-blur-xl shadow-[0_-4px_24px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.05)]">
               <div className="flex gap-3">
                 <Input
                   ref={inputRef}
@@ -928,7 +928,7 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
                   onKeyDown={handleKeyDown}
                   placeholder="Skriv ett meddelande..."
                   disabled={isLoading}
-                  className="flex-1 h-12 bg-[#1a1a22] border-white/[0.08] rounded-xl text-[14px] text-white placeholder:text-white/30 focus-visible:ring-1 focus-visible:ring-white/20 focus-visible:border-white/15 transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]"
+                  className="flex-1 h-12 bg-[#141416] border-white/[0.08] rounded-xl text-[14px] text-white placeholder:text-white/30 focus-visible:ring-1 focus-visible:ring-white/20 focus-visible:border-white/15 transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.3)]"
                 />
                 <Button
                   onClick={() => sendMessage()}
