@@ -31,7 +31,6 @@ type Message = {
 
 interface ChatWidgetProps {
   onOpenRequestForm?: () => void;
-  onOpenCustomerChat?: (code?: string) => void;
 }
 
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat`;
@@ -69,22 +68,12 @@ const parseFollowUp = (content: string): { cleanContent: string; followUp?: Foll
   return { cleanContent: cleanedContent, showFormButton: hasFormButton };
 };
 
-// Check if a message is a valid conversation code (8 characters, A-Z without I/O, 2-9)
-const isConversationCode = (message: string): boolean => {
-  const trimmed = message.trim().toUpperCase();
-  // Must be exactly 8 characters
-  if (trimmed.length !== 8) return false;
-  // Only allowed characters: A-Z (except I and O) and 2-9
-  const validChars = /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]+$/;
-  return validChars.test(trimmed);
-};
-
 const DEFAULT_MESSAGE: Message = {
   role: "assistant",
-  content: "Hej! 👋 Jag är Frilanshem:s assistent. Hur kan jag hjälpa dig idag?",
+  content: "Hej! 👋 Jag är Frilanshem Assistent. Hur kan jag hjälpa dig idag?",
   followUp: {
     question: "Vad vill du veta mer om?",
-    options: ["Hur fungerar det?", "Vilka frilansare finns?", "Vad kostar det?", "Har du en kod?"],
+    options: ["Hur fungerar det?", "Vilka frilansare finns?", "Vad kostar det?"],
   },
 };
 
@@ -103,17 +92,13 @@ const loadMessages = (): Message[] => {
   return [DEFAULT_MESSAGE];
 };
 
-export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: ChatWidgetProps) {
+export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>(loadMessages);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [showQuickReplies, setShowQuickReplies] = useState(() => loadMessages().length === 1);
   
-  const [showCodeConfirmation, setShowCodeConfirmation] = useState(false);
-  const [detectedCode, setDetectedCode] = useState<string | null>(null);
-  const [freelancerInfo, setFreelancerInfo] = useState<{ name: string; avatar: string | null } | null>(null);
-  const [codeValidationError, setCodeValidationError] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const audioContextRef = useRef<AudioContext | null>(null);
@@ -236,68 +221,6 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
   const sendMessage = useCallback(async (customMessage?: string) => {
     const messageToSend = customMessage || input.trim();
     if (!messageToSend || isLoading) return;
-
-    // Check if the message is a conversation code
-    if (isConversationCode(messageToSend)) {
-      const code = messageToSend.trim().toUpperCase();
-      // Add user message showing the code was entered
-      setMessages(prev => [...prev, { role: "user", content: messageToSend }]);
-      setInput("");
-      setCodeValidationError(null);
-      setFreelancerInfo(null);
-      
-      // Fetch freelancer info from API
-      try {
-        const { data, error } = await supabase.functions.invoke("conversation-api", {
-          body: { action: "get_conversation", code }
-        });
-        
-        if (error || !data?.conversation) {
-          // Code not found - show error message
-          setMessages(prev => [...prev, { 
-            role: "assistant", 
-            content: "Tyvärr kunde jag inte hitta någon konversation med den koden. Kontrollera att du har angett rätt kod och försök igen.",
-            followUp: {
-              question: "Vad vill du göra?",
-              options: ["Försök igen", "Kontakta support", "Ansök om frilansare"]
-            }
-          }]);
-          return;
-        }
-        
-        const conversation = data.conversation;
-        setFreelancerInfo({
-          name: conversation.freelancer_name,
-          avatar: conversation.freelancer_avatar
-        });
-        
-        // Show the confirmation animation
-        setDetectedCode(code);
-        setShowCodeConfirmation(true);
-        
-        // Play success sound
-        playSuccessSound();
-        triggerHapticFeedback();
-        
-        // Open the customer chat modal with the code after animation
-        if (onOpenCustomerChat) {
-          setTimeout(() => {
-            setShowCodeConfirmation(false);
-            setDetectedCode(null);
-            setFreelancerInfo(null);
-            onOpenCustomerChat(code);
-            setIsOpen(false);
-          }, 2500);
-        }
-      } catch (err) {
-        console.error("Error validating code:", err);
-        setMessages(prev => [...prev, { 
-          role: "assistant", 
-          content: "Ett fel uppstod vid validering av koden. Försök igen om en stund."
-        }]);
-      }
-      return;
-    }
 
     const userMessage: Message = { role: "user", content: messageToSend };
     const newMessages = [...messages, userMessage];
@@ -587,148 +510,6 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
                 </Button>
               </div>
             </div>
-
-            {/* Code Confirmation Overlay */}
-            <AnimatePresence>
-              {showCodeConfirmation && detectedCode && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="absolute inset-0 z-10 flex items-center justify-center bg-[#0a0a0f]/95 backdrop-blur-sm"
-                >
-                  <motion.div
-                    initial={{ scale: 0, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    exit={{ scale: 0.8, opacity: 0 }}
-                    transition={{ type: "spring", damping: 15, stiffness: 300 }}
-                    className="flex flex-col items-center gap-4 p-6"
-                  >
-                    {/* Freelancer Preview Card */}
-                    {freelancerInfo && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.2, type: "spring", damping: 15 }}
-                        className="flex flex-col items-center gap-3 mb-2"
-                      >
-                        {/* Avatar with animated ring */}
-                        <div className="relative">
-                          {/* Pulsing glow */}
-                          <motion.div
-                            className="absolute inset-0 rounded-full bg-green-500/30"
-                            animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.1, 0.3] }}
-                            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                            style={{ width: 72, height: 72, margin: -4 }}
-                          />
-                          {/* Avatar container */}
-                          <motion.div
-                            initial={{ scale: 0 }}
-                            animate={{ scale: 1 }}
-                            transition={{ type: "spring", damping: 12, stiffness: 200, delay: 0.3 }}
-                            className="relative w-16 h-16 rounded-full overflow-hidden ring-3 ring-green-500/50 shadow-lg shadow-green-500/20"
-                          >
-                            {freelancerInfo.avatar ? (
-                              <img 
-                                src={freelancerInfo.avatar} 
-                                alt={freelancerInfo.name}
-                                className="w-full h-full object-cover"
-                              />
-                            ) : (
-                              <div className="w-full h-full bg-gradient-to-br from-primary/80 to-primary flex items-center justify-center">
-                                <User className="w-8 h-8 text-white" />
-                              </div>
-                            )}
-                          </motion.div>
-                          {/* Check badge */}
-                          <motion.div
-                            initial={{ scale: 0 }}
-                            animate={{ scale: 1 }}
-                            transition={{ type: "spring", damping: 10, stiffness: 200, delay: 0.5 }}
-                            className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-green-500 flex items-center justify-center shadow-lg"
-                          >
-                            <CheckCircle2 className="w-4 h-4 text-white" strokeWidth={3} />
-                          </motion.div>
-                        </div>
-                        
-                        {/* Freelancer name */}
-                        <motion.div
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          transition={{ delay: 0.6 }}
-                          className="text-center"
-                        >
-                          <p className="text-xs text-white/50 mb-0.5">Du kopplas till</p>
-                          <p className="text-base font-semibold text-white">{freelancerInfo.name}</p>
-                        </motion.div>
-                      </motion.div>
-                    )}
-                    
-                    {/* Sparkles around avatar */}
-                    {freelancerInfo && [...Array(6)].map((_, i) => (
-                      <motion.div
-                        key={i}
-                        className="absolute"
-                        initial={{ scale: 0, opacity: 0 }}
-                        animate={{ 
-                          scale: [0, 1, 0],
-                          opacity: [0, 1, 0],
-                          x: [0, (i % 2 === 0 ? 1 : -1) * (30 + Math.random() * 25)],
-                          y: [0, (i < 3 ? -1 : 1) * (25 + Math.random() * 20)]
-                        }}
-                        transition={{ duration: 1, delay: 0.6 + i * 0.08 }}
-                        style={{ 
-                          left: '50%', 
-                          top: '30%',
-                          marginLeft: -6,
-                          marginTop: -6
-                        }}
-                      >
-                        <Sparkles className="w-3 h-3 text-yellow-400" />
-                      </motion.div>
-                    ))}
-                    
-                    {/* Status text and code */}
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.7 }}
-                      className="text-center"
-                    >
-                      <motion.div
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: 0.8 }}
-                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-green-500/10 border border-green-500/30"
-                      >
-                        <span className="text-xs text-green-400">Kod:</span>
-                        <span className="font-mono font-bold text-white tracking-wider text-sm">{detectedCode}</span>
-                      </motion.div>
-                    </motion.div>
-                    
-                    {/* Loading indicator */}
-                    <motion.div 
-                      className="flex items-center gap-2 mt-1"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ delay: 0.9 }}
-                    >
-                      <span className="text-xs text-white/50">Öppnar chatt</span>
-                      <div className="flex gap-1">
-                        {[0, 1, 2].map((i) => (
-                          <motion.div
-                            key={i}
-                            className="w-1.5 h-1.5 rounded-full bg-green-400"
-                            animate={{ scale: [1, 1.4, 1], opacity: [0.4, 1, 0.4] }}
-                            transition={{ duration: 0.5, repeat: Infinity, delay: i * 0.12 }}
-                          />
-                        ))}
-                      </div>
-                    </motion.div>
-                  </motion.div>
-                </motion.div>
-              )}
-            </AnimatePresence>
 
             {/* Messages */}
             <div 

@@ -71,7 +71,11 @@ const Dashboard = () => {
     if (!loading && !user) {
       navigate("/frilansare/logga-in");
     }
-  }, [user, loading, navigate]);
+    // Redirect admins to admin dashboard
+    if (!loading && user && isAdmin) {
+      navigate("/admin");
+    }
+  }, [user, loading, navigate, isAdmin]);
 
   useEffect(() => {
     if (profile) {

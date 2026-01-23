@@ -14,73 +14,68 @@ const StickyCTA = lazy(() => import("@/components/StickyCTA"));
 const ChatWidget = lazy(() => import("@/components/ChatWidget"));
 const RequestFreelancerModal = lazy(() => import("@/components/RequestFreelancerModal"));
 const FreelancerSignupModal = lazy(() => import("@/components/FreelancerSignupModal"));
-const CustomerChatModal = lazy(() => import("@/components/CustomerChatModal"));
+const CustomerPortal = lazy(() => import("@/components/CustomerPortal"));
 
 const Index = () => {
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
   const [isSignupModalOpen, setIsSignupModalOpen] = useState(false);
-  const [isCustomerChatOpen, setIsCustomerChatOpen] = useState(false);
-  const [customerChatCode, setCustomerChatCode] = useState("");
+  const [isCustomerPortalOpen, setIsCustomerPortalOpen] = useState(false);
 
   const handleOpenRequestModal = () => {
     setIsRequestModalOpen(true);
   };
 
-  const handleOpenCustomerChat = (code?: string) => {
-    if (code) setCustomerChatCode(code);
-    setIsCustomerChatOpen(true);
+  const handleOpenCustomerPortal = () => {
+    setIsCustomerPortalOpen(true);
   };
 
   return (
     <PageTransition>
       <div className="min-h-screen">
         <Header
-        onRequestFreelancer={handleOpenRequestModal} 
-        onFreelancerSignup={() => setIsSignupModalOpen(true)}
-      />
-      <main>
-        <Hero 
           onRequestFreelancer={handleOpenRequestModal} 
           onFreelancerSignup={() => setIsSignupModalOpen(true)}
+          onOpenCustomerPortal={handleOpenCustomerPortal}
         />
-        
-        <Suspense fallback={null}>
-          <HowItWorks onRequestFreelancer={handleOpenRequestModal} />
-          <Testimonials />
-          <FAQ />
-          <Contact 
+        <main>
+          <Hero 
             onRequestFreelancer={handleOpenRequestModal} 
             onFreelancerSignup={() => setIsSignupModalOpen(true)}
           />
-        </Suspense>
-      </main>
-      
-      <Suspense fallback={null}>
-        <Footer />
+          
+          <Suspense fallback={null}>
+            <HowItWorks onRequestFreelancer={handleOpenRequestModal} />
+            <Testimonials />
+            <FAQ />
+            <Contact 
+              onRequestFreelancer={handleOpenRequestModal} 
+              onFreelancerSignup={() => setIsSignupModalOpen(true)}
+            />
+          </Suspense>
+        </main>
         
-        <StickyCTA onRequestFreelancer={handleOpenRequestModal} />
-        <ChatWidget 
-          onOpenRequestForm={handleOpenRequestModal} 
-          onOpenCustomerChat={handleOpenCustomerChat}
-        />
-      </Suspense>
-      
-      <Suspense fallback={null}>
-        <RequestFreelancerModal 
-          open={isRequestModalOpen} 
-          onOpenChange={setIsRequestModalOpen}
-        />
-        <FreelancerSignupModal 
-          open={isSignupModalOpen} 
-          onOpenChange={setIsSignupModalOpen} 
-        />
-        <CustomerChatModal
-          open={isCustomerChatOpen}
-          onOpenChange={setIsCustomerChatOpen}
-          initialCode={customerChatCode}
-        />
-      </Suspense>
-    </div>
+        <Suspense fallback={null}>
+          <Footer />
+          
+          <StickyCTA onRequestFreelancer={handleOpenRequestModal} />
+          <ChatWidget onOpenRequestForm={handleOpenRequestModal} />
+        </Suspense>
+        
+        <Suspense fallback={null}>
+          <RequestFreelancerModal 
+            open={isRequestModalOpen} 
+            onOpenChange={setIsRequestModalOpen}
+          />
+          <FreelancerSignupModal 
+            open={isSignupModalOpen} 
+            onOpenChange={setIsSignupModalOpen} 
+          />
+          <CustomerPortal
+            open={isCustomerPortalOpen}
+            onOpenChange={setIsCustomerPortalOpen}
+          />
+        </Suspense>
+      </div>
     </PageTransition>
   );
 };

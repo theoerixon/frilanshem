@@ -213,6 +213,47 @@ export type Database = {
           },
         ]
       }
+      customer_request_conversations: {
+        Row: {
+          created_at: string
+          customer_email: string
+          customer_name: string
+          id: string
+          request_id: string
+          status: string
+          unique_code: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          customer_email: string
+          customer_name: string
+          id?: string
+          request_id: string
+          status?: string
+          unique_code: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          customer_email?: string
+          customer_name?: string
+          id?: string
+          request_id?: string
+          status?: string
+          unique_code?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_request_conversations_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "freelancer_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       freelancer_categories: {
         Row: {
           category: Database["public"]["Enums"]["freelancer_category"]
@@ -589,6 +630,17 @@ export type Database = {
         Args: { p_amount: number; p_code: string; p_proposed_by: string }
         Returns: string
       }
+      create_request_conversation: {
+        Args: {
+          p_customer_email: string
+          p_customer_name: string
+          p_request_id: string
+        }
+        Returns: {
+          conversation_id: string
+          unique_code: string
+        }[]
+      }
       generate_conversation_code: { Args: never; Returns: string }
       get_conversation_by_code: {
         Args: { p_code: string }
@@ -628,6 +680,28 @@ export type Database = {
           freelancer_agreed: boolean
           negotiation_id: string
           proposed_by: string
+          status: string
+        }[]
+      }
+      get_request_by_code: {
+        Args: { p_code: string }
+        Returns: {
+          assigned_freelancer_id: string
+          assignment_id: string
+          conversation_code: string
+          created_at: string
+          customer_email: string
+          customer_name: string
+          freelancer_avatar: string
+          freelancer_name: string
+          id: string
+          request_budget: string
+          request_category: string
+          request_description: string
+          request_id: string
+          request_status: string
+          request_timeline: string
+          request_title: string
           status: string
         }[]
       }

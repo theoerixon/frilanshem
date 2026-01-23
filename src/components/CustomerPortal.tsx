@@ -1,0 +1,738 @@
+import React, { useState, useEffect, useRef } from "react";
+import { X, Send, Loader2, MessageCircle, DollarSign, Check, AlertTriangle, Clock, User, Copy, CheckCircle2 } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
+import SignaturePad from "./SignaturePad";
+
+interface Message {
+  id: string;
+  sender_type: string;
+  sender_name: string;
+  content: string;
+  created_at: string;
+}
+
+interface RequestStatus {
+  id: string;
+  requestId: string;
+  customerName: string;
+  customerEmail: string;
+  status: string;
+  createdAt: string;
+  requestStatus: string;
+  title: string;
+  description: string;
+  category: string;
+  budget: string;
+  timeline: string;
+  assignedFreelancerId: string | null;
+  assignmentId: string | null;
+  freelancerName: string | null;
+  freelancerAvatar: string | null;
+  conversationCode: string | null;
+}
+
+interface NegotiationStatus {
+  negotiation_id: string | null;
+  proposed_by: string | null;
+  amount: number | null;
+  status: string | null;
+  agreement_status: string | null;
+  customer_agreed: boolean;
+  freelancer_agreed: boolean;
+  final_amount: number | null;
+}
+
+interface CustomerPortalProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  initialCode?: string;
+}
+
+const CATEGORY_LABELS: Record<string, string> = {
+  webdev: "Webbutveckling",
+  design: "Design & Grafik",
+  marketing: "Marknadsföring",
+  copywriting: "Copywriting & Text",
+  video: "Video & Animation",
+  photo: "Fotografi",
+  consulting: "Konsulttjänster",
+  other: "Övrigt",
+};
+
+const BUDGET_LABELS: Record<string, string> = {
+  "5000": "Under 5 000 kr",
+  "15000": "5 000 - 15 000 kr",
+  "30000": "15 000 - 30 000 kr",
+  "50000": "30 000 - 50 000 kr",
+  "100000": "50 000 - 100 000 kr",
+  "100000+": "Över 100 000 kr",
+};
+
+const TIMELINE_LABELS: Record<string, string> = {
+  asap: "Så snart som möjligt",
+  "1week": "Inom 1 vecka",
+  "2weeks": "Inom 2 veckor",
+  "1month": "Inom 1 månad",
+  flexible: "Flexibelt",
+};
+
+const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
+  ({ open, onOpenChange, initialCode = "" }, ref) => {
+    const [code, setCode] = useState(initialCode);
+    const [isConnected, setIsConnected] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
+    const [requestStatus, setRequestStatus] = useState<RequestStatus | null>(null);
+    const [messages, setMessages] = useState<Message[]>([]);
+    const [newMessage, setNewMessage] = useState("");
+    const [isSending, setIsSending] = useState(false);
+    const [negotiation, setNegotiation] = useState<NegotiationStatus | null>(null);
+    const [showPriceInput, setShowPriceInput] = useState(false);
+    const [proposedPrice, setProposedPrice] = useState("");
+    const [showSignature, setShowSignature] = useState(false);
+    const [signatureData, setSignatureData] = useState<string | null>(null);
+    const [activeTab, setActiveTab] = useState<"status" | "chat">("status");
+    const [codeCopied, setCodeCopied] = useState(false);
+    const messagesEndRef = useRef<HTMLDivElement>(null);
+    const pollIntervalRef = useRef<NodeJS.Timeout | null>(null);
+
+    useEffect(() => {
+      if (initialCode) {
+        setCode(initialCode);
+      }
+    }, [initialCode]);
+
+    useEffect(() => {
+      if (isConnected && requestStatus) {
+        pollIntervalRef.current = setInterval(() => {
+          fetchStatus();
+          if (requestStatus.conversationCode) {
+            fetchMessages();
+            fetchNegotiationStatus();
+          }
+        }, 5000);
+      }
+
+      return () => {
+        if (pollIntervalRef.current) {
+          clearInterval(pollIntervalRef.current);
+        }
+      };
+    }, [isConnected, requestStatus]);
+
+    useEffect(() => {
+      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    }, [messages]);
+
+    const handleConnect = async () => {
+      if (!code.trim()) {
+        toast.error("Ange din uppföljningskod");
+        return;
+      }
+
+      setIsLoading(true);
+      try {
+        const { data, error } = await supabase.functions.invoke("customer-portal-api", {
+          body: { action: "get_status", code: code.trim() },
+        });
+
+        if (error || data?.error) {
+          toast.error("Ogiltig kod eller förfrågan hittades inte");
+          return;
+        }
+
+        setRequestStatus(data.request);
+        setIsConnected(true);
+        
+        if (data.request.conversationCode) {
+          await fetchMessages();
+          await fetchNegotiationStatus();
+        }
+      } catch (err) {
+        console.error("Connect error:", err);
+        toast.error("Kunde inte ansluta. Försök igen.");
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    const fetchStatus = async () => {
+      try {
+        const { data, error } = await supabase.functions.invoke("customer-portal-api", {
+          body: { action: "get_status", code: code.trim() },
+        });
+
+        if (!error && data?.request) {
+          setRequestStatus(data.request);
+        }
+      } catch (err) {
+        console.error("Fetch status error:", err);
+      }
+    };
+
+    const fetchMessages = async () => {
+      try {
+        const { data, error } = await supabase.functions.invoke("customer-portal-api", {
+          body: { action: "get_messages", code: code.trim() },
+        });
+
+        if (!error && data?.messages) {
+          setMessages(data.messages);
+        }
+      } catch (err) {
+        console.error("Fetch messages error:", err);
+      }
+    };
+
+    const fetchNegotiationStatus = async () => {
+      try {
+        const { data, error } = await supabase.functions.invoke("customer-portal-api", {
+          body: { action: "get_negotiation_status", code: code.trim() },
+        });
+
+        if (!error && data?.status) {
+          setNegotiation(data.status);
+        }
+      } catch (err) {
+        console.error("Fetch negotiation error:", err);
+      }
+    };
+
+    const handleSendMessage = async () => {
+      if (!newMessage.trim() || isSending) return;
+
+      setIsSending(true);
+      try {
+        const { data, error } = await supabase.functions.invoke("customer-portal-api", {
+          body: {
+            action: "send_message",
+            code: code.trim(),
+            message: newMessage.trim(),
+            senderName: requestStatus?.customerName || "Kund",
+          },
+        });
+
+        if (error || data?.error) {
+          toast.error("Kunde inte skicka meddelandet");
+          return;
+        }
+
+        setNewMessage("");
+        await fetchMessages();
+      } catch (err) {
+        console.error("Send message error:", err);
+        toast.error("Något gick fel");
+      } finally {
+        setIsSending(false);
+      }
+    };
+
+    const handleProposePrice = async () => {
+      const amount = parseFloat(proposedPrice);
+      if (isNaN(amount) || amount <= 0) {
+        toast.error("Ange ett giltigt belopp");
+        return;
+      }
+
+      setIsSending(true);
+      try {
+        const { data, error } = await supabase.functions.invoke("customer-portal-api", {
+          body: {
+            action: "propose_price",
+            code: code.trim(),
+            amount,
+          },
+        });
+
+        if (error || data?.error) {
+          toast.error("Kunde inte skicka prisförslag");
+          return;
+        }
+
+        toast.success("Prisförslag skickat!");
+        setShowPriceInput(false);
+        setProposedPrice("");
+        await fetchNegotiationStatus();
+      } catch (err) {
+        console.error("Propose price error:", err);
+        toast.error("Något gick fel");
+      } finally {
+        setIsSending(false);
+      }
+    };
+
+    const handleAcceptProposal = async () => {
+      if (!signatureData) {
+        toast.error("Du måste signera för att godkänna");
+        return;
+      }
+
+      setIsSending(true);
+      try {
+        const { data, error } = await supabase.functions.invoke("customer-portal-api", {
+          body: {
+            action: "accept_proposal",
+            code: code.trim(),
+            signature: signatureData,
+          },
+        });
+
+        if (error || data?.error) {
+          toast.error("Kunde inte godkänna förslaget");
+          return;
+        }
+
+        toast.success("Du har godkänt avtalet!");
+        setShowSignature(false);
+        setSignatureData(null);
+        await fetchNegotiationStatus();
+      } catch (err) {
+        console.error("Accept proposal error:", err);
+        toast.error("Något gick fel");
+      } finally {
+        setIsSending(false);
+      }
+    };
+
+    const handleDisconnect = () => {
+      setIsConnected(false);
+      setRequestStatus(null);
+      setMessages([]);
+      setNegotiation(null);
+      setActiveTab("status");
+      if (pollIntervalRef.current) {
+        clearInterval(pollIntervalRef.current);
+      }
+    };
+
+    const formatDate = (dateStr: string) => {
+      return new Date(dateStr).toLocaleTimeString("sv-SE", {
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+    };
+
+    const formatFullDate = (dateStr: string) => {
+      return new Date(dateStr).toLocaleDateString("sv-SE", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+    };
+
+    const copyCode = () => {
+      navigator.clipboard.writeText(code);
+      setCodeCopied(true);
+      setTimeout(() => setCodeCopied(false), 2000);
+    };
+
+    const getStatusBadge = () => {
+      if (requestStatus?.assignedFreelancerId) {
+        return (
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-green-500/20 text-green-400 border border-green-500/30">
+            <CheckCircle2 className="w-3.5 h-3.5" />
+            Frilansare tilldelad
+          </span>
+        );
+      }
+      
+      switch (requestStatus?.requestStatus) {
+        case "new":
+          return (
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-gold/20 text-gold border border-gold/30">
+              <Clock className="w-3.5 h-3.5" />
+              Ny förfrågan
+            </span>
+          );
+        case "contacted":
+          return (
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-blue-500/20 text-blue-400 border border-blue-500/30">
+              <MessageCircle className="w-3.5 h-3.5" />
+              Under behandling
+            </span>
+          );
+        case "completed":
+          return (
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-green-500/20 text-green-400 border border-green-500/30">
+              <CheckCircle2 className="w-3.5 h-3.5" />
+              Slutförd
+            </span>
+          );
+        default:
+          return (
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-muted text-muted-foreground">
+              <Clock className="w-3.5 h-3.5" />
+              Väntar
+            </span>
+          );
+      }
+    };
+
+    return (
+      <Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent className="max-w-lg max-h-[90vh] p-0 overflow-hidden bg-background border-gold/20">
+          {!isConnected ? (
+            <div className="p-6">
+              <DialogHeader>
+                <DialogTitle className="flex items-center gap-2 text-xl">
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-gold to-gold-light flex items-center justify-center">
+                    <User className="w-5 h-5 text-primary-foreground" />
+                  </div>
+                  Följ din förfrågan
+                </DialogTitle>
+              </DialogHeader>
+              <div className="mt-6 space-y-4">
+                <p className="text-muted-foreground text-sm">
+                  Ange din unika uppföljningskod som du fick via e-post för att se status på din förfrågan.
+                </p>
+                <Input
+                  value={code}
+                  onChange={(e) => setCode(e.target.value.toUpperCase())}
+                  placeholder="XXXXXXXX"
+                  className="text-center text-lg tracking-widest font-mono h-14 border-gold/30 focus:border-gold"
+                  maxLength={12}
+                />
+                <Button
+                  onClick={handleConnect}
+                  disabled={isLoading || !code.trim()}
+                  className="w-full h-12 bg-gradient-to-r from-gold to-gold-light text-primary-foreground hover:opacity-90"
+                >
+                  {isLoading ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      Ansluter...
+                    </>
+                  ) : (
+                    "Visa status"
+                  )}
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <div className="flex flex-col h-[90vh]">
+              {/* Header */}
+              <div className="p-4 border-b border-gold/10 bg-gradient-to-r from-gold/5 to-transparent">
+                <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-gold to-gold-light flex items-center justify-center">
+                      <User className="w-5 h-5 text-primary-foreground" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-sm">{requestStatus?.title}</h3>
+                      <p className="text-xs text-muted-foreground">
+                        Skapad {requestStatus?.createdAt && formatFullDate(requestStatus.createdAt)}
+                      </p>
+                    </div>
+                  </div>
+                  <Button variant="ghost" size="sm" onClick={handleDisconnect} className="text-xs">
+                    Byt kod
+                  </Button>
+                </div>
+                
+                {/* Code display */}
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="text-xs text-muted-foreground">Din kod:</span>
+                  <code className="px-2 py-1 bg-gold/10 rounded text-gold font-mono text-sm">{code}</code>
+                  <button
+                    onClick={copyCode}
+                    className="p-1 hover:bg-muted rounded transition-colors"
+                  >
+                    {codeCopied ? (
+                      <Check className="w-3.5 h-3.5 text-green-500" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5 text-muted-foreground" />
+                    )}
+                  </button>
+                </div>
+
+                {/* Tabs */}
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => setActiveTab("status")}
+                    className={`flex-1 py-2 px-4 rounded-lg text-sm font-medium transition-colors ${
+                      activeTab === "status"
+                        ? "bg-gold/20 text-gold border border-gold/30"
+                        : "bg-muted/50 text-muted-foreground hover:bg-muted"
+                    }`}
+                  >
+                    Status
+                  </button>
+                  <button
+                    onClick={() => setActiveTab("chat")}
+                    disabled={!requestStatus?.conversationCode}
+                    className={`flex-1 py-2 px-4 rounded-lg text-sm font-medium transition-colors ${
+                      activeTab === "chat"
+                        ? "bg-gold/20 text-gold border border-gold/30"
+                        : "bg-muted/50 text-muted-foreground hover:bg-muted"
+                    } ${!requestStatus?.conversationCode ? "opacity-50 cursor-not-allowed" : ""}`}
+                  >
+                    Chatt {!requestStatus?.conversationCode && "(väntar)"}
+                  </button>
+                </div>
+              </div>
+
+              {/* Content */}
+              {activeTab === "status" ? (
+                <div className="flex-1 overflow-y-auto p-4 space-y-4">
+                  {/* Status Badge */}
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-medium">Status</span>
+                    {getStatusBadge()}
+                  </div>
+
+                  {/* Freelancer Info */}
+                  {requestStatus?.freelancerName && (
+                    <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-4">
+                      <div className="flex items-center gap-3">
+                        {requestStatus.freelancerAvatar ? (
+                          <img
+                            src={requestStatus.freelancerAvatar}
+                            alt={requestStatus.freelancerName}
+                            className="w-12 h-12 rounded-full object-cover border-2 border-green-500/30"
+                          />
+                        ) : (
+                          <div className="w-12 h-12 rounded-full bg-green-500/20 flex items-center justify-center">
+                            <User className="w-6 h-6 text-green-400" />
+                          </div>
+                        )}
+                        <div>
+                          <p className="font-medium text-green-400">{requestStatus.freelancerName}</p>
+                          <p className="text-xs text-green-400/70">Har tagit sig an ditt uppdrag</p>
+                        </div>
+                      </div>
+                      <Button
+                        onClick={() => setActiveTab("chat")}
+                        className="w-full mt-3 bg-green-500/20 hover:bg-green-500/30 text-green-400 border border-green-500/30"
+                      >
+                        <MessageCircle className="w-4 h-4 mr-2" />
+                        Öppna chatt
+                      </Button>
+                    </div>
+                  )}
+
+                  {/* Request Details */}
+                  <div className="bg-muted/30 rounded-lg p-4 space-y-3">
+                    <h4 className="font-medium text-sm">Din förfrågan</h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">Kategori</span>
+                        <span>{CATEGORY_LABELS[requestStatus?.category || ""] || requestStatus?.category}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">Budget</span>
+                        <span>{BUDGET_LABELS[requestStatus?.budget || ""] || requestStatus?.budget}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">Tidsram</span>
+                        <span>{TIMELINE_LABELS[requestStatus?.timeline || ""] || requestStatus?.timeline}</span>
+                      </div>
+                    </div>
+                    {requestStatus?.description && (
+                      <div className="pt-2 border-t border-border">
+                        <p className="text-xs text-muted-foreground mb-1">Beskrivning</p>
+                        <p className="text-sm">{requestStatus.description}</p>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Waiting Message */}
+                  {!requestStatus?.assignedFreelancerId && (
+                    <div className="bg-gold/5 border border-gold/20 rounded-lg p-4 text-center">
+                      <Clock className="w-8 h-8 text-gold mx-auto mb-2" />
+                      <p className="text-sm font-medium">Letar efter rätt frilansare</p>
+                      <p className="text-xs text-muted-foreground mt-1">
+                        Vi meddelar dig så snart en frilansare har tagit sig an ditt uppdrag
+                      </p>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <>
+                  {/* Negotiation Status Banner */}
+                  {negotiation && negotiation.amount && (
+                    <div className="p-3 bg-gold/10 border-b border-gold/20">
+                      <div className="flex items-center justify-between text-sm">
+                        <div className="flex items-center gap-2">
+                          <DollarSign className="w-4 h-4 text-gold" />
+                          <span>
+                            {negotiation.proposed_by === "freelancer" ? "Frilansaren föreslagit" : "Du föreslog"}:{" "}
+                            <strong>{negotiation.amount?.toLocaleString("sv-SE")} kr</strong>
+                          </span>
+                        </div>
+                        {negotiation.status === "pending" && negotiation.proposed_by === "freelancer" && (
+                          <Button size="sm" onClick={() => setShowSignature(true)} className="bg-gold text-primary-foreground hover:bg-gold-dark">
+                            Godkänn
+                          </Button>
+                        )}
+                      </div>
+                      {negotiation.agreement_status === "pending_freelancer" && (
+                        <p className="text-xs text-gold/70 mt-1">
+                          ✓ Du har godkänt. Väntar på frilansarens signatur.
+                        </p>
+                      )}
+                      {negotiation.agreement_status === "signed" && (
+                        <p className="text-xs text-green-400 font-medium mt-1">
+                          ✓ Avtal signerat av båda parter!
+                        </p>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Messages */}
+                  <div className="flex-1 overflow-y-auto p-4 space-y-3">
+                    {messages.length === 0 && (
+                      <div className="text-center text-muted-foreground text-sm py-8">
+                        <MessageCircle className="w-8 h-8 mx-auto mb-2 opacity-50" />
+                        <p>Inga meddelanden ännu.</p>
+                        <p className="text-xs mt-1">Starta konversationen med din frilansare!</p>
+                      </div>
+                    )}
+                    {messages.map((msg) => (
+                      <div
+                        key={msg.id}
+                        className={`flex ${msg.sender_type === "customer" ? "justify-end" : "justify-start"}`}
+                      >
+                        <div
+                          className={`max-w-[80%] rounded-2xl px-4 py-2 ${
+                            msg.sender_type === "customer"
+                              ? "bg-gold text-primary-foreground rounded-br-sm"
+                              : "bg-muted rounded-bl-sm"
+                          }`}
+                        >
+                          <p className="text-sm">{msg.content}</p>
+                          <p className={`text-xs mt-1 ${
+                            msg.sender_type === "customer" ? "text-primary-foreground/70" : "text-muted-foreground"
+                          }`}>
+                            {formatDate(msg.created_at)}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                    <div ref={messagesEndRef} />
+                  </div>
+
+                  {/* Price Input */}
+                  <AnimatePresence>
+                    {showPriceInput && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        className="border-t border-gold/10 bg-muted/50 p-4"
+                      >
+                        <div className="flex gap-2">
+                          <Input
+                            type="number"
+                            value={proposedPrice}
+                            onChange={(e) => setProposedPrice(e.target.value)}
+                            placeholder="Ange belopp i SEK"
+                            className="flex-1"
+                          />
+                          <Button onClick={handleProposePrice} disabled={isSending} className="bg-gold text-primary-foreground">
+                            Föreslå
+                          </Button>
+                          <Button variant="ghost" onClick={() => setShowPriceInput(false)}>
+                            <X className="w-4 h-4" />
+                          </Button>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  {/* Signature Modal */}
+                  <AnimatePresence>
+                    {showSignature && (
+                      <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="absolute inset-0 bg-background/95 z-10 flex flex-col p-4"
+                      >
+                        <div className="flex items-center justify-between mb-4">
+                          <h3 className="font-semibold flex items-center gap-2">
+                            <AlertTriangle className="w-5 h-5 text-amber-500" />
+                            Bindande avtal
+                          </h3>
+                          <Button variant="ghost" size="sm" onClick={() => setShowSignature(false)}>
+                            <X className="w-4 h-4" />
+                          </Button>
+                        </div>
+                        <div className="flex-1 overflow-y-auto">
+                          <p className="text-sm text-muted-foreground mb-4">
+                            Genom att signera nedan godkänner du beloppet på{" "}
+                            <strong>{negotiation?.amount?.toLocaleString("sv-SE")} kr</strong> och ingår ett bindande
+                            avtal med frilansaren.
+                          </p>
+                          <div className="flex justify-center mb-4">
+                            <SignaturePad
+                              onSave={(data) => setSignatureData(data)}
+                              onClear={() => setSignatureData(null)}
+                            />
+                          </div>
+                          <Button
+                            onClick={handleAcceptProposal}
+                            disabled={!signatureData || isSending}
+                            className="w-full bg-gold text-primary-foreground hover:bg-gold-dark"
+                          >
+                            {isSending ? (
+                              <Loader2 className="w-4 h-4 animate-spin" />
+                            ) : (
+                              <>
+                                <Check className="w-4 h-4 mr-2" />
+                                Godkänn och signera
+                              </>
+                            )}
+                          </Button>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  {/* Input */}
+                  <div className="p-4 border-t border-gold/10">
+                    <div className="flex gap-2">
+                      <Button
+                        variant="outline"
+                        size="icon"
+                        onClick={() => setShowPriceInput(true)}
+                        title="Föreslå pris"
+                        className="border-gold/30 hover:bg-gold/10"
+                      >
+                        <DollarSign className="w-4 h-4" />
+                      </Button>
+                      <Input
+                        value={newMessage}
+                        onChange={(e) => setNewMessage(e.target.value)}
+                        placeholder="Skriv ett meddelande..."
+                        onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && handleSendMessage()}
+                        disabled={isSending}
+                        className="border-gold/30 focus:border-gold"
+                      />
+                      <Button 
+                        onClick={handleSendMessage} 
+                        disabled={isSending || !newMessage.trim()}
+                        className="bg-gold text-primary-foreground hover:bg-gold-dark"
+                      >
+                        {isSending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
+                      </Button>
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+    );
+  }
+);
+
+CustomerPortal.displayName = "CustomerPortal";
+
+export default CustomerPortal;

@@ -227,7 +227,7 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
     setIsSubmitting(true);
     
     try {
-      const { error } = await supabase
+      const { data: insertedData, error } = await supabase
         .from('freelancer_requests')
         .insert({
           name: data.name,
@@ -240,7 +240,9 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
           description: data.description,
           budget: data.budget,
           timeline: data.timeline,
-        });
+        })
+        .select('id')
+        .single();
 
       if (error) {
         console.error("Error submitting request:", error);
@@ -280,7 +282,7 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
         }
       });
 
-      // Send customer confirmation email
+      // Send customer confirmation email with request ID for code generation
       supabase.functions.invoke('notify-customer-confirmation', {
         body: {
           name: data.name,
@@ -289,6 +291,8 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
           category: data.category,
           budget: data.budget,
           timeline: data.timeline,
+          description: data.description,
+          requestId: insertedData.id,
         },
       }).then(({ error: confirmError }) => {
         if (confirmError) {
