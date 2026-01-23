@@ -109,7 +109,7 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [showQuickReplies, setShowQuickReplies] = useState(() => loadMessages().length === 1);
-  const [unreadCount, setUnreadCount] = useState(0);
+  
   const [showCodeConfirmation, setShowCodeConfirmation] = useState(false);
   const [detectedCode, setDetectedCode] = useState<string | null>(null);
   const [freelancerInfo, setFreelancerInfo] = useState<{ name: string; avatar: string | null } | null>(null);
@@ -202,22 +202,6 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
     }
   }, [messages]);
 
-  // Reset unread count when chat opens
-  useEffect(() => {
-    if (isOpen) {
-      setUnreadCount(0);
-    }
-  }, [isOpen]);
-
-  // Track unread messages when chat is closed
-  useEffect(() => {
-    if (!isOpen && messages.length > 1) {
-      const lastMessage = messages[messages.length - 1];
-      if (lastMessage.role === "assistant") {
-        setUnreadCount(prev => prev + 1);
-      }
-    }
-  }, [messages.length, isOpen]);
 
   // Scroll to bottom when messages change with smooth animation
   const scrollToBottom = useCallback((behavior: ScrollBehavior = "smooth") => {
@@ -499,19 +483,6 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
               }}
             />
             
-            {/* Unread notification badge */}
-            <AnimatePresence>
-              {unreadCount > 0 && (
-                <motion.div
-                  initial={{ scale: 0, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  exit={{ scale: 0, opacity: 0 }}
-                  className="absolute -top-1.5 -right-1.5 min-w-6 h-6 px-2 bg-white text-[#0a0a0f] text-xs font-bold rounded-full flex items-center justify-center shadow-[0_4px_12px_rgba(0,0,0,0.4)] ring-2 ring-[#0a0a0f]"
-                >
-                  {unreadCount > 9 ? "9+" : unreadCount}
-                </motion.div>
-              )}
-            </AnimatePresence>
           </motion.button>
         )}
       </AnimatePresence>
@@ -562,7 +533,7 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
                   </motion.div>
                 </div>
                 <div>
-                  <p className="font-semibold text-[15px] text-white tracking-tight">Frilanshem</p>
+                  <p className="font-semibold text-[15px] text-white tracking-tight">Frilanshem Assistent</p>
                   <p className="text-[11px] text-white/50 flex items-center gap-1.5 font-medium tracking-wide uppercase">
                     <motion.span 
                       className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]"
@@ -938,6 +909,13 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
                 >
                   <Send className="w-4 h-4" />
                 </Button>
+              </div>
+              {/* Powered by AI badge */}
+              <div className="flex justify-center mt-3">
+                <div className="flex items-center gap-1.5 text-[10px] text-white/30 font-medium tracking-wide">
+                  <Sparkles className="w-3 h-3" />
+                  <span>Powered by AI</span>
+                </div>
               </div>
             </div>
           </motion.div>
