@@ -1,5 +1,5 @@
-import { useState, useEffect, useRef } from "react";
-import { X, Send, Loader2, DollarSign, Check, AlertTriangle } from "lucide-react";
+import { useState, useEffect, useRef, useCallback } from "react";
+import { X, Send, Loader2, DollarSign, Check, AlertTriangle, Download } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
@@ -7,6 +7,10 @@ import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import SignaturePad from "@/components/SignaturePad";
+import ChatFileUpload from "@/components/chat/ChatFileUpload";
+import ChatMessage from "@/components/chat/ChatMessage";
+import { useRealtimeConversation } from "@/hooks/useRealtimeAssignment";
+import { generateAgreementPdf } from "@/lib/generateAgreementPdf";
 
 interface Message {
   id: string;
@@ -14,6 +18,9 @@ interface Message {
   sender_name: string;
   content: string;
   created_at: string;
+  attachment_url?: string | null;
+  attachment_type?: string | null;
+  attachment_name?: string | null;
 }
 
 interface Conversation {
@@ -58,8 +65,21 @@ export default function FreelancerChatPanel({
   const [proposedPrice, setProposedPrice] = useState("");
   const [showSignature, setShowSignature] = useState(false);
   const [signatureData, setSignatureData] = useState<string | null>(null);
+  const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const pollIntervalRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Real-time subscription for new messages
+  const handleNewMessage = useCallback(() => {
+    fetchMessages();
+    fetchNegotiationStatus();
+  }, []);
+
+  useRealtimeConversation({
+    conversationCode: conversation.unique_code,
+    onNewMessage: handleNewMessage,
+    enabled: open,
+  });
 
   useEffect(() => {
     if (open) {
@@ -110,8 +130,8 @@ export default function FreelancerChatPanel({
     }
   };
 
-  const handleSendMessage = async () => {
-    if (!newMessage.trim() || isSending) return;
+  const handleSendMessage = async (attachmentUrl?: string, attachmentType?: string, attachmentName?: string) => {
+    if ((!newMessage.trim() && !attachmentUrl) || isSending) return;
 
     setIsSending(true);
     try {
@@ -122,6 +142,9 @@ export default function FreelancerChatPanel({
           message: newMessage.trim(),
           senderType: "freelancer",
           senderName: freelancerName,
+          attachmentUrl,
+          attachmentType,
+          attachmentName,
         },
       });
 
@@ -138,6 +161,10 @@ export default function FreelancerChatPanel({
     } finally {
       setIsSending(false);
     }
+  };
+
+  const handleFileUploaded = (fileUrl: string, fileType: string, fileName: string) => {
+    handleSendMessage(fileUrl, fileType, fileName);
   };
 
   const handleProposePrice = async () => {
@@ -209,6 +236,42 @@ export default function FreelancerChatPanel({
     }
   };
 
+  const handleDownloadAgreement = async () => {
+    setIsDownloadingPdf(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("conversation-api", {
+        body: {
+          action: "get_agreement_details",
+          code: conversation.unique_code,
+        },
+      });
+
+      if (error || data?.error || !data?.agreement) {
+        toast.error("Kunde inte hämta avtalsdetaljer");
+        return;
+      }
+
+      generateAgreementPdf({
+        customerName: data.agreement.customerName,
+        freelancerName: data.agreement.freelancerName,
+        assignmentTitle: data.agreement.assignmentTitle,
+        assignmentDescription: data.agreement.assignmentDescription,
+        finalAmount: data.agreement.finalAmount,
+        customerSignature: data.agreement.customerSignature,
+        freelancerSignature: data.agreement.freelancerSignature,
+        signedAt: data.agreement.signedAt,
+        agreementId: data.agreement.id,
+      });
+
+      toast.success("PDF nedladdad!");
+    } catch (err) {
+      console.error("Download agreement error:", err);
+      toast.error("Något gick fel");
+    } finally {
+      setIsDownloadingPdf(false);
+    }
+  };
+
   const formatDate = (dateStr: string) => {
     return new Date(dateStr).toLocaleTimeString("sv-SE", {
       hour: "2-digit",
@@ -259,9 +322,25 @@ export default function FreelancerChatPanel({
               </p>
             )}
             {negotiation.agreement_status === "signed" && (
-              <p className="text-xs text-green-600 font-medium mt-1">
-                ✓ Avtal signerat av båda parter!
-              </p>
+              <div className="flex items-center justify-between mt-1">
+                <p className="text-xs text-green-600 font-medium">
+                  ✓ Avtal signerat av båda parter!
+                </p>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={handleDownloadAgreement}
+                  disabled={isDownloadingPdf}
+                  className="border-green-500/30 text-green-600 hover:bg-green-500/10"
+                >
+                  {isDownloadingPdf ? (
+                    <Loader2 className="w-3 h-3 animate-spin mr-1" />
+                  ) : (
+                    <Download className="w-3 h-3 mr-1" />
+                  )}
+                  Ladda ner PDF
+                </Button>
+              </div>
             )}
           </div>
         )}
@@ -274,25 +353,11 @@ export default function FreelancerChatPanel({
             </div>
           )}
           {messages.map((msg) => (
-            <div
-              key={msg.id}
-              className={`flex ${msg.sender_type === "freelancer" ? "justify-end" : "justify-start"}`}
-            >
-              <div
-                className={`max-w-[80%] rounded-2xl px-4 py-2 ${
-                  msg.sender_type === "freelancer"
-                    ? "bg-primary text-primary-foreground rounded-br-sm"
-                    : "bg-muted rounded-bl-sm"
-                }`}
-              >
-                <p className="text-sm">{msg.content}</p>
-                <p className={`text-xs mt-1 ${
-                  msg.sender_type === "freelancer" ? "text-primary-foreground/70" : "text-muted-foreground"
-                }`}>
-                  {formatDate(msg.created_at)}
-                </p>
-              </div>
-            </div>
+            <ChatMessage 
+              key={msg.id} 
+              message={msg} 
+              isOwnMessage={msg.sender_type === "freelancer"} 
+            />
           ))}
           <div ref={messagesEndRef} />
         </div>
@@ -377,6 +442,10 @@ export default function FreelancerChatPanel({
         {/* Input */}
         <div className="p-4 border-t mt-auto">
           <div className="flex gap-2">
+            <ChatFileUpload 
+              onFileUploaded={handleFileUploaded}
+              disabled={isSending}
+            />
             <Button
               variant="outline"
               size="icon"
@@ -392,7 +461,7 @@ export default function FreelancerChatPanel({
               onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && handleSendMessage()}
               disabled={isSending}
             />
-            <Button onClick={handleSendMessage} disabled={isSending || !newMessage.trim()}>
+            <Button onClick={() => handleSendMessage()} disabled={isSending || !newMessage.trim()}>
               {isSending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
             </Button>
           </div>

@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef } from "react";
-import { X, Send, Loader2, MessageCircle, DollarSign, Check, AlertTriangle, Clock, User, Copy, CheckCircle2 } from "lucide-react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
+import { X, Send, Loader2, MessageCircle, DollarSign, Check, AlertTriangle, Clock, User, Copy, CheckCircle2, Download, Bell } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -7,6 +7,10 @@ import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import SignaturePad from "./SignaturePad";
+import ChatFileUpload from "./chat/ChatFileUpload";
+import ChatMessage from "./chat/ChatMessage";
+import { useRealtimeAssignment, useRealtimeConversation } from "@/hooks/useRealtimeAssignment";
+import { generateAgreementPdf } from "@/lib/generateAgreementPdf";
 
 interface Message {
   id: string;
@@ -14,6 +18,9 @@ interface Message {
   sender_name: string;
   content: string;
   created_at: string;
+  attachment_url?: string | null;
+  attachment_type?: string | null;
+  attachment_name?: string | null;
 }
 
 interface RequestStatus {
@@ -97,8 +104,30 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
     const [signatureData, setSignatureData] = useState<string | null>(null);
     const [activeTab, setActiveTab] = useState<"status" | "chat">("status");
     const [codeCopied, setCodeCopied] = useState(false);
+    const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
     const messagesEndRef = useRef<HTMLDivElement>(null);
     const pollIntervalRef = useRef<NodeJS.Timeout | null>(null);
+
+    // Real-time subscriptions
+    const handleFreelancerAssigned = useCallback((freelancerName: string) => {
+      fetchStatus();
+    }, []);
+
+    const handleNewMessage = useCallback(() => {
+      fetchMessages();
+    }, []);
+
+    useRealtimeAssignment({
+      assignmentId: requestStatus?.assignmentId,
+      onFreelancerAssigned: handleFreelancerAssigned,
+      enabled: isConnected && !!requestStatus && !requestStatus.assignedFreelancerId,
+    });
+
+    useRealtimeConversation({
+      conversationCode: requestStatus?.conversationCode,
+      onNewMessage: handleNewMessage,
+      enabled: isConnected && !!requestStatus?.conversationCode,
+    });
 
     useEffect(() => {
       if (initialCode) {
@@ -202,8 +231,8 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
       }
     };
 
-    const handleSendMessage = async () => {
-      if (!newMessage.trim() || isSending) return;
+    const handleSendMessage = async (attachmentUrl?: string, attachmentType?: string, attachmentName?: string) => {
+      if ((!newMessage.trim() && !attachmentUrl) || isSending) return;
 
       setIsSending(true);
       try {
@@ -213,6 +242,9 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
             code: code.trim(),
             message: newMessage.trim(),
             senderName: requestStatus?.customerName || "Kund",
+            attachmentUrl,
+            attachmentType,
+            attachmentName,
           },
         });
 
@@ -229,6 +261,10 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
       } finally {
         setIsSending(false);
       }
+    };
+
+    const handleFileUploaded = (fileUrl: string, fileType: string, fileName: string) => {
+      handleSendMessage(fileUrl, fileType, fileName);
     };
 
     const handleProposePrice = async () => {
@@ -295,6 +331,42 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
         toast.error("Något gick fel");
       } finally {
         setIsSending(false);
+      }
+    };
+
+    const handleDownloadAgreement = async () => {
+      setIsDownloadingPdf(true);
+      try {
+        const { data, error } = await supabase.functions.invoke("customer-portal-api", {
+          body: {
+            action: "get_agreement_details",
+            code: code.trim(),
+          },
+        });
+
+        if (error || data?.error || !data?.agreement) {
+          toast.error("Kunde inte hämta avtalsdetaljer");
+          return;
+        }
+
+        generateAgreementPdf({
+          customerName: data.agreement.customerName,
+          freelancerName: data.agreement.freelancerName,
+          assignmentTitle: data.agreement.assignmentTitle,
+          assignmentDescription: data.agreement.assignmentDescription,
+          finalAmount: data.agreement.finalAmount,
+          customerSignature: data.agreement.customerSignature,
+          freelancerSignature: data.agreement.freelancerSignature,
+          signedAt: data.agreement.signedAt,
+          agreementId: data.agreement.id,
+        });
+
+        toast.success("PDF nedladdad!");
+      } catch (err) {
+        console.error("Download agreement error:", err);
+        toast.error("Något gick fel");
+      } finally {
+        setIsDownloadingPdf(false);
       }
     };
 
@@ -577,9 +649,25 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
                         </p>
                       )}
                       {negotiation.agreement_status === "signed" && (
-                        <p className="text-xs text-green-400 font-medium mt-1">
-                          ✓ Avtal signerat av båda parter!
-                        </p>
+                        <div className="flex items-center justify-between mt-2">
+                          <p className="text-xs text-green-400 font-medium">
+                            ✓ Avtal signerat av båda parter!
+                          </p>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={handleDownloadAgreement}
+                            disabled={isDownloadingPdf}
+                            className="border-green-500/30 text-green-400 hover:bg-green-500/10"
+                          >
+                            {isDownloadingPdf ? (
+                              <Loader2 className="w-3 h-3 animate-spin mr-1" />
+                            ) : (
+                              <Download className="w-3 h-3 mr-1" />
+                            )}
+                            Ladda ner PDF
+                          </Button>
+                        </div>
                       )}
                     </div>
                   )}
@@ -594,25 +682,11 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
                       </div>
                     )}
                     {messages.map((msg) => (
-                      <div
-                        key={msg.id}
-                        className={`flex ${msg.sender_type === "customer" ? "justify-end" : "justify-start"}`}
-                      >
-                        <div
-                          className={`max-w-[80%] rounded-2xl px-4 py-2 ${
-                            msg.sender_type === "customer"
-                              ? "bg-gold text-primary-foreground rounded-br-sm"
-                              : "bg-muted rounded-bl-sm"
-                          }`}
-                        >
-                          <p className="text-sm">{msg.content}</p>
-                          <p className={`text-xs mt-1 ${
-                            msg.sender_type === "customer" ? "text-primary-foreground/70" : "text-muted-foreground"
-                          }`}>
-                            {formatDate(msg.created_at)}
-                          </p>
-                        </div>
-                      </div>
+                      <ChatMessage 
+                        key={msg.id} 
+                        message={msg} 
+                        isOwnMessage={msg.sender_type === "customer"} 
+                      />
                     ))}
                     <div ref={messagesEndRef} />
                   </div>
@@ -697,6 +771,10 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
                   {/* Input */}
                   <div className="p-4 border-t border-gold/10">
                     <div className="flex gap-2">
+                      <ChatFileUpload 
+                        onFileUploaded={handleFileUploaded}
+                        disabled={isSending}
+                      />
                       <Button
                         variant="outline"
                         size="icon"
@@ -715,7 +793,7 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
                         className="border-gold/30 focus:border-gold"
                       />
                       <Button 
-                        onClick={handleSendMessage} 
+                        onClick={() => handleSendMessage()} 
                         disabled={isSending || !newMessage.trim()}
                         className="bg-gold text-primary-foreground hover:bg-gold-dark"
                       >
