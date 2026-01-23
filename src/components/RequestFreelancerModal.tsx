@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ChevronLeft, ChevronRight, CheckCircle2, Mail, Clock, Search } from "lucide-react";
+import { ChevronLeft, ChevronRight, CheckCircle2, Mail, Clock } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -30,7 +30,8 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { supabase } from "@/integrations/supabase/client";
-import { freelancerCategories, getCategoryLabel } from "@/data/freelancerCategories";
+import { getCategoryLabel } from "@/data/freelancerCategories";
+import CategoryCombobox from "@/components/CategoryCombobox";
 
 const formSchema = z.object({
   name: z.string().trim().min(2, "Ange ditt namn").max(100, "Max 100 tecken"),
@@ -475,20 +476,14 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
             name="category"
             render={({ field }) => (
               <FormItem>
-                <Select onValueChange={field.onChange} value={field.value}>
-                  <FormControl>
-                    <SelectTrigger className="h-14 text-lg">
-                      <SelectValue placeholder="Välj kategori" />
-                    </SelectTrigger>
-                  </FormControl>
-                  <SelectContent className="max-h-[300px]">
-                    {freelancerCategories.map((cat) => (
-                      <SelectItem key={cat.value} value={cat.value}>
-                        {cat.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <FormControl>
+                  <CategoryCombobox
+                    value={field.value}
+                    onValueChange={field.onChange}
+                    placeholder="Sök eller välj kategori..."
+                    triggerClassName="h-14 text-lg"
+                  />
+                </FormControl>
                 <FormMessage />
               </FormItem>
             )}
@@ -869,20 +864,13 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Kategori *</FormLabel>
-                    <Select onValueChange={field.onChange} value={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Välj kategori" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent className="max-h-[300px]">
-                        {freelancerCategories.map((cat) => (
-                          <SelectItem key={cat.value} value={cat.value}>
-                            {cat.label}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                    <FormControl>
+                      <CategoryCombobox
+                        value={field.value}
+                        onValueChange={field.onChange}
+                        placeholder="Sök eller välj kategori..."
+                      />
+                    </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
