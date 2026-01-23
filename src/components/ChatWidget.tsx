@@ -527,7 +527,7 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
             className="fixed bottom-24 right-8 z-50 w-[380px] max-w-[calc(100vw-2rem)] h-[560px] max-h-[calc(100vh-8rem)] flex flex-col rounded-3xl bg-gradient-to-b from-[#0d0d14] to-[#080810] border border-white/[0.08] shadow-[0_24px_80px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.03)_inset] overflow-hidden backdrop-blur-xl"
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-[#12121a] via-[#14141e] to-[#12121a] border-b border-white/[0.06]">
+            <div className="flex items-center justify-between px-5 py-4 bg-[#12121a]/80 backdrop-blur-xl border-b border-white/[0.06] shadow-[0_4px_24px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.05)]">
               <div className="flex items-center gap-3">
                 <div className="relative w-12 h-12 flex-shrink-0">
                   {/* Elegant pulsing glow */}
