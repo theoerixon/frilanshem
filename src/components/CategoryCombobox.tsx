@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/popover";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { freelancerCategories } from "@/data/freelancerCategories";
+import { freelancerCategories, getGroupedCategories, groupOrder } from "@/data/freelancerCategories";
 
 interface CategoryComboboxProps {
   value: string;
@@ -32,14 +32,28 @@ const CategoryCombobox = ({
 
   const selectedCategory = freelancerCategories.find((cat) => cat.value === value);
 
-  const filteredCategories = useMemo(() => {
-    if (!search.trim()) return freelancerCategories;
-    
+  // Filter and group categories based on search
+  const filteredGroups = useMemo(() => {
     const searchLower = search.toLowerCase().trim();
-    return freelancerCategories.filter((cat) =>
+    
+    if (!searchLower) {
+      return getGroupedCategories();
+    }
+    
+    // Filter categories that match the search
+    const matchingCategories = freelancerCategories.filter((cat) =>
       cat.label.toLowerCase().includes(searchLower) ||
-      cat.value.toLowerCase().includes(searchLower)
+      cat.value.toLowerCase().includes(searchLower) ||
+      cat.group.toLowerCase().includes(searchLower)
     );
+    
+    // Group the matching categories
+    return groupOrder
+      .map(groupName => ({
+        name: groupName,
+        categories: matchingCategories.filter(cat => cat.group === groupName),
+      }))
+      .filter(group => group.categories.length > 0);
   }, [search]);
 
   // Focus search input when popover opens
@@ -58,6 +72,8 @@ const CategoryCombobox = ({
     setOpen(false);
     setSearch("");
   };
+
+  const totalResults = filteredGroups.reduce((acc, group) => acc + group.categories.length, 0);
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -90,30 +106,37 @@ const CategoryCombobox = ({
             className="h-9 border-0 bg-transparent p-0 shadow-none focus-visible:ring-0 placeholder:text-muted-foreground"
           />
         </div>
-        <ScrollArea className="h-[300px]">
-          {filteredCategories.length === 0 ? (
+        <ScrollArea className="h-[350px]">
+          {totalResults === 0 ? (
             <div className="py-6 text-center text-sm text-muted-foreground">
               Ingen kategori hittades
             </div>
           ) : (
             <div className="p-1">
-              {filteredCategories.map((cat) => (
-                <button
-                  key={cat.value}
-                  type="button"
-                  onClick={() => handleSelect(cat.value)}
-                  className={cn(
-                    "relative flex w-full cursor-pointer select-none items-center rounded-sm py-2 pl-8 pr-2 text-sm outline-none transition-colors",
-                    "hover:bg-accent hover:text-accent-foreground",
-                    "focus:bg-accent focus:text-accent-foreground",
-                    value === cat.value && "bg-accent"
-                  )}
-                >
-                  <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
-                    {value === cat.value && <Check className="h-4 w-4" />}
-                  </span>
-                  {cat.label}
-                </button>
+              {filteredGroups.map((group) => (
+                <div key={group.name} className="mb-2">
+                  <div className="px-2 py-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider sticky top-0 bg-popover">
+                    {group.name}
+                  </div>
+                  {group.categories.map((cat) => (
+                    <button
+                      key={cat.value}
+                      type="button"
+                      onClick={() => handleSelect(cat.value)}
+                      className={cn(
+                        "relative flex w-full cursor-pointer select-none items-center rounded-sm py-2 pl-8 pr-2 text-sm outline-none transition-colors",
+                        "hover:bg-accent hover:text-accent-foreground",
+                        "focus:bg-accent focus:text-accent-foreground",
+                        value === cat.value && "bg-accent"
+                      )}
+                    >
+                      <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
+                        {value === cat.value && <Check className="h-4 w-4" />}
+                      </span>
+                      {cat.label}
+                    </button>
+                  ))}
+                </div>
               ))}
             </div>
           )}
