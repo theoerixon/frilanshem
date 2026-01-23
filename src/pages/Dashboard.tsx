@@ -203,7 +203,7 @@ const Dashboard = () => {
     <PageTransition>
       <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="sticky top-0 z-50 bg-background border-b border-border">
+      <header className="sticky top-0 z-50 bg-background border-b border-gold/15">
         <div className="container-custom flex items-center justify-between h-16">
           <Link to="/" className="flex items-center gap-3">
             <img src={logo} alt="Frilanshem" className="h-8 w-8 object-contain" />
@@ -252,31 +252,31 @@ const Dashboard = () => {
               <Clock className="w-5 h-5 text-muted-foreground" />
               <span className="text-sm font-medium text-muted-foreground">Nya uppdrag</span>
             </div>
-            <p className="text-3xl font-semibold">{pendingAssignments.length}</p>
+            <p className="text-3xl font-semibold text-gold">{pendingAssignments.length}</p>
           </div>
           <div className="bg-card rounded-xl p-6 border border-border">
             <div className="flex items-center gap-3 mb-2">
               <CheckCircle2 className="w-5 h-5 text-muted-foreground" />
               <span className="text-sm font-medium text-muted-foreground">Aktiva uppdrag</span>
             </div>
-            <p className="text-3xl font-semibold">{acceptedAssignments.length}</p>
+            <p className="text-3xl font-semibold text-gold">{acceptedAssignments.length}</p>
           </div>
           <div className="bg-card rounded-xl p-6 border border-border">
             <div className="flex items-center gap-3 mb-2">
               <FolderOpen className="w-5 h-5 text-muted-foreground" />
               <span className="text-sm font-medium text-muted-foreground">Portfolio-arbeten</span>
             </div>
-            <p className="text-3xl font-semibold">{portfolioItems.length}</p>
+            <p className="text-3xl font-semibold text-gold">{portfolioItems.length}</p>
           </div>
         </div>
 
         {/* Verification status */}
         {verifiedCategories.length === 0 && (
-          <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-8 flex items-start gap-3">
-            <AlertCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+          <div className="bg-gold/10 border border-gold/30 rounded-xl p-4 mb-8 flex items-start gap-3">
+            <AlertCircle className="w-5 h-5 text-gold flex-shrink-0 mt-0.5" />
             <div>
-              <p className="font-medium text-amber-800">Väntar på verifiering</p>
-              <p className="text-sm text-amber-700 mt-1">
+              <p className="font-medium text-gold">Väntar på verifiering</p>
+              <p className="text-sm text-gold/80 mt-1">
                 Din profil måste verifieras innan du kan ta emot uppdrag. En administratör kommer att granska din ansökan.
               </p>
             </div>
@@ -289,7 +289,7 @@ const Dashboard = () => {
             onClick={() => setActiveTab("assignments")}
             className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 -mb-px transition-colors ${
               activeTab === "assignments"
-                ? "border-primary text-foreground"
+                ? "border-gold text-foreground"
                 : "border-transparent text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -300,7 +300,7 @@ const Dashboard = () => {
             onClick={() => setActiveTab("portfolio")}
             className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 -mb-px transition-colors ${
               activeTab === "portfolio"
-                ? "border-primary text-foreground"
+                ? "border-gold text-foreground"
                 : "border-transparent text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -311,7 +311,7 @@ const Dashboard = () => {
             onClick={() => setActiveTab("profile")}
             className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 -mb-px transition-colors ${
               activeTab === "profile"
-                ? "border-primary text-foreground"
+                ? "border-gold text-foreground"
                 : "border-transparent text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -387,7 +387,7 @@ const Dashboard = () => {
               </div>
               <button
                 onClick={() => setIsAddPortfolioOpen(true)}
-                className="inline-flex items-center gap-2 h-10 px-4 bg-primary text-primary-foreground rounded-full text-sm font-medium hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-2 h-10 px-4 bg-gradient-to-r from-gold to-gold-light text-primary-foreground rounded-full text-sm font-medium hover:opacity-90 transition-all shadow-[0_4px_16px_rgba(212,164,24,0.25)]"
               >
                 <Plus className="w-4 h-4" />
                 Lägg till arbete

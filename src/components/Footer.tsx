@@ -16,7 +16,7 @@ const TikTokIcon = ({ className }: { className?: string }) => (
 
 const Footer = () => {
   return (
-    <footer className="bg-primary text-primary-foreground py-16">
+    <footer className="bg-gradient-to-b from-[#0c0c0f] to-[#0a0a0c] text-foreground py-16 border-t border-gold/10">
       <div className="container-custom">
         <motion.div 
           className="grid md:grid-cols-4 gap-12 md:gap-8"
@@ -65,7 +65,7 @@ const Footer = () => {
         </motion.div>
 
         <motion.div 
-          className="border-t border-primary-foreground/20 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4"
+          className="border-t border-gold/20 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: "-50px" }}

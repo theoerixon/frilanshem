@@ -443,7 +443,7 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => setIsOpen(true)}
-            className="fixed bottom-24 right-8 z-50 w-16 h-16 flex items-center justify-center rounded-2xl bg-gradient-to-br from-[#1a1a24] to-[#0a0a0f] border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5),0_0_0_1px_rgba(255,255,255,0.05)_inset] hover:shadow-[0_12px_48px_rgba(0,0,0,0.6),0_0_20px_rgba(255,255,255,0.05)] hover:border-white/20 transition-all duration-500 overflow-hidden group"
+            className="fixed bottom-24 right-8 z-50 w-16 h-16 flex items-center justify-center rounded-2xl bg-gradient-to-br from-[#1a1a24] to-[#0a0a0f] border border-gold/20 shadow-[0_8px_32px_rgba(0,0,0,0.5),0_0_0_1px_rgba(212,164,24,0.1)_inset] hover:shadow-[0_12px_48px_rgba(212,164,24,0.15),0_0_20px_rgba(212,164,24,0.1)] hover:border-gold/30 transition-all duration-500 overflow-hidden group"
             aria-label="Öppna chatt"
           >
             {/* Avatar - always visible */}
@@ -457,9 +457,9 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
               decoding="async"
             />
             
-            {/* Premium glow animation */}
+            {/* Premium gold glow animation */}
             <motion.span
-              className="absolute inset-0 rounded-2xl bg-gradient-to-t from-white/5 to-transparent pointer-events-none"
+              className="absolute inset-0 rounded-2xl bg-gradient-to-t from-gold/10 to-transparent pointer-events-none"
               animate={{
                 opacity: [0.3, 0.6, 0.3],
               }}
@@ -469,9 +469,9 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
                 ease: "easeInOut",
               }}
             />
-            {/* Outer ring pulse */}
+            {/* Outer ring pulse with gold */}
             <motion.span
-              className="absolute -inset-1 rounded-2xl border border-white/10 pointer-events-none"
+              className="absolute -inset-1 rounded-2xl border border-gold/20 pointer-events-none"
               animate={{
                 scale: [1, 1.15, 1.15],
                 opacity: [0.6, 0, 0],
@@ -495,15 +495,15 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            className="fixed bottom-24 right-8 z-50 w-[380px] max-w-[calc(100vw-2rem)] h-[560px] max-h-[calc(100vh-8rem)] flex flex-col rounded-3xl bg-[#0a0a0c] border border-white/[0.08] shadow-[0_24px_80px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.03)_inset] overflow-hidden"
+            className="fixed bottom-24 right-8 z-50 w-[380px] max-w-[calc(100vw-2rem)] h-[560px] max-h-[calc(100vh-8rem)] flex flex-col rounded-3xl bg-[#0a0a0c] border border-gold/15 shadow-[0_24px_80px_rgba(0,0,0,0.6),0_0_0_1px_rgba(212,164,24,0.05)_inset] overflow-hidden"
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-5 py-4 bg-[#12121a]/80 backdrop-blur-xl border-b border-white/[0.06] shadow-[0_4px_24px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.05)]">
+            <div className="flex items-center justify-between px-5 py-4 bg-[#12121a]/80 backdrop-blur-xl border-b border-gold/10 shadow-[0_4px_24px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(212,164,24,0.05)]">
               <div className="flex items-center gap-3">
                 <div className="relative w-12 h-12 flex-shrink-0">
-                  {/* Elegant pulsing glow */}
+                  {/* Elegant gold pulsing glow */}
                   <motion.div
-                    className="absolute inset-0 rounded-xl bg-gradient-to-br from-white/20 to-transparent"
+                    className="absolute inset-0 rounded-xl bg-gradient-to-br from-gold/30 to-transparent"
                     animate={{
                       scale: [1, 1.15, 1],
                       opacity: [0.3, 0.1, 0.3],
@@ -515,12 +515,12 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
                     }}
                   />
                   <motion.div
-                    className="absolute inset-0 rounded-xl overflow-hidden ring-1 ring-white/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)]"
+                    className="absolute inset-0 rounded-xl overflow-hidden ring-1 ring-gold/30 shadow-[0_4px_20px_rgba(212,164,24,0.2)]"
                     animate={{
                       boxShadow: [
-                        "0 4px 20px rgba(0,0,0,0.4), 0 0 0px rgba(255,255,255,0.1)",
-                        "0 4px 20px rgba(0,0,0,0.4), 0 0 20px rgba(255,255,255,0.15)",
-                        "0 4px 20px rgba(0,0,0,0.4), 0 0 0px rgba(255,255,255,0.1)",
+                        "0 4px 20px rgba(212,164,24,0.2), 0 0 0px rgba(212,164,24,0.1)",
+                        "0 4px 20px rgba(212,164,24,0.2), 0 0 20px rgba(212,164,24,0.2)",
+                        "0 4px 20px rgba(212,164,24,0.2), 0 0 0px rgba(212,164,24,0.1)",
                       ],
                     }}
                     transition={{
@@ -534,9 +534,9 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
                 </div>
                 <div>
                   <p className="font-semibold text-[15px] text-white tracking-tight">Frilanshem Assistent</p>
-                  <p className="text-[11px] text-white/50 flex items-center gap-1.5 font-medium tracking-wide uppercase">
+                  <p className="text-[11px] text-gold/60 flex items-center gap-1.5 font-medium tracking-wide uppercase">
                     <motion.span 
-                      className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]"
+                      className="w-2 h-2 rounded-full bg-gold shadow-[0_0_8px_rgba(212,164,24,0.6)]"
                       animate={{ opacity: [1, 0.5, 1], scale: [1, 0.9, 1] }}
                       transition={{ duration: 2, repeat: Infinity }}
                     />
@@ -846,7 +846,7 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
                           transition={{ delay: 0.3 + i * 0.08 }}
                           onClick={() => sendMessage(option)}
                           disabled={isLoading}
-                          className="px-4 py-2 text-[12px] font-medium rounded-xl border border-white/[0.08] bg-white/[0.03] text-white/80 hover:bg-white/[0.08] hover:border-white/15 hover:text-white hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 shadow-[0_2px_8px_rgba(0,0,0,0.2)]"
+                          className="px-4 py-2 text-[12px] font-medium rounded-xl border border-gold/20 bg-gold/5 text-white/80 hover:bg-gold/15 hover:border-gold/30 hover:text-white hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 shadow-[0_2px_8px_rgba(0,0,0,0.2)]"
                         >
                           {option}
                         </motion.button>
@@ -875,7 +875,7 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
                           transition={{ delay: 0.4 + i * 0.1 }}
                           onClick={() => sendMessage(option)}
                           disabled={isLoading}
-                          className="px-4 py-2 text-[12px] font-medium rounded-xl border border-white/[0.08] bg-white/[0.03] text-white/80 hover:bg-white/[0.08] hover:border-white/15 hover:text-white hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 shadow-[0_2px_8px_rgba(0,0,0,0.2)]"
+                          className="px-4 py-2 text-[12px] font-medium rounded-xl border border-gold/20 bg-gold/5 text-white/80 hover:bg-gold/15 hover:border-gold/30 hover:text-white hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 shadow-[0_2px_8px_rgba(0,0,0,0.2)]"
                         >
                           {option}
                         </motion.button>
@@ -890,7 +890,7 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
             </div>
 
             {/* Input */}
-            <div className="p-4 border-t border-white/[0.06] bg-[#0e0e10]/80 backdrop-blur-xl shadow-[0_-4px_24px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.05)]">
+            <div className="p-4 border-t border-gold/10 bg-[#0e0e10]/80 backdrop-blur-xl shadow-[0_-4px_24px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(212,164,24,0.05)]">
               <div className="flex gap-3">
                 <Input
                   ref={inputRef}
@@ -899,20 +899,20 @@ export default function ChatWidget({ onOpenRequestForm, onOpenCustomerChat }: Ch
                   onKeyDown={handleKeyDown}
                   placeholder="Skriv ett meddelande..."
                   disabled={isLoading}
-                  className="flex-1 h-12 bg-[#141416] border-white/[0.08] rounded-xl text-[14px] text-white placeholder:text-white/30 focus-visible:ring-1 focus-visible:ring-white/20 focus-visible:border-white/15 transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.3)]"
+                  className="flex-1 h-12 bg-[#141416] border-gold/10 rounded-xl text-[14px] text-white placeholder:text-white/30 focus-visible:ring-1 focus-visible:ring-gold/30 focus-visible:border-gold/20 transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.3)]"
                 />
                 <Button
                   onClick={() => sendMessage()}
                   disabled={!input.trim() || isLoading}
                   size="icon"
-                  className="shrink-0 h-12 w-12 rounded-xl bg-white text-[#0a0a0f] hover:bg-white/90 shadow-[0_4px_16px_rgba(255,255,255,0.15)] transition-all hover:scale-[1.02] active:scale-[0.98]"
+                  className="shrink-0 h-12 w-12 rounded-xl bg-gradient-to-br from-gold to-gold-dark text-primary-foreground hover:opacity-90 shadow-[0_4px_16px_rgba(212,164,24,0.3)] transition-all hover:scale-[1.02] active:scale-[0.98]"
                 >
                   <Send className="w-4 h-4" />
                 </Button>
               </div>
               {/* Powered by AI badge */}
               <div className="flex justify-center mt-3">
-                <div className="flex items-center gap-1.5 text-[10px] text-white/30 font-medium tracking-wide">
+                <div className="flex items-center gap-1.5 text-[10px] text-gold/40 font-medium tracking-wide">
                   <Sparkles className="w-3 h-3" />
                   <span>Powered by AI</span>
                 </div>

@@ -84,7 +84,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
                   animate={{ opacity: 1, transform: "translateY(0px)", filter: "blur(0px)" }}
                   exit={{ opacity: 0, transform: "translateY(-20px)", filter: "blur(8px)" }}
                   transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
-                  className="inline-block bg-gradient-to-r from-white to-white/80 bg-clip-text text-transparent"
+                  className="inline-block bg-gradient-to-r from-gold via-gold-light to-gold bg-clip-text text-transparent drop-shadow-[0_2px_10px_rgba(212,164,24,0.3)]"
                 >
                   {freelancerCategories[currentIndex]}
                 </motion.span>
@@ -109,7 +109,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
           >
             <button 
               onClick={onRequestFreelancer}
-              className="inline-flex items-center justify-center h-14 px-8 text-base font-medium bg-primary text-primary-foreground rounded-full hover:opacity-90 transition-opacity hover-lift"
+              className="inline-flex items-center justify-center h-14 px-8 text-base font-medium bg-gradient-to-r from-gold to-gold-light text-primary-foreground rounded-full hover:opacity-90 transition-all hover-lift shadow-[0_8px_32px_rgba(212,164,24,0.3)] hover:shadow-[0_12px_40px_rgba(212,164,24,0.4)]"
             >
               Ansök om frilansare
             </button>
@@ -124,8 +124,8 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6, delay: 0.5 }}
       >
-        <div className="w-6 h-10 border-2 border-foreground/30 rounded-full flex justify-center pt-2">
-          <div className="w-1 h-2 bg-foreground/50 rounded-full animate-bounce" />
+        <div className="w-6 h-10 border-2 border-gold/40 rounded-full flex justify-center pt-2">
+          <div className="w-1 h-2 bg-gold/60 rounded-full animate-bounce" />
         </div>
       </motion.div>
     </section>

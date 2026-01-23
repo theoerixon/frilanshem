@@ -46,7 +46,7 @@ const About = () => {
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
               >
-                <div className="text-4xl md:text-5xl font-bold">{stat.value}</div>
+                <div className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-gold via-gold-light to-gold bg-clip-text text-transparent">{stat.value}</div>
                 <div className="text-sm text-muted-foreground mt-2">{stat.label}</div>
               </motion.div>
             ))}
