@@ -14,6 +14,9 @@ interface ConversationRequest {
   senderType?: string;
   amount?: number;
   signature?: string;
+  attachmentUrl?: string;
+  attachmentType?: string;
+  attachmentName?: string;
 }
 
 const escapeHtml = (text: string): string => {
@@ -125,11 +128,11 @@ const handler = async (req: Request): Promise<Response> => {
       }
 
       case "send_message": {
-        const { message, senderName, senderType } = body;
+        const { message, senderName, senderType, attachmentUrl, attachmentType, attachmentName } = body;
 
-        if (!message || typeof message !== "string" || message.trim().length === 0) {
+        if ((!message || typeof message !== "string" || message.trim().length === 0) && !attachmentUrl) {
           return new Response(
-            JSON.stringify({ error: "Message is required" }),
+            JSON.stringify({ error: "Message or attachment is required" }),
             { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
           );
         }
@@ -141,30 +144,46 @@ const handler = async (req: Request): Promise<Response> => {
           );
         }
 
-        const sanitizedMessage = escapeHtml(message.trim().slice(0, 2000));
+        const sanitizedMessage = message ? escapeHtml(message.trim().slice(0, 2000)) : "";
         const sanitizedSenderName = escapeHtml((senderName || "").trim().slice(0, 100));
 
-        const { data, error } = await supabase.rpc("add_message_by_code", {
+        // Get conversation details
+        const { data: convData } = await supabase.rpc("get_conversation_by_code", {
           p_code: sanitizedCode,
-          p_sender_type: senderType,
-          p_sender_name: sanitizedSenderName || (senderType === "customer" ? "Kund" : "Frilansare"),
-          p_content: sanitizedMessage,
         });
+
+        if (!convData || convData.length === 0) {
+          return new Response(
+            JSON.stringify({ error: "Conversation not found" }),
+            { status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+          );
+        }
+
+        // Insert message with attachment support
+        const { data, error } = await supabase
+          .from("conversation_messages")
+          .insert({
+            conversation_id: convData[0].id,
+            sender_type: senderType,
+            sender_name: sanitizedSenderName || (senderType === "customer" ? "Kund" : "Frilansare"),
+            content: sanitizedMessage,
+            attachment_url: attachmentUrl || null,
+            attachment_type: attachmentType || null,
+            attachment_name: attachmentName || null,
+          })
+          .select("id")
+          .single();
 
         if (error) {
           console.error("Error sending message:", error);
-          const errorMessage = error.message?.includes("not found or closed")
-            ? "Konversationen hittades inte eller är stängd"
-            : "Kunde inte skicka meddelandet";
-          const statusCode = error.message?.includes("not found or closed") ? 404 : 500;
           return new Response(
-            JSON.stringify({ error: errorMessage }),
-            { status: statusCode, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+            JSON.stringify({ error: "Kunde inte skicka meddelandet" }),
+            { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
           );
         }
 
         return new Response(
-          JSON.stringify({ success: true, messageId: data }),
+          JSON.stringify({ success: true, messageId: data?.id }),
           { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
         );
       }
@@ -381,6 +400,52 @@ const handler = async (req: Request): Promise<Response> => {
 
         return new Response(
           JSON.stringify({ status: data?.[0] || null }),
+          { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+
+      case "get_agreement_details": {
+        // Get conversation details
+        const { data: convData } = await supabase.rpc("get_conversation_by_code", {
+          p_code: sanitizedCode,
+        });
+
+        if (!convData || convData.length === 0) {
+          return new Response(
+            JSON.stringify({ error: "Conversation not found" }),
+            { status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+          );
+        }
+
+        // Get binding agreement
+        const { data: agreementData, error: agreementError } = await supabase
+          .from("binding_agreements")
+          .select("*")
+          .eq("conversation_id", convData[0].id)
+          .eq("status", "signed")
+          .single();
+
+        if (agreementError || !agreementData) {
+          return new Response(
+            JSON.stringify({ error: "No signed agreement found" }),
+            { status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+          );
+        }
+
+        return new Response(
+          JSON.stringify({
+            agreement: {
+              id: agreementData.id,
+              customerName: convData[0].customer_name,
+              freelancerName: convData[0].freelancer_name,
+              assignmentTitle: convData[0].assignment_title,
+              assignmentDescription: convData[0].assignment_description,
+              finalAmount: agreementData.final_amount,
+              customerSignature: agreementData.customer_signature,
+              freelancerSignature: agreementData.freelancer_signature,
+              signedAt: agreementData.freelancer_agreed_at || agreementData.customer_agreed_at,
+            },
+          }),
           { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
         );
       }
