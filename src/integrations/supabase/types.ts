@@ -654,6 +654,57 @@ export type Database = {
           },
         ]
       }
+      freelancer_reviews_public: {
+        Row: {
+          conversation_id: string | null
+          created_at: string | null
+          customer_name: string | null
+          freelancer_id: string | null
+          freelancer_responded_at: string | null
+          freelancer_response: string | null
+          id: string | null
+          rating: number | null
+          review_text: string | null
+        }
+        Insert: {
+          conversation_id?: string | null
+          created_at?: string | null
+          customer_name?: never
+          freelancer_id?: string | null
+          freelancer_responded_at?: string | null
+          freelancer_response?: string | null
+          id?: string | null
+          rating?: number | null
+          review_text?: string | null
+        }
+        Update: {
+          conversation_id?: string | null
+          created_at?: string | null
+          customer_name?: never
+          freelancer_id?: string | null
+          freelancer_responded_at?: string | null
+          freelancer_response?: string | null
+          id?: string | null
+          rating?: number | null
+          review_text?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "freelancer_reviews_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: true
+            referencedRelation: "conversations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "freelancer_reviews_freelancer_id_fkey"
+            columns: ["freelancer_id"]
+            isOneToOne: false
+            referencedRelation: "freelancer_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Functions: {
       accept_proposal: {
