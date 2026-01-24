@@ -73,7 +73,12 @@ const DEFAULT_MESSAGE: Message = {
   content: "Hej! 👋 Jag är Frilanshem Assistent. Hur kan jag hjälpa dig idag?",
   followUp: {
     question: "Vad vill du veta mer om?",
-    options: ["Hur fungerar det?", "Vilka frilansare finns?", "Vad kostar det?"],
+    options: [
+      "Hur fungerar det?",
+      "Vilka frilansare finns?",
+      "Vad kostar det?",
+      "Hur lång tid tar det?",
+    ],
   },
 };
 
