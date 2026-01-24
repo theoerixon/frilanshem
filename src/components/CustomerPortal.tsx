@@ -551,9 +551,17 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
                       </p>
                     </div>
                   </div>
-                  <Button variant="ghost" size="sm" onClick={handleDisconnect} className="text-xs">
-                    Byt kod
-                  </Button>
+                  <div className="flex items-center gap-2">
+                    <Button 
+                      variant="ghost" 
+                      size="sm" 
+                      onClick={handleDisconnect} 
+                      className="text-xs gap-1.5 text-muted-foreground hover:text-foreground"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                      Logga ut
+                    </Button>
+                  </div>
                 </div>
                 
                 {/* Code display */}

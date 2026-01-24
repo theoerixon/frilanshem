@@ -113,61 +113,83 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup, onOpenCustomerPortal 
 
       {/* Mobile menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-background border-b border-border">
-          <nav className="container-custom py-4 flex flex-col gap-4">
-            {mobileNavLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={closeMobileMenu}
-                className="text-base font-medium text-muted-foreground hover:text-foreground transition-colors py-2"
-              >
-                {link.label}
-              </a>
-            ))}
-            <div className="flex flex-col gap-3 pt-4 border-t border-border">
-              {/* Customer Portal Button - Mobile */}
-              <button
-                onClick={() => {
-                  onOpenCustomerPortal?.();
-                  closeMobileMenu();
-                }}
-                className="inline-flex items-center justify-center gap-2 h-12 px-6 text-sm font-medium border border-foreground/30 text-foreground rounded-full hover:bg-foreground/10 transition-colors"
-              >
-                <KeyRound className="w-4 h-4" />
-                Ange din kod
-              </button>
+        <div className="md:hidden fixed inset-x-0 top-20 bg-background/95 backdrop-blur-lg border-b border-border shadow-xl z-40">
+          <nav className="container-custom py-6">
+            {/* Main navigation links */}
+            {mobileNavLinks.length > 0 && (
+              <div className="space-y-1 mb-6">
+                {mobileNavLinks.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    onClick={closeMobileMenu}
+                    className="flex items-center gap-3 px-4 py-3 text-base font-medium text-foreground hover:bg-accent rounded-xl transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            )}
+            
+            {/* User section */}
+            <div className="space-y-3">
               {user && profile ? (
-                <button
-                  onClick={() => {
-                    handleDashboardClick();
-                    closeMobileMenu();
-                  }}
-                  className="inline-flex items-center justify-center gap-3 h-12 px-6 text-sm font-medium text-foreground bg-muted rounded-full"
-                >
-                  <Avatar className="h-7 w-7">
-                    <AvatarImage src={profile.avatar_url || undefined} alt={profile.full_name} />
-                    <AvatarFallback className="bg-primary text-primary-foreground text-xs">
-                      {getInitials(profile.full_name)}
-                    </AvatarFallback>
-                  </Avatar>
-                  <span className="truncate">{profile.full_name}</span>
-                </button>
+                <>
+                  {/* User profile card */}
+                  <div className="bg-accent/50 rounded-xl p-4 mb-4">
+                    <div className="flex items-center gap-3">
+                      <Avatar className="h-12 w-12 border-2 border-border">
+                        <AvatarImage src={profile.avatar_url || undefined} alt={profile.full_name} />
+                        <AvatarFallback className="bg-primary text-primary-foreground text-sm">
+                          {getInitials(profile.full_name)}
+                        </AvatarFallback>
+                      </Avatar>
+                      <div className="flex-1 min-w-0">
+                        <p className="font-medium text-foreground truncate">{profile.full_name}</p>
+                        <p className="text-sm text-muted-foreground">Inloggad som frilansare</p>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  {/* Action buttons */}
+                  <button
+                    onClick={() => {
+                      handleDashboardClick();
+                      closeMobileMenu();
+                    }}
+                    className="w-full flex items-center justify-center gap-2 h-12 px-6 text-sm font-medium bg-primary text-primary-foreground rounded-xl hover:opacity-90 transition-opacity"
+                  >
+                    Gå till dashboard
+                  </button>
+                </>
               ) : (
                 <>
+                  {/* CTA buttons for non-logged in users */}
+                  <button
+                    onClick={() => {
+                      onOpenCustomerPortal?.();
+                      closeMobileMenu();
+                    }}
+                    className="w-full flex items-center justify-center gap-2 h-12 px-6 text-sm font-medium border border-border text-foreground rounded-xl hover:bg-accent transition-colors"
+                  >
+                    <KeyRound className="w-4 h-4" />
+                    Ange din kod
+                  </button>
+                  
                   <button 
                     onClick={() => {
                       onFreelancerSignup();
                       closeMobileMenu();
                     }}
-                    className="inline-flex items-center justify-center h-12 px-6 text-sm font-medium border-2 border-foreground text-foreground rounded-full hover:bg-foreground hover:text-background transition-colors"
+                    className="w-full flex items-center justify-center h-12 px-6 text-sm font-medium border-2 border-foreground text-foreground rounded-xl hover:bg-foreground hover:text-background transition-colors"
                   >
                     Bli frilansare
                   </button>
+                  
                   <Link
                     to="/frilansare/logga-in"
                     onClick={closeMobileMenu}
-                    className="inline-flex items-center justify-center gap-2 h-12 px-6 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                    className="w-full flex items-center justify-center gap-2 h-12 px-6 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
                   >
                     <LogIn className="w-4 h-4" />
                     Logga in som frilansare
