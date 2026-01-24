@@ -22,7 +22,8 @@ import {
   Trash2,
   ArrowRight,
   BarChart3,
-  Handshake
+  Handshake,
+  LogOut
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/useAuth";
@@ -161,7 +162,7 @@ const REQUEST_TO_ASSIGNMENT_CATEGORY: Record<string, string> = {
 };
 
 const Admin = () => {
-  const { user, isAdmin, loading } = useAuth();
+  const { user, isAdmin, loading, signOut } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -404,9 +405,21 @@ const Admin = () => {
             </Link>
           </div>
 
-          <div className="flex items-center gap-2 text-primary">
-            <Shield className="w-4 h-4" />
-            <span className="text-sm font-medium">Admin</span>
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2 text-primary">
+              <Shield className="w-4 h-4" />
+              <span className="text-sm font-medium">Admin</span>
+            </div>
+            <button
+              onClick={async () => {
+                await signOut();
+                navigate("/");
+              }}
+              className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+            >
+              <LogOut className="w-4 h-4" />
+              <span className="hidden sm:inline">Logga ut</span>
+            </button>
           </div>
         </div>
       </header>

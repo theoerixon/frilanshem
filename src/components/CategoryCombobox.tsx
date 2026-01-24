@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/popover";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { freelancerCategories, getGroupedCategories, groupOrder } from "@/data/freelancerCategories";
+import { freelancerCategories, getGroupedCategories, groupOrder, groupIcons } from "@/data/freelancerCategories";
 
 interface CategoryComboboxProps {
   value: string;
@@ -51,6 +51,7 @@ const CategoryCombobox = ({
     return groupOrder
       .map(groupName => ({
         name: groupName,
+        icon: groupIcons[groupName],
         categories: matchingCategories.filter(cat => cat.group === groupName),
       }))
       .filter(group => group.categories.length > 0);
@@ -113,31 +114,35 @@ const CategoryCombobox = ({
             </div>
           ) : (
             <div className="p-1">
-              {filteredGroups.map((group) => (
-                <div key={group.name} className="mb-2">
-                  <div className="px-2 py-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider sticky top-0 bg-popover">
-                    {group.name}
+              {filteredGroups.map((group) => {
+                const GroupIcon = group.icon;
+                return (
+                  <div key={group.name} className="mb-2">
+                    <div className="px-2 py-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider sticky top-0 bg-popover flex items-center gap-2">
+                      {GroupIcon && <GroupIcon className="h-3.5 w-3.5" />}
+                      {group.name}
+                    </div>
+                    {group.categories.map((cat) => (
+                      <button
+                        key={cat.value}
+                        type="button"
+                        onClick={() => handleSelect(cat.value)}
+                        className={cn(
+                          "relative flex w-full cursor-pointer select-none items-center rounded-sm py-2 pl-8 pr-2 text-sm outline-none transition-colors",
+                          "hover:bg-accent hover:text-accent-foreground",
+                          "focus:bg-accent focus:text-accent-foreground",
+                          value === cat.value && "bg-accent"
+                        )}
+                      >
+                        <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
+                          {value === cat.value && <Check className="h-4 w-4" />}
+                        </span>
+                        {cat.label}
+                      </button>
+                    ))}
                   </div>
-                  {group.categories.map((cat) => (
-                    <button
-                      key={cat.value}
-                      type="button"
-                      onClick={() => handleSelect(cat.value)}
-                      className={cn(
-                        "relative flex w-full cursor-pointer select-none items-center rounded-sm py-2 pl-8 pr-2 text-sm outline-none transition-colors",
-                        "hover:bg-accent hover:text-accent-foreground",
-                        "focus:bg-accent focus:text-accent-foreground",
-                        value === cat.value && "bg-accent"
-                      )}
-                    >
-                      <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
-                        {value === cat.value && <Check className="h-4 w-4" />}
-                      </span>
-                      {cat.label}
-                    </button>
-                  ))}
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </ScrollArea>

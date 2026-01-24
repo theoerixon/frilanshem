@@ -1,4 +1,22 @@
 // Complete list of freelancer categories for the platform, organized by group
+import { 
+  Palette, 
+  PenTool, 
+  Camera, 
+  Music, 
+  Code, 
+  Megaphone, 
+  Briefcase, 
+  Scale, 
+  Users, 
+  GraduationCap, 
+  Headphones, 
+  Hammer, 
+  Calendar, 
+  ShoppingCart,
+  Gamepad2,
+  type LucideIcon 
+} from "lucide-react";
 
 export interface FreelancerCategory {
   value: string;
@@ -8,8 +26,47 @@ export interface FreelancerCategory {
 
 export interface CategoryGroup {
   name: string;
+  icon: LucideIcon;
   categories: FreelancerCategory[];
 }
+
+// Group icons mapping
+export const groupIcons: Record<string, LucideIcon> = {
+  "Design": Palette,
+  "Text & Innehåll": PenTool,
+  "Foto & Video": Camera,
+  "Ljud & Musik": Music,
+  "Utveckling & IT": Code,
+  "Marknadsföring": Megaphone,
+  "Affär & Konsulting": Briefcase,
+  "Ekonomi & Juridik": Scale,
+  "HR & Rekrytering": Users,
+  "Utbildning & Coaching": GraduationCap,
+  "Admin & Support": Headphones,
+  "Hantverk & Bygg": Hammer,
+  "Event & Produktion": Calendar,
+  "E-handel": ShoppingCart,
+  "Gaming": Gamepad2,
+};
+
+// Roles that require certification/education proof
+export const certificationRequiredRoles: Record<string, string> = {
+  "elektriker": "Kräver auktorisation från Elsäkerhetsverket.",
+  "rormokare": "Kräver branschcertifiering, ofta Säker Vatten.",
+  "svetsare": "Kräver svetscertifikat enligt ISO/EN-standard.",
+  "platslagare": "Kräver branschcertifiering för många uppdrag.",
+  "golvlaggare": "Kräver GVK eller BKR (våtrum).",
+  "fastighetsskotare": "Kräver ibland el- eller driftbehörighet beroende på arbete.",
+  "drone-pilot": "Kräver registrering och certifiering via Transportstyrelsen (A1/A2/A3).",
+  "jurist": "Kräver juristexamen för juridiska uppdrag.",
+  "bolagsjurist": "Kräver juristexamen.",
+  "avtalsjurist": "Kräver juristexamen.",
+  "redovisningskonsult": "Kräver certifiering via SRF eller FAR för många uppdrag (auktoriserad).",
+  "loneadministrator": "Kräver ofta certifiering vid företagsuppdrag.",
+  "arbetsmiljokonsult": "Kräver utbildning och ibland BAS-P / BAS-U.",
+  "cybersecurity-specialist": "Kräver ofta formella säkerhetscertifieringar.",
+  "penetrationstestare": "Kräver vanligtvis erkända säkerhetscertifieringar (t.ex. CEH, OSCP).",
+};
 
 // All categories with their groups
 export const freelancerCategories: FreelancerCategory[] = [
@@ -258,10 +315,11 @@ export const groupOrder = [
   "Gaming",
 ];
 
-// Get categories grouped
+// Get categories grouped with icons
 export const getGroupedCategories = (): CategoryGroup[] => {
   return groupOrder.map(groupName => ({
     name: groupName,
+    icon: groupIcons[groupName],
     categories: freelancerCategories.filter(cat => cat.group === groupName),
   }));
 };
@@ -270,4 +328,9 @@ export const getGroupedCategories = (): CategoryGroup[] => {
 export const getCategoryLabel = (value: string): string => {
   const category = freelancerCategories.find(c => c.value === value);
   return category?.label || value;
+};
+
+// Check if a category requires certification
+export const requiresCertification = (categoryValue: string): string | null => {
+  return certificationRequiredRoles[categoryValue] || null;
 };

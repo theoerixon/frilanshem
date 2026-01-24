@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { X, Upload, Plus, Trash2, PenLine, ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { X, Upload, Plus, Trash2, PenLine, ArrowLeft, ArrowRight, Check, AlertTriangle } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -24,6 +24,8 @@ import { toast } from "sonner";
 import SignaturePad from "./SignaturePad";
 import { supabase } from "@/integrations/supabase/client";
 import { useIsMobile } from "@/hooks/use-mobile";
+import CategoryCombobox from "./CategoryCombobox";
+import { freelancerCategories, getCategoryLabel, requiresCertification } from "@/data/freelancerCategories";
 
 // Swedish personnummer validation (YYYYMMDD-XXXX or YYMMDD-XXXX)
 const personnummerRegex = /^(\d{6}|\d{8})[-]?\d{4}$/;
@@ -48,19 +50,6 @@ interface FreelancerSignupModalProps {
   onOpenChange: (open: boolean) => void;
 }
 
-const categories = [
-  "Webbutveckling",
-  "Grafisk design",
-  "Foto & Video",
-  "Copywriting",
-  "Marknadsföring",
-  "Översättning",
-  "Programmering",
-  "Illustration",
-  "UI/UX Design",
-  "Annat",
-];
-
 // Mobile steps configuration
 const mobileSteps = [
   { id: 1, title: "Personuppgifter", fields: ["firstName", "lastName", "personnummer"] },
@@ -74,6 +63,7 @@ const mobileSteps = [
 
 const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupModalProps>(({ open, onOpenChange }, ref) => {
   const [files, setFiles] = useState<File[]>([]);
+  const [certificationFiles, setCertificationFiles] = useState<File[]>([]);
   const [links, setLinks] = useState<string[]>([""]);
   const [signatureData, setSignatureData] = useState<string | null>(null);
   const [currentStep, setCurrentStep] = useState(1);
@@ -93,6 +83,8 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
   });
 
   const formValues = watch();
+  const selectedCategory = formValues.category;
+  const certificationRequirement = selectedCategory ? requiresCertification(selectedCategory) : null;
 
   // Reset step when modal closes
   useEffect(() => {
@@ -108,8 +100,19 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
     }
   };
 
+  const handleCertificationFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files) {
+      const newFiles = Array.from(e.target.files);
+      setCertificationFiles((prev) => [...prev, ...newFiles]);
+    }
+  };
+
   const removeFile = (index: number) => {
     setFiles((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  const removeCertificationFile = (index: number) => {
+    setCertificationFiles((prev) => prev.filter((_, i) => i !== index));
   };
 
   const addLink = () => {
@@ -127,6 +130,12 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
   const onSubmit = async (data: FreelancerFormData) => {
     if (!signatureData) {
       toast.error("Du måste signera villkoren för att skicka ansökan");
+      return;
+    }
+
+    // Check certification requirement
+    if (certificationRequirement && certificationFiles.length === 0) {
+      toast.error("Du måste ladda upp certifiering/utbildningsbevis för denna kategori");
       return;
     }
 
@@ -156,6 +165,7 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
       console.log("Freelancer application submitted:", {
         ...data,
         files: files.map((f) => f.name),
+        certificationFiles: certificationFiles.map((f) => f.name),
         links: validLinks,
         documentReference,
       });
@@ -166,6 +176,7 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
 
       reset();
       setFiles([]);
+      setCertificationFiles([]);
       setLinks([""]);
       setSignatureData(null);
       setCurrentStep(1);
@@ -205,7 +216,6 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
     setCurrentStep((prev) => Math.max(prev - 1, 1));
   };
 
-  const getCategoryLabel = (value: string) => value || "Inte valt";
   const getExperienceLabel = (value: string) => {
     const labels: Record<string, string> = {
       "0-1": "0-1 år",
@@ -303,20 +313,29 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
           <div className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="category">Kategori *</Label>
-              <Select onValueChange={(value) => setValue("category", value, { shouldValidate: true })} value={formValues.category}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Välj kategori" />
-                </SelectTrigger>
-                <SelectContent>
-                  {categories.map((cat) => (
-                    <SelectItem key={cat} value={cat}>
-                      {cat}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <CategoryCombobox
+                value={formValues.category || ""}
+                onValueChange={(value) => {
+                  setValue("category", value, { shouldValidate: true });
+                  // Clear certification files if category changes
+                  setCertificationFiles([]);
+                }}
+              />
               {errors.category && (
                 <p className="text-sm text-destructive">{errors.category.message}</p>
+              )}
+              
+              {/* Certification requirement warning */}
+              {certificationRequirement && (
+                <div className="mt-3 p-3 bg-amber-500/10 border border-amber-500/30 rounded-lg">
+                  <div className="flex items-start gap-2">
+                    <AlertTriangle className="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0" />
+                    <div>
+                      <p className="text-sm font-medium text-amber-500">Certifiering krävs</p>
+                      <p className="text-xs text-muted-foreground mt-1">{certificationRequirement}</p>
+                    </div>
+                  </div>
+                </div>
               )}
             </div>
             <div className="space-y-2">
@@ -370,6 +389,59 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
       case 5:
         return (
           <div className="space-y-4">
+            {/* Certification files section - only show if required */}
+            {certificationRequirement && (
+              <div className="space-y-3 pb-4 border-b border-border">
+                <div className="flex items-start gap-2">
+                  <AlertTriangle className="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <p className="text-sm font-medium">Certifiering / Utbildningsbevis *</p>
+                    <p className="text-xs text-muted-foreground mt-1">{certificationRequirement}</p>
+                  </div>
+                </div>
+                
+                <div className="border-2 border-dashed border-amber-500/50 rounded-xl p-6 text-center hover:border-amber-500 transition-colors bg-amber-500/5">
+                  <input
+                    type="file"
+                    id="certification-files-mobile"
+                    multiple
+                    onChange={handleCertificationFileChange}
+                    className="hidden"
+                    accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.gif"
+                  />
+                  <label
+                    htmlFor="certification-files-mobile"
+                    className="cursor-pointer flex flex-col items-center gap-2"
+                  >
+                    <Upload className="w-8 h-8 text-amber-500" />
+                    <span className="text-sm text-amber-500 font-medium">
+                      Ladda upp certifiering
+                    </span>
+                  </label>
+                </div>
+
+                {certificationFiles.length > 0 && (
+                  <div className="space-y-2">
+                    {certificationFiles.map((file, index) => (
+                      <div
+                        key={index}
+                        className="flex items-center justify-between bg-amber-500/10 rounded-lg px-4 py-2 border border-amber-500/30"
+                      >
+                        <span className="text-sm truncate">{file.name}</span>
+                        <button
+                          type="button"
+                          onClick={() => removeCertificationFile(index)}
+                          className="text-muted-foreground hover:text-destructive transition-colors"
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+            
             <p className="text-sm text-muted-foreground">
               Ladda upp CV, portfolio eller andra relevanta dokument (valfritt).
             </p>
@@ -527,6 +599,14 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
                   <span className="text-muted-foreground">Filer:</span>
                   <span>{files.length} st</span>
                 </div>
+                {certificationRequirement && (
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Certifiering:</span>
+                    <span className={certificationFiles.length > 0 ? "text-green-600" : "text-destructive"}>
+                      {certificationFiles.length > 0 ? `${certificationFiles.length} st` : "Saknas!"}
+                    </span>
+                  </div>
+                )}
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Signatur:</span>
                   <span>{signatureData ? "✓ Signerad" : "Ej signerad"}</span>
@@ -537,12 +617,17 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
             {!signatureData && (
               <p className="text-sm text-destructive">Du måste signera innan du kan skicka ansökan.</p>
             )}
+            {certificationRequirement && certificationFiles.length === 0 && (
+              <p className="text-sm text-destructive">Du måste ladda upp certifiering för denna kategori.</p>
+            )}
           </div>
         );
       default:
         return null;
     }
   };
+
+  const canSubmit = signatureData && (!certificationRequirement || certificationFiles.length > 0);
 
   // Mobile view
   if (isMobile) {
@@ -602,7 +687,7 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
                 <Button
                   type="button"
                   onClick={handleSubmit(onSubmit)}
-                  disabled={isSubmitting || !signatureData}
+                  disabled={isSubmitting || !canSubmit}
                   className="flex-1"
                 >
                   <Check className="w-4 h-4 mr-2" />
@@ -718,18 +803,13 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="category">Kategori *</Label>
-                <Select onValueChange={(value) => setValue("category", value, { shouldValidate: true })}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Välj kategori" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {categories.map((cat) => (
-                      <SelectItem key={cat} value={cat}>
-                        {cat}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <CategoryCombobox
+                  value={formValues.category || ""}
+                  onValueChange={(value) => {
+                    setValue("category", value, { shouldValidate: true });
+                    setCertificationFiles([]);
+                  }}
+                />
                 {errors.category && (
                   <p className="text-sm text-destructive">{errors.category.message}</p>
                 )}
@@ -753,6 +833,61 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
                 )}
               </div>
             </div>
+            
+            {/* Certification requirement warning - Desktop */}
+            {certificationRequirement && (
+              <div className="p-4 bg-amber-500/10 border border-amber-500/30 rounded-lg">
+                <div className="flex items-start gap-3">
+                  <AlertTriangle className="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0" />
+                  <div className="flex-1">
+                    <p className="text-sm font-medium text-amber-500">Certifiering / Utbildningsbevis krävs</p>
+                    <p className="text-xs text-muted-foreground mt-1">{certificationRequirement}</p>
+                    
+                    <div className="mt-3">
+                      <div className="border-2 border-dashed border-amber-500/50 rounded-lg p-4 text-center hover:border-amber-500 transition-colors bg-amber-500/5">
+                        <input
+                          type="file"
+                          id="certification-files"
+                          multiple
+                          onChange={handleCertificationFileChange}
+                          className="hidden"
+                          accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.gif"
+                        />
+                        <label
+                          htmlFor="certification-files"
+                          className="cursor-pointer flex flex-col items-center gap-2"
+                        >
+                          <Upload className="w-6 h-6 text-amber-500" />
+                          <span className="text-sm text-amber-500 font-medium">
+                            Ladda upp certifiering
+                          </span>
+                        </label>
+                      </div>
+                      
+                      {certificationFiles.length > 0 && (
+                        <div className="space-y-2 mt-3">
+                          {certificationFiles.map((file, index) => (
+                            <div
+                              key={index}
+                              className="flex items-center justify-between bg-amber-500/10 rounded-lg px-3 py-2 border border-amber-500/30"
+                            >
+                              <span className="text-sm truncate">{file.name}</span>
+                              <button
+                                type="button"
+                                onClick={() => removeCertificationFile(index)}
+                                className="text-muted-foreground hover:text-destructive transition-colors"
+                              >
+                                <X className="w-4 h-4" />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
 
             <div className="space-y-2">
               <Label htmlFor="bio">Om dig *</Label>
@@ -927,7 +1062,7 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
             </Button>
             <Button
               type="submit"
-              disabled={isSubmitting || !signatureData}
+              disabled={isSubmitting || !canSubmit}
               className="flex-1 bg-primary hover:bg-primary/90"
             >
               {isSubmitting ? "Skickar..." : "Skicka ansökan"}
