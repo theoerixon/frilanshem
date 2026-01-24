@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Menu, X, LogIn, KeyRound } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import logo from "@/assets/logo-small.png";
 import { useAuth } from "@/hooks/useAuth";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -114,84 +115,116 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup, onOpenCustomerPortal 
       </header>
 
       {/* Mobile menu overlay */}
-      {isMobileMenuOpen && (
-        <>
-          {/* Backdrop */}
-          <div 
-            className="md:hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[55]"
-            onClick={closeMobileMenu}
-          />
-          
-          {/* Centered menu panel */}
-          <div className="md:hidden fixed inset-x-4 top-24 z-[60] max-w-sm mx-auto">
-            <nav className="bg-card/95 backdrop-blur-xl rounded-2xl border border-border/50 shadow-2xl p-6 animate-fade-in">
-              {user && profile ? (
-                <div className="space-y-4">
-                  {/* Compact user profile */}
-                  <div className="flex items-center gap-3 pb-4 border-b border-border/30">
-                    <Avatar className="h-12 w-12 border-2 border-primary/20">
-                      <AvatarImage src={profile.avatar_url || undefined} alt={profile.full_name} />
-                      <AvatarFallback className="bg-primary text-primary-foreground text-sm">
-                        {getInitials(profile.full_name)}
-                      </AvatarFallback>
-                    </Avatar>
-                    <div className="flex-1 min-w-0">
-                      <p className="font-semibold text-foreground truncate">{profile.full_name}</p>
-                      <p className="text-xs text-muted-foreground">Inloggad som frilansare</p>
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <>
+            {/* Backdrop */}
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="md:hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[55]"
+              onClick={closeMobileMenu}
+            />
+            
+            {/* Centered menu panel with slide-in animation */}
+            <motion.div 
+              initial={{ opacity: 0, y: -20, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -20, scale: 0.95 }}
+              transition={{ 
+                type: "spring", 
+                stiffness: 400, 
+                damping: 30,
+                duration: 0.3 
+              }}
+              className="md:hidden fixed inset-x-4 top-24 z-[60] max-w-sm mx-auto"
+            >
+              <nav className="bg-card/95 backdrop-blur-xl rounded-2xl border border-border/50 shadow-2xl p-6">
+                {user && profile ? (
+                  <div className="space-y-4">
+                    {/* Compact user profile */}
+                    <div className="flex items-center gap-3 pb-4 border-b border-border/30">
+                      <Avatar className="h-12 w-12 border-2 border-primary/20">
+                        <AvatarImage src={profile.avatar_url || undefined} alt={profile.full_name} />
+                        <AvatarFallback className="bg-primary text-primary-foreground text-sm">
+                          {getInitials(profile.full_name)}
+                        </AvatarFallback>
+                      </Avatar>
+                      <div className="flex-1 min-w-0">
+                        <p className="font-semibold text-foreground truncate">{profile.full_name}</p>
+                        <p className="text-xs text-muted-foreground">Inloggad som frilansare</p>
+                      </div>
                     </div>
+                    
+                    {/* Dashboard button */}
+                    <motion.button
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.1 }}
+                      onClick={() => {
+                        handleDashboardClick();
+                        closeMobileMenu();
+                      }}
+                      className="w-full flex items-center justify-center gap-2 h-12 px-5 text-sm font-medium bg-primary text-primary-foreground rounded-xl hover:opacity-90 transition-opacity"
+                    >
+                      Gå till dashboard
+                    </motion.button>
                   </div>
-                  
-                  {/* Dashboard button */}
-                  <button
-                    onClick={() => {
-                      handleDashboardClick();
-                      closeMobileMenu();
-                    }}
-                    className="w-full flex items-center justify-center gap-2 h-12 px-5 text-sm font-medium bg-primary text-primary-foreground rounded-xl hover:opacity-90 transition-opacity"
-                  >
-                    Gå till dashboard
-                  </button>
-                </div>
-              ) : (
-                <div className="space-y-3">
-                  {/* Ange din kod */}
-                  <button
-                    onClick={() => {
-                      onOpenCustomerPortal?.();
-                      closeMobileMenu();
-                    }}
-                    className="w-full flex items-center justify-center gap-2 h-12 px-5 text-sm font-medium bg-card border border-border text-foreground rounded-xl hover:bg-accent transition-colors"
-                  >
-                    <KeyRound className="w-4 h-4" />
-                    Ange din kod
-                  </button>
-                  
-                  {/* Bli frilansare */}
-                  <button 
-                    onClick={() => {
-                      onFreelancerSignup();
-                      closeMobileMenu();
-                    }}
-                    className="w-full flex items-center justify-center h-12 px-5 text-sm font-medium border border-foreground/30 text-foreground rounded-xl hover:bg-foreground hover:text-background transition-colors"
-                  >
-                    Bli frilansare
-                  </button>
-                  
-                  {/* Logga in link */}
-                  <Link
-                    to="/frilansare/logga-in"
-                    onClick={closeMobileMenu}
-                    className="w-full flex items-center justify-center gap-2 h-10 text-sm text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    <LogIn className="w-4 h-4" />
-                    Logga in som frilansare
-                  </Link>
-                </div>
-              )}
-            </nav>
-          </div>
-        </>
-      )}
+                ) : (
+                  <div className="space-y-3">
+                    {/* Ange din kod */}
+                    <motion.button
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.05 }}
+                      onClick={() => {
+                        onOpenCustomerPortal?.();
+                        closeMobileMenu();
+                      }}
+                      className="w-full flex items-center justify-center gap-2 h-12 px-5 text-sm font-medium bg-card border border-border text-foreground rounded-xl hover:bg-accent transition-colors"
+                    >
+                      <KeyRound className="w-4 h-4" />
+                      Ange din kod
+                    </motion.button>
+                    
+                    {/* Bli frilansare */}
+                    <motion.button 
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.1 }}
+                      onClick={() => {
+                        onFreelancerSignup();
+                        closeMobileMenu();
+                      }}
+                      className="w-full flex items-center justify-center h-12 px-5 text-sm font-medium border border-foreground/30 text-foreground rounded-xl hover:bg-foreground hover:text-background transition-colors"
+                    >
+                      Bli frilansare
+                    </motion.button>
+                    
+                    {/* Logga in link */}
+                    <motion.div
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.15 }}
+                    >
+                      <Link
+                        to="/frilansare/logga-in"
+                        onClick={closeMobileMenu}
+                        className="w-full flex items-center justify-center gap-2 h-10 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                      >
+                        <LogIn className="w-4 h-4" />
+                        Logga in som frilansare
+                      </Link>
+                    </motion.div>
+                  </div>
+                )}
+              </nav>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
     </>
   );
 };
