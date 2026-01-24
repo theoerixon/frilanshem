@@ -666,20 +666,20 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
         <DialogContent className="max-w-full h-[100dvh] max-h-[100dvh] p-0 bg-background rounded-none sm:rounded-lg">
           <div className="flex flex-col h-full">
             {/* Progress bar */}
-            <div className="w-full bg-muted h-1">
+            <div className="w-full bg-muted h-1.5">
               <div 
-                className="bg-primary h-1 transition-all duration-300"
+                className="bg-primary h-1.5 transition-all duration-300"
                 style={{ width: `${((currentStep + 1) / mobileSteps.length) * 100}%` }}
               />
             </div>
 
             {/* Header */}
-            <DialogHeader className="p-6 pb-4">
-              <p className="text-sm text-muted-foreground mb-2">
+            <DialogHeader className="px-6 pt-8 pb-6 text-center">
+              <p className="text-sm text-muted-foreground mb-3">
                 Steg {currentStep + 1} av {mobileSteps.length}
               </p>
               <DialogTitle className="text-2xl font-semibold">{step.title}</DialogTitle>
-              <DialogDescription className="text-muted-foreground">
+              <DialogDescription className="text-muted-foreground mt-2">
                 {step.subtitle}
               </DialogDescription>
             </DialogHeader>
@@ -690,7 +690,7 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
                 {step.isSummary ? (
                   renderSummary()
                 ) : (
-                  <div className="flex-1">
+                  <div className="flex-1 flex flex-col justify-center max-w-sm mx-auto w-full">
                     {step.fields.map(fieldName => (
                       <div key={fieldName}>
                         {renderMobileField(fieldName)}
