@@ -78,6 +78,9 @@ const DEFAULT_MESSAGE: Message = {
       "Vilka frilansare finns?",
       "Vad kostar det?",
       "Hur lång tid tar det?",
+      "Vilka städer täcker ni?",
+      "Vad är en frilansare?",
+      "Hur ansluter jag mig till frilansaren med min kod i mitt bekräftelse mail?",
     ],
   },
 };

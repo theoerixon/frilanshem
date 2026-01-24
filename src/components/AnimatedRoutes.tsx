@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
+import useSmoothScroll from "@/hooks/useSmoothScroll";
 
 // Lazy load pages
 const Index = lazy(() => import("@/pages/Index"));
@@ -23,6 +24,9 @@ const PageLoader = () => (
 
 export default function AnimatedRoutes() {
   const location = useLocation();
+  
+  // Enable smooth scrolling for anchor links
+  useSmoothScroll();
 
   return (
     <AnimatePresence mode="wait" initial={false}>
