@@ -123,10 +123,19 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup, onOpenCustomerPortal 
           />
           
           {/* Centered menu panel */}
-          <div className="md:hidden fixed inset-x-4 top-24 z-[60] max-w-sm mx-auto">
-            <nav className="bg-card/95 backdrop-blur-xl rounded-2xl border border-border/50 shadow-2xl p-6 animate-fade-in">
+          <div className="md:hidden fixed inset-x-4 top-24 z-[60] max-w-sm mx-auto animate-[slide-in-from-top_0.25s_ease-out]">
+            <nav className="bg-card/95 backdrop-blur-xl rounded-2xl border border-border/50 shadow-2xl p-5 relative">
+              {/* Close button */}
+              <button
+                onClick={closeMobileMenu}
+                className="absolute top-4 right-4 p-1.5 rounded-full bg-muted/50 hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
+                aria-label="Stäng meny"
+              >
+                <X className="w-4 h-4" />
+              </button>
+              
               {user && profile ? (
-                <div className="space-y-4">
+                <div className="space-y-4 pt-2">
                   {/* Compact user profile */}
                   <div className="flex items-center gap-3 pb-4 border-b border-border/30">
                     <Avatar className="h-12 w-12 border-2 border-primary/20">
