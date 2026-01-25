@@ -1,10 +1,10 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Send, User, RotateCcw, FileEdit, CheckCircle2, Sparkles } from "lucide-react";
+import { X, Send, User, RotateCcw, FileEdit, Sparkles } from "lucide-react";
 import chatbotAvatar from "@/assets/chatbot-avatar.png";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { supabase } from "@/integrations/supabase/client";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -68,30 +68,27 @@ const parseFollowUp = (content: string): { cleanContent: string; followUp?: Foll
   return { cleanContent: cleanedContent, showFormButton: hasFormButton };
 };
 
-// Quick question categories for structured display
-const QUICK_QUESTIONS = {
-  popular: [
-    "Hur fungerar det?",
-    "Vilka frilansare finns?",
-    "Vad kostar det?",
-  ],
-  practical: [
-    "Vilka städer täcker ni?",
-    "Hur lång tid tar det?",
-  ],
-  info: [
-    "Vad är en frilansare?",
-    "Hur använder jag min kod?",
-  ],
-};
+// Animated loading skeleton component for premium feel
+const MessageSkeleton = () => (
+  <motion.div
+    initial={{ opacity: 0, y: 10 }}
+    animate={{ opacity: 1, y: 0 }}
+    className="flex gap-2"
+  >
+    <div className="w-8 h-8 rounded-xl overflow-hidden flex-shrink-0 ring-1 ring-white/10 shadow-lg">
+      <img src={chatbotAvatar} alt="" className="w-full h-full object-cover scale-125" />
+    </div>
+    <div className="bg-[#141416] border border-white/[0.06] px-4 py-3 rounded-2xl rounded-tl-md shadow-[0_2px_8px_rgba(0,0,0,0.3)] space-y-2 min-w-[200px]">
+      <Skeleton className="h-3 w-[180px] bg-white/10" />
+      <Skeleton className="h-3 w-[140px] bg-white/10" />
+      <Skeleton className="h-3 w-[100px] bg-white/10" />
+    </div>
+  </motion.div>
+);
 
 const DEFAULT_MESSAGE: Message = {
   role: "assistant",
-  content: "Hej! 👋 Jag är Frilanshem Assistent. Hur kan jag hjälpa dig idag?",
-  followUp: {
-    question: "Välj en fråga eller skriv egen",
-    options: [], // We'll use custom rendering instead
-  },
+  content: "Hej! 👋 Välkommen till Frilanshem. Jag hjälper dig hitta rätt frilansare – ställ gärna din fråga!",
 };
 
 const loadMessages = (): Message[] => {
@@ -574,34 +571,9 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                   </motion.div>
                 ))}
                 
-                {/* Typing indicator */}
+                {/* Premium Loading Skeleton */}
                 {isLoading && messages[messages.length - 1]?.role === "user" && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="flex gap-3"
-                  >
-                    <div className="w-8 h-8 rounded-xl overflow-hidden flex-shrink-0 ring-1 ring-white/10 shadow-lg">
-                      <img src={chatbotAvatar} alt="" className="w-full h-full object-cover scale-125" />
-                    </div>
-                    <div className="bg-[#141416] border border-white/[0.06] px-5 py-3 rounded-2xl rounded-tl-md flex items-center gap-1.5 shadow-[0_2px_8px_rgba(0,0,0,0.3)]">
-                      <motion.span 
-                        className="w-2 h-2 bg-white/40 rounded-full"
-                        animate={{ scale: [1, 1.3, 1], opacity: [0.4, 0.8, 0.4] }}
-                        transition={{ duration: 0.8, repeat: Infinity, delay: 0 }}
-                      />
-                      <motion.span 
-                        className="w-2 h-2 bg-white/40 rounded-full"
-                        animate={{ scale: [1, 1.3, 1], opacity: [0.4, 0.8, 0.4] }}
-                        transition={{ duration: 0.8, repeat: Infinity, delay: 0.15 }}
-                      />
-                      <motion.span 
-                        className="w-2 h-2 bg-white/40 rounded-full"
-                        animate={{ scale: [1, 1.3, 1], opacity: [0.4, 0.8, 0.4] }}
-                        transition={{ duration: 0.8, repeat: Infinity, delay: 0.3 }}
-                      />
-                    </div>
-                  </motion.div>
+                  <MessageSkeleton />
                 )}
 
                 {/* Open Form Button - show when AI suggests it */}
@@ -653,82 +625,6 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                           {option}
                         </motion.button>
                       ))}
-                    </div>
-                  </motion.div>
-                )}
-
-                {/* Initial Quick Replies - structured categories */}
-                {showQuickReplies && messages.length === 1 && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.3 }}
-                    className="ml-11 space-y-4"
-                  >
-                    {/* Popular questions */}
-                    <div className="space-y-2">
-                      <p className="text-[10px] text-white/30 font-medium tracking-widest uppercase">
-                        Populära frågor
-                      </p>
-                      <div className="flex flex-col gap-1.5">
-                        {QUICK_QUESTIONS.popular.map((option, i) => (
-                          <motion.button
-                            key={option}
-                            initial={{ opacity: 0, x: -10 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: 0.35 + i * 0.05 }}
-                            onClick={() => sendMessage(option)}
-                            disabled={isLoading}
-                            className="text-left px-4 py-2.5 text-[13px] font-medium rounded-xl border border-white/15 bg-white/[0.03] text-white/80 hover:bg-white/10 hover:border-white/25 hover:text-white transition-all disabled:opacity-50"
-                          >
-                            {option}
-                          </motion.button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Practical questions */}
-                    <div className="space-y-2">
-                      <p className="text-[10px] text-white/30 font-medium tracking-widest uppercase">
-                        Praktiskt
-                      </p>
-                      <div className="flex flex-col gap-1.5">
-                        {QUICK_QUESTIONS.practical.map((option, i) => (
-                          <motion.button
-                            key={option}
-                            initial={{ opacity: 0, x: -10 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: 0.5 + i * 0.05 }}
-                            onClick={() => sendMessage(option)}
-                            disabled={isLoading}
-                            className="text-left px-4 py-2.5 text-[13px] font-medium rounded-xl border border-white/15 bg-white/[0.03] text-white/80 hover:bg-white/10 hover:border-white/25 hover:text-white transition-all disabled:opacity-50"
-                          >
-                            {option}
-                          </motion.button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Info questions */}
-                    <div className="space-y-2">
-                      <p className="text-[10px] text-white/30 font-medium tracking-widest uppercase">
-                        Information
-                      </p>
-                      <div className="flex flex-col gap-1.5">
-                        {QUICK_QUESTIONS.info.map((option, i) => (
-                          <motion.button
-                            key={option}
-                            initial={{ opacity: 0, x: -10 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: 0.6 + i * 0.05 }}
-                            onClick={() => sendMessage(option)}
-                            disabled={isLoading}
-                            className="text-left px-4 py-2.5 text-[13px] font-medium rounded-xl border border-white/15 bg-white/[0.03] text-white/80 hover:bg-white/10 hover:border-white/25 hover:text-white transition-all disabled:opacity-50"
-                          >
-                            {option}
-                          </motion.button>
-                        ))}
-                      </div>
                     </div>
                   </motion.div>
                 )}
