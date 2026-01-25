@@ -68,20 +68,29 @@ const parseFollowUp = (content: string): { cleanContent: string; followUp?: Foll
   return { cleanContent: cleanedContent, showFormButton: hasFormButton };
 };
 
+// Quick question categories for structured display
+const QUICK_QUESTIONS = {
+  popular: [
+    "Hur fungerar det?",
+    "Vilka frilansare finns?",
+    "Vad kostar det?",
+  ],
+  practical: [
+    "Vilka städer täcker ni?",
+    "Hur lång tid tar det?",
+  ],
+  info: [
+    "Vad är en frilansare?",
+    "Hur använder jag min kod?",
+  ],
+};
+
 const DEFAULT_MESSAGE: Message = {
   role: "assistant",
   content: "Hej! 👋 Jag är Frilanshem Assistent. Hur kan jag hjälpa dig idag?",
   followUp: {
-    question: "Vad vill du veta mer om?",
-    options: [
-      "Hur fungerar det?",
-      "Vilka frilansare finns?",
-      "Vad kostar det?",
-      "Hur lång tid tar det?",
-      "Vilka städer täcker ni?",
-      "Vad är en frilansare?",
-      "Hur ansluter jag mig till frilansaren med min kod i mitt bekräftelse mail?",
-    ],
+    question: "Välj en fråga eller skriv egen",
+    options: [], // We'll use custom rendering instead
   },
 };
 
@@ -648,31 +657,78 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                   </motion.div>
                 )}
 
-                {/* Initial Quick Replies - only for first message */}
-                {showQuickReplies && messages.length === 1 && messages[0]?.followUp && (
+                {/* Initial Quick Replies - structured categories */}
+                {showQuickReplies && messages.length === 1 && (
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.3 }}
-                    className="ml-11 space-y-3"
+                    className="ml-11 space-y-4"
                   >
-                    <p className="text-[11px] text-white/40 font-medium tracking-wide uppercase">
-                      {messages[0].followUp.question}
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {messages[0].followUp.options.map((option, i) => (
-                        <motion.button
-                          key={option}
-                          initial={{ opacity: 0, scale: 0.9 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          transition={{ delay: 0.4 + i * 0.1 }}
-                          onClick={() => sendMessage(option)}
-                          disabled={isLoading}
-                          className="px-4 py-2 text-[12px] font-medium rounded-xl border border-white/20 bg-white/5 text-white/80 hover:bg-white/10 hover:border-white/30 hover:text-white hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 shadow-[0_2px_8px_rgba(0,0,0,0.2)]"
-                        >
-                          {option}
-                        </motion.button>
-                      ))}
+                    {/* Popular questions */}
+                    <div className="space-y-2">
+                      <p className="text-[10px] text-white/30 font-medium tracking-widest uppercase">
+                        Populära frågor
+                      </p>
+                      <div className="flex flex-col gap-1.5">
+                        {QUICK_QUESTIONS.popular.map((option, i) => (
+                          <motion.button
+                            key={option}
+                            initial={{ opacity: 0, x: -10 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: 0.35 + i * 0.05 }}
+                            onClick={() => sendMessage(option)}
+                            disabled={isLoading}
+                            className="text-left px-4 py-2.5 text-[13px] font-medium rounded-xl border border-white/15 bg-white/[0.03] text-white/80 hover:bg-white/10 hover:border-white/25 hover:text-white transition-all disabled:opacity-50"
+                          >
+                            {option}
+                          </motion.button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Practical questions */}
+                    <div className="space-y-2">
+                      <p className="text-[10px] text-white/30 font-medium tracking-widest uppercase">
+                        Praktiskt
+                      </p>
+                      <div className="flex flex-col gap-1.5">
+                        {QUICK_QUESTIONS.practical.map((option, i) => (
+                          <motion.button
+                            key={option}
+                            initial={{ opacity: 0, x: -10 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: 0.5 + i * 0.05 }}
+                            onClick={() => sendMessage(option)}
+                            disabled={isLoading}
+                            className="text-left px-4 py-2.5 text-[13px] font-medium rounded-xl border border-white/15 bg-white/[0.03] text-white/80 hover:bg-white/10 hover:border-white/25 hover:text-white transition-all disabled:opacity-50"
+                          >
+                            {option}
+                          </motion.button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Info questions */}
+                    <div className="space-y-2">
+                      <p className="text-[10px] text-white/30 font-medium tracking-widest uppercase">
+                        Information
+                      </p>
+                      <div className="flex flex-col gap-1.5">
+                        {QUICK_QUESTIONS.info.map((option, i) => (
+                          <motion.button
+                            key={option}
+                            initial={{ opacity: 0, x: -10 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: 0.6 + i * 0.05 }}
+                            onClick={() => sendMessage(option)}
+                            disabled={isLoading}
+                            className="text-left px-4 py-2.5 text-[13px] font-medium rounded-xl border border-white/15 bg-white/[0.03] text-white/80 hover:bg-white/10 hover:border-white/25 hover:text-white transition-all disabled:opacity-50"
+                          >
+                            {option}
+                          </motion.button>
+                        ))}
+                      </div>
                     </div>
                   </motion.div>
                 )}

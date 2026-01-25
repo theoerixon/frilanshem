@@ -49,7 +49,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
         <motion.img
           src={heroBackground}
           alt=""
-          className="w-full h-full object-cover object-center md:object-[center_30%]"
+          className="w-full h-full object-cover object-[center_25%] md:object-[center_30%]"
           aria-hidden="true"
           fetchPriority="high"
           loading="eager"
@@ -111,7 +111,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
               onClick={onRequestFreelancer}
               className="inline-flex items-center justify-center h-14 px-8 text-base font-medium bg-gradient-to-r from-gold to-gold-light text-primary-foreground rounded-full hover:opacity-90 transition-all hover-lift shadow-[0_8px_32px_rgba(212,164,24,0.3)] hover:shadow-[0_12px_40px_rgba(212,164,24,0.4)]"
             >
-              Hitta frilansare
+              Ansök om frilansare
             </button>
           </motion.div>
         </div>
