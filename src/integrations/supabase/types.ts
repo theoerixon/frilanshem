@@ -442,6 +442,192 @@ export type Database = {
           },
         ]
       }
+      payments: {
+        Row: {
+          agreement_id: string
+          conversation_id: string
+          created_at: string
+          currency: string
+          customer_email: string
+          customer_name: string
+          dispute_id: string | null
+          dispute_reason: string | null
+          dispute_status: string | null
+          freelancer_id: string
+          gross_amount: number
+          id: string
+          net_amount: number
+          paid_at: string | null
+          platform_fee: number
+          refund_reason: string | null
+          refunded_amount: number | null
+          status: Database["public"]["Enums"]["payment_status"]
+          stripe_charge_id: string | null
+          stripe_checkout_session_id: string | null
+          stripe_payment_intent_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          agreement_id: string
+          conversation_id: string
+          created_at?: string
+          currency?: string
+          customer_email: string
+          customer_name: string
+          dispute_id?: string | null
+          dispute_reason?: string | null
+          dispute_status?: string | null
+          freelancer_id: string
+          gross_amount: number
+          id?: string
+          net_amount: number
+          paid_at?: string | null
+          platform_fee: number
+          refund_reason?: string | null
+          refunded_amount?: number | null
+          status?: Database["public"]["Enums"]["payment_status"]
+          stripe_charge_id?: string | null
+          stripe_checkout_session_id?: string | null
+          stripe_payment_intent_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          agreement_id?: string
+          conversation_id?: string
+          created_at?: string
+          currency?: string
+          customer_email?: string
+          customer_name?: string
+          dispute_id?: string | null
+          dispute_reason?: string | null
+          dispute_status?: string | null
+          freelancer_id?: string
+          gross_amount?: number
+          id?: string
+          net_amount?: number
+          paid_at?: string | null
+          platform_fee?: number
+          refund_reason?: string | null
+          refunded_amount?: number | null
+          status?: Database["public"]["Enums"]["payment_status"]
+          stripe_charge_id?: string | null
+          stripe_checkout_session_id?: string | null
+          stripe_payment_intent_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payments_agreement_id_fkey"
+            columns: ["agreement_id"]
+            isOneToOne: false
+            referencedRelation: "binding_agreements"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "conversations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_freelancer_id_fkey"
+            columns: ["freelancer_id"]
+            isOneToOne: false
+            referencedRelation: "freelancer_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payout_requests: {
+        Row: {
+          attempt_count: number
+          confirmed_at: string | null
+          created_at: string
+          error_message: string | null
+          external_reference: string | null
+          id: string
+          max_attempts: number
+          next_retry_at: string | null
+          payment_id: string
+          request_payload: Json
+          response_payload: Json | null
+          sent_at: string | null
+          status: Database["public"]["Enums"]["payout_request_status"]
+          updated_at: string
+        }
+        Insert: {
+          attempt_count?: number
+          confirmed_at?: string | null
+          created_at?: string
+          error_message?: string | null
+          external_reference?: string | null
+          id?: string
+          max_attempts?: number
+          next_retry_at?: string | null
+          payment_id: string
+          request_payload: Json
+          response_payload?: Json | null
+          sent_at?: string | null
+          status?: Database["public"]["Enums"]["payout_request_status"]
+          updated_at?: string
+        }
+        Update: {
+          attempt_count?: number
+          confirmed_at?: string | null
+          created_at?: string
+          error_message?: string | null
+          external_reference?: string | null
+          id?: string
+          max_attempts?: number
+          next_retry_at?: string | null
+          payment_id?: string
+          request_payload?: Json
+          response_payload?: Json | null
+          sent_at?: string | null
+          status?: Database["public"]["Enums"]["payout_request_status"]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payout_requests_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "payments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      platform_settings: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          key: string
+          updated_at: string
+          updated_by: string | null
+          value: Json
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          key: string
+          updated_at?: string
+          updated_by?: string | null
+          value: Json
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          key?: string
+          updated_at?: string
+          updated_by?: string | null
+          value?: Json
+        }
+        Relationships: []
+      }
       portfolio_items: {
         Row: {
           category: Database["public"]["Enums"]["freelancer_category"]
@@ -584,6 +770,50 @@ export type Database = {
         }
         Relationships: []
       }
+      webhook_events: {
+        Row: {
+          created_at: string
+          error_message: string | null
+          event_type: Database["public"]["Enums"]["webhook_event_type"]
+          id: string
+          payload: Json
+          payment_id: string | null
+          processed: boolean
+          processed_at: string | null
+          stripe_event_id: string
+        }
+        Insert: {
+          created_at?: string
+          error_message?: string | null
+          event_type: Database["public"]["Enums"]["webhook_event_type"]
+          id?: string
+          payload: Json
+          payment_id?: string | null
+          processed?: boolean
+          processed_at?: string | null
+          stripe_event_id: string
+        }
+        Update: {
+          created_at?: string
+          error_message?: string | null
+          event_type?: Database["public"]["Enums"]["webhook_event_type"]
+          id?: string
+          payload?: Json
+          payment_id?: string | null
+          processed?: boolean
+          processed_at?: string | null
+          stripe_event_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "webhook_events_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "payments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       assignments_public: {
@@ -720,6 +950,10 @@ export type Database = {
         }
         Returns: string
       }
+      calculate_platform_fee: {
+        Args: { gross_amount: number }
+        Returns: number
+      }
       can_view_assignment_contact: {
         Args: { assignment_id: string }
         Returns: boolean
@@ -739,6 +973,10 @@ export type Database = {
           conversation_id: string
           unique_code: string
         }[]
+      }
+      create_payment_for_agreement: {
+        Args: { p_agreement_id: string; p_stripe_checkout_session_id: string }
+        Returns: string
       }
       create_price_proposal: {
         Args: { p_amount: number; p_code: string; p_proposed_by: string }
@@ -872,6 +1110,28 @@ export type Database = {
         | "projektledare"
         | "marknadsforare"
         | "copywriter"
+      payment_status:
+        | "created"
+        | "pending"
+        | "paid"
+        | "sent_to_payroll"
+        | "paid_out"
+        | "refunded"
+        | "disputed"
+        | "failed"
+      payout_request_status:
+        | "pending"
+        | "sent"
+        | "confirmed"
+        | "failed"
+        | "cancelled"
+      webhook_event_type:
+        | "checkout.session.completed"
+        | "payment_intent.succeeded"
+        | "payment_intent.payment_failed"
+        | "charge.refunded"
+        | "charge.dispute.created"
+        | "charge.dispute.closed"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -1008,6 +1268,31 @@ export const Constants = {
         "projektledare",
         "marknadsforare",
         "copywriter",
+      ],
+      payment_status: [
+        "created",
+        "pending",
+        "paid",
+        "sent_to_payroll",
+        "paid_out",
+        "refunded",
+        "disputed",
+        "failed",
+      ],
+      payout_request_status: [
+        "pending",
+        "sent",
+        "confirmed",
+        "failed",
+        "cancelled",
+      ],
+      webhook_event_type: [
+        "checkout.session.completed",
+        "payment_intent.succeeded",
+        "payment_intent.payment_failed",
+        "charge.refunded",
+        "charge.dispute.created",
+        "charge.dispute.closed",
       ],
     },
   },
