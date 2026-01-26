@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { X, Send, Loader2, MessageCircle, DollarSign, Check, AlertTriangle, Clock, User, Copy, CheckCircle2, Download, Bell, Star } from "lucide-react";
+import { X, Send, Loader2, MessageCircle, DollarSign, Check, AlertTriangle, Clock, User, Copy, CheckCircle2, Download, Bell, Star, CreditCard } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,7 @@ import { useRealtimeAssignment, useRealtimeConversation } from "@/hooks/useRealt
 import { generateAgreementPdf } from "@/lib/generateAgreementPdf";
 import ReviewForm from "./ReviewForm";
 import ReviewDisplay from "./ReviewDisplay";
+import PaymentSection from "./PaymentSection";
 interface Message {
   id: string;
   sender_type: string;
@@ -49,6 +50,7 @@ interface NegotiationStatus {
   proposed_by: string | null;
   amount: number | null;
   status: string | null;
+  agreement_id: string | null;
   agreement_status: string | null;
   customer_agreed: boolean;
   freelancer_agreed: boolean;
@@ -679,6 +681,17 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
                         Vi meddelar dig så snart en frilansare har tagit sig an ditt uppdrag
                       </p>
                     </div>
+                  )}
+
+                  {/* Payment Section - Show when agreement is signed */}
+                  {negotiation?.agreement_status === "signed" && negotiation?.agreement_id && negotiation?.final_amount && (
+                    <PaymentSection
+                      agreementId={negotiation.agreement_id}
+                      conversationCode={code}
+                      finalAmount={negotiation.final_amount}
+                      isAgreementSigned={true}
+                      customerName={requestStatus?.customerName || ""}
+                    />
                   )}
 
                   {/* Review Section - Show when agreement is signed */}

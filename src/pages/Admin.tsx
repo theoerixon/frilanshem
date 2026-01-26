@@ -23,7 +23,8 @@ import {
   ArrowRight,
   BarChart3,
   Handshake,
-  LogOut
+  LogOut,
+  CreditCard
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/useAuth";
@@ -48,6 +49,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import AdminStats from "@/components/dashboard/AdminStats";
 import AdminNegotiations from "@/components/dashboard/AdminNegotiations";
+import AdminPayments from "@/components/dashboard/AdminPayments";
 
 interface FreelancerProfile {
   id: string;
@@ -166,7 +168,7 @@ const Admin = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
 
-  const [activeTab, setActiveTab] = useState<"stats" | "requests" | "freelancers" | "assignments" | "signatures" | "negotiations">("stats");
+  const [activeTab, setActiveTab] = useState<"stats" | "requests" | "freelancers" | "assignments" | "signatures" | "negotiations" | "payments">("stats");
   const [freelancers, setFreelancers] = useState<FreelancerProfile[]>([]);
   const [categories, setCategories] = useState<FreelancerCategory[]>([]);
   const [assignments, setAssignments] = useState<Assignment[]>([]);
@@ -505,6 +507,17 @@ const Admin = () => {
             <Handshake className="w-4 h-4" />
             Förhandlingar
           </button>
+          <button
+            onClick={() => setActiveTab("payments")}
+            className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 -mb-px transition-colors ${
+              activeTab === "payments"
+                ? "border-primary text-foreground"
+                : "border-transparent text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <CreditCard className="w-4 h-4" />
+            Betalningar
+          </button>
         </div>
 
         {/* Stats Tab */}
@@ -519,6 +532,11 @@ const Admin = () => {
         {/* Negotiations Tab */}
         {activeTab === "negotiations" && (
           <AdminNegotiations />
+        )}
+
+        {/* Payments Tab */}
+        {activeTab === "payments" && (
+          <AdminPayments />
         )}
 
         {/* Requests Tab */}
