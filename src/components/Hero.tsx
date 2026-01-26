@@ -107,12 +107,15 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
             animate={{ opacity: 1, transform: "translateY(0px)" }}
             transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
           >
-          <button 
+          <motion.button 
             onClick={onRequestFreelancer}
-            className="inline-flex items-center justify-center h-14 px-8 text-base font-medium bg-white text-black rounded-full hover:bg-white/95 transition-all hover-lift shadow-[0_8px_32px_rgba(255,255,255,0.2)] hover:shadow-[0_12px_40px_rgba(255,255,255,0.3)]"
+            className="inline-flex items-center justify-center h-14 px-8 text-base font-medium bg-white text-black rounded-full transition-all shadow-[0_8px_32px_rgba(255,255,255,0.15)]"
+            whileHover={{ scale: 1.03, y: -2 }}
+            whileTap={{ scale: 0.98 }}
+            transition={{ type: "spring", stiffness: 400, damping: 17 }}
           >
             Ansök om frilansare
-          </button>
+          </motion.button>
           </motion.div>
         </div>
       </motion.div>

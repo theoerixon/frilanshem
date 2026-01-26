@@ -88,7 +88,7 @@ const MessageSkeleton = () => (
 
 const DEFAULT_MESSAGE: Message = {
   role: "assistant",
-  content: "Hej och varmt välkommen till Frilanshem! Ställ din fråga så hjälper jag dig!",
+  content: "Hej! 👋 Vad kan jag hjälpa dig med idag?",
 };
 
 const loadMessages = (): Message[] => {
