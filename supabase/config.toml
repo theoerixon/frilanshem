@@ -26,3 +26,15 @@ verify_jwt = false
 
 [functions.customer-portal-api]
 verify_jwt = false
+
+[functions.create-checkout-session]
+verify_jwt = false
+
+[functions.stripe-webhook]
+verify_jwt = false
+
+[functions.retry-payout]
+verify_jwt = false
+
+[functions.payment-status]
+verify_jwt = false
