@@ -8,6 +8,7 @@ const Index = lazy(() => import("@/pages/Index"));
 const Terms = lazy(() => import("@/pages/Terms"));
 const PrivacyPolicy = lazy(() => import("@/pages/PrivacyPolicy"));
 const CookiePolicy = lazy(() => import("@/pages/CookiePolicy"));
+const GDPR = lazy(() => import("@/pages/GDPR"));
 const FreelancerAuth = lazy(() => import("@/pages/FreelancerAuth"));
 const Dashboard = lazy(() => import("@/pages/Dashboard"));
 const Admin = lazy(() => import("@/pages/Admin"));
@@ -36,6 +37,7 @@ export default function AnimatedRoutes() {
           <Route path="/villkor" element={<Terms />} />
           <Route path="/integritetspolicy" element={<PrivacyPolicy />} />
           <Route path="/cookiepolicy" element={<CookiePolicy />} />
+          <Route path="/gdpr" element={<GDPR />} />
           <Route path="/for-frilansare" element={<ForFreelancersPage />} />
           <Route path="/om-oss" element={<AboutUs />} />
           <Route path="/frilansare/logga-in" element={<FreelancerAuth />} />

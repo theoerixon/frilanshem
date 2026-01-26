@@ -52,6 +52,7 @@ const Footer = () => {
               <li><Link to="/villkor" className="hover:opacity-100 transition-opacity">Villkor</Link></li>
               <li><Link to="/integritetspolicy" className="hover:opacity-100 transition-opacity">Integritetspolicy</Link></li>
               <li><Link to="/cookiepolicy" className="hover:opacity-100 transition-opacity">Cookiepolicy</Link></li>
+              <li><Link to="/gdpr" className="hover:opacity-100 transition-opacity">GDPR</Link></li>
             </ul>
           </div>
 

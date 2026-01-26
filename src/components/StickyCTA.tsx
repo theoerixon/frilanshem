@@ -38,51 +38,13 @@ const StickyCTA = ({ onRequestFreelancer }: StickyCTAProps) => {
         >
           <motion.button
             onClick={onRequestFreelancer}
-            className="relative inline-flex items-center gap-2 h-12 px-6 text-sm font-medium bg-white text-black rounded-full shadow-[0_8px_30px_rgba(255,255,255,0.15)] overflow-hidden border border-white/20"
-            whileHover={{ scale: 1.05, boxShadow: "0 12px 40px rgba(255,255,255,0.25)" }}
+            className="inline-flex items-center gap-2 h-12 px-6 text-sm font-medium bg-white text-black rounded-full shadow-[0_8px_30px_rgba(255,255,255,0.15)] border border-white/20"
+            whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.98 }}
             transition={{ type: "spring", stiffness: 400, damping: 17 }}
           >
-            {/* Subtle pulse ring animation */}
-            <motion.span
-              className="absolute inset-0 rounded-full border border-white/30"
-              animate={{
-                scale: [1, 1.3, 1.3],
-                opacity: [0.5, 0, 0],
-              }}
-              transition={{
-                duration: 2.5,
-                repeat: Infinity,
-                ease: "easeOut",
-              }}
-            />
-            
-            {/* Premium shimmer effect */}
-            <motion.span
-              className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -skew-x-12"
-              animate={{
-                x: ["-200%", "200%"],
-              }}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-                ease: "easeInOut",
-                repeatDelay: 2,
-              }}
-            />
-            
-            <span className="relative z-10 font-semibold tracking-tight">Ansök om frilansare</span>
-            <motion.span
-              className="relative z-10"
-              animate={{ x: [0, 4, 0] }}
-              transition={{
-                duration: 1.5,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            >
-              <ArrowRight className="w-4 h-4" />
-            </motion.span>
+            <span className="font-semibold tracking-tight">Ansök om frilansare</span>
+            <ArrowRight className="w-4 h-4" />
           </motion.button>
         </motion.div>
       )}

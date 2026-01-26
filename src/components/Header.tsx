@@ -95,12 +95,15 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup, onOpenCustomerPortal 
                 Logga in
               </Link>
             )}
-            <button 
+            <motion.button 
               onClick={onRequestFreelancer}
-              className="inline-flex items-center justify-center h-10 px-5 text-sm font-medium bg-white text-black rounded-full hover:bg-white/95 transition-all shadow-[0_4px_16px_rgba(255,255,255,0.1)]"
+              className="inline-flex items-center justify-center h-10 px-5 text-sm font-medium bg-white text-black rounded-full transition-all"
+              whileHover={{ scale: 1.03, y: -1 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ type: "spring", stiffness: 400, damping: 17 }}
             >
               Ansök om frilansare
-            </button>
+            </motion.button>
           </div>
 
           {/* Mobile menu button */}

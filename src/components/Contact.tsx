@@ -122,18 +122,24 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
               Vill du ansöka om en frilansare eller gå med som frilansare?
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center mt-6">
-              <button 
+              <motion.button 
                 onClick={onRequestFreelancer}
-                className="inline-flex items-center justify-center h-12 px-6 text-sm font-medium bg-white text-black rounded-full hover:bg-white/95 transition-all shadow-[0_4px_16px_rgba(255,255,255,0.15)] hover:shadow-[0_6px_24px_rgba(255,255,255,0.25)]"
+                className="inline-flex items-center justify-center h-12 px-6 text-sm font-medium bg-white text-black rounded-full transition-all"
+                whileHover={{ scale: 1.03, y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ type: "spring", stiffness: 400, damping: 17 }}
               >
                 Ansök om frilansare
-              </button>
-              <button 
+              </motion.button>
+              <motion.button 
                 onClick={onFreelancerSignup}
-                className="inline-flex items-center justify-center h-12 px-6 text-sm font-medium border-2 border-white/30 text-foreground rounded-full hover:bg-white hover:text-black transition-all"
+                className="inline-flex items-center justify-center h-12 px-6 text-sm font-medium border-2 border-white/30 text-foreground rounded-full transition-all"
+                whileHover={{ scale: 1.03, y: -2, backgroundColor: "rgba(255,255,255,1)", color: "#000" }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ type: "spring", stiffness: 400, damping: 17 }}
               >
                 Bli frilansare
-              </button>
+              </motion.button>
             </div>
           </motion.div>
         </div>
