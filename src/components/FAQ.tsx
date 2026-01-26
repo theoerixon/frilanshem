@@ -99,7 +99,7 @@ const FAQ = memo(() => {
             </FadeInOnView>
             <FadeInOnView delay={200}>
               <p className="body-md mt-4">
-                Hittar du inte svaret du söker? Kontakta vår kundservice.
+                Hittar du inte svaret du söker? Kontakta vår kundservice eller prata med Frilanskompis nere i hörnet!
               </p>
             </FadeInOnView>
           </div>
@@ -109,7 +109,7 @@ const FAQ = memo(() => {
               <FadeInOnView key={index} delay={300 + index * 100}>
                 <AccordionItem 
                   value={`item-${index}`}
-                  className="bg-background rounded-xl px-6 border border-border/50 data-[state=open]:shadow-sm data-[state=open]:border-gold/30 data-[state=open]:shadow-gold/5 transition-shadow duration-300"
+                  className="bg-background rounded-xl px-6 border border-border/50 data-[state=open]:shadow-sm data-[state=open]:border-white/20 data-[state=open]:shadow-white/5 transition-shadow duration-300"
                 >
                   <AccordionTrigger className="text-left font-medium hover:no-underline py-5">
                     {faq.question}

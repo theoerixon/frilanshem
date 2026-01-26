@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Send, User, RotateCcw, FileEdit, Sparkles } from "lucide-react";
+import { X, Send, User, RotateCcw, FileEdit } from "lucide-react";
 import chatbotAvatar from "@/assets/chatbot-avatar.png";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -73,22 +73,22 @@ const MessageSkeleton = () => (
   <motion.div
     initial={{ opacity: 0, y: 10 }}
     animate={{ opacity: 1, y: 0 }}
-    className="flex gap-2"
+    className="flex gap-3"
   >
-    <div className="w-8 h-8 rounded-xl overflow-hidden flex-shrink-0 ring-1 ring-white/10 shadow-lg">
+    <div className="w-9 h-9 rounded-xl overflow-hidden flex-shrink-0 ring-1 ring-white/10 shadow-lg">
       <img src={chatbotAvatar} alt="" className="w-full h-full object-cover scale-125" />
     </div>
-    <div className="bg-[#141416] border border-white/[0.06] px-4 py-3 rounded-2xl rounded-tl-md shadow-[0_2px_8px_rgba(0,0,0,0.3)] space-y-2 min-w-[200px]">
-      <Skeleton className="h-3 w-[180px] bg-white/10" />
-      <Skeleton className="h-3 w-[140px] bg-white/10" />
-      <Skeleton className="h-3 w-[100px] bg-white/10" />
+    <div className="bg-[#141416] border border-white/[0.06] px-4 py-4 rounded-2xl rounded-tl-md shadow-[0_2px_8px_rgba(0,0,0,0.3)] space-y-2.5 min-w-[220px]">
+      <Skeleton className="h-4 w-[180px] bg-white/10" />
+      <Skeleton className="h-4 w-[140px] bg-white/10" />
+      <Skeleton className="h-4 w-[100px] bg-white/10" />
     </div>
   </motion.div>
 );
 
 const DEFAULT_MESSAGE: Message = {
   role: "assistant",
-  content: "Hej! 👋 Välkommen till Frilanshem. Jag hjälper dig hitta rätt frilansare – ställ gärna din fråga!",
+  content: "Hej och varmt välkommen till Frilanshem! Ställ din fråga så hjälper jag dig!",
 };
 
 const loadMessages = (): Message[] => {
@@ -436,10 +436,10 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
               /* Mobile: fullscreen */
               inset-0 rounded-none
               /* Desktop: positioned widget */
-              md:inset-auto md:bottom-24 md:right-8 md:w-[380px] md:max-w-[calc(100vw-2rem)] md:h-[560px] md:max-h-[calc(100vh-8rem)] md:rounded-3xl"
+              md:inset-auto md:bottom-24 md:right-8 md:w-[400px] md:max-w-[calc(100vw-2rem)] md:h-[580px] md:max-h-[calc(100vh-8rem)] md:rounded-3xl"
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-5 py-4 bg-[#121212]/80 backdrop-blur-xl border-b border-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.3)]">
+            <div className="flex items-center justify-between px-5 py-4 bg-[#0c0c0e]/95 backdrop-blur-xl border-b border-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.3)]">
               <div className="flex items-center gap-3">
                 <div className="relative w-12 h-12 flex-shrink-0">
                   {/* Elegant pulsing glow */}
@@ -474,10 +474,10 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                   </motion.div>
                 </div>
                 <div>
-                  <p className="font-semibold text-[15px] text-white tracking-tight">Frilanshem Assistent</p>
-                  <p className="text-[11px] text-white/50 flex items-center gap-1.5 font-medium tracking-wide uppercase">
+                  <p className="font-semibold text-base text-white tracking-tight">Frilanskompis</p>
+                  <p className="text-xs text-white/50 flex items-center gap-1.5 font-medium tracking-wide">
                     <motion.span 
-                      className="w-2 h-2 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.6)]"
+                      className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]"
                       animate={{ opacity: [1, 0.5, 1], scale: [1, 0.9, 1] }}
                       transition={{ duration: 2, repeat: Infinity }}
                     />
@@ -532,7 +532,7 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
             {/* Messages */}
             <div 
               ref={scrollRef}
-              className="flex-1 overflow-y-auto overscroll-contain scroll-smooth px-5 py-4"
+              className="flex-1 overflow-y-auto overscroll-contain scroll-smooth px-5 py-5"
               style={{ scrollbarGutter: "stable" }}
             >
               <div className="space-y-5 min-h-full">
@@ -542,12 +542,12 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.2, delay: index === messages.length - 1 ? 0.05 : 0 }}
-                    className={`flex gap-2 ${
+                    className={`flex gap-3 ${
                       message.role === "user" ? "flex-row-reverse" : ""
                     }`}
                   >
                     <div
-                      className={`w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 overflow-hidden shadow-lg ${
+                      className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 overflow-hidden shadow-lg ${
                         message.role === "user"
                           ? "bg-white text-[#0a0a0f]"
                           : "ring-1 ring-white/10"
@@ -560,7 +560,7 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                       )}
                     </div>
                     <div
-                      className={`max-w-[78%] px-4 py-3 text-[14px] leading-relaxed whitespace-pre-wrap break-words tracking-[-0.01em] ${
+                      className={`max-w-[78%] px-4 py-3.5 text-[15px] leading-relaxed whitespace-pre-wrap break-words tracking-[-0.01em] ${
                         message.role === "user"
                           ? "bg-white text-[#0a0a0c] rounded-2xl rounded-tr-md shadow-[0_2px_12px_rgba(255,255,255,0.1)]"
                           : "bg-[#141416] text-white/90 rounded-2xl rounded-tl-md border border-white/[0.06] shadow-[0_2px_8px_rgba(0,0,0,0.3)]"
@@ -582,7 +582,7 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.15 }}
-                    className="ml-9"
+                    className="ml-12"
                   >
                     <motion.button
                       initial={{ opacity: 0, scale: 0.9 }}
@@ -606,9 +606,9 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.2 }}
-                    className="ml-11 space-y-3"
+                    className="ml-12 space-y-3"
                   >
-                    <p className="text-[11px] text-white/40 font-medium tracking-wide uppercase">
+                    <p className="text-xs text-white/40 font-medium tracking-wide uppercase">
                       {messages[messages.length - 1].followUp?.question}
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -620,7 +620,7 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                           transition={{ delay: 0.3 + i * 0.08 }}
                           onClick={() => sendMessage(option)}
                           disabled={isLoading}
-                          className="px-4 py-2 text-[12px] font-medium rounded-xl border border-white/20 bg-white/5 text-white/80 hover:bg-white/10 hover:border-white/30 hover:text-white hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 shadow-[0_2px_8px_rgba(0,0,0,0.2)]"
+                          className="px-4 py-2.5 text-[13px] font-medium rounded-xl border border-white/20 bg-white/5 text-white/80 hover:bg-white/10 hover:border-white/30 hover:text-white hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 shadow-[0_2px_8px_rgba(0,0,0,0.2)]"
                         >
                           {option}
                         </motion.button>
@@ -635,7 +635,7 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
             </div>
 
             {/* Input */}
-            <div className="p-4 border-t border-white/10 bg-[#0e0e10]/80 backdrop-blur-xl shadow-[0_-4px_24px_rgba(0,0,0,0.3)]">
+            <div className="p-4 border-t border-white/10 bg-[#0c0c0e]/95 backdrop-blur-xl shadow-[0_-4px_24px_rgba(0,0,0,0.3)]">
               <div className="flex gap-3">
                 <Input
                   ref={inputRef}
@@ -644,7 +644,7 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                   onKeyDown={handleKeyDown}
                   placeholder="Skriv ett meddelande..."
                   disabled={isLoading}
-                  className="flex-1 h-12 bg-[#141416] border-white/10 rounded-xl text-[14px] text-white placeholder:text-white/30 focus-visible:ring-1 focus-visible:ring-white/30 focus-visible:border-white/20 transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.3)]"
+                  className="flex-1 h-12 bg-[#141416] border-white/10 rounded-xl text-[15px] text-white placeholder:text-white/30 focus-visible:ring-1 focus-visible:ring-white/30 focus-visible:border-white/20 transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.3)]"
                 />
                 <Button
                   onClick={() => sendMessage()}
@@ -654,13 +654,6 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                 >
                   <Send className="w-4 h-4" />
                 </Button>
-              </div>
-              {/* Powered by AI badge */}
-              <div className="flex justify-center mt-3">
-                <div className="flex items-center gap-1.5 text-[10px] text-white/40 font-medium tracking-wide">
-                  <Sparkles className="w-3 h-3" />
-                  <span>Powered by AI</span>
-                </div>
               </div>
             </div>
           </motion.div>

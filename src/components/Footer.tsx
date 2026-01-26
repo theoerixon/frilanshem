@@ -79,7 +79,7 @@ const Footer = () => {
               href="https://www.facebook.com/share/1BwHEXjcRD/?mibextid=wwXIfr" 
               target="_blank"
               rel="noopener noreferrer"
-              className="opacity-60 hover:opacity-100 hover:scale-125 hover:text-[#1877F2] transition-all duration-200"
+              className="text-[#1877F2] opacity-80 hover:opacity-100 hover:scale-125 transition-all duration-200"
               aria-label="Facebook"
             >
               <Facebook className="h-5 w-5" />
@@ -88,7 +88,7 @@ const Footer = () => {
               href="https://www.linkedin.com/company/frilanshem/" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="opacity-60 hover:opacity-100 hover:scale-125 hover:text-[#0A66C2] transition-all duration-200"
+              className="text-[#0A66C2] opacity-80 hover:opacity-100 hover:scale-125 transition-all duration-200"
               aria-label="LinkedIn"
             >
               <Linkedin className="h-5 w-5" />
@@ -97,7 +97,7 @@ const Footer = () => {
               href="https://www.instagram.com/frilanshem.se?igsh=MWM2czJieGdnNnYxbA==" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="opacity-60 hover:opacity-100 hover:scale-125 hover:text-[#E4405F] transition-all duration-200"
+              className="text-[#E4405F] opacity-80 hover:opacity-100 hover:scale-125 transition-all duration-200"
               aria-label="Instagram"
             >
               <Instagram className="h-5 w-5" />
@@ -106,7 +106,7 @@ const Footer = () => {
               href="https://www.tiktok.com/@frilanshem?_r=1&_t=ZN-92ny1vCEHQM" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="opacity-60 hover:opacity-100 hover:scale-125 hover:text-[#00f2ea] transition-all duration-200"
+              className="text-white opacity-80 hover:opacity-100 hover:scale-125 transition-all duration-200"
               aria-label="TikTok"
             >
               <TikTokIcon className="h-5 w-5" />

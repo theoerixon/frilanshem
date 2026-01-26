@@ -12,7 +12,10 @@ const steps = [
       "Beskriv vilken typ av kompetens du söker och projektets omfattning",
       "Ange din budget och önskad tidsram för leverans",
       "Vi återkommer inom 24 timmar med förslag på lämpliga frilansare"
-    ]
+    ],
+    iconColor: "text-blue-400",
+    iconBg: "bg-blue-500/10",
+    iconBgHover: "bg-blue-500/20",
   },
   {
     icon: Users,
@@ -23,7 +26,10 @@ const steps = [
       "Alla frilansare är noggrant kvalitetsgranskade och har bevisad erfarenhet",
       "Du får presentationer av 1-3 kandidater som passar ditt projekt",
       "Möjlighet att intervjua och välja den frilansare du känner dig tryggast med"
-    ]
+    ],
+    iconColor: "text-purple-400",
+    iconBg: "bg-purple-500/10",
+    iconBgHover: "bg-purple-500/20",
   },
   {
     icon: Briefcase,
@@ -34,7 +40,10 @@ const steps = [
       "Regelbunden kommunikation och statusuppdateringar under arbetets gång",
       "Du har full insyn i arbetsprocessen och kan ge feedback löpande",
       "Vi finns tillgängliga som stöd under hela projektets gång"
-    ]
+    ],
+    iconColor: "text-amber-400",
+    iconBg: "bg-amber-500/10",
+    iconBgHover: "bg-amber-500/20",
   },
   {
     icon: CheckCircle,
@@ -45,7 +54,10 @@ const steps = [
       "Du granskar och godkänner leveransen innan betalning slutförs",
       "Trygg betalning hanteras via vår säkra plattform",
       "Möjlighet till revideringar ingår för att säkerställa din nöjdhet"
-    ]
+    ],
+    iconColor: "text-emerald-400",
+    iconBg: "bg-emerald-500/10",
+    iconBgHover: "bg-emerald-500/20",
   },
 ];
 
@@ -213,7 +225,7 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
                 >
                   <div 
                     className={`w-16 h-16 rounded-full flex items-center justify-center mb-6 relative overflow-hidden transition-colors duration-300 ${
-                      hoveredStep === index ? "bg-primary/15" : "bg-primary/5"
+                      hoveredStep === index ? step.iconBgHover : step.iconBg
                     }`}
                   >
                     <motion.div
@@ -223,14 +235,14 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
                       variants={iconAnimations}
                       transition={{ duration: 0.5 }}
                     >
-                      <IconComponent className="w-7 h-7 text-foreground" strokeWidth={1.5} />
+                      <IconComponent className={`w-7 h-7 ${step.iconColor}`} strokeWidth={1.5} />
                     </motion.div>
                     
                     {/* Pulse ring animation on hover */}
                     <AnimatePresence>
                       {hoveredStep === index && (
                         <motion.div
-                          className="absolute inset-0 rounded-full border-2 border-primary/30"
+                          className={`absolute inset-0 rounded-full border-2 ${step.iconColor.replace('text-', 'border-')}/30`}
                           initial={{ scale: 0.8, opacity: 0 }}
                           animate={{ scale: 1.3, opacity: 0 }}
                           exit={{ opacity: 0 }}
@@ -282,7 +294,7 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
                               transition={{ delay: detailIndex * 0.1 }}
                               className="flex items-start gap-3 text-sm text-muted-foreground"
                             >
-                              <CheckCircle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
+                              <CheckCircle className={`w-4 h-4 ${step.iconColor} mt-0.5 flex-shrink-0`} />
                               <span>{detail}</span>
                             </motion.li>
                           ))}
