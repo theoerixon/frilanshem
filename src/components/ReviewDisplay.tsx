@@ -45,12 +45,12 @@ const ReviewDisplay: React.FC<ReviewDisplayProps> = ({
             key={star}
             className={`w-5 h-5 ${
               star <= rating
-                ? "fill-gold text-gold"
+                ? "fill-amber-400 text-amber-400"
                 : "text-muted-foreground/20"
             }`}
           />
         ))}
-        <span className="ml-2 text-sm font-medium text-gold">{rating}/5</span>
+        <span className="ml-2 text-sm font-medium text-amber-400">{rating}/5</span>
       </div>
       
       {/* Review Text */}

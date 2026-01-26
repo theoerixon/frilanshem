@@ -466,7 +466,7 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
       switch (requestStatus?.requestStatus) {
         case "new":
           return (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-gold/20 text-gold border border-gold/30">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/20 text-white border border-white/30">
               <Clock className="w-3.5 h-3.5" />
               Ny förfrågan
             </span>
@@ -497,13 +497,13 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
 
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="max-w-lg max-h-[90vh] p-0 overflow-hidden bg-background border-gold/20">
+        <DialogContent className="max-w-lg max-h-[90vh] p-0 overflow-hidden bg-background border-white/20">
           {!isConnected ? (
             <div className="p-6">
               <DialogHeader>
                 <DialogTitle className="flex items-center gap-2 text-xl">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-gold to-gold-light flex items-center justify-center">
-                    <User className="w-5 h-5 text-primary-foreground" />
+                  <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center">
+                    <User className="w-5 h-5 text-black" />
                   </div>
                   Följ din förfrågan
                 </DialogTitle>
@@ -516,13 +516,13 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
                   value={code}
                   onChange={(e) => setCode(e.target.value.toUpperCase())}
                   placeholder="XXXXXXXX"
-                  className="text-center text-lg tracking-widest font-mono h-14 border-gold/30 focus:border-gold"
+                  className="text-center text-lg tracking-widest font-mono h-14 border-white/30 focus:border-white"
                   maxLength={12}
                 />
                 <Button
                   onClick={handleConnect}
                   disabled={isLoading || !code.trim()}
-                  className="w-full h-12 bg-gradient-to-r from-gold to-gold-light text-primary-foreground hover:opacity-90"
+                  className="w-full h-12 bg-white text-black hover:bg-white/95"
                 >
                   {isLoading ? (
                     <>
@@ -538,11 +538,11 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
           ) : (
             <div className="flex flex-col h-[90vh]">
               {/* Header */}
-              <div className="p-4 border-b border-gold/10 bg-gradient-to-r from-gold/5 to-transparent">
+              <div className="p-4 border-b border-white/10 bg-gradient-to-r from-white/5 to-transparent">
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-gold to-gold-light flex items-center justify-center">
-                      <User className="w-5 h-5 text-primary-foreground" />
+                    <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center">
+                      <User className="w-5 h-5 text-black" />
                     </div>
                     <div>
                       <h3 className="font-semibold text-sm">{requestStatus?.title}</h3>
@@ -567,7 +567,7 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
                 {/* Code display */}
                 <div className="flex items-center gap-2 mb-3">
                   <span className="text-xs text-muted-foreground">Din kod:</span>
-                  <code className="px-2 py-1 bg-gold/10 rounded text-gold font-mono text-sm">{code}</code>
+                  <code className="px-2 py-1 bg-white/10 rounded text-white font-mono text-sm">{code}</code>
                   <button
                     onClick={copyCode}
                     className="p-1 hover:bg-muted rounded transition-colors"
@@ -586,7 +586,7 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
                     onClick={() => setActiveTab("status")}
                     className={`flex-1 py-2 px-4 rounded-lg text-sm font-medium transition-colors ${
                       activeTab === "status"
-                        ? "bg-gold/20 text-gold border border-gold/30"
+                        ? "bg-white/20 text-white border border-white/30"
                         : "bg-muted/50 text-muted-foreground hover:bg-muted"
                     }`}
                   >
@@ -597,7 +597,7 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
                     disabled={!requestStatus?.conversationCode}
                     className={`flex-1 py-2 px-4 rounded-lg text-sm font-medium transition-colors ${
                       activeTab === "chat"
-                        ? "bg-gold/20 text-gold border border-gold/30"
+                        ? "bg-white/20 text-white border border-white/30"
                         : "bg-muted/50 text-muted-foreground hover:bg-muted"
                     } ${!requestStatus?.conversationCode ? "opacity-50 cursor-not-allowed" : ""}`}
                   >
@@ -672,8 +672,8 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
 
                   {/* Waiting Message */}
                   {!requestStatus?.assignedFreelancerId && (
-                    <div className="bg-gold/5 border border-gold/20 rounded-lg p-4 text-center">
-                      <Clock className="w-8 h-8 text-gold mx-auto mb-2" />
+                    <div className="bg-white/5 border border-white/20 rounded-lg p-4 text-center">
+                      <Clock className="w-8 h-8 text-white mx-auto mb-2" />
                       <p className="text-sm font-medium">Letar efter rätt frilansare</p>
                       <p className="text-xs text-muted-foreground mt-1">
                         Vi meddelar dig så snart en frilansare har tagit sig an ditt uppdrag
@@ -702,23 +702,23 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
                 <>
                   {/* Negotiation Status Banner */}
                   {negotiation && negotiation.amount && (
-                    <div className="p-3 bg-gold/10 border-b border-gold/20">
+                    <div className="p-3 bg-white/10 border-b border-white/20">
                       <div className="flex items-center justify-between text-sm">
                         <div className="flex items-center gap-2">
-                          <DollarSign className="w-4 h-4 text-gold" />
+                          <DollarSign className="w-4 h-4 text-white" />
                           <span>
                             {negotiation.proposed_by === "freelancer" ? "Frilansaren föreslagit" : "Du föreslog"}:{" "}
                             <strong>{negotiation.amount?.toLocaleString("sv-SE")} kr</strong>
                           </span>
                         </div>
                         {negotiation.status === "pending" && negotiation.proposed_by === "freelancer" && (
-                          <Button size="sm" onClick={() => setShowSignature(true)} className="bg-gold text-primary-foreground hover:bg-gold-dark">
+                          <Button size="sm" onClick={() => setShowSignature(true)} className="bg-white text-black hover:bg-white/95">
                             Godkänn
                           </Button>
                         )}
                       </div>
                       {negotiation.agreement_status === "pending_freelancer" && (
-                        <p className="text-xs text-gold/70 mt-1">
+                        <p className="text-xs text-white/70 mt-1">
                           ✓ Du har godkänt. Väntar på frilansarens signatur.
                         </p>
                       )}
@@ -772,7 +772,7 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        className="border-t border-gold/10 bg-muted/50 p-4"
+                        className="border-t border-white/10 bg-muted/50 p-4"
                       >
                         <div className="flex gap-2">
                           <Input
@@ -782,7 +782,7 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
                             placeholder="Ange belopp i SEK"
                             className="flex-1"
                           />
-                          <Button onClick={handleProposePrice} disabled={isSending} className="bg-gold text-primary-foreground">
+                          <Button onClick={handleProposePrice} disabled={isSending} className="bg-white text-black hover:bg-white/95">
                             Föreslå
                           </Button>
                           <Button variant="ghost" onClick={() => setShowPriceInput(false)}>
@@ -826,7 +826,7 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
                           <Button
                             onClick={handleAcceptProposal}
                             disabled={!signatureData || isSending}
-                            className="w-full bg-gold text-primary-foreground hover:bg-gold-dark"
+                            className="w-full bg-white text-black hover:bg-white/95"
                           >
                             {isSending ? (
                               <Loader2 className="w-4 h-4 animate-spin" />
@@ -843,7 +843,7 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
                   </AnimatePresence>
 
                   {/* Input */}
-                  <div className="p-4 border-t border-gold/10">
+                  <div className="p-4 border-t border-white/10">
                     <div className="flex gap-2">
                       <ChatFileUpload 
                         onFileUploaded={handleFileUploaded}
@@ -854,7 +854,7 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
                         size="icon"
                         onClick={() => setShowPriceInput(true)}
                         title="Föreslå pris"
-                        className="border-gold/30 hover:bg-gold/10"
+                        className="border-white/30 hover:bg-white/10"
                       >
                         <DollarSign className="w-4 h-4" />
                       </Button>
@@ -864,12 +864,12 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
                         placeholder="Skriv ett meddelande..."
                         onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && handleSendMessage()}
                         disabled={isSending}
-                        className="border-gold/30 focus:border-gold"
+                        className="border-white/30 focus:border-white"
                       />
                       <Button 
                         onClick={() => handleSendMessage()} 
                         disabled={isSending || !newMessage.trim()}
-                        className="bg-gold text-primary-foreground hover:bg-gold-dark"
+                        className="bg-white text-black hover:bg-white/95"
                       >
                         {isSending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                       </Button>
