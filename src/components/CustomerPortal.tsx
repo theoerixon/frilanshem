@@ -64,6 +64,9 @@ interface ReviewData {
   created_at: string;
 }
 
+// Type to track which API is being used
+type PortalMode = "request" | "conversation";
+
 interface CustomerPortalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -116,6 +119,7 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
     const [codeCopied, setCodeCopied] = useState(false);
     const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
     const [review, setReview] = useState<ReviewData | null>(null);
+    const [portalMode, setPortalMode] = useState<PortalMode>("request");
     const messagesEndRef = useRef<HTMLDivElement>(null);
     const pollIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -176,23 +180,61 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
 
       setIsLoading(true);
       try {
-        const { data, error } = await supabase.functions.invoke("customer-portal-api", {
+        // First try customer-portal-api (for request flow)
+        const { data: requestData, error: requestError } = await supabase.functions.invoke("customer-portal-api", {
           body: { action: "get_status", code: code.trim() },
         });
 
-        if (error || data?.error) {
-          toast.error("Ogiltig kod eller förfrågan hittades inte");
+        if (!requestError && requestData?.request) {
+          setRequestStatus(requestData.request);
+          setPortalMode("request");
+          setIsConnected(true);
+          
+          if (requestData.request.conversationCode) {
+            await fetchMessagesForMode("request");
+            await fetchNegotiationStatusForMode("request");
+            await fetchReviewForMode("request");
+          }
           return;
         }
 
-        setRequestStatus(data.request);
-        setIsConnected(true);
-        
-        if (data.request.conversationCode) {
-          await fetchMessages();
-          await fetchNegotiationStatus();
-          await fetchReview();
+        // If customer-portal-api fails, try conversation-api (for direct conversation flow)
+        const { data: convData, error: convError } = await supabase.functions.invoke("conversation-api", {
+          body: { action: "get_conversation", code: code.trim() },
+        });
+
+        if (!convError && convData?.conversation) {
+          const conv = convData.conversation;
+          // Map conversation data to RequestStatus format
+          setRequestStatus({
+            id: conv.id,
+            requestId: conv.assignment_id,
+            customerName: conv.customer_name,
+            customerEmail: conv.customer_email,
+            status: conv.status,
+            createdAt: conv.created_at,
+            requestStatus: conv.status === "agreement_signed" ? "completed" : "contacted",
+            title: conv.assignment_title,
+            description: conv.assignment_description,
+            category: "",
+            budget: "",
+            timeline: "",
+            assignedFreelancerId: conv.freelancer_id,
+            assignmentId: conv.assignment_id,
+            freelancerName: conv.freelancer_name,
+            freelancerAvatar: conv.freelancer_avatar,
+            conversationCode: code.trim(),
+          });
+          setPortalMode("conversation");
+          setIsConnected(true);
+          
+          await fetchMessagesForMode("conversation");
+          await fetchNegotiationStatusForMode("conversation");
+          await fetchReviewForMode("conversation");
+          return;
         }
+
+        toast.error("Ogiltig kod eller förfrågan hittades inte");
       } catch (err) {
         console.error("Connect error:", err);
         toast.error("Kunde inte ansluta. Försök igen.");
@@ -201,68 +243,125 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
       }
     };
 
+    const getApiEndpoint = () => portalMode === "request" ? "customer-portal-api" : "conversation-api";
+    
+    const getCodeParam = () => {
+      if (portalMode === "request" && requestStatus?.conversationCode) {
+        return requestStatus.conversationCode;
+      }
+      return code.trim();
+    };
+
     const fetchStatus = async () => {
       try {
-        const { data, error } = await supabase.functions.invoke("customer-portal-api", {
-          body: { action: "get_status", code: code.trim() },
-        });
-
-        if (!error && data?.request) {
-          setRequestStatus(data.request);
+        if (portalMode === "request") {
+          const { data, error } = await supabase.functions.invoke("customer-portal-api", {
+            body: { action: "get_status", code: code.trim() },
+          });
+          if (!error && data?.request) {
+            setRequestStatus(data.request);
+          }
+        } else {
+          const { data, error } = await supabase.functions.invoke("conversation-api", {
+            body: { action: "get_conversation", code: code.trim() },
+          });
+          if (!error && data?.conversation) {
+            const conv = data.conversation;
+            setRequestStatus(prev => prev ? {
+              ...prev,
+              status: conv.status,
+              requestStatus: conv.status === "agreement_signed" ? "completed" : "contacted",
+            } : null);
+          }
         }
       } catch (err) {
         console.error("Fetch status error:", err);
       }
     };
 
-    const fetchMessages = async () => {
+    const fetchMessagesForMode = async (mode: PortalMode) => {
       try {
-        const { data, error } = await supabase.functions.invoke("customer-portal-api", {
-          body: { action: "get_messages", code: code.trim() },
-        });
-
-        if (!error && data?.messages) {
-          setMessages(data.messages);
+        if (mode === "request") {
+          const { data, error } = await supabase.functions.invoke("customer-portal-api", {
+            body: { action: "get_messages", code: code.trim() },
+          });
+          if (!error && data?.messages) {
+            setMessages(data.messages);
+          }
+        } else {
+          const { data, error } = await supabase.functions.invoke("conversation-api", {
+            body: { action: "get_messages", code: code.trim() },
+          });
+          if (!error && data?.messages) {
+            setMessages(data.messages);
+          }
         }
       } catch (err) {
         console.error("Fetch messages error:", err);
       }
     };
 
-    const fetchNegotiationStatus = async () => {
-      try {
-        const { data, error } = await supabase.functions.invoke("customer-portal-api", {
-          body: { action: "get_negotiation_status", code: code.trim() },
-        });
+    const fetchMessages = async () => {
+      await fetchMessagesForMode(portalMode);
+    };
 
-        if (!error && data?.status) {
-          setNegotiation(data.status);
+    const fetchNegotiationStatusForMode = async (mode: PortalMode) => {
+      try {
+        if (mode === "request") {
+          const { data, error } = await supabase.functions.invoke("customer-portal-api", {
+            body: { action: "get_negotiation_status", code: code.trim() },
+          });
+          if (!error && data?.status) {
+            setNegotiation(data.status);
+          }
+        } else {
+          const { data, error } = await supabase.functions.invoke("conversation-api", {
+            body: { action: "get_negotiation_status", code: code.trim() },
+          });
+          if (!error && data?.status) {
+            setNegotiation(data.status);
+          }
         }
       } catch (err) {
         console.error("Fetch negotiation error:", err);
       }
     };
 
-    const fetchReview = async () => {
-      try {
-        const { data, error } = await supabase.functions.invoke("customer-portal-api", {
-          body: { action: "get_review", code: code.trim() },
-        });
+    const fetchNegotiationStatus = async () => {
+      await fetchNegotiationStatusForMode(portalMode);
+    };
 
-        if (!error && data?.review) {
-          setReview(data.review);
+    const fetchReviewForMode = async (mode: PortalMode) => {
+      try {
+        if (mode === "request") {
+          const { data, error } = await supabase.functions.invoke("customer-portal-api", {
+            body: { action: "get_review", code: code.trim() },
+          });
+          if (!error && data?.review) {
+            setReview(data.review);
+          }
+        } else {
+          // conversation-api doesn't have get_review, use direct DB call via conversation code
+          // For now, skip review fetching for conversation mode
+          setReview(null);
         }
       } catch (err) {
         console.error("Fetch review error:", err);
       }
     };
 
+    const fetchReview = async () => {
+      await fetchReviewForMode(portalMode);
+    };
+
     const handleSubmitReview = async (rating: number, reviewText: string) => {
       try {
+        // For conversation mode, we need to use the conversation code directly with submit_review
+        const reviewCode = portalMode === "conversation" ? code.trim() : code.trim();
         const { data, error } = await supabase.functions.invoke("customer-portal-api", {
           body: {
             action: "submit_review",
-            code: code.trim(),
+            code: reviewCode,
             rating,
             reviewText,
           },
@@ -286,12 +385,14 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
 
       setIsSending(true);
       try {
-        const { data, error } = await supabase.functions.invoke("customer-portal-api", {
+        const endpoint = portalMode === "request" ? "customer-portal-api" : "conversation-api";
+        const { data, error } = await supabase.functions.invoke(endpoint, {
           body: {
             action: "send_message",
             code: code.trim(),
             message: newMessage.trim(),
             senderName: requestStatus?.customerName || "Kund",
+            senderType: "customer",
             attachmentUrl,
             attachmentType,
             attachmentName,
@@ -326,11 +427,13 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
 
       setIsSending(true);
       try {
-        const { data, error } = await supabase.functions.invoke("customer-portal-api", {
+        const endpoint = portalMode === "request" ? "customer-portal-api" : "conversation-api";
+        const { data, error } = await supabase.functions.invoke(endpoint, {
           body: {
             action: "propose_price",
             code: code.trim(),
             amount,
+            senderType: "customer",
           },
         });
 
@@ -359,11 +462,13 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
 
       setIsSending(true);
       try {
-        const { data, error } = await supabase.functions.invoke("customer-portal-api", {
+        const endpoint = portalMode === "request" ? "customer-portal-api" : "conversation-api";
+        const { data, error } = await supabase.functions.invoke(endpoint, {
           body: {
             action: "accept_proposal",
             code: code.trim(),
             signature: signatureData,
+            senderType: "customer",
           },
         });
 
@@ -387,7 +492,8 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
     const handleDownloadAgreement = async () => {
       setIsDownloadingPdf(true);
       try {
-        const { data, error } = await supabase.functions.invoke("customer-portal-api", {
+        const endpoint = portalMode === "request" ? "customer-portal-api" : "conversation-api";
+        const { data, error } = await supabase.functions.invoke(endpoint, {
           body: {
             action: "get_agreement_details",
             code: code.trim(),
@@ -427,6 +533,7 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
       setNegotiation(null);
       setReview(null);
       setActiveTab("status");
+      setPortalMode("request");
       if (pollIntervalRef.current) {
         clearInterval(pollIntervalRef.current);
       }
