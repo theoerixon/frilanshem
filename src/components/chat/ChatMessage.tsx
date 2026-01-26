@@ -33,7 +33,7 @@ export default function ChatMessage({ message, isOwnMessage }: ChatMessageProps)
       <div
         className={`max-w-[80%] rounded-2xl px-4 py-2 ${
           isOwnMessage
-            ? "bg-gold text-primary-foreground rounded-br-sm"
+            ? "bg-white text-black rounded-br-sm"
             : "bg-muted rounded-bl-sm"
         }`}
       >
@@ -85,7 +85,7 @@ export default function ChatMessage({ message, isOwnMessage }: ChatMessageProps)
         {/* Timestamp */}
         <p
           className={`text-xs mt-1 ${
-            isOwnMessage ? "text-primary-foreground/70" : "text-muted-foreground"
+            isOwnMessage ? "text-black/70" : "text-muted-foreground"
           }`}
         >
           {formatDate(message.created_at)}

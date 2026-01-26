@@ -112,7 +112,7 @@ export default function ChatFileUpload({ onFileUploaded, disabled }: ChatFileUpl
 
       {/* File Preview */}
       {previewFile && (
-        <div className="absolute bottom-full mb-2 left-0 right-0 p-3 bg-muted/80 backdrop-blur-sm rounded-lg border border-gold/20">
+        <div className="absolute bottom-full mb-2 left-0 right-0 p-3 bg-muted/80 backdrop-blur-sm rounded-lg border border-white/20">
           <div className="flex items-center gap-3">
             {previewUrl ? (
               <img
@@ -121,8 +121,8 @@ export default function ChatFileUpload({ onFileUploaded, disabled }: ChatFileUpl
                 className="w-16 h-16 object-cover rounded-lg"
               />
             ) : (
-              <div className="w-16 h-16 bg-gold/10 rounded-lg flex items-center justify-center">
-                <FileIcon className="w-8 h-8 text-gold" />
+              <div className="w-16 h-16 bg-white/10 rounded-lg flex items-center justify-center">
+                <FileIcon className="w-8 h-8 text-white" />
               </div>
             )}
             <div className="flex-1 min-w-0">
@@ -144,7 +144,7 @@ export default function ChatFileUpload({ onFileUploaded, disabled }: ChatFileUpl
                 size="sm"
                 onClick={handleUpload}
                 disabled={isUploading}
-                className="bg-gold text-primary-foreground hover:bg-gold-dark"
+                className="bg-white text-black hover:bg-white/95"
               >
                 {isUploading ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -165,7 +165,7 @@ export default function ChatFileUpload({ onFileUploaded, disabled }: ChatFileUpl
         onClick={() => fileInputRef.current?.click()}
         disabled={disabled || isUploading}
         title="Bifoga fil"
-        className="border-gold/30 hover:bg-gold/10"
+        className="border-white/30 hover:bg-white/10"
       >
         {isUploading ? (
           <Loader2 className="w-4 h-4 animate-spin" />

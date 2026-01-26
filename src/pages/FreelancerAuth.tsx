@@ -342,7 +342,7 @@ const FreelancerAuth = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full h-12 bg-gradient-to-r from-gold to-gold-light text-primary-foreground rounded-full font-medium hover:opacity-90 transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(212,164,24,0.25)]"
+                  className="w-full h-12 bg-white text-black rounded-full font-medium hover:bg-white/95 transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(255,255,255,0.15)]"
                 >
                   {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
                   {viewMode === "login" && "Logga in"}
