@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -86,7 +84,9 @@
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    @apply bg-background text-foreground antialiased;
+    /* SF Pro font stack - uses system fonts on Apple devices, falls back to Inter/system fonts */
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, sans-serif;
   }
 }
 
@@ -101,21 +101,27 @@
 
   .heading-xl {
     @apply text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight leading-tight;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
   }
 
   .heading-hero {
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
     @apply text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight leading-tight;
     text-shadow: 0 2px 40px rgba(0, 0, 0, 0.3);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
 
   .heading-lg {
     @apply text-3xl md:text-4xl font-semibold tracking-tight;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
   }
 
   .heading-md {
     @apply text-2xl md:text-3xl font-semibold tracking-tight;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.015em;
   }
 
   .body-lg {
