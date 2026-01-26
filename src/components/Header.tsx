@@ -97,9 +97,9 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup, onOpenCustomerPortal 
             )}
             <button 
               onClick={onRequestFreelancer}
-              className="inline-flex items-center justify-center h-10 px-5 text-sm font-medium bg-white text-black rounded-full hover:bg-white/90 transition-all shadow-[0_4px_16px_rgba(255,255,255,0.15)]"
+              className="inline-flex items-center justify-center h-10 px-5 text-sm font-medium bg-white text-black rounded-full hover:bg-white/95 transition-all shadow-[0_4px_16px_rgba(255,255,255,0.1)]"
             >
-              Hitta frilansare
+              Ansök om frilansare
             </button>
           </div>
 
