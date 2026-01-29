@@ -38,7 +38,7 @@ const StickyCTA = ({ onRequestFreelancer }: StickyCTAProps) => {
         >
           <motion.button
             onClick={onRequestFreelancer}
-            className="inline-flex items-center gap-2 h-12 px-6 text-sm font-medium bg-white text-black rounded-full shadow-[0_8px_30px_rgba(255,255,255,0.2)]"
+            className="inline-flex items-center gap-2 h-12 px-6 text-sm font-medium bg-white text-black rounded-full shadow-[0_8px_30px_rgba(255,255,255,0.15)] border border-white/20"
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.98 }}
             transition={{ type: "spring", stiffness: 400, damping: 17 }}

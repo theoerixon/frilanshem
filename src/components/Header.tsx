@@ -44,7 +44,7 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup, onOpenCustomerPortal 
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-md">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-transparent backdrop-blur-md">
         <div className="container-custom flex items-center justify-between h-20">
           <Link to="/" className="flex items-center gap-3">
             <img src={logo} alt="Frilanshem" className="h-10 w-10 object-contain" width={40} height={40} loading="eager" />
@@ -56,7 +56,7 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup, onOpenCustomerPortal 
               <a
                 key={link.href}
                 href={link.href}
-                className="text-sm font-medium text-white hover:text-white/80 transition-colors"
+                className="text-sm font-medium text-white/80 hover:text-white transition-colors"
               >
                 {link.label}
               </a>
@@ -67,7 +67,7 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup, onOpenCustomerPortal 
             {/* Customer Portal Button */}
             <button
               onClick={onOpenCustomerPortal}
-              className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium border border-white text-white rounded-full hover:bg-white hover:text-black transition-all"
+              className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium border border-white/30 text-white rounded-full hover:bg-white/10 transition-all"
             >
               <KeyRound className="w-4 h-4" />
               Ange din kod
@@ -76,9 +76,9 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup, onOpenCustomerPortal 
             {user && profile ? (
               <button
                 onClick={handleDashboardClick}
-                className="inline-flex items-center gap-2 text-sm font-medium text-white hover:text-white/80 transition-colors"
+                className="inline-flex items-center gap-2 text-sm font-medium text-white/80 hover:text-white transition-colors"
               >
-                <Avatar className="h-8 w-8 border border-white">
+                <Avatar className="h-8 w-8 border border-white/20">
                   <AvatarImage src={profile.avatar_url || undefined} alt={profile.full_name} />
                   <AvatarFallback className="bg-white text-black text-xs">
                     {getInitials(profile.full_name)}
@@ -89,7 +89,7 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup, onOpenCustomerPortal 
             ) : (
               <Link
                 to="/frilansare/logga-in"
-                className="inline-flex items-center gap-2 text-sm font-medium text-white hover:text-white/80 transition-colors"
+                className="inline-flex items-center gap-2 text-sm font-medium text-white/80 hover:text-white transition-colors"
               >
                 <LogIn className="w-4 h-4" />
                 Logga in
