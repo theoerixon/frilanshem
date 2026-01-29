@@ -1,0 +1,92 @@
+import { useState, useEffect, useCallback } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "./useAuth";
+
+interface SubscriptionStatus {
+  subscribed: boolean;
+  plan: "bas" | "premium" | null;
+  subscriptionEnd: string | null;
+  canAcceptAssignments: boolean;
+  monthlyUsage: number;
+  monthlyLimit: number;
+  loading: boolean;
+  error: string | null;
+}
+
+export function useSubscription() {
+  const { user } = useAuth();
+  const [status, setStatus] = useState<SubscriptionStatus>({
+    subscribed: false,
+    plan: null,
+    subscriptionEnd: null,
+    canAcceptAssignments: false,
+    monthlyUsage: 0,
+    monthlyLimit: 0,
+    loading: true,
+    error: null,
+  });
+
+  const checkSubscription = useCallback(async () => {
+    if (!user) {
+      setStatus((prev) => ({ ...prev, loading: false }));
+      return;
+    }
+
+    try {
+      const { data, error } = await supabase.functions.invoke("check-subscription");
+
+      if (error) {
+        throw error;
+      }
+
+      setStatus({
+        subscribed: data.subscribed,
+        plan: data.plan,
+        subscriptionEnd: data.subscription_end,
+        canAcceptAssignments: data.can_accept_assignments,
+        monthlyUsage: data.monthly_usage,
+        monthlyLimit: data.monthly_limit,
+        loading: false,
+        error: null,
+      });
+    } catch (err) {
+      console.error("Error checking subscription:", err);
+      setStatus((prev) => ({
+        ...prev,
+        loading: false,
+        error: err instanceof Error ? err.message : "Failed to check subscription",
+      }));
+    }
+  }, [user]);
+
+  useEffect(() => {
+    checkSubscription();
+
+    // Refresh subscription status every minute
+    const interval = setInterval(checkSubscription, 60000);
+    return () => clearInterval(interval);
+  }, [checkSubscription]);
+
+  const openPortal = async () => {
+    try {
+      const { data, error } = await supabase.functions.invoke("subscription-portal");
+
+      if (error) {
+        throw error;
+      }
+
+      if (data?.url) {
+        window.open(data.url, "_blank");
+      }
+    } catch (err) {
+      console.error("Error opening portal:", err);
+      throw err;
+    }
+  };
+
+  return {
+    ...status,
+    refresh: checkSubscription,
+    openPortal,
+  };
+}

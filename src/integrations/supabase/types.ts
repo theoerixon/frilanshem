@@ -120,6 +120,35 @@ export type Database = {
           },
         ]
       }
+      community_messages: {
+        Row: {
+          content: string
+          created_at: string
+          freelancer_id: string
+          id: string
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          freelancer_id: string
+          id?: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          freelancer_id?: string
+          id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_messages_freelancer_id_fkey"
+            columns: ["freelancer_id"]
+            isOneToOne: false
+            referencedRelation: "freelancer_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       conversation_messages: {
         Row: {
           attachment_name: string | null
@@ -435,6 +464,88 @@ export type Database = {
           },
           {
             foreignKeyName: "freelancer_reviews_freelancer_id_fkey"
+            columns: ["freelancer_id"]
+            isOneToOne: false
+            referencedRelation: "freelancer_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      freelancer_subscriptions: {
+        Row: {
+          created_at: string
+          current_period_end: string | null
+          current_period_start: string | null
+          freelancer_id: string
+          id: string
+          plan: Database["public"]["Enums"]["subscription_plan"]
+          status: string
+          stripe_customer_id: string | null
+          stripe_subscription_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          current_period_end?: string | null
+          current_period_start?: string | null
+          freelancer_id: string
+          id?: string
+          plan: Database["public"]["Enums"]["subscription_plan"]
+          status?: string
+          stripe_customer_id?: string | null
+          stripe_subscription_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          current_period_end?: string | null
+          current_period_start?: string | null
+          freelancer_id?: string
+          id?: string
+          plan?: Database["public"]["Enums"]["subscription_plan"]
+          status?: string
+          stripe_customer_id?: string | null
+          stripe_subscription_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "freelancer_subscriptions_freelancer_id_fkey"
+            columns: ["freelancer_id"]
+            isOneToOne: true
+            referencedRelation: "freelancer_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      monthly_assignment_usage: {
+        Row: {
+          accepted_count: number
+          created_at: string
+          freelancer_id: string
+          id: string
+          month_year: string
+          updated_at: string
+        }
+        Insert: {
+          accepted_count?: number
+          created_at?: string
+          freelancer_id: string
+          id?: string
+          month_year: string
+          updated_at?: string
+        }
+        Update: {
+          accepted_count?: number
+          created_at?: string
+          freelancer_id?: string
+          id?: string
+          month_year?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "monthly_assignment_usage_freelancer_id_fkey"
             columns: ["freelancer_id"]
             isOneToOne: false
             referencedRelation: "freelancer_profiles"
@@ -954,6 +1065,10 @@ export type Database = {
         Args: { gross_amount: number }
         Returns: number
       }
+      can_accept_assignment: {
+        Args: { p_freelancer_id: string }
+        Returns: boolean
+      }
       can_view_assignment_contact: {
         Args: { assignment_id: string }
         Returns: boolean
@@ -1073,12 +1188,20 @@ export type Database = {
           review_text: string
         }[]
       }
+      has_premium_subscription: {
+        Args: { p_user_id: string }
+        Returns: boolean
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
         Returns: boolean
+      }
+      increment_assignment_usage: {
+        Args: { p_freelancer_id: string }
+        Returns: undefined
       }
       is_verified_for_category: {
         Args: {
@@ -1125,6 +1248,7 @@ export type Database = {
         | "confirmed"
         | "failed"
         | "cancelled"
+      subscription_plan: "bas" | "premium"
       webhook_event_type:
         | "checkout.session.completed"
         | "payment_intent.succeeded"
@@ -1286,6 +1410,7 @@ export const Constants = {
         "failed",
         "cancelled",
       ],
+      subscription_plan: ["bas", "premium"],
       webhook_event_type: [
         "checkout.session.completed",
         "payment_intent.succeeded",

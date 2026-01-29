@@ -38,3 +38,15 @@ verify_jwt = false
 
 [functions.payment-status]
 verify_jwt = false
+
+[functions.create-subscription]
+verify_jwt = false
+
+[functions.check-subscription]
+verify_jwt = false
+
+[functions.subscription-portal]
+verify_jwt = false
+
+[functions.subscription-webhook]
+verify_jwt = false
