@@ -475,6 +475,24 @@ const handler = async (req: Request): Promise<Response> => {
           );
         }
 
+        // Send notification email to freelancer
+        try {
+          const supabaseUrl = Deno.env.get("SUPABASE_URL");
+          await fetch(`${supabaseUrl}/functions/v1/notify-freelancer-decision`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              freelancerId: requestData[0].assigned_freelancer_id,
+              customerName: requestData[0].customer_name,
+              assignmentTitle: requestData[0].request_title,
+              decision: "approved",
+            }),
+          });
+          console.log("Approval notification sent to freelancer");
+        } catch (notifyErr) {
+          console.error("Failed to send approval notification:", notifyErr);
+        }
+
         return new Response(
           JSON.stringify(data),
           { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
@@ -509,6 +527,25 @@ const handler = async (req: Request): Promise<Response> => {
             JSON.stringify({ error: "Failed to decline freelancer" }),
             { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
           );
+        }
+
+        // Send notification email to freelancer
+        try {
+          const supabaseUrl = Deno.env.get("SUPABASE_URL");
+          await fetch(`${supabaseUrl}/functions/v1/notify-freelancer-decision`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              freelancerId: requestData[0].assigned_freelancer_id,
+              customerName: requestData[0].customer_name,
+              assignmentTitle: requestData[0].request_title,
+              decision: "declined",
+              reason: reason || null,
+            }),
+          });
+          console.log("Decline notification sent to freelancer");
+        } catch (notifyErr) {
+          console.error("Failed to send decline notification:", notifyErr);
         }
 
         return new Response(
