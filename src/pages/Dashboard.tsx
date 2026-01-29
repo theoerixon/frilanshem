@@ -230,6 +230,8 @@ const Dashboard = () => {
   const pendingCategories = categories.filter((c) => !c.is_verified);
   const pendingAssignments = assignments.filter((a) => a.status === "pending");
   const acceptedAssignments = assignments.filter((a) => a.status === "accepted");
+  const completedAssignments = assignments.filter((a) => a.status === "completed");
+  const hasIncompleteAssignment = acceptedAssignments.length > 0;
 
   return (
     <PageTransition>
@@ -280,20 +282,27 @@ const Dashboard = () => {
           </div>
 
           {/* Stats */}
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-8">
+          <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 mb-8">
             <div className="bg-card rounded-xl p-6 border border-border">
               <div className="flex items-center gap-3 mb-2">
-                <Clock className="w-5 h-5 text-muted-foreground" />
+                <Clock className="w-5 h-5 text-blue-400" />
                 <span className="text-sm font-medium text-muted-foreground">Nya uppdrag</span>
               </div>
               <p className="text-3xl font-semibold text-white">{pendingAssignments.length}</p>
             </div>
             <div className="bg-card rounded-xl p-6 border border-border">
               <div className="flex items-center gap-3 mb-2">
-                <CheckCircle2 className="w-5 h-5 text-muted-foreground" />
-                <span className="text-sm font-medium text-muted-foreground">Aktiva uppdrag</span>
+                <Briefcase className="w-5 h-5 text-amber-400" />
+                <span className="text-sm font-medium text-muted-foreground">Pågående</span>
               </div>
               <p className="text-3xl font-semibold text-white">{acceptedAssignments.length}</p>
+            </div>
+            <div className="bg-card rounded-xl p-6 border border-border">
+              <div className="flex items-center gap-3 mb-2">
+                <CheckCircle2 className="w-5 h-5 text-green-400" />
+                <span className="text-sm font-medium text-muted-foreground">Slutförda</span>
+              </div>
+              <p className="text-3xl font-semibold text-white">{completedAssignments.length}</p>
             </div>
             <div className="bg-card rounded-xl p-6 border border-border">
               <div className="flex items-center gap-3 mb-2">
@@ -304,7 +313,7 @@ const Dashboard = () => {
             </div>
             <div className="bg-card rounded-xl p-6 border border-border">
               <div className="flex items-center gap-3 mb-2">
-                <Briefcase className="w-5 h-5 text-muted-foreground" />
+                <CreditCard className="w-5 h-5 text-muted-foreground" />
                 <span className="text-sm font-medium text-muted-foreground">Denna månad</span>
               </div>
               <p className="text-3xl font-semibold text-white">
@@ -312,6 +321,19 @@ const Dashboard = () => {
               </p>
             </div>
           </div>
+
+          {/* Incomplete assignment warning */}
+          {hasIncompleteAssignment && (
+            <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4 mb-8 flex items-start gap-3">
+              <AlertCircle className="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" />
+              <div>
+                <p className="font-medium text-amber-500">Du har ett pågående uppdrag</p>
+                <p className="text-sm text-amber-500/70 mt-1">
+                  Du kan inte acceptera nya uppdrag förrän ditt pågående uppdrag är markerat som slutfört.
+                </p>
+              </div>
+            </div>
+          )}
 
           {/* Subscription warning */}
           {!subscribed && (
@@ -413,7 +435,7 @@ const Dashboard = () => {
                 <div className="flex items-center justify-center py-12">
                   <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
                 </div>
-              ) : pendingAssignments.length === 0 && acceptedAssignments.length === 0 ? (
+              ) : pendingAssignments.length === 0 && acceptedAssignments.length === 0 && completedAssignments.length === 0 ? (
                 <div className="text-center py-12">
                   <Briefcase className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
                   <h3 className="text-lg font-medium mb-2">Inga uppdrag ännu</h3>
@@ -427,26 +449,13 @@ const Dashboard = () => {
                 </div>
               ) : (
                 <>
-                  {pendingAssignments.length > 0 && (
-                    <div>
-                      <h2 className="text-lg font-semibold mb-4">Nya uppdrag</h2>
-                      <div className="space-y-4">
-                        {pendingAssignments.map((assignment) => (
-                          <AssignmentCard
-                            key={assignment.id}
-                            assignment={assignment}
-                            categoryLabels={CATEGORY_LABELS}
-                            onAccept={() => handleAcceptAssignment(assignment.id)}
-                            onDecline={() => handleDeclineAssignment(assignment.id)}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
+                  {/* Active assignments - show first as priority */}
                   {acceptedAssignments.length > 0 && (
                     <div>
-                      <h2 className="text-lg font-semibold mb-4">Aktiva uppdrag</h2>
+                      <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
+                        <Briefcase className="w-5 h-5 text-amber-400" />
+                        Pågående uppdrag
+                      </h2>
                       <div className="space-y-4">
                         {acceptedAssignments.map((assignment) => (
                           <AssignmentCard
@@ -454,6 +463,59 @@ const Dashboard = () => {
                             assignment={assignment}
                             categoryLabels={CATEGORY_LABELS}
                             isAccepted
+                            freelancerId={profile.id}
+                            freelancerName={profile.full_name}
+                            onComplete={fetchAssignments}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* New assignments */}
+                  {pendingAssignments.length > 0 && (
+                    <div>
+                      <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
+                        <Clock className="w-5 h-5 text-blue-400" />
+                        Nya uppdrag
+                        {hasIncompleteAssignment && (
+                          <span className="text-xs font-normal text-muted-foreground ml-2">
+                            (Kan inte accepteras förrän pågående uppdrag är slutfört)
+                          </span>
+                        )}
+                      </h2>
+                      <div className="space-y-4">
+                        {pendingAssignments.map((assignment) => (
+                          <AssignmentCard
+                            key={assignment.id}
+                            assignment={assignment}
+                            categoryLabels={CATEGORY_LABELS}
+                            onAccept={hasIncompleteAssignment ? undefined : () => handleAcceptAssignment(assignment.id)}
+                            onDecline={() => handleDeclineAssignment(assignment.id)}
+                            freelancerId={profile.id}
+                            freelancerName={profile.full_name}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Completed assignments */}
+                  {completedAssignments.length > 0 && (
+                    <div>
+                      <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
+                        <CheckCircle2 className="w-5 h-5 text-green-400" />
+                        Slutförda uppdrag
+                      </h2>
+                      <div className="space-y-4">
+                        {completedAssignments.map((assignment) => (
+                          <AssignmentCard
+                            key={assignment.id}
+                            assignment={assignment}
+                            categoryLabels={CATEGORY_LABELS}
+                            isAccepted
+                            freelancerId={profile.id}
+                            freelancerName={profile.full_name}
                           />
                         ))}
                       </div>

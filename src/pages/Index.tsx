@@ -5,6 +5,7 @@ import Hero from "@/components/Hero";
 
 // Lazy load below-the-fold components
 const HowItWorks = lazy(() => import("@/components/HowItWorks"));
+const TestimonialMarquee = lazy(() => import("@/components/TestimonialMarquee"));
 const FAQ = lazy(() => import("@/components/FAQ"));
 const Contact = lazy(() => import("@/components/Contact"));
 const Footer = lazy(() => import("@/components/Footer"));
@@ -44,6 +45,7 @@ const Index = () => {
           
           <Suspense fallback={null}>
             <HowItWorks onRequestFreelancer={handleOpenRequestModal} />
+            <TestimonialMarquee />
             <FAQ />
             <Contact 
               onRequestFreelancer={handleOpenRequestModal} 
