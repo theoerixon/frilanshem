@@ -18,6 +18,7 @@ interface PortalRequest {
   attachmentName?: string;
   rating?: number;
   reviewText?: string;
+  reason?: string;
 }
 
 const escapeHtml = (text: string): string => {
@@ -81,6 +82,20 @@ const handler = async (req: Request): Promise<Response> => {
 
         const requestData = data[0];
         
+        // Get customer_approved status from conversation if exists
+        let customerApproved = false;
+        let assignmentStatus = null;
+        
+        if (requestData.conversation_code) {
+          const { data: convData } = await supabase.rpc("get_conversation_by_code", {
+            p_code: requestData.conversation_code,
+          });
+          if (convData && convData.length > 0) {
+            customerApproved = convData[0].customer_approved || false;
+            assignmentStatus = convData[0].assignment_status || null;
+          }
+        }
+        
         return new Response(
           JSON.stringify({
             status: "success",
@@ -102,6 +117,8 @@ const handler = async (req: Request): Promise<Response> => {
               freelancerName: requestData.freelancer_name,
               freelancerAvatar: requestData.freelancer_avatar,
               conversationCode: requestData.conversation_code,
+              customerApproved,
+              assignmentStatus,
             },
           }),
           { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
@@ -427,6 +444,75 @@ const handler = async (req: Request): Promise<Response> => {
 
         return new Response(
           JSON.stringify({ review: data?.[0] || null }),
+          { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+
+      case "approve_freelancer": {
+        // Get the conversation code
+        const { data: requestData } = await supabase.rpc("get_request_by_code", {
+          p_code: sanitizedCode,
+        });
+
+        if (!requestData || requestData.length === 0 || !requestData[0].conversation_code) {
+          return new Response(
+            JSON.stringify({ error: "No active conversation" }),
+            { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+          );
+        }
+
+        const conversationCode = requestData[0].conversation_code;
+        
+        const { data, error } = await supabase.rpc("customer_approve_freelancer", {
+          p_code: conversationCode,
+        });
+
+        if (error) {
+          console.error("Error approving freelancer:", error);
+          return new Response(
+            JSON.stringify({ error: "Failed to approve freelancer" }),
+            { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+          );
+        }
+
+        return new Response(
+          JSON.stringify(data),
+          { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+
+      case "decline_freelancer": {
+        const { reason } = body as { reason?: string };
+        
+        // Get the conversation code
+        const { data: requestData } = await supabase.rpc("get_request_by_code", {
+          p_code: sanitizedCode,
+        });
+
+        if (!requestData || requestData.length === 0 || !requestData[0].conversation_code) {
+          return new Response(
+            JSON.stringify({ error: "No active conversation" }),
+            { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+          );
+        }
+
+        const conversationCode = requestData[0].conversation_code;
+        
+        const { data, error } = await supabase.rpc("customer_decline_freelancer", {
+          p_code: conversationCode,
+          p_reason: reason || null,
+        });
+
+        if (error) {
+          console.error("Error declining freelancer:", error);
+          return new Response(
+            JSON.stringify({ error: "Failed to decline freelancer" }),
+            { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+          );
+        }
+
+        return new Response(
+          JSON.stringify(data),
           { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
         );
       }

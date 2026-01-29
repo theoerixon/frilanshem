@@ -14,6 +14,7 @@ import { generateAgreementPdf } from "@/lib/generateAgreementPdf";
 import ReviewForm from "./ReviewForm";
 import ReviewDisplay from "./ReviewDisplay";
 import PaymentSection from "./PaymentSection";
+import FreelancerApprovalSection from "./FreelancerApprovalSection";
 interface Message {
   id: string;
   sender_type: string;
@@ -43,6 +44,8 @@ interface RequestStatus {
   freelancerName: string | null;
   freelancerAvatar: string | null;
   conversationCode: string | null;
+  customerApproved: boolean;
+  assignmentStatus: string | null;
 }
 
 interface NegotiationStatus {
@@ -224,6 +227,8 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
             freelancerName: conv.freelancer_name,
             freelancerAvatar: conv.freelancer_avatar,
             conversationCode: code.trim(),
+            customerApproved: conv.customer_approved || false,
+            assignmentStatus: conv.assignment_status || null,
           });
           setPortalMode("conversation");
           setIsConnected(true);
@@ -376,6 +381,54 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
         await fetchReview();
       } catch (err) {
         console.error("Submit review error:", err);
+        toast.error("Något gick fel");
+      }
+    };
+
+    const handleApproveFreelancer = async () => {
+      try {
+        const endpoint = portalMode === "request" ? "customer-portal-api" : "conversation-api";
+        const { data, error } = await supabase.functions.invoke(endpoint, {
+          body: {
+            action: "approve_freelancer",
+            code: code.trim(),
+          },
+        });
+
+        if (error || data?.error) {
+          toast.error(data?.error || "Kunde inte godkänna frilansaren");
+          return;
+        }
+
+        toast.success("Du har godkänt frilansaren!");
+        await fetchStatus();
+      } catch (err) {
+        console.error("Approve freelancer error:", err);
+        toast.error("Något gick fel");
+      }
+    };
+
+    const handleDeclineFreelancer = async (reason?: string) => {
+      try {
+        const endpoint = portalMode === "request" ? "customer-portal-api" : "conversation-api";
+        const { data, error } = await supabase.functions.invoke(endpoint, {
+          body: {
+            action: "decline_freelancer",
+            code: code.trim(),
+            reason,
+          },
+        });
+
+        if (error || data?.error) {
+          toast.error(data?.error || "Kunde inte neka frilansaren");
+          return;
+        }
+
+        toast.success("Du har nekat frilansaren. Uppdraget publiceras igen.");
+        // Disconnect and reset since the assignment status changed
+        handleDisconnect();
+      } catch (err) {
+        console.error("Decline freelancer error:", err);
         toast.error("Något gick fel");
       }
     };
@@ -741,7 +794,12 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
                         )}
                         <div>
                           <p className="font-medium text-green-400">{requestStatus.freelancerName}</p>
-                          <p className="text-xs text-green-400/70">Har tagit sig an ditt uppdrag</p>
+                          <p className="text-xs text-green-400/70">
+                            {requestStatus.customerApproved 
+                              ? "Godkänd av dig" 
+                              : "Har tagit sig an ditt uppdrag"
+                            }
+                          </p>
                         </div>
                       </div>
                       <Button
@@ -752,6 +810,19 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
                         Öppna chatt
                       </Button>
                     </div>
+                  )}
+
+                  {/* Customer Approval Section - Show when freelancer assigned but not yet approved */}
+                  {requestStatus?.freelancerName && 
+                   !requestStatus?.customerApproved && 
+                   requestStatus?.assignmentStatus !== "completed" && (
+                    <FreelancerApprovalSection
+                      freelancerName={requestStatus.freelancerName}
+                      freelancerAvatar={requestStatus.freelancerAvatar}
+                      isApproved={requestStatus.customerApproved}
+                      onApprove={handleApproveFreelancer}
+                      onDecline={handleDeclineFreelancer}
+                    />
                   )}
 
                   {/* Request Details */}
