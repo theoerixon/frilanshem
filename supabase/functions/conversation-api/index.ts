@@ -17,6 +17,7 @@ interface ConversationRequest {
   attachmentUrl?: string;
   attachmentType?: string;
   attachmentName?: string;
+  reason?: string;
 }
 
 const escapeHtml = (text: string): string => {
@@ -446,6 +447,47 @@ const handler = async (req: Request): Promise<Response> => {
               signedAt: agreementData.freelancer_agreed_at || agreementData.customer_agreed_at,
             },
           }),
+          { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+
+      case "approve_freelancer": {
+        const { data, error } = await supabase.rpc("customer_approve_freelancer", {
+          p_code: sanitizedCode,
+        });
+
+        if (error) {
+          console.error("Error approving freelancer:", error);
+          return new Response(
+            JSON.stringify({ error: "Failed to approve freelancer" }),
+            { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+          );
+        }
+
+        return new Response(
+          JSON.stringify(data),
+          { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+
+      case "decline_freelancer": {
+        const { reason } = body as { reason?: string };
+        
+        const { data, error } = await supabase.rpc("customer_decline_freelancer", {
+          p_code: sanitizedCode,
+          p_reason: reason || null,
+        });
+
+        if (error) {
+          console.error("Error declining freelancer:", error);
+          return new Response(
+            JSON.stringify({ error: "Failed to decline freelancer" }),
+            { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+          );
+        }
+
+        return new Response(
+          JSON.stringify(data),
           { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
         );
       }

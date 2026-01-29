@@ -166,6 +166,27 @@ const AssignmentCard = ({
         toast.error("Kunde inte markera uppdraget som slutfört");
       } else {
         toast.success("Uppdraget har markerats som slutfört!");
+        
+        // Send completion notification email to customer
+        if (conversation?.unique_code) {
+          try {
+            await supabase.functions.invoke("notify-assignment-completed", {
+              body: {
+                assignmentId: assignment.id,
+                customerName: assignment.company_name,
+                customerEmail: assignment.contact_email,
+                freelancerName: freelancerName || "Frilansare",
+                assignmentTitle: assignment.title,
+                conversationCode: conversation.unique_code,
+              },
+            });
+            console.log("Completion notification sent successfully");
+          } catch (notifyErr) {
+            console.error("Error sending completion notification:", notifyErr);
+            // Don't fail the completion if notification fails
+          }
+        }
+        
         if (onComplete) {
           onComplete();
         }

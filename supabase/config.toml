@@ -50,3 +50,6 @@ verify_jwt = false
 
 [functions.subscription-webhook]
 verify_jwt = false
+
+[functions.notify-assignment-completed]
+verify_jwt = false

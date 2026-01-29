@@ -23,6 +23,8 @@ export type Database = {
           contact_email: string
           contact_phone: string | null
           created_at: string
+          customer_approved_at: string | null
+          customer_declined_at: string | null
           deadline: string | null
           declined_at: string | null
           description: string
@@ -40,6 +42,8 @@ export type Database = {
           contact_email: string
           contact_phone?: string | null
           created_at?: string
+          customer_approved_at?: string | null
+          customer_declined_at?: string | null
           deadline?: string | null
           declined_at?: string | null
           description: string
@@ -57,6 +61,8 @@ export type Database = {
           contact_email?: string
           contact_phone?: string | null
           created_at?: string
+          customer_approved_at?: string | null
+          customer_declined_at?: string | null
           deadline?: string | null
           declined_at?: string | null
           description?: string
@@ -1108,14 +1114,21 @@ export type Database = {
           unique_code: string
         }[]
       }
+      customer_approve_freelancer: { Args: { p_code: string }; Returns: Json }
+      customer_decline_freelancer: {
+        Args: { p_code: string; p_reason?: string }
+        Returns: Json
+      }
       generate_conversation_code: { Args: never; Returns: string }
       get_conversation_by_code: {
         Args: { p_code: string }
         Returns: {
           assignment_description: string
           assignment_id: string
+          assignment_status: string
           assignment_title: string
           created_at: string
+          customer_approved: boolean
           customer_email: string
           customer_name: string
           freelancer_avatar: string
