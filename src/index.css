@@ -48,29 +48,29 @@
   }
 
   .dark {
-    --background: 0 0% 3%; /* Pure black */
-    --foreground: 0 0% 96%; /* Off-white */
-    --card: 0 0% 6%; /* Slightly lighter card */
-    --card-foreground: 0 0% 96%;
-    --popover: 0 0% 6%;
-    --popover-foreground: 0 0% 96%;
-    --primary: 0 0% 96%; /* White */
-    --primary-foreground: 0 0% 3%;
-    --secondary: 0 0% 12%;
-    --secondary-foreground: 0 0% 96%;
-    --muted: 0 0% 12%;
-    --muted-foreground: 0 0% 55%;
-    --accent: 0 0% 96%;
-    --accent-foreground: 0 0% 3%;
-    --border: 0 0% 18%;
-    --input: 0 0% 14%;
-    --ring: 0 0% 96%;
+    --background: 0 0% 0%; /* Pure black */
+    --foreground: 0 0% 100%; /* Pure white */
+    --card: 0 0% 0%; /* Pure black cards */
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 0%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 0 0% 100%; /* Pure white */
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 0 0% 100%;
+    --accent-foreground: 0 0% 0%;
+    --border: 0 0% 20%;
+    --input: 0 0% 12%;
+    --ring: 0 0% 100%;
 
     /* Premium Monochrome Palette - Dark Mode */
-    --gold: 0 0% 96%; /* White replaces gold */
-    --gold-light: 0 0% 85%; /* Light gray */
-    --gold-dark: 0 0% 75%; /* Medium gray */
-    --gold-muted: 0 0% 35%; /* Muted gray */
+    --gold: 0 0% 100%; /* Pure white replaces gold */
+    --gold-light: 0 0% 90%;
+    --gold-dark: 0 0% 80%;
+    --gold-muted: 0 0% 40%;
   }
 }
 

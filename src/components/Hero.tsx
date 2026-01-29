@@ -75,7 +75,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
       >
         <div className="max-w-5xl mx-auto text-center">
           <h1 className="heading-hero text-white px-4 leading-tight">
-            <span className="text-white/90">Vi hjälper dig att hitta din </span>
+            <span className="text-white">Vi hjälper dig att hitta din </span>
             <span className="inline-block relative min-w-[260px] md:min-w-[420px]">
               <AnimatePresence mode="wait">
                 <motion.span
@@ -84,7 +84,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
                   animate={{ opacity: 1, transform: "translateY(0px)", filter: "blur(0px)" }}
                   exit={{ opacity: 0, transform: "translateY(-20px)", filter: "blur(8px)" }}
                   transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
-                  className="inline-block bg-gradient-to-r from-gold via-gold-light to-gold bg-clip-text text-transparent drop-shadow-[0_2px_10px_rgba(212,164,24,0.3)]"
+                  className="inline-block text-white"
                 >
                   {freelancerCategories[currentIndex]}
                 </motion.span>
@@ -93,7 +93,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
           </h1>
           
           <motion.p 
-            className="text-lg md:text-xl leading-relaxed mt-8 max-w-2xl mx-auto text-white/90 px-4 will-change-transform"
+            className="text-lg md:text-xl leading-relaxed mt-8 max-w-2xl mx-auto text-white px-4 will-change-transform"
             initial={{ opacity: 0, transform: "translateY(30px)" }}
             animate={{ opacity: 1, transform: "translateY(0px)" }}
             transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
