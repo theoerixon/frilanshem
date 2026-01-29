@@ -1,4 +1,4 @@
-import { FileText, Users, Briefcase, CheckCircle, ChevronDown } from "lucide-react";
+import { FileText, Users, Briefcase, CheckCircle, ChevronDown, AlertCircle, MessageCircle, Phone, Headphones } from "lucide-react";
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -6,12 +6,12 @@ const steps = [
   {
     icon: FileText,
     title: "Ansökan",
-    description: "Berätta om ditt projekt i ett enkelt formulär - vad behöver du, när och vilken budget? Vi analyserar dina behov och matchar dig med de frilansare som passar bäst. Inga felaktiga förslag - bara relevanta proffs.",
+    description: "Beskriv ditt projekt via ett enkelt formulär – vad behöver du, när ska det utföras och vilken budget har du? Uppdraget blir synligt för frilansare och du notifieras när någon accepterar.",
     details: [
       "Fyll i vårt enkla formulär med information om ditt projekt",
-      "Beskriv vilken typ av kompetens du söker och projektets omfattning",
-      "Ange din budget och önskad tidsram för leverans",
-      "Vi återkommer inom 24 timmar med förslag på lämpliga frilansare"
+      "Beskriv vad uppdraget gäller, önskad tidsram och budget",
+      "Uppdraget publiceras och blir synligt för kvalificerade frilansare",
+      "Du får notifikation via e-post när en frilansare accepterar uppdraget"
     ],
     iconColor: "text-blue-400",
     iconBg: "bg-blue-500/10",
@@ -20,12 +20,13 @@ const steps = [
   {
     icon: Users,
     title: "Matchning",
-    description: "Vi väljer ut 2-4 kvalitetssäkrade frilansare som har rätt erfarenhet och tillgänglighet. Du får deras profiler, portfolio och timpris direkt - välj den du gillar bäst eller be om fler alternativ.",
+    description: "Efter att frilansaren accepterat kan ni föra dialog via chatt eller telefon. Du godkänner eller nekar frilansaren – om båda godkänner uppstår ett bindande avtal.",
     details: [
-      "Vi analyserar dina behov och matchar med våra verifierade frilansare",
-      "Alla frilansare är noggrant kvalitetsgranskade och har bevisad erfarenhet",
-      "Du får presentationer av 1-3 kandidater som passar ditt projekt",
-      "Möjlighet att intervjua och välja den frilansare du känner dig tryggast med"
+      "Frilansaren accepterar ditt uppdrag och ni startar en dialog",
+      "Kommunicera via chatt eller telefon för att diskutera detaljer",
+      "Du kan godkänna eller neka frilansaren efter dialogen",
+      "Om du nekar återställs uppdraget – frilansaren kan inte återta det",
+      "När båda parter godkänner uppstår ett bindande avtal"
     ],
     iconColor: "text-purple-400",
     iconBg: "bg-purple-500/10",
@@ -34,30 +35,40 @@ const steps = [
   {
     icon: Briefcase,
     title: "Utförande",
-    description: "Ni samarbetar nära via chatt, filer och möten i plattformen. Frilansaren levererar regelbundna uppdateringar så du alltid känner kontroll. Behöver ni justera? Inga problem - vi stöttar er hela vägen.",
+    description: "Samarbeta nära via chatt, möten eller telefon. Du har full kontroll över uppdragets status. Problem? Kontakta Frilanshems kundservice så hjälper vi omgående.",
     details: [
-      "Tydlig projektplan och milstolpar sätts upp tillsammans",
-      "Regelbunden kommunikation och statusuppdateringar under arbetets gång",
-      "Du har full insyn i arbetsprocessen och kan ge feedback löpande",
-      "Vi finns tillgängliga som stöd under hela projektets gång"
+      "Nära samarbete via plattformens chatt, möten eller telefon",
+      "Du har full insyn och kontroll över uppdragets status",
+      "Frilansaren ger regelbundna uppdateringar om framsteg",
+      "Vid problem eller om frilansaren inte återkopplar – kontakta kundservice",
+      "Vi finns tillgängliga för att hjälpa och medla vid behov"
     ],
     iconColor: "text-amber-400",
     iconBg: "bg-amber-500/10",
     iconBgHover: "bg-amber-500/20",
+    alert: {
+      icon: Headphones,
+      text: "Problem? Kontakta vår kundservice omgående – vi hjälper dig!"
+    }
   },
   {
     icon: CheckCircle,
     title: "Leverans",
-    description: "Du granskar och godkänner resultatet. När du är 100 % nöjd frigörs betalningen tryggt via oss (ingen risk för förskottsbetalning till okänd part). Alla parter får tydlig faktura och kvitto.",
+    description: "Frilansaren levererar enligt överenskommen tidplan. Du granskar och godkänner resultatet. Fakturering sker först efter slutfört och godkänt uppdrag – aldrig förskott.",
     details: [
       "Frilansaren levererar enligt överenskommen tidplan",
-      "Du granskar och godkänner leveransen innan betalning slutförs",
-      "Trygg betalning hanteras via vår säkra plattform",
-      "Möjlighet till revideringar ingår för att säkerställa din nöjdhet"
+      "Du granskar och godkänner resultatet",
+      "Fakturering får endast ske efter slutfört och godkänt uppdrag",
+      "Du ska aldrig betala i förskott – kontakta kundservice om det begärs",
+      "Vid avvikelser efter betalning – kontakta vår kundservice"
     ],
     iconColor: "text-emerald-400",
     iconBg: "bg-emerald-500/10",
     iconBgHover: "bg-emerald-500/20",
+    alert: {
+      icon: AlertCircle,
+      text: "Begärs förskottsbetalning? Kontakta kundservice direkt!"
+    }
   },
 ];
 
@@ -109,23 +120,32 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
     <section id="hur-det-fungerar" className="section-padding bg-secondary/30">
       <div className="container-custom">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <motion.h2 
-            className="heading-lg"
+          <motion.span
+            className="text-sm font-medium text-muted-foreground uppercase tracking-wider"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            Hur det fungerar
+            Så fungerar Frilanshem
+          </motion.span>
+          <motion.h2 
+            className="heading-lg mt-4"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+          >
+            Från ansökan till leverans
           </motion.h2>
           <motion.p 
             className="body-md mt-4"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
           >
-            Från ansökan till leverans – vi gör processen enkel och trygg för alla parter.
+            En enkel och trygg process där du alltid har kontroll. Avtal sker direkt mellan dig och frilansaren.
           </motion.p>
 
           {/* Progress Indicator */}
@@ -134,7 +154,7 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
           >
             {steps.map((step, index) => (
               <button
@@ -299,6 +319,19 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
                             </motion.li>
                           ))}
                         </ul>
+                        
+                        {/* Alert box for specific steps */}
+                        {step.alert && (
+                          <motion.div
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.3 }}
+                            className="mt-4 p-3 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-start gap-3"
+                          >
+                            <step.alert.icon className="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0" />
+                            <span className="text-sm text-amber-500">{step.alert.text}</span>
+                          </motion.div>
+                        )}
                       </div>
                     </motion.div>
                   )}

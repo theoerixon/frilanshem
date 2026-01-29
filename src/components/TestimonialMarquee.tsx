@@ -1,0 +1,287 @@
+import { useState, useEffect, useRef, memo } from "react";
+import { Star, Quote } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { cn } from "@/lib/utils";
+
+interface PublicReview {
+  id: string;
+  rating: number;
+  review_text: string | null;
+  customer_name: string | null;
+  freelancer_id: string;
+  created_at: string;
+}
+
+interface FreelancerInfo {
+  id: string;
+  full_name: string;
+  avatar_url: string | null;
+  average_rating: number;
+}
+
+interface TestimonialData {
+  id: string;
+  customerName: string;
+  reviewText: string;
+  freelancerName: string;
+  freelancerAvatar: string | null;
+  freelancerRating: number;
+  rating: number;
+}
+
+const TestimonialCard = memo(({ testimonial }: { testimonial: TestimonialData }) => {
+  const initials = testimonial.freelancerName
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .toUpperCase()
+    .slice(0, 2);
+
+  return (
+    <div className="flex-shrink-0 w-[350px] md:w-[400px] mx-3 group">
+      <div className="bg-background p-6 rounded-2xl border border-border/50 hover:border-primary/30 transition-all duration-300 h-full">
+        {/* Quote icon */}
+        <Quote className="w-8 h-8 text-primary/20 mb-4" />
+        
+        {/* Review text */}
+        <p className="text-foreground/90 text-sm leading-relaxed mb-6 line-clamp-4">
+          "{testimonial.reviewText}"
+        </p>
+        
+        {/* Customer rating */}
+        <div className="flex gap-0.5 mb-4">
+          {[...Array(5)].map((_, i) => (
+            <Star
+              key={i}
+              className={cn(
+                "w-4 h-4",
+                i < testimonial.rating
+                  ? "fill-amber-400 text-amber-400"
+                  : "text-muted-foreground/30"
+              )}
+            />
+          ))}
+        </div>
+        
+        {/* Divider */}
+        <div className="h-px bg-border/50 mb-4" />
+        
+        {/* Freelancer info */}
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            {/* Avatar */}
+            {testimonial.freelancerAvatar ? (
+              <img
+                src={testimonial.freelancerAvatar}
+                alt={testimonial.freelancerName}
+                className="w-10 h-10 rounded-full object-cover border border-border"
+              />
+            ) : (
+              <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20">
+                <span className="text-sm font-semibold text-primary">{initials}</span>
+              </div>
+            )}
+            
+            <div>
+              <p className="font-medium text-foreground text-sm">
+                {testimonial.freelancerName}
+              </p>
+              <div className="flex items-center gap-1">
+                <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+                <span className="text-xs text-muted-foreground">
+                  {testimonial.freelancerRating.toFixed(1)} snitt
+                </span>
+              </div>
+            </div>
+          </div>
+          
+          {/* Customer name badge */}
+          <span className="text-xs text-muted-foreground bg-muted/50 px-2 py-1 rounded-full">
+            {testimonial.customerName}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+});
+
+TestimonialCard.displayName = "TestimonialCard";
+
+const TestimonialMarquee = () => {
+  const [testimonials, setTestimonials] = useState<TestimonialData[]>([]);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    fetchTestimonials();
+    
+    // Set up real-time subscription for new reviews
+    const channel = supabase
+      .channel('public-reviews')
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'freelancer_reviews',
+        },
+        () => {
+          fetchTestimonials();
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, []);
+
+  const fetchTestimonials = async () => {
+    try {
+      // Fetch public reviews
+      const { data: reviews, error: reviewsError } = await supabase
+        .from("freelancer_reviews_public")
+        .select("*")
+        .not("review_text", "is", null)
+        .order("created_at", { ascending: false })
+        .limit(20);
+
+      if (reviewsError) {
+        console.error("Error fetching reviews:", reviewsError);
+        return;
+      }
+
+      if (!reviews || reviews.length === 0) {
+        setIsLoading(false);
+        return;
+      }
+
+      // Get unique freelancer IDs
+      const freelancerIds = [...new Set(reviews.map((r) => r.freelancer_id).filter(Boolean))];
+
+      // Fetch freelancer info and ratings
+      const freelancerData: Record<string, FreelancerInfo> = {};
+      
+      for (const freelancerId of freelancerIds) {
+        if (!freelancerId) continue;
+        
+        // Get profile
+        const { data: profile } = await supabase
+          .from("freelancer_profiles")
+          .select("id, full_name, avatar_url")
+          .eq("id", freelancerId)
+          .single();
+
+        // Get rating
+        const { data: ratingData } = await supabase
+          .rpc("get_freelancer_rating", { p_freelancer_id: freelancerId });
+
+        if (profile) {
+          freelancerData[freelancerId] = {
+            ...profile,
+            average_rating: ratingData?.[0]?.average_rating || 0,
+          };
+        }
+      }
+
+      // Build testimonials
+      const mappedTestimonials: TestimonialData[] = reviews
+        .filter((review) => review.review_text && review.freelancer_id && freelancerData[review.freelancer_id])
+        .map((review) => {
+          const freelancer = freelancerData[review.freelancer_id!];
+          return {
+            id: review.id!,
+            customerName: review.customer_name || "Anonym",
+            reviewText: review.review_text!,
+            freelancerName: freelancer.full_name,
+            freelancerAvatar: freelancer.avatar_url,
+            freelancerRating: freelancer.average_rating,
+            rating: review.rating || 5,
+          };
+        });
+
+      setTestimonials(mappedTestimonials);
+    } catch (err) {
+      console.error("Error in fetchTestimonials:", err);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  // Don't render if no testimonials
+  if (isLoading) {
+    return null;
+  }
+
+  if (testimonials.length === 0) {
+    return null;
+  }
+
+  // Duplicate testimonials for seamless loop
+  const duplicatedTestimonials = [...testimonials, ...testimonials];
+
+  return (
+    <section className="py-16 bg-background overflow-hidden">
+      <div className="container-custom mb-10">
+        <div className="text-center max-w-2xl mx-auto">
+          <span className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
+            Omdömen
+          </span>
+          <h2 className="heading-lg mt-4">
+            Vad våra kunder säger
+          </h2>
+          <p className="body-md mt-4 text-muted-foreground">
+            Läs verkliga omdömen från kunder om våra frilansare
+          </p>
+        </div>
+      </div>
+
+      {/* Marquee container */}
+      <div
+        ref={containerRef}
+        className="relative"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        onFocus={() => setIsPaused(true)}
+        onBlur={() => setIsPaused(false)}
+      >
+        {/* Gradient fade edges */}
+        <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
+
+        {/* Scrolling content */}
+        <div
+          className={cn(
+            "flex",
+            isPaused ? "[animation-play-state:paused]" : ""
+          )}
+          style={{
+            animation: `scroll ${testimonials.length * 8}s linear infinite`,
+          }}
+        >
+          {duplicatedTestimonials.map((testimonial, index) => (
+            <TestimonialCard
+              key={`${testimonial.id}-${index}`}
+              testimonial={testimonial}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* CSS for animation */}
+      <style>{`
+        @keyframes scroll {
+          0% {
+            transform: translateX(0);
+          }
+          100% {
+            transform: translateX(-50%);
+          }
+        }
+      `}</style>
+    </section>
+  );
+};
+
+export default TestimonialMarquee;

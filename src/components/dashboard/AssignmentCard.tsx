@@ -1,4 +1,4 @@
-import { Calendar, Building2, Mail, Phone, DollarSign, CheckCircle2, XCircle, AlertTriangle, MessageCircle, Copy } from "lucide-react";
+import { Calendar, Building2, Mail, Phone, DollarSign, CheckCircle2, XCircle, AlertTriangle, MessageCircle, Copy, CheckCircle, Clock, Truck } from "lucide-react";
 import { useState, useEffect } from "react";
 import {
   Dialog,
@@ -41,24 +41,53 @@ interface AssignmentCardProps {
   categoryLabels: Record<string, string>;
   onAccept?: () => void;
   onDecline?: () => void;
+  onComplete?: () => void;
   isAccepted?: boolean;
   freelancerId?: string;
   freelancerName?: string;
 }
+
+const STATUS_CONFIG = {
+  pending: {
+    label: "Ny",
+    icon: Clock,
+    className: "bg-blue-500/20 text-blue-400 border-blue-500/30",
+  },
+  accepted: {
+    label: "Pågående",
+    icon: Truck,
+    className: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+  },
+  completed: {
+    label: "Slutförd",
+    icon: CheckCircle,
+    className: "bg-green-500/20 text-green-400 border-green-500/30",
+  },
+  declined: {
+    label: "Nekad",
+    icon: XCircle,
+    className: "bg-red-500/20 text-red-400 border-red-500/30",
+  },
+};
 
 const AssignmentCard = ({
   assignment,
   categoryLabels,
   onAccept,
   onDecline,
+  onComplete,
   isAccepted = false,
   freelancerId,
   freelancerName,
 }: AssignmentCardProps) => {
-  const [confirmDialog, setConfirmDialog] = useState<"accept" | "decline" | null>(null);
+  const [confirmDialog, setConfirmDialog] = useState<"accept" | "decline" | "complete" | null>(null);
   const [conversation, setConversation] = useState<Conversation | null>(null);
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [isLoadingConversation, setIsLoadingConversation] = useState(false);
+  const [isCompleting, setIsCompleting] = useState(false);
+
+  const statusConfig = STATUS_CONFIG[assignment.status as keyof typeof STATUS_CONFIG] || STATUS_CONFIG.pending;
+  const StatusIcon = statusConfig.icon;
 
   useEffect(() => {
     if (isAccepted && assignment.id) {
@@ -116,8 +145,37 @@ const AssignmentCard = ({
       }
     } else if (confirmDialog === "decline" && onDecline) {
       onDecline();
+    } else if (confirmDialog === "complete") {
+      await handleComplete();
     }
     setConfirmDialog(null);
+  };
+
+  const handleComplete = async () => {
+    setIsCompleting(true);
+    try {
+      const { error } = await supabase
+        .from("assignments")
+        .update({
+          status: "completed",
+          updated_at: new Date().toISOString(),
+        })
+        .eq("id", assignment.id);
+
+      if (error) {
+        toast.error("Kunde inte markera uppdraget som slutfört");
+      } else {
+        toast.success("Uppdraget har markerats som slutfört!");
+        if (onComplete) {
+          onComplete();
+        }
+      }
+    } catch (err) {
+      console.error("Error completing assignment:", err);
+      toast.error("Något gick fel");
+    } finally {
+      setIsCompleting(false);
+    }
   };
 
   const copyCode = () => {
@@ -137,12 +195,12 @@ const AssignmentCard = ({
               {categoryLabels[assignment.required_category] || assignment.required_category}
             </span>
           </div>
-          {isAccepted && (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              Aktivt
-            </span>
-          )}
+          
+          {/* Status badge */}
+          <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border ${statusConfig.className}`}>
+            <StatusIcon className="w-3.5 h-3.5" />
+            {statusConfig.label}
+          </span>
         </div>
 
         <p className="text-muted-foreground mb-4">{assignment.description}</p>
@@ -196,14 +254,40 @@ const AssignmentCard = ({
             <div className="font-mono text-lg font-bold text-primary tracking-widest mb-3">
               {conversation.unique_code}
             </div>
-            <Button
-              size="sm"
-              onClick={() => setIsChatOpen(true)}
-              className="w-full"
-            >
-              <MessageCircle className="w-4 h-4 mr-2" />
-              Öppna chatt med kund
-            </Button>
+            <div className="flex gap-2">
+              <Button
+                size="sm"
+                onClick={() => setIsChatOpen(true)}
+                className="flex-1"
+              >
+                <MessageCircle className="w-4 h-4 mr-2" />
+                Öppna chatt
+              </Button>
+              
+              {/* Complete button - only show for accepted assignments */}
+              {assignment.status === "accepted" && (
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => setConfirmDialog("complete")}
+                  className="flex-1 border-green-500/30 text-green-400 hover:bg-green-500/10"
+                >
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  Markera som slutfört
+                </Button>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Completed message */}
+        {assignment.status === "completed" && (
+          <div className="mt-4 p-4 bg-green-500/10 rounded-lg border border-green-500/20 text-center">
+            <CheckCircle className="w-8 h-8 text-green-400 mx-auto mb-2" />
+            <p className="text-sm font-medium text-green-400">Uppdraget är slutfört!</p>
+            <p className="text-xs text-green-400/70 mt-1">
+              Kunden har fått en förfrågan om att lämna ett omdöme.
+            </p>
           </div>
         )}
 
@@ -213,7 +297,7 @@ const AssignmentCard = ({
           </div>
         )}
 
-        {!isAccepted && onAccept && onDecline && (
+        {!isAccepted && assignment.status === "pending" && onAccept && onDecline && (
           <div className="flex gap-3 pt-4 border-t border-border">
             <button
               onClick={() => setConfirmDialog("accept")}
@@ -238,8 +322,17 @@ const AssignmentCard = ({
         <DialogContent>
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <AlertTriangle className="w-5 h-5 text-amber-500" />
-              {confirmDialog === "accept" ? "Bekräfta accepterande" : "Bekräfta nekande"}
+              {confirmDialog === "complete" ? (
+                <>
+                  <CheckCircle className="w-5 h-5 text-green-500" />
+                  Bekräfta slutförande
+                </>
+              ) : (
+                <>
+                  <AlertTriangle className="w-5 h-5 text-amber-500" />
+                  {confirmDialog === "accept" ? "Bekräfta accepterande" : "Bekräfta nekande"}
+                </>
+              )}
             </DialogTitle>
             <DialogDescription>
               {confirmDialog === "accept" ? (
@@ -248,11 +341,28 @@ const AssignmentCard = ({
                   <br /><br />
                   Genom att acceptera detta uppdrag kommer kunden att få en unik konversationskod via e-post. 
                   Ni kan sedan diskutera uppdraget och komma överens om ett pris.
+                  <br /><br />
+                  <strong className="text-amber-500">OBS: Du kan endast ha ett aktivt uppdrag åt gången. Detta uppdrag måste slutföras innan du kan acceptera ett nytt.</strong>
                 </>
-              ) : (
+              ) : confirmDialog === "decline" ? (
                 <>
                   Är du säker på att du vill neka detta uppdrag? 
                   Du kommer inte kunna ångra detta beslut.
+                </>
+              ) : (
+                <>
+                  <strong className="text-foreground">Bekräfta att uppdraget är slutfört.</strong>
+                  <br /><br />
+                  Genom att markera uppdraget som slutfört intygar du att:
+                  <ul className="list-disc list-inside mt-2 space-y-1">
+                    <li>Arbetet har levererats enligt överenskommelse</li>
+                    <li>Kunden har godkänt resultatet</li>
+                    <li>Fakturering kan ske (efter godkänt uppdrag)</li>
+                  </ul>
+                  <br />
+                  <span className="text-muted-foreground text-sm">
+                    Ett e-postmeddelande skickas automatiskt till kunden med möjlighet att lämna omdöme.
+                  </span>
                 </>
               )}
             </DialogDescription>
@@ -266,13 +376,24 @@ const AssignmentCard = ({
             </button>
             <button
               onClick={handleConfirm}
+              disabled={isCompleting}
               className={`h-10 px-4 rounded-full text-sm font-medium transition-opacity ${
                 confirmDialog === "accept"
                   ? "bg-primary text-primary-foreground hover:opacity-90"
+                  : confirmDialog === "complete"
+                  ? "bg-green-500 text-white hover:opacity-90"
                   : "bg-destructive text-destructive-foreground hover:opacity-90"
               }`}
             >
-              {confirmDialog === "accept" ? "Ja, acceptera uppdrag" : "Ja, neka uppdrag"}
+              {isCompleting ? (
+                "Bearbetar..."
+              ) : confirmDialog === "accept" ? (
+                "Ja, acceptera uppdrag"
+              ) : confirmDialog === "complete" ? (
+                "Ja, markera som slutfört"
+              ) : (
+                "Ja, neka uppdrag"
+              )}
             </button>
           </DialogFooter>
         </DialogContent>
