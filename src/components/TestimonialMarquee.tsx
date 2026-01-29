@@ -107,8 +107,84 @@ const TestimonialCard = memo(({ testimonial }: { testimonial: TestimonialData })
 
 TestimonialCard.displayName = "TestimonialCard";
 
+// Example testimonials used as fallback when no real reviews exist
+const exampleTestimonials: TestimonialData[] = [
+  {
+    id: "example-1",
+    customerName: "Anna L.",
+    reviewText: "Fantastiskt arbete! Levererade snabbare än förväntat och kvaliteten var över förväntan. Rekommenderar varmt!",
+    freelancerName: "Erik Svensson",
+    freelancerAvatar: null,
+    freelancerRating: 4.9,
+    rating: 5,
+  },
+  {
+    id: "example-2",
+    customerName: "Marcus B.",
+    reviewText: "Professionell och lyhörd. Förstod exakt vad vi behövde och levererade ett resultat vi är stolta över.",
+    freelancerName: "Sofia Andersson",
+    freelancerAvatar: null,
+    freelancerRating: 4.8,
+    rating: 5,
+  },
+  {
+    id: "example-3",
+    customerName: "Karin M.",
+    reviewText: "Otroligt smidig process från start till mål. Kommunikationen var utmärkt hela vägen.",
+    freelancerName: "Johan Lindberg",
+    freelancerAvatar: null,
+    freelancerRating: 4.7,
+    rating: 5,
+  },
+  {
+    id: "example-4",
+    customerName: "Peter H.",
+    reviewText: "Kreativ och tekniskt kunnig. Löste vårt problem på ett sätt vi aldrig tänkt på. Supernöjd!",
+    freelancerName: "Emma Nilsson",
+    freelancerAvatar: null,
+    freelancerRating: 5.0,
+    rating: 5,
+  },
+  {
+    id: "example-5",
+    customerName: "Lisa K.",
+    reviewText: "Bästa frilansaren vi jobbat med. Punktlig, professionell och otroligt duktig på sitt område.",
+    freelancerName: "David Bergström",
+    freelancerAvatar: null,
+    freelancerRating: 4.9,
+    rating: 5,
+  },
+  {
+    id: "example-6",
+    customerName: "Johan S.",
+    reviewText: "Mycket nöjd med slutresultatet. Frilansaren var flexibel och anpassade sig efter våra önskemål.",
+    freelancerName: "Maria Karlsson",
+    freelancerAvatar: null,
+    freelancerRating: 4.6,
+    rating: 4,
+  },
+  {
+    id: "example-7",
+    customerName: "Eva F.",
+    reviewText: "Exceptionell kvalitet på arbetet. Kommer definitivt att anlita igen vid nästa projekt!",
+    freelancerName: "Oscar Holm",
+    freelancerAvatar: null,
+    freelancerRating: 4.8,
+    rating: 5,
+  },
+  {
+    id: "example-8",
+    customerName: "Anders T.",
+    reviewText: "Snabb och effektiv. Höll alla deadlines och resultatet överträffade våra förväntningar.",
+    freelancerName: "Linnéa Johansson",
+    freelancerAvatar: null,
+    freelancerRating: 4.7,
+    rating: 5,
+  },
+];
+
 const TestimonialMarquee = () => {
-  const [testimonials, setTestimonials] = useState<TestimonialData[]>([]);
+  const [testimonials, setTestimonials] = useState<TestimonialData[]>(exampleTestimonials);
   const [isPaused, setIsPaused] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -201,7 +277,10 @@ const TestimonialMarquee = () => {
           };
         });
 
-      setTestimonials(mappedTestimonials);
+      // Use real testimonials if available, otherwise keep examples
+      if (mappedTestimonials.length > 0) {
+        setTestimonials(mappedTestimonials);
+      }
     } catch (err) {
       console.error("Error in fetchTestimonials:", err);
     } finally {
@@ -209,12 +288,8 @@ const TestimonialMarquee = () => {
     }
   };
 
-  // Don't render if no testimonials
+  // Don't render while loading
   if (isLoading) {
-    return null;
-  }
-
-  if (testimonials.length === 0) {
     return null;
   }
 
