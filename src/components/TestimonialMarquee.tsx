@@ -297,7 +297,7 @@ const TestimonialMarquee = () => {
   const duplicatedTestimonials = [...testimonials, ...testimonials];
 
   return (
-    <section className="py-16 bg-black/40 backdrop-blur-sm overflow-hidden">
+    <section className="py-16 bg-background overflow-hidden">
       <div className="container-custom mb-10">
         <div className="text-center max-w-2xl mx-auto">
           <span className="text-sm font-medium text-muted-foreground uppercase tracking-wider">

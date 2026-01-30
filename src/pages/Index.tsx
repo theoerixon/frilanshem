@@ -2,7 +2,6 @@ import { useState, lazy, Suspense } from "react";
 import PageTransition from "@/components/PageTransition";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import AnimatedBackground from "@/components/AnimatedBackground";
 
 // Lazy load below-the-fold components
 const HowItWorks = lazy(() => import("@/components/HowItWorks"));
@@ -32,16 +31,13 @@ const Index = () => {
 
   return (
     <PageTransition>
-      <div className="min-h-screen relative">
-        {/* Global animated particle background */}
-        <AnimatedBackground />
-        
+      <div className="min-h-screen">
         <Header
           onRequestFreelancer={handleOpenRequestModal} 
           onFreelancerSignup={() => setIsSignupModalOpen(true)}
           onOpenCustomerPortal={handleOpenCustomerPortal}
         />
-        <main className="relative z-[1]">
+        <main>
           <Hero 
             onRequestFreelancer={handleOpenRequestModal} 
             onFreelancerSignup={() => setIsSignupModalOpen(true)}

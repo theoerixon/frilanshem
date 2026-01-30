@@ -117,7 +117,7 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
   };
 
   return (
-    <section id="hur-det-fungerar" className="section-padding bg-black/60 backdrop-blur-sm">
+    <section id="hur-det-fungerar" className="section-padding bg-secondary/30">
       <div className="container-custom">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <motion.span

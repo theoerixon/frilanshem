@@ -1,5 +1,6 @@
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
+import heroBackground from "@/assets/hero-background.jpeg";
 
 interface HeroProps {
   onRequestFreelancer: () => void;
@@ -23,6 +24,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
     offset: ["start start", "end start"]
   });
   
+  const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
   const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
 
@@ -39,8 +41,32 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
       className="relative min-h-screen flex items-center pt-20 overflow-hidden"
       aria-label="Hjälte-sektion"
     >
-      {/* Overlay for text readability */}
-      <div className="absolute inset-0 z-[1] bg-black/30" aria-hidden="true" />
+      {/* Background Image with Parallax and Zoom */}
+      <motion.div 
+        className="absolute inset-0 z-0 overflow-hidden will-change-transform"
+        style={{ y: backgroundY }}
+      >
+        <motion.img
+          src={heroBackground}
+          alt=""
+          className="w-full h-full object-cover object-[center_25%] md:object-[center_30%]"
+          aria-hidden="true"
+          fetchPriority="high"
+          loading="eager"
+          decoding="async"
+          width={1920}
+          height={1080}
+          initial={{ scale: 1 }}
+          animate={{ scale: 1.1 }}
+          transition={{ 
+            duration: 20, 
+            ease: "linear",
+            repeat: Infinity,
+            repeatType: "reverse"
+          }}
+        />
+        <div className="absolute inset-0 bg-black/50" aria-hidden="true" />
+      </motion.div>
 
       {/* Content with Parallax */}
       <motion.div 
