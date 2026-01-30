@@ -1,10 +1,18 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { lovable } from "@/integrations/lovable";
+import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
+export interface OAuthUserData {
+  email?: string;
+  firstName?: string;
+  lastName?: string;
+  fullName?: string;
+}
+
 interface SocialAuthButtonsProps {
-  onSuccess?: () => void;
+  onSuccess?: (userData: OAuthUserData) => void;
   disabled?: boolean;
   className?: string;
 }
@@ -12,6 +20,28 @@ interface SocialAuthButtonsProps {
 const SocialAuthButtons = ({ onSuccess, disabled, className }: SocialAuthButtonsProps) => {
   const [isLoadingGoogle, setIsLoadingGoogle] = useState(false);
   const [isLoadingApple, setIsLoadingApple] = useState(false);
+
+  const extractUserData = async (): Promise<OAuthUserData> => {
+    const { data: { user } } = await supabase.auth.getUser();
+    
+    if (!user) return {};
+
+    const metadata = user.user_metadata || {};
+    const email = user.email || metadata.email;
+    const fullName = metadata.full_name || metadata.name || "";
+    
+    // Split full name into first and last name
+    const nameParts = fullName.trim().split(/\s+/);
+    const firstName = nameParts[0] || "";
+    const lastName = nameParts.slice(1).join(" ") || "";
+
+    return {
+      email,
+      firstName,
+      lastName,
+      fullName,
+    };
+  };
 
   const handleGoogleSignIn = async () => {
     setIsLoadingGoogle(true);
@@ -29,8 +59,12 @@ const SocialAuthButtons = ({ onSuccess, disabled, className }: SocialAuthButtons
         return;
       }
 
-      toast.success("Inloggad med Google!");
-      onSuccess?.();
+      // Extract user data and pass to callback
+      const userData = await extractUserData();
+      toast.success("Inloggad med Google!", {
+        description: userData.email ? `Välkommen ${userData.firstName || userData.email}` : undefined,
+      });
+      onSuccess?.(userData);
     } catch (err) {
       console.error("Google sign-in error:", err);
       toast.error("Något gick fel vid inloggning med Google");
@@ -55,8 +89,12 @@ const SocialAuthButtons = ({ onSuccess, disabled, className }: SocialAuthButtons
         return;
       }
 
-      toast.success("Inloggad med Apple!");
-      onSuccess?.();
+      // Extract user data and pass to callback
+      const userData = await extractUserData();
+      toast.success("Inloggad med Apple!", {
+        description: userData.email ? `Välkommen ${userData.firstName || userData.email}` : undefined,
+      });
+      onSuccess?.(userData);
     } catch (err) {
       console.error("Apple sign-in error:", err);
       toast.error("Något gick fel vid inloggning med Apple");
