@@ -26,6 +26,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useIsMobile } from "@/hooks/use-mobile";
 import CategoryCombobox from "./CategoryCombobox";
 import { freelancerCategories, getCategoryLabel, requiresCertification } from "@/data/freelancerCategories";
+import SocialAuthButtons from "./SocialAuthButtons";
 
 // Swedish personnummer validation (YYYYMMDD-XXXX or YYMMDD-XXXX)
 const personnummerRegex = /^(\d{6}|\d{8})[-]?\d{4}$/;
@@ -656,6 +657,13 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
             {/* Content */}
             <form onSubmit={handleSubmit(onSubmit)} className="flex-1 overflow-y-auto px-6">
               <div className="max-w-sm mx-auto w-full">
+                {/* Social auth buttons on first step */}
+                {currentStep === 1 && (
+                  <SocialAuthButtons 
+                    onSuccess={() => onOpenChange(false)} 
+                    disabled={isSubmitting}
+                  />
+                )}
                 {renderMobileStep()}
               </div>
             </form>
@@ -717,6 +725,12 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
         </DialogHeader>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 mt-4">
+          {/* Social auth buttons */}
+          <SocialAuthButtons 
+            onSuccess={() => onOpenChange(false)} 
+            disabled={isSubmitting}
+          />
+          
           {/* Personal Information */}
           <div className="space-y-4">
             <h3 className="font-medium text-foreground">Personliga uppgifter</h3>
