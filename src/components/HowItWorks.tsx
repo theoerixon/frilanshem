@@ -13,9 +13,9 @@ const steps = [
       "Uppdraget publiceras och blir synligt för kvalificerade frilansare",
       "Du får notifikation via e-post när en frilansare accepterar uppdraget"
     ],
-    iconColor: "text-blue-400",
-    iconBg: "bg-blue-500/10",
-    iconBgHover: "bg-blue-500/20",
+    iconColor: "text-primary-foreground",
+    iconBg: "bg-primary/20",
+    iconBgHover: "bg-primary/30",
   },
   {
     icon: Users,
@@ -28,9 +28,9 @@ const steps = [
       "Om du nekar återställs uppdraget – frilansaren kan inte återta det",
       "När båda parter godkänner uppstår ett bindande avtal"
     ],
-    iconColor: "text-purple-400",
-    iconBg: "bg-purple-500/10",
-    iconBgHover: "bg-purple-500/20",
+    iconColor: "text-primary-foreground",
+    iconBg: "bg-primary/20",
+    iconBgHover: "bg-primary/30",
   },
   {
     icon: Briefcase,
@@ -43,9 +43,9 @@ const steps = [
       "Vid problem eller om frilansaren inte återkopplar – kontakta kundservice",
       "Vi finns tillgängliga för att hjälpa och medla vid behov"
     ],
-    iconColor: "text-amber-400",
-    iconBg: "bg-amber-500/10",
-    iconBgHover: "bg-amber-500/20",
+    iconColor: "text-primary-foreground",
+    iconBg: "bg-primary/20",
+    iconBgHover: "bg-primary/30",
     alert: {
       icon: Headphones,
       text: "Problem? Kontakta vår kundservice omgående – vi hjälper dig!"
@@ -62,9 +62,9 @@ const steps = [
       "Du ska aldrig betala i förskott – kontakta kundservice om det begärs",
       "Vid avvikelser efter betalning – kontakta vår kundservice"
     ],
-    iconColor: "text-emerald-400",
-    iconBg: "bg-emerald-500/10",
-    iconBgHover: "bg-emerald-500/20",
+    iconColor: "text-primary-foreground",
+    iconBg: "bg-primary/20",
+    iconBgHover: "bg-primary/30",
     alert: {
       icon: AlertCircle,
       text: "Begärs förskottsbetalning? Kontakta kundservice direkt!"
@@ -117,7 +117,7 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
   };
 
   return (
-    <section id="hur-det-fungerar" className="section-padding bg-background/80 backdrop-blur-sm">
+    <section id="hur-det-fungerar" className="section-padding bg-background/70 backdrop-blur-md">
       <div className="container-custom">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <motion.span
@@ -314,7 +314,7 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
                               transition={{ delay: detailIndex * 0.1 }}
                               className="flex items-start gap-3 text-sm text-muted-foreground"
                             >
-                              <CheckCircle className={`w-4 h-4 ${step.iconColor} mt-0.5 flex-shrink-0`} />
+                              <CheckCircle className="w-4 h-4 text-primary-foreground mt-0.5 flex-shrink-0" />
                               <span>{detail}</span>
                             </motion.li>
                           ))}
