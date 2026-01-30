@@ -167,7 +167,7 @@ const FAQ = memo(() => {
   const [activeCategory, setActiveCategory] = useState(0);
 
   return (
-    <section id="faq" className="section-padding bg-secondary/30">
+    <section id="faq" className="section-padding bg-background/80 backdrop-blur-sm">
       <div className="container-custom">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
