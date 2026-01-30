@@ -1,8 +1,8 @@
 
-# Plan: Animerad Partikel-Bakgrund för Hela Hemsidan
+# Plan: Gradient Mesh Animerad Bakgrund
 
 ## Sammanfattning
-Ersätter den befintliga bakgrundsbilden (hero-background.jpeg) med en dynamisk, interaktiv partikelanimation i monokrom stil (svart/vit). Bakgrunden kommer att vara fullskärm och täcka hela hemsidan med flytande partiklar som skapar en premium, tech-orienterad känsla.
+Ersätter den befintliga bakgrundsbilden (hero-background.jpeg) med en dynamisk gradient mesh-animation i monokrom stil. Bakgrunden kommer att ha mjuka, flytande gradienter som rör sig långsamt över hela hemsidan – en elegant och premium-känsla som passar ert monokroma tema.
 
 ---
 
@@ -10,75 +10,92 @@ Ersätter den befintliga bakgrundsbilden (hero-background.jpeg) med en dynamisk,
 
 ```text
 ┌─────────────────────────────────────────────────────┐
-│                                                     │
-│     ○        ●                    ○                 │
-│         ╲                   ╱                       │
-│           ╲     ●         ╱         ○               │
-│             ╲   │       ╱                           │
-│     ●─────────○─│─────●───────────○                 │
-│             ╱   │       ╲                           │
-│           ╱     ●         ╲         ●               │
-│         ╱                   ╲                       │
-│     ○        ●                    ○                 │
+│  ░░░░▓▓▓▓▓▓░░░░░░░░░░░▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░░░  │
+│  ░░▓▓▓▓▓▓▓▓▓▓░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░  │
+│  ░▓▓▓▓▓▓▓▓▓▓▓▓░░░░░▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░  │
+│  ░░▓▓▓▓▓▓▓▓▓▓░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░  │
+│  ░░░░▓▓▓▓▓▓░░░░░░░░░░░▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░░░  │
+│  ░░░░░░░░░░░░░░░░▒▒▒▒▒▒░░░░░░░░░░░░▓▓▓▓▓▓░░░░░░░░░  │
+│  ░░░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒░░░░░░░░▓▓▓▓▓▓▓▓▓▓░░░░░░░  │
+│  ░░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░  │
 │                                                     │
 │           [ Hero-innehåll ovanpå ]                  │
 │                                                     │
 └─────────────────────────────────────────────────────┘
 ```
 
-**Funktioner:**
-- Vita/gråa partiklar (prickar) av varierande storlek
-- Subtila anslutningslinjer mellan närliggande partiklar
-- Dynamisk rörelse – partiklar flyter i olika riktningar
-- Parallaxeffekt vid scrollning (behålls från befintlig lösning)
-- Mörkgrå/svart bakgrund som bas
+**Dynamiska funktioner:**
+- 3-4 mjuka gradient-blobbar som flyter organiskt
+- Varierande gråtoner från djup svart till ljusgrå
+- Långsam, hypnotisk rörelse (40-60 sekunder per cykel)
+- Blur-effekt för att skapa mjuka övergångar mellan blobbar
+- Subtil pulsering i opacitet för extra liv
 
 ---
 
 ## Teknisk Implementation
 
-### 1. Skapa ny komponent: `AnimatedBackground.tsx`
-**Syfte:** En återanvändbar, GPU-optimerad partikelanimation med Canvas API.
+### Steg 1: Skapa `GradientMeshBackground.tsx`
+**Ny fil:** `src/components/GradientMeshBackground.tsx`
 
-**Innehåll:**
-- Canvas-element som täcker hela viewporten
-- 80-120 partiklar med slumpmässiga startpositioner
-- Varierande partikelstorlekar (1-4px)
-- Opacitet varierar mellan 0.3 och 1.0
-- Rörelsevektor för varje partikel
-- Linjer ritas mellan partiklar inom 120px avstånd
-- `requestAnimationFrame` för smooth 60fps animation
-- `will-change: transform` för GPU-acceleration
-- Responsivt: Färre partiklar på mobil (50 st) för prestanda
+En CSS-baserad gradient mesh-animation med Framer Motion:
 
-**Färgschema:**
-- Bakgrund: `#0a0a0c` (nästan svart)
-- Partiklar: `rgba(255, 255, 255, 0.7)` (vit med transparens)
-- Linjer: `rgba(255, 255, 255, 0.15)` (subtila vita linjer)
+| Egenskap | Värde |
+|----------|-------|
+| Antal blobbar | 4 stycken |
+| Storlek | 50-80% av viewporten |
+| Färger | Nyanser av grå (#1a1a1a → #4a4a4a → #2a2a2a) |
+| Animationscykel | 40-60 sekunder |
+| Blur | 80-120px för mjuka kanter |
+| Rörelse | Oregelbunden, organisk path |
 
-### 2. Uppdatera `Hero.tsx`
+**Teknisk approach:**
+- Använder CSS `radial-gradient` för varje blob
+- Framer Motion för smooth animation av position och skala
+- `mix-blend-mode: screen` för mjuka överlappningar
+- `filter: blur()` för drömlik känsla
+
+---
+
+### Steg 2: Uppdatera `Hero.tsx`
 **Ändringar:**
-- Ta bort import av `heroBackground` (jpeg-bilden)
-- Ta bort `<motion.img>` elementet med bakgrundsbilden
-- Importera och rendera `<AnimatedBackground />` istället
-- Behåll befintlig parallax-logik för innehållet
-- Behåll den mörka overlayn (`bg-black/50`) för läsbarhet
+- Ta bort `import heroBackground from "@/assets/hero-background.jpeg"`
+- Ta bort `<motion.img>` med bakgrundsbilden och zoom-animationen
+- Behåll Hero-innehållet och parallax-effekter på texten
+- Ändra section-bakgrund till transparent
 
-### 3. Uppdatera `Index.tsx` (Layout)
+---
+
+### Steg 3: Uppdatera `Index.tsx`
 **Ändringar:**
-- Flytta `<AnimatedBackground />` till root-nivå i Index
-- Använd `position: fixed` så bakgrunden täcker hela sidan
-- Lägg bakgrunden under allt annat innehåll med `z-index: 0`
-- Alla sektioner får genomskinlig/glasmorfism-bakgrund
+- Importera `GradientMeshBackground`
+- Lägg till bakgrunden som fixed element på root-nivå
+- Placera med `z-index: 0` under allt innehåll
+- Allt innehåll ligger ovanpå med `position: relative`
 
-### 4. Uppdatera övriga sektioner
-**Berörda komponenter:**
-- `HowItWorks.tsx` – Uppdatera `bg-secondary/30` till genomskinlig variant
-- `FAQ.tsx` – Anpassa bakgrund för att låta partiklar synas igenom
-- `Contact.tsx` – Lätt anpassning av bakgrundstransparens
-- `TestimonialMarquee.tsx` – Eventuell anpassning
+---
 
-**Koncept:** Lätta glasmorfism-effekter (`backdrop-blur` + låg opacity) på sektioner så partiklarna syns subtilt igenom, vilket skapar djup och sammanhang.
+### Steg 4: Uppdatera sektionsbakgrunder
+Ändra bakgrunderna på sektioner så att gradient mesh syns subtilt igenom:
+
+| Komponent | Nuvarande | Ny |
+|-----------|-----------|-----|
+| `HowItWorks.tsx` | `bg-secondary/30` | `bg-background/80 backdrop-blur-sm` |
+| `FAQ.tsx` | `bg-secondary/30` | `bg-background/80 backdrop-blur-sm` |
+| `Contact.tsx` | (ingen specifik) | `bg-background/60 backdrop-blur-sm` |
+| `TestimonialMarquee.tsx` | `bg-background` | `bg-background/90` |
+
+---
+
+## Färgschema (Monokrom)
+
+| Element | Färg |
+|---------|------|
+| Bakgrund (bas) | `#0a0a0c` (nästan svart) |
+| Blob 1 | `rgba(40, 40, 40, 0.8)` (mörkgrå) |
+| Blob 2 | `rgba(60, 60, 60, 0.6)` (mellangrå) |
+| Blob 3 | `rgba(80, 80, 80, 0.5)` (ljusare grå) |
+| Blob 4 | `rgba(30, 30, 30, 0.7)` (djup grå) |
 
 ---
 
@@ -86,11 +103,10 @@ Ersätter den befintliga bakgrundsbilden (hero-background.jpeg) med en dynamisk,
 
 | Aspekt | Lösning |
 |--------|---------|
-| GPU-acceleration | Canvas rendering + `will-change: transform` |
-| Responsivitet | Färre partiklar på mobil (50 vs 100+) |
-| Memory | Återanvänder partikelobjekt, ingen ny allokering per frame |
-| Batterivänlig | Pausar animation när sidan inte är synlig (`visibilitychange`) |
-| LCP | Canvas initieras asynkront, blockerar inte initial render |
+| GPU-acceleration | CSS transforms + `will-change: transform` |
+| Batterivänlig | Pausar animation vid `visibilitychange` |
+| Smooth animation | Framer Motion keyframes med `ease: "easeInOut"` |
+| Minneshantering | Inga canvas-operationer, ren CSS/SVG |
 
 ---
 
@@ -98,16 +114,15 @@ Ersätter den befintliga bakgrundsbilden (hero-background.jpeg) med en dynamisk,
 
 | Fil | Åtgärd |
 |-----|--------|
-| `src/components/AnimatedBackground.tsx` | **Skapas** – Ny partikelanimationskomponent |
-| `src/components/Hero.tsx` | Ändras – Ta bort statisk bild, integrera animerad bakgrund |
+| `src/components/GradientMeshBackground.tsx` | **Skapas** – Ny gradient mesh-komponent |
+| `src/components/Hero.tsx` | Ändras – Ta bort statisk bild |
 | `src/pages/Index.tsx` | Ändras – Lägg till global bakgrund |
 | `src/components/HowItWorks.tsx` | Ändras – Transparent bakgrund |
 | `src/components/FAQ.tsx` | Ändras – Anpassad bakgrund |
 | `src/components/Contact.tsx` | Ändras – Anpassad bakgrund |
 | `src/components/TestimonialMarquee.tsx` | Ändras – Anpassad bakgrund |
-| `src/index.css` | Eventuellt – Lägg till utility-klasser för glasmorfism |
 
 ---
 
 ## Resultat
-En sammanhängande, dynamisk och premium visuell upplevelse där hela hemsidan har en levande partikelanimation som bakgrund. Designen behåller det monokroma temat och förstärker känslan av en modern, tech-orienterad plattform.
+En elegant, flytande gradient mesh-bakgrund som täcker hela hemsidan. De mjuka, organiska rörelserna skapar en premium och modern känsla som passar perfekt med det monokroma designsystemet. Effekten är subtil nog att inte distrahera från innehållet, men tillräckligt dynamisk för att ge liv åt sidan.
