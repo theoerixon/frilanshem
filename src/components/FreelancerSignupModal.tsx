@@ -26,7 +26,6 @@ import { supabase } from "@/integrations/supabase/client";
 import { useIsMobile } from "@/hooks/use-mobile";
 import CategoryCombobox from "./CategoryCombobox";
 import { freelancerCategories, getCategoryLabel, requiresCertification } from "@/data/freelancerCategories";
-import SocialAuthButtons, { OAuthUserData } from "./SocialAuthButtons";
 
 // Swedish personnummer validation (YYYYMMDD-XXXX or YYMMDD-XXXX)
 const personnummerRegex = /^(\d{6}|\d{8})[-]?\d{4}$/;
@@ -86,28 +85,6 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
   const formValues = watch();
   const selectedCategory = formValues.category;
   const certificationRequirement = selectedCategory ? requiresCertification(selectedCategory) : null;
-
-  // Handle OAuth user data to auto-fill form
-  const handleOAuthSuccess = (userData: OAuthUserData) => {
-    if (userData.firstName) {
-      setValue("firstName", userData.firstName, { shouldValidate: true });
-    }
-    if (userData.lastName) {
-      setValue("lastName", userData.lastName, { shouldValidate: true });
-    }
-    if (userData.email) {
-      setValue("email", userData.email, { shouldValidate: true });
-    }
-    // Move to next step on mobile after auto-filling
-    if (isMobile && currentStep === 1) {
-      // Trigger validation and move to next step
-      trigger(["firstName", "lastName"]).then((isValid) => {
-        if (isValid && userData.firstName && userData.lastName) {
-          setCurrentStep(2);
-        }
-      });
-    }
-  };
 
   // Reset step when modal closes
   useEffect(() => {
@@ -679,13 +656,6 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
             {/* Content */}
             <form onSubmit={handleSubmit(onSubmit)} className="flex-1 overflow-y-auto px-6">
               <div className="max-w-sm mx-auto w-full">
-                {/* Social auth buttons on first step */}
-                {currentStep === 1 && (
-                  <SocialAuthButtons 
-                    onSuccess={handleOAuthSuccess} 
-                    disabled={isSubmitting}
-                  />
-                )}
                 {renderMobileStep()}
               </div>
             </form>
@@ -747,12 +717,6 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
         </DialogHeader>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 mt-4">
-          {/* Social auth buttons */}
-          <SocialAuthButtons 
-            onSuccess={handleOAuthSuccess} 
-            disabled={isSubmitting}
-          />
-          
           {/* Personal Information */}
           <div className="space-y-4">
             <h3 className="font-medium text-foreground">Personliga uppgifter</h3>
