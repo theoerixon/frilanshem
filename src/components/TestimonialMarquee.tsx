@@ -332,7 +332,7 @@ const TestimonialMarquee = () => {
             isPaused ? "[animation-play-state:paused]" : ""
           )}
           style={{
-            animation: `scroll ${testimonials.length * 4}s linear infinite`,
+            animation: `scroll ${testimonials.length * 2}s linear infinite`,
           }}
         >
           {duplicatedTestimonials.map((testimonial, index) => (
