@@ -1,8 +1,8 @@
-import { useState, useEffect, useRef, memo } from "react";
+import { useState, useEffect, memo, useRef } from "react";
 import { Star, Quote } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
-
+import { motion } from "framer-motion";
 interface PublicReview {
   id: string;
   rating: number;
@@ -29,7 +29,7 @@ interface TestimonialData {
   rating: number;
 }
 
-const TestimonialCard = memo(({ testimonial }: { testimonial: TestimonialData }) => {
+const TestimonialCard = memo(({ testimonial, index }: { testimonial: TestimonialData; index: number }) => {
   const initials = testimonial.freelancerName
     .split(" ")
     .map((n) => n[0])
@@ -38,70 +38,75 @@ const TestimonialCard = memo(({ testimonial }: { testimonial: TestimonialData })
     .slice(0, 2);
 
   return (
-    <div className="flex-shrink-0 w-[350px] md:w-[400px] mx-3 group">
-      <div className="bg-background p-6 rounded-2xl border border-border/50 hover:border-primary/30 transition-all duration-300 h-full">
-        {/* Quote icon */}
-        <Quote className="w-8 h-8 text-primary/20 mb-4" />
-        
-        {/* Review text */}
-        <p className="text-foreground/90 text-sm leading-relaxed mb-6 line-clamp-4">
-          "{testimonial.reviewText}"
-        </p>
-        
-        {/* Customer rating */}
-        <div className="flex gap-0.5 mb-4">
-          {[...Array(5)].map((_, i) => (
-            <Star
-              key={i}
-              className={cn(
-                "w-4 h-4",
-                i < testimonial.rating
-                  ? "fill-amber-400 text-amber-400"
-                  : "text-muted-foreground/30"
-              )}
-            />
-          ))}
-        </div>
-        
-        {/* Divider */}
-        <div className="h-px bg-border/50 mb-4" />
-        
-        {/* Freelancer info */}
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            {/* Avatar */}
-            {testimonial.freelancerAvatar ? (
-              <img
-                src={testimonial.freelancerAvatar}
-                alt={testimonial.freelancerName}
-                className="w-10 h-10 rounded-full object-cover border border-border"
-              />
-            ) : (
-              <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20">
-                <span className="text-sm font-semibold text-primary">{initials}</span>
-              </div>
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ delay: index * 0.1, duration: 0.5 }}
+      whileHover={{ y: -8, transition: { duration: 0.3 } }}
+      className="glass-card p-6 rounded-2xl break-inside-avoid mb-6"
+    >
+      {/* Quote icon */}
+      <Quote className="w-8 h-8 text-white/10 mb-4" />
+      
+      {/* Review text */}
+      <p className="text-foreground/90 text-sm leading-relaxed mb-6">
+        "{testimonial.reviewText}"
+      </p>
+      
+      {/* Customer rating */}
+      <div className="flex gap-0.5 mb-4">
+        {[...Array(5)].map((_, i) => (
+          <Star
+            key={i}
+            className={cn(
+              "w-4 h-4",
+              i < testimonial.rating
+                ? "fill-amber-400 text-amber-400"
+                : "text-muted-foreground/30"
             )}
-            
-            <div>
-              <p className="font-medium text-foreground text-sm">
-                {testimonial.freelancerName}
-              </p>
-              <div className="flex items-center gap-1">
-                <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
-                <span className="text-xs text-muted-foreground">
-                  {testimonial.freelancerRating.toFixed(1)} snitt
-                </span>
-              </div>
+          />
+        ))}
+      </div>
+      
+      {/* Divider */}
+      <div className="h-px bg-white/10 mb-4" />
+      
+      {/* Freelancer info */}
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          {/* Avatar */}
+          {testimonial.freelancerAvatar ? (
+            <img
+              src={testimonial.freelancerAvatar}
+              alt={testimonial.freelancerName}
+              className="w-10 h-10 rounded-full object-cover border border-white/10"
+            />
+          ) : (
+            <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center border border-white/10">
+              <span className="text-sm font-semibold text-foreground">{initials}</span>
+            </div>
+          )}
+          
+          <div>
+            <p className="font-medium text-foreground text-sm">
+              {testimonial.freelancerName}
+            </p>
+            <div className="flex items-center gap-1">
+              <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+              <span className="text-xs text-muted-foreground">
+                {testimonial.freelancerRating.toFixed(1)} snitt
+              </span>
             </div>
           </div>
-          
-          {/* Customer name badge */}
-          <span className="text-xs text-muted-foreground bg-muted/50 px-2 py-1 rounded-full">
-            {testimonial.customerName}
-          </span>
         </div>
+        
+        {/* Customer name badge */}
+        <span className="text-xs text-muted-foreground bg-white/5 px-2 py-1 rounded-full border border-white/10">
+          {testimonial.customerName}
+        </span>
       </div>
-    </div>
+    </motion.div>
   );
 });
 
@@ -339,6 +344,7 @@ const TestimonialMarquee = () => {
             <TestimonialCard
               key={`${testimonial.id}-${index}`}
               testimonial={testimonial}
+              index={index}
             />
           ))}
         </div>
