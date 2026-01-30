@@ -4,39 +4,39 @@ import { useEffect, useState } from "react";
 const blobs = [
   {
     id: 1,
-    size: "80%",
-    color: "rgba(45, 45, 55, 0.9)",
-    initialX: "5%",
-    initialY: "5%",
-    duration: 60,
-    parallaxFactor: 0.15,
+    size: "90%",
+    color: "rgba(60, 55, 75, 1)",
+    initialX: "-5%",
+    initialY: "-10%",
+    duration: 55,
+    parallaxFactor: 0.12,
   },
   {
     id: 2,
-    size: "65%",
-    color: "rgba(70, 65, 80, 0.7)",
-    initialX: "55%",
-    initialY: "15%",
-    duration: 70,
-    parallaxFactor: 0.25,
+    size: "75%",
+    color: "rgba(90, 75, 110, 0.85)",
+    initialX: "50%",
+    initialY: "5%",
+    duration: 65,
+    parallaxFactor: 0.22,
   },
   {
     id: 3,
-    size: "60%",
-    color: "rgba(55, 50, 65, 0.6)",
-    initialX: "25%",
-    initialY: "55%",
-    duration: 80,
-    parallaxFactor: 0.35,
+    size: "70%",
+    color: "rgba(75, 65, 95, 0.75)",
+    initialX: "15%",
+    initialY: "50%",
+    duration: 75,
+    parallaxFactor: 0.3,
   },
   {
     id: 4,
-    size: "70%",
-    color: "rgba(35, 35, 45, 0.8)",
-    initialX: "65%",
-    initialY: "65%",
-    duration: 55,
-    parallaxFactor: 0.2,
+    size: "80%",
+    color: "rgba(50, 45, 65, 0.9)",
+    initialX: "60%",
+    initialY: "55%",
+    duration: 50,
+    parallaxFactor: 0.18,
   },
 ];
 
@@ -59,9 +59,9 @@ const Blob = ({ blob, isVisible, scrollY }: BlobProps) => {
       style={{
         width: blob.size,
         height: blob.size,
-        background: `radial-gradient(circle, ${blob.color} 0%, transparent 65%)`,
-        filter: "blur(120px)",
-        mixBlendMode: "screen",
+        background: `radial-gradient(circle, ${blob.color} 0%, transparent 60%)`,
+        filter: "blur(80px)",
+        mixBlendMode: "lighten",
         left: blob.initialX,
         top: blob.initialY,
         y: parallaxY,
@@ -84,7 +84,7 @@ const Blob = ({ blob, isVisible, scrollY }: BlobProps) => {
                 "0%",
               ],
               scale: [1, 1.08, 0.96, 1.04, 1],
-              opacity: [0.85, 0.65, 0.95, 0.75, 0.85],
+              opacity: [0.9, 0.7, 1, 0.8, 0.9],
             }
           : {}
       }
@@ -118,7 +118,7 @@ const GradientMeshBackground = () => {
   return (
     <div
       className="fixed inset-0 z-0 overflow-hidden pointer-events-none"
-      style={{ backgroundColor: "#08080a" }}
+      style={{ backgroundColor: "#050507" }}
       aria-hidden="true"
     >
       {blobs.map((blob) => (
