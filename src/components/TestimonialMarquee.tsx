@@ -181,6 +181,60 @@ const exampleTestimonials: TestimonialData[] = [
     freelancerRating: 4.7,
     rating: 5,
   },
+  {
+    id: "example-9",
+    customerName: "Helena R.",
+    reviewText: "Imponerad av professionalismen och engagemanget. Varje detalj var genomtänkt och perfekt utförd.",
+    freelancerName: "Viktor Månsson",
+    freelancerAvatar: null,
+    freelancerRating: 4.9,
+    rating: 5,
+  },
+  {
+    id: "example-10",
+    customerName: "Fredrik N.",
+    reviewText: "Överträffade alla förväntningar. Snabb leverans och fantastisk kvalitet. Absolut femstjärnigt!",
+    freelancerName: "Ida Persson",
+    freelancerAvatar: null,
+    freelancerRating: 5.0,
+    rating: 5,
+  },
+  {
+    id: "example-11",
+    customerName: "Camilla E.",
+    reviewText: "Suverän kommunikation och ett resultat som överträffade vad vi hoppats på. Rekommenderas starkt!",
+    freelancerName: "Alexander Lund",
+    freelancerAvatar: null,
+    freelancerRating: 4.8,
+    rating: 5,
+  },
+  {
+    id: "example-12",
+    customerName: "Oskar W.",
+    reviewText: "Proffsig från början till slut. Tog sig tid att förstå våra behov och levererade exakt rätt.",
+    freelancerName: "Elin Forsberg",
+    freelancerAvatar: null,
+    freelancerRating: 4.7,
+    rating: 5,
+  },
+  {
+    id: "example-13",
+    customerName: "Sandra J.",
+    reviewText: "Mycket kompetent och pålitlig. Håller vad som lovades och mer därtill. Toppklass!",
+    freelancerName: "Gustav Ekström",
+    freelancerAvatar: null,
+    freelancerRating: 4.9,
+    rating: 5,
+  },
+  {
+    id: "example-14",
+    customerName: "Mikael Ö.",
+    reviewText: "Smidig process och enastående resultat. Frilansaren var engagerad och lyhörd hela vägen.",
+    freelancerName: "Klara Hedlund",
+    freelancerAvatar: null,
+    freelancerRating: 4.8,
+    rating: 5,
+  },
 ];
 
 const TestimonialMarquee = () => {
@@ -297,7 +351,7 @@ const TestimonialMarquee = () => {
   const duplicatedTestimonials = [...testimonials, ...testimonials];
 
   return (
-    <section className="py-16 bg-background/90 overflow-hidden">
+    <section className="py-16 bg-background/70 backdrop-blur-md overflow-hidden">
       <div className="container-custom mb-10">
         <div className="text-center max-w-2xl mx-auto">
           <span className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
@@ -332,7 +386,7 @@ const TestimonialMarquee = () => {
             isPaused ? "[animation-play-state:paused]" : ""
           )}
           style={{
-            animation: `scroll ${testimonials.length * 4}s linear infinite`,
+            animation: `scroll ${testimonials.length * 1.33}s linear infinite`,
           }}
         >
           {duplicatedTestimonials.map((testimonial, index) => (

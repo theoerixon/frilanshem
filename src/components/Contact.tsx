@@ -8,7 +8,7 @@ interface ContactProps {
 
 const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
   return (
-    <section id="kontakt" className="section-padding bg-background/60 backdrop-blur-sm">
+    <section id="kontakt" className="section-padding bg-background/70 backdrop-blur-md">
       <div className="container-custom">
         <div className="max-w-4xl mx-auto">
           <motion.div 
