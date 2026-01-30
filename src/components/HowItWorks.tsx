@@ -13,9 +13,9 @@ const steps = [
       "Uppdraget publiceras och blir synligt för kvalificerade frilansare",
       "Du får notifikation via e-post när en frilansare accepterar uppdraget"
     ],
-    iconColor: "text-primary-foreground",
-    iconBg: "bg-primary/20",
-    iconBgHover: "bg-primary/30",
+    iconColor: "text-white",
+    iconBg: "bg-white/10 border border-white/20",
+    iconBgHover: "bg-white/20 border border-white/30",
   },
   {
     icon: Users,
@@ -28,9 +28,9 @@ const steps = [
       "Om du nekar återställs uppdraget – frilansaren kan inte återta det",
       "När båda parter godkänner uppstår ett bindande avtal"
     ],
-    iconColor: "text-primary-foreground",
-    iconBg: "bg-primary/20",
-    iconBgHover: "bg-primary/30",
+    iconColor: "text-white",
+    iconBg: "bg-white/10 border border-white/20",
+    iconBgHover: "bg-white/20 border border-white/30",
   },
   {
     icon: Briefcase,
@@ -43,9 +43,9 @@ const steps = [
       "Vid problem eller om frilansaren inte återkopplar – kontakta kundservice",
       "Vi finns tillgängliga för att hjälpa och medla vid behov"
     ],
-    iconColor: "text-primary-foreground",
-    iconBg: "bg-primary/20",
-    iconBgHover: "bg-primary/30",
+    iconColor: "text-white",
+    iconBg: "bg-white/10 border border-white/20",
+    iconBgHover: "bg-white/20 border border-white/30",
     alert: {
       icon: Headphones,
       text: "Problem? Kontakta vår kundservice omgående – vi hjälper dig!"
@@ -62,9 +62,9 @@ const steps = [
       "Du ska aldrig betala i förskott – kontakta kundservice om det begärs",
       "Vid avvikelser efter betalning – kontakta vår kundservice"
     ],
-    iconColor: "text-primary-foreground",
-    iconBg: "bg-primary/20",
-    iconBgHover: "bg-primary/30",
+    iconColor: "text-white",
+    iconBg: "bg-white/10 border border-white/20",
+    iconBgHover: "bg-white/20 border border-white/30",
     alert: {
       icon: AlertCircle,
       text: "Begärs förskottsbetalning? Kontakta kundservice direkt!"
