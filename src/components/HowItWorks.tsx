@@ -244,9 +244,14 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
                   onHoverEnd={() => setHoveredStep(null)}
                 >
                   <div 
-                    className={`w-16 h-16 rounded-full flex items-center justify-center mb-6 relative overflow-hidden transition-colors duration-300 ${
+                    className={`w-16 h-16 rounded-full flex items-center justify-center mb-6 relative overflow-visible transition-all duration-300 ${
                       hoveredStep === index ? step.iconBgHover : step.iconBg
                     }`}
+                    style={{
+                      boxShadow: hoveredStep === index 
+                        ? '0 0 30px rgba(255, 255, 255, 0.3), 0 0 60px rgba(255, 255, 255, 0.15), inset 0 0 20px rgba(255, 255, 255, 0.1)'
+                        : '0 0 20px rgba(255, 255, 255, 0.15), 0 0 40px rgba(255, 255, 255, 0.08)'
+                    }}
                   >
                     <motion.div
                       initial="initial"
@@ -262,11 +267,11 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
                     <AnimatePresence>
                       {hoveredStep === index && (
                         <motion.div
-                          className={`absolute inset-0 rounded-full border-2 ${step.iconColor.replace('text-', 'border-')}/30`}
+                          className="absolute inset-0 rounded-full border-2 border-white/30"
                           initial={{ scale: 0.8, opacity: 0 }}
-                          animate={{ scale: 1.3, opacity: 0 }}
+                          animate={{ scale: 1.4, opacity: 0 }}
                           exit={{ opacity: 0 }}
-                          transition={{ duration: 0.6, repeat: Infinity }}
+                          transition={{ duration: 0.8, repeat: Infinity }}
                         />
                       )}
                     </AnimatePresence>
