@@ -5,13 +5,9 @@ import Hero from "@/components/Hero";
 import AnimatedBackground from "@/components/AnimatedBackground";
 
 // Lazy load below-the-fold components
-const TrustedByMarquee = lazy(() => import("@/components/TrustedByMarquee"));
-const BenefitsGrid = lazy(() => import("@/components/BenefitsGrid"));
-const FeatureMarquee = lazy(() => import("@/components/FeatureMarquee"));
 const HowItWorks = lazy(() => import("@/components/HowItWorks"));
 const TestimonialMarquee = lazy(() => import("@/components/TestimonialMarquee"));
 const FAQ = lazy(() => import("@/components/FAQ"));
-const FinalCTA = lazy(() => import("@/components/FinalCTA"));
 const Contact = lazy(() => import("@/components/Contact"));
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -52,16 +48,9 @@ const Index = () => {
           />
           
           <Suspense fallback={null}>
-            <TrustedByMarquee />
-            <BenefitsGrid />
-            <FeatureMarquee />
             <HowItWorks onRequestFreelancer={handleOpenRequestModal} />
             <TestimonialMarquee />
             <FAQ />
-            <FinalCTA 
-              onRequestFreelancer={handleOpenRequestModal} 
-              onFreelancerSignup={() => setIsSignupModalOpen(true)}
-            />
             <Contact 
               onRequestFreelancer={handleOpenRequestModal} 
               onFreelancerSignup={() => setIsSignupModalOpen(true)}

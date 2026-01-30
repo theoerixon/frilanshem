@@ -220,9 +220,9 @@ const FAQ = memo(() => {
               <FadeInOnView key={`${activeCategory}-${index}`} delay={350 + index * 50}>
                 <AccordionItem 
                   value={`item-${activeCategory}-${index}`}
-                  className="glass-card rounded-xl px-6 data-[state=open]:shadow-lg data-[state=open]:shadow-white/5 transition-all duration-300"
+                  className="bg-background rounded-xl px-6 border border-border/50 data-[state=open]:shadow-sm data-[state=open]:border-white/20 data-[state=open]:shadow-white/5 transition-shadow duration-300"
                 >
-                  <AccordionTrigger className="text-left font-medium hover:no-underline py-5 text-foreground">
+                  <AccordionTrigger className="text-left font-medium hover:no-underline py-5">
                     {faq.question}
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground pb-5 leading-relaxed">
