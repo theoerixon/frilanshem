@@ -1,6 +1,6 @@
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
-import TypewriterText from "./TypewriterText";
+import TextFluxUnveil from "./TextFluxUnveil";
 
 interface HeroProps {
   onRequestFreelancer: () => void;
@@ -64,13 +64,14 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
             </span>
           </h1>
           
-          <p className="text-lg md:text-xl leading-relaxed mt-8 max-w-2xl mx-auto text-white/70 px-4">
-            <TypewriterText 
-              text="En plattform för företag och privatpersoner som vill hitta rätt frilansare för sitt uppdrag"
-              delay={0.8}
-              characterDelay={0.02}
-            />
-          </p>
+          <TextFluxUnveil 
+            text="En plattform för företag och privatpersoner som vill hitta rätt frilansare för sitt uppdrag"
+            className="text-lg md:text-xl leading-relaxed text-white/70"
+            fullRevealDistance={150}
+            initialOpacity={0.2}
+            fadeDuration={0.4}
+            as="p"
+          />
 
           <motion.div 
             className="flex justify-center mt-10 will-change-transform"

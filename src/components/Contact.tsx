@@ -1,6 +1,7 @@
 import { Mail, MessageCircle } from "lucide-react";
 import { motion } from "framer-motion";
 import TypewriterText from "./TypewriterText";
+import TextFluxUnveil from "./TextFluxUnveil";
 
 interface ContactProps {
   onRequestFreelancer: () => void;
@@ -114,13 +115,14 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
           </motion.div>
 
           <div className="mt-12 text-center">
-            <p className="text-base md:text-lg text-muted-foreground max-w-lg mx-auto leading-relaxed">
-              <TypewriterText 
-                text="Vill du ansöka om en frilansare eller gå med som frilansare?"
-                delay={0.5}
-                characterDelay={0.02}
-              />
-            </p>
+            <TextFluxUnveil 
+              text="Vill du ansöka om en frilansare eller gå med som frilansare?"
+              className="text-base md:text-lg text-muted-foreground leading-relaxed"
+              fullRevealDistance={150}
+              initialOpacity={0.15}
+              fadeDuration={0.35}
+              as="p"
+            />
             <div className="flex flex-col sm:flex-row gap-4 justify-center mt-6">
               <motion.button 
                 onClick={onRequestFreelancer}
