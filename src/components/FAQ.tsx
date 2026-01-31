@@ -5,6 +5,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { memo, useEffect, useState, useRef } from "react";
+import TypewriterText from "./TypewriterText";
 
 interface FAQItem {
   question: string;
@@ -176,12 +177,14 @@ const FAQ = memo(() => {
                 FAQ
               </span>
             </FadeInOnView>
-            <FadeInOnView delay={100}>
-              <h2 className="heading-lg mt-4">
-                Vanliga frågor
-              </h2>
-            </FadeInOnView>
-            <FadeInOnView delay={200}>
+            <h2 className="heading-lg mt-4">
+              <TypewriterText 
+                text="Vanliga frågor" 
+                delay={0.2}
+                characterDelay={0.05}
+              />
+            </h2>
+            <FadeInOnView delay={400}>
               <p className="body-md mt-4">
                 Hittar du inte svaret du söker? Kontakta vår kundservice eller prata med Frilanskompis nere i hörnet!
               </p>

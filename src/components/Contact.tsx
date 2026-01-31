@@ -1,5 +1,6 @@
 import { Mail, MessageCircle } from "lucide-react";
 import { motion } from "framer-motion";
+import TypewriterText from "./TypewriterText";
 
 interface ContactProps {
   onRequestFreelancer: () => void;
@@ -22,7 +23,11 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
               Kontakt
             </span>
             <h2 className="heading-lg mt-4">
-              Hur kan vi hjälpa dig?
+              <TypewriterText 
+                text="Hur kan vi hjälpa dig?" 
+                delay={0.3}
+                characterDelay={0.04}
+              />
             </h2>
           </motion.div>
 
