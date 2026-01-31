@@ -129,10 +129,10 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
               characterDelay={0.04}
             />
           </h2>
-          <div className="mt-12 md:mt-16 max-w-xl mx-auto">
+          <div className="mt-12 md:mt-16 max-w-3xl mx-auto">
             <TextFluxUnveil 
               text="En enkel och trygg process där du alltid har kontroll. Avtal sker direkt mellan dig och frilansaren."
-              className="text-base md:text-lg text-muted-foreground leading-relaxed"
+              className="text-xl md:text-2xl lg:text-3xl text-muted-foreground leading-relaxed font-light tracking-tight"
               fullRevealDistance={400}
               initialOpacity={0.03}
               fadeDuration={0.5}

@@ -65,12 +65,12 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
           </h1>
           
           <motion.div 
-            className="mt-8 md:mt-10 max-w-2xl mx-auto px-4"
+            className="mt-8 md:mt-10 max-w-3xl mx-auto px-4"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
           >
-            <p className="text-lg md:text-xl leading-relaxed text-white/50">
+            <p className="text-xl md:text-2xl lg:text-3xl leading-relaxed text-white/50 font-light tracking-tight">
               En plattform för företag och privatpersoner som vill hitta rätt frilansare för sitt uppdrag
             </p>
           </motion.div>
