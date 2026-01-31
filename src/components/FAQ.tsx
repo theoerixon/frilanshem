@@ -190,12 +190,12 @@ const FAQ = memo(() => {
 
           {/* Category tabs */}
           <FadeInOnView delay={250}>
-            <div className="flex flex-wrap justify-center gap-2 mb-8">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-center gap-2 mb-8 max-w-lg sm:max-w-none mx-auto">
               {faqCategories.map((category, index) => (
                 <button
                   key={index}
                   onClick={() => setActiveCategory(index)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                  className={`px-4 py-2.5 rounded-full text-sm font-medium transition-all text-center ${
                     activeCategory === index
                       ? "bg-white text-black"
                       : "bg-white/10 text-muted-foreground hover:bg-white/20 hover:text-foreground"
