@@ -183,7 +183,7 @@ const FAQ = memo(() => {
             <div className="mt-12 md:mt-16 max-w-3xl mx-auto text-center">
               <p className="text-xl md:text-2xl lg:text-3xl text-foreground/60 leading-relaxed font-light tracking-tight">
                 Hittar du inte svaret du söker? Kontakta vår kundservice eller prata med{" "}
-                <span className="text-gold-accent drop-shadow-[0_0_12px_rgba(212,164,24,0.5)] font-medium">
+                <span className="text-gold-accent font-medium animate-gold-shimmer">
                   Frilanskompis
                 </span>{" "}
                 nere i hörnet!

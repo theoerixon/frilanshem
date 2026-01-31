@@ -474,7 +474,7 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                   </motion.div>
                 </div>
                 <div>
-                  <p className="font-semibold text-base tracking-tight text-gold-accent drop-shadow-[0_0_12px_rgba(212,164,24,0.5)]">Frilanskompis</p>
+                  <p className="font-semibold text-base tracking-tight text-gold-accent animate-gold-shimmer">Frilanskompis</p>
                   <p className="text-xs text-white/50 flex items-center gap-1.5 font-medium tracking-wide">
                     <motion.span 
                       className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]"
