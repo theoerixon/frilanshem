@@ -498,7 +498,7 @@ const TestimonialMarquee = () => {
           <div className="mt-12 md:mt-16 max-w-2xl mx-auto">
             <TextFluxUnveil 
               text="Läs verkliga omdömen från kunder om våra frilansare"
-              className="text-xl md:text-2xl lg:text-3xl text-muted-foreground leading-loose font-light tracking-tight"
+              className="text-xl md:text-2xl lg:text-3xl text-muted-foreground leading-relaxed font-light tracking-tight"
               fullRevealDistance={400}
               initialOpacity={0.03}
               fadeDuration={0.5}
