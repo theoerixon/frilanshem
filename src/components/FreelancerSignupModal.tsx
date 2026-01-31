@@ -633,42 +633,42 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
   if (isMobile) {
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="max-w-full h-[100dvh] max-h-[100dvh] p-0 rounded-none bg-background">
-          <div className="flex flex-col h-full">
+        <DialogContent className="max-w-full h-auto max-h-[85dvh] p-0 bg-background rounded-t-3xl sm:rounded-lg fixed bottom-0 sm:relative">
+          <div className="flex flex-col">
             {/* Progress bar */}
-            <div className="w-full bg-muted h-1.5">
+            <div className="w-full bg-muted h-1">
               <div 
-                className="h-1.5 bg-primary transition-all duration-300"
+                className="h-1 bg-primary transition-all duration-300"
                 style={{ width: `${(currentStep / mobileSteps.length) * 100}%` }}
               />
             </div>
 
-            {/* Header */}
-            <div className="px-6 pt-8 pb-6 text-center">
-              <span className="text-sm text-muted-foreground mb-3 block">
+            {/* Header - compact */}
+            <div className="px-6 pt-5 pb-3 text-center">
+              <span className="text-xs text-muted-foreground mb-1 block">
                 Steg {currentStep} av {mobileSteps.length}
               </span>
-              <DialogTitle className="text-2xl font-semibold">
+              <DialogTitle className="text-xl font-semibold">
                 {mobileSteps[currentStep - 1].title}
               </DialogTitle>
             </div>
 
-            {/* Content */}
-            <form onSubmit={handleSubmit(onSubmit)} className="flex-1 overflow-y-auto px-6">
-              <div className="max-w-sm mx-auto w-full">
+            {/* Content - compact */}
+            <form onSubmit={handleSubmit(onSubmit)} className="px-6">
+              <div className="max-w-sm mx-auto w-full py-4 max-h-[50dvh] overflow-y-auto">
                 {renderMobileStep()}
               </div>
             </form>
 
-            {/* Navigation */}
-            <div className="p-6 pt-4 space-y-3">
+            {/* Navigation - compact */}
+            <div className="px-6 pb-5 pt-3 space-y-2">
               <div className="flex gap-3 max-w-sm mx-auto w-full">
                 {currentStep > 1 && (
                   <Button
                     type="button"
                     variant="outline"
                     onClick={handlePrev}
-                    className="flex-1 h-14 rounded-full"
+                    className="flex-1 h-12 rounded-full text-sm"
                   >
                     <ArrowLeft className="w-4 h-4 mr-2" />
                     Tillbaka
@@ -679,7 +679,7 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
                   <Button
                     type="button"
                     onClick={handleNext}
-                    className="flex-1 h-14 rounded-full"
+                    className="flex-1 h-12 rounded-full text-sm"
                   >
                     Nästa
                     <ArrowRight className="w-4 h-4 ml-2" />
@@ -689,7 +689,7 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
                     type="button"
                     onClick={handleSubmit(onSubmit)}
                     disabled={isSubmitting || !canSubmit}
-                    className="flex-1 h-14 rounded-full"
+                    className="flex-1 h-12 rounded-full text-sm"
                   >
                     <Check className="w-4 h-4 mr-2" />
                     {isSubmitting ? "Skickar..." : "Skicka ansökan"}
