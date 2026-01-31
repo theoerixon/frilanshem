@@ -654,7 +654,7 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
     if (isSubmitted) {
       return (
         <Dialog open={open} onOpenChange={handleClose}>
-          <DialogContent className="max-w-full h-[100dvh] max-h-[100dvh] p-0 bg-background rounded-none sm:rounded-lg">
+          <DialogContent className="max-w-full h-auto max-h-[85dvh] p-0 bg-background rounded-t-3xl sm:rounded-lg fixed bottom-0 sm:relative">
             {renderConfirmation()}
           </DialogContent>
         </Dialog>
@@ -663,34 +663,36 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
 
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="max-w-full h-[100dvh] max-h-[100dvh] p-0 bg-background rounded-none sm:rounded-lg">
-          <div className="flex flex-col h-full">
+        <DialogContent className="max-w-full h-auto max-h-[85dvh] p-0 bg-background rounded-t-3xl sm:rounded-lg fixed bottom-0 sm:relative">
+          <div className="flex flex-col">
             {/* Progress bar */}
-            <div className="w-full bg-muted h-1.5">
+            <div className="w-full bg-muted h-1">
               <div 
-                className="bg-primary h-1.5 transition-all duration-300"
+                className="bg-primary h-1 transition-all duration-300"
                 style={{ width: `${((currentStep + 1) / mobileSteps.length) * 100}%` }}
               />
             </div>
 
-            {/* Header */}
-            <DialogHeader className="px-6 pt-8 pb-6 text-center">
-              <p className="text-sm text-muted-foreground mb-3">
+            {/* Header - more compact */}
+            <DialogHeader className="px-6 pt-5 pb-3 text-center">
+              <p className="text-xs text-muted-foreground mb-1">
                 Steg {currentStep + 1} av {mobileSteps.length}
               </p>
-              <DialogTitle className="text-2xl font-semibold">{step.title}</DialogTitle>
-              <DialogDescription className="text-muted-foreground mt-2">
+              <DialogTitle className="text-xl font-semibold">{step.title}</DialogTitle>
+              <DialogDescription className="text-muted-foreground text-sm mt-1">
                 {step.subtitle}
               </DialogDescription>
             </DialogHeader>
 
-            {/* Form content */}
+            {/* Form content - compact */}
             <Form {...form}>
-              <form className="flex-1 flex flex-col px-6 overflow-hidden">
+              <form className="flex flex-col px-6">
                 {step.isSummary ? (
-                  renderSummary()
+                  <div className="max-h-[45dvh] overflow-y-auto pb-2">
+                    {renderSummary()}
+                  </div>
                 ) : (
-                  <div className="flex-1 flex flex-col justify-center max-w-sm mx-auto w-full">
+                  <div className="py-4 max-w-sm mx-auto w-full">
                     {step.fields.map(fieldName => (
                       <div key={fieldName}>
                         {renderMobileField(fieldName)}
@@ -699,16 +701,16 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
                   </div>
                 )}
 
-                {/* Navigation */}
-                <div className="pb-6 pt-4 space-y-3">
+                {/* Navigation - compact */}
+                <div className="pb-5 pt-3 space-y-2">
                   <div className="flex gap-3">
                     {currentStep > 0 && (
                       <button
                         type="button"
                         onClick={handlePrev}
-                        className="flex-1 h-14 border border-border rounded-full font-medium flex items-center justify-center gap-2 hover:bg-muted transition-colors"
+                        className="flex-1 h-12 border border-border rounded-full font-medium flex items-center justify-center gap-2 hover:bg-muted transition-colors text-sm"
                       >
-                        <ChevronLeft className="w-5 h-5" />
+                        <ChevronLeft className="w-4 h-4" />
                         Tillbaka
                       </button>
                     )}
@@ -718,7 +720,7 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
                         type="button"
                         onClick={handleMobileSubmit}
                         disabled={isSubmitting}
-                        className="flex-1 h-14 bg-primary text-primary-foreground font-medium rounded-full hover:opacity-90 transition-opacity disabled:opacity-50"
+                        className="flex-1 h-12 bg-primary text-primary-foreground font-medium rounded-full hover:opacity-90 transition-opacity disabled:opacity-50 text-sm"
                       >
                         {isSubmitting ? "Skickar..." : "Skicka förfrågan"}
                       </button>
@@ -726,10 +728,10 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
                       <button
                         type="button"
                         onClick={handleNext}
-                        className="flex-1 h-14 bg-primary text-primary-foreground font-medium rounded-full hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
+                        className="flex-1 h-12 bg-primary text-primary-foreground font-medium rounded-full hover:opacity-90 transition-opacity flex items-center justify-center gap-2 text-sm"
                       >
                         Nästa
-                        <ChevronRight className="w-5 h-5" />
+                        <ChevronRight className="w-4 h-4" />
                       </button>
                     )}
                   </div>
