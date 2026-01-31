@@ -235,6 +235,97 @@ const exampleTestimonials: TestimonialData[] = [
     freelancerRating: 4.8,
     rating: 5,
   },
+  // 10 new testimonials
+  {
+    id: "example-15",
+    customerName: "Sara B.",
+    reviewText: "Helt otrolig service! Från första kontakt till leverans var allt perfekt. Kommer använda igen!",
+    freelancerName: "Mattias Björk",
+    freelancerAvatar: null,
+    freelancerRating: 4.9,
+    rating: 5,
+  },
+  {
+    id: "example-16",
+    customerName: "Daniel K.",
+    reviewText: "Fantastisk grafisk designer som förstod vår vision direkt. Resultatet blev precis som vi önskade.",
+    freelancerName: "Hanna Lindqvist",
+    freelancerAvatar: null,
+    freelancerRating: 5.0,
+    rating: 5,
+  },
+  {
+    id: "example-17",
+    customerName: "Emelie S.",
+    reviewText: "Professionell och pålitlig webbutvecklare. Byggde vår hemsida på rekordtid med hög kvalitet.",
+    freelancerName: "Jonas Eriksson",
+    freelancerAvatar: null,
+    freelancerRating: 4.8,
+    rating: 5,
+  },
+  {
+    id: "example-18",
+    customerName: "Robert A.",
+    reviewText: "Bästa filmproducenten vi anlitat! Kvaliteten på videon överträffade alla förväntningar.",
+    freelancerName: "Felicia Ström",
+    freelancerAvatar: null,
+    freelancerRating: 4.9,
+    rating: 5,
+  },
+  {
+    id: "example-19",
+    customerName: "Malin P.",
+    reviewText: "Extremt duktig copywriter som verkligen fångade vårt varumärkes röst. Helt suveränt arbete!",
+    freelancerName: "Sebastian Nordin",
+    freelancerAvatar: null,
+    freelancerRating: 4.7,
+    rating: 5,
+  },
+  {
+    id: "example-20",
+    customerName: "Gustav L.",
+    reviewText: "Frilanshem matchade oss med precis rätt projektledare. Projektet flöt på utan problem!",
+    freelancerName: "Olivia Sandberg",
+    freelancerAvatar: null,
+    freelancerRating: 4.8,
+    rating: 5,
+  },
+  {
+    id: "example-21",
+    customerName: "Therese M.",
+    reviewText: "Vår marknadsföringskampanj blev en succé tack vare denna fantastiska frilansare. Toppen!",
+    freelancerName: "Axel Blom",
+    freelancerAvatar: null,
+    freelancerRating: 5.0,
+    rating: 5,
+  },
+  {
+    id: "example-22",
+    customerName: "Niklas F.",
+    reviewText: "Levererade i tid, höll budgeten och kvaliteten var utmärkt. Vad mer kan man önska?",
+    freelancerName: "Rebecca Wallin",
+    freelancerAvatar: null,
+    freelancerRating: 4.6,
+    rating: 4,
+  },
+  {
+    id: "example-23",
+    customerName: "Jenny H.",
+    reviewText: "Snabb respons och otroligt kreativa lösningar. Frilansaren överträffade alla förväntningar!",
+    freelancerName: "Emil Sjöberg",
+    freelancerAvatar: null,
+    freelancerRating: 4.9,
+    rating: 5,
+  },
+  {
+    id: "example-24",
+    customerName: "Patrik Ö.",
+    reviewText: "Mycket nöjd kund här! Professionell, snabb och levererade exakt det vi behövde. Rekommenderas!",
+    freelancerName: "Tilda Åberg",
+    freelancerAvatar: null,
+    freelancerRating: 4.8,
+    rating: 5,
+  },
 ];
 
 const TestimonialMarquee = () => {
@@ -386,7 +477,7 @@ const TestimonialMarquee = () => {
             isPaused ? "[animation-play-state:paused]" : ""
           )}
           style={{
-            animation: `scroll ${testimonials.length * 1.33}s linear infinite`,
+            animation: `scroll ${testimonials.length * 0.6}s linear infinite`,
           }}
         >
           {duplicatedTestimonials.map((testimonial, index) => (
