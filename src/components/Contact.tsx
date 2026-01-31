@@ -117,7 +117,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
           <div className="mt-16 md:mt-20 text-center max-w-3xl mx-auto">
             <TextFluxUnveil 
               text="Vill du ansöka om en frilansare eller gå med som frilansare?"
-              className="text-xl md:text-2xl lg:text-3xl text-foreground/50 leading-relaxed font-light tracking-tight"
+              className="text-xl md:text-2xl lg:text-3xl text-foreground/60 leading-relaxed font-light tracking-tight"
               fullRevealDistance={400}
               initialOpacity={0.03}
               fadeDuration={0.5}

@@ -71,6 +71,9 @@
     --gold-light: 0 0% 85%; /* Light gray */
     --gold-dark: 0 0% 75%; /* Medium gray */
     --gold-muted: 0 0% 35%; /* Muted gray */
+    
+    /* Special Gold Accent for Frilanskompis */
+    --gold-accent: 45 80% 50%;
   }
 }
 

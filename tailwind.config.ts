@@ -56,6 +56,7 @@ export default {
           light: "hsl(var(--gold-light))",
           dark: "hsl(var(--gold-dark))",
           muted: "hsl(var(--gold-muted))",
+          accent: "hsl(var(--gold-accent))",
         },
       },
       borderRadius: {

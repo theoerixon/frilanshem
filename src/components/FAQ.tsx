@@ -180,15 +180,14 @@ const FAQ = memo(() => {
                 characterDelay={0.05}
               />
             </h2>
-            <div className="mt-12 md:mt-16 max-w-3xl mx-auto">
-              <TextFluxUnveil 
-                text="Hittar du inte svaret du söker? Kontakta vår kundservice eller prata med Frilanskompis nere i hörnet!"
-                className="text-xl md:text-2xl lg:text-3xl text-foreground/50 leading-relaxed font-light tracking-tight"
-                fullRevealDistance={400}
-                initialOpacity={0.03}
-                fadeDuration={0.5}
-                as="p"
-              />
+            <div className="mt-12 md:mt-16 max-w-3xl mx-auto text-center">
+              <p className="text-xl md:text-2xl lg:text-3xl text-foreground/60 leading-relaxed font-light tracking-tight">
+                Hittar du inte svaret du söker? Kontakta vår kundservice eller prata med{" "}
+                <span className="text-gold-accent drop-shadow-[0_0_12px_rgba(212,164,24,0.5)] font-medium">
+                  Frilanskompis
+                </span>{" "}
+                nere i hörnet!
+              </p>
             </div>
           </div>
 
