@@ -62,13 +62,28 @@ const mobileSteps = [
   { id: 7, title: "Bekräftelse", fields: [] },
 ];
 
+const SWIPE_HINT_KEY = "freelancer_signup_swipe_hint_seen";
+
 const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupModalProps>(({ open, onOpenChange }, ref) => {
   const [files, setFiles] = useState<File[]>([]);
   const [certificationFiles, setCertificationFiles] = useState<File[]>([]);
   const [links, setLinks] = useState<string[]>([""]);
   const [signatureData, setSignatureData] = useState<string | null>(null);
   const [currentStep, setCurrentStep] = useState(1);
+  const [showSwipeHint, setShowSwipeHint] = useState(false);
   const isMobile = useIsMobile();
+
+  // Show swipe hint on first open
+  useEffect(() => {
+    if (open && isMobile && !localStorage.getItem(SWIPE_HINT_KEY)) {
+      setShowSwipeHint(true);
+      const timer = setTimeout(() => {
+        setShowSwipeHint(false);
+        localStorage.setItem(SWIPE_HINT_KEY, "true");
+      }, 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [open, isMobile]);
 
   const {
     register,
@@ -650,8 +665,8 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
   if (isMobile) {
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="max-w-full h-auto max-h-[85dvh] p-0 bg-background rounded-t-[2rem] sm:rounded-2xl fixed bottom-0 sm:relative overflow-hidden">
-          <div className="flex flex-col">
+        <DialogContent className="max-w-[calc(100%-2rem)] mx-4 h-auto max-h-[85dvh] p-0 bg-background rounded-[2rem] sm:rounded-2xl fixed bottom-4 sm:relative overflow-hidden">
+          <div className="flex flex-col relative">
             {/* Drag handle indicator */}
             <div className="flex justify-center pt-3 pb-1">
               <div className="w-10 h-1 bg-muted-foreground/30 rounded-full" />
@@ -675,6 +690,33 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
               </DialogTitle>
             </div>
 
+            {/* Swipe hint overlay */}
+            <AnimatePresence>
+              {showSwipeHint && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="absolute inset-0 bg-background/90 backdrop-blur-sm z-50 flex items-center justify-center rounded-[2rem]"
+                >
+                  <div className="text-center px-8">
+                    <motion.div
+                      animate={{ x: [-30, 30, -30] }}
+                      transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                      className="flex items-center justify-center gap-4 mb-4"
+                    >
+                      <ArrowLeft className="w-8 h-8 text-muted-foreground" />
+                      <div className="w-16 h-1 bg-primary/50 rounded-full" />
+                      <ArrowRight className="w-8 h-8 text-muted-foreground" />
+                    </motion.div>
+                    <p className="text-muted-foreground text-sm">
+                      Svep vänster eller höger för att navigera
+                    </p>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
             {/* Content - with swipe support */}
             <form onSubmit={handleSubmit(onSubmit)} className="px-6">
               <motion.div
@@ -687,7 +729,7 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
                 transition={{ duration: 0.2 }}
-                className="touch-pan-y max-w-sm mx-auto w-full py-4 max-h-[50dvh] overflow-y-auto"
+                className="touch-pan-y max-w-sm mx-auto w-full py-4 max-h-[45dvh] overflow-y-auto"
               >
                 {renderMobileStep()}
               </motion.div>
