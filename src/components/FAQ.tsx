@@ -179,11 +179,13 @@ const FAQ = memo(() => {
                 characterDelay={0.05}
               />
             </h2>
-            <FadeInOnView delay={400}>
-              <p className="body-md mt-4">
-                Hittar du inte svaret du söker? Kontakta vår kundservice eller prata med Frilanskompis nere i hörnet!
-              </p>
-            </FadeInOnView>
+            <p className="text-base md:text-lg mt-6 text-muted-foreground max-w-xl mx-auto leading-relaxed">
+              <TypewriterText 
+                text="Hittar du inte svaret du söker? Kontakta vår kundservice eller prata med Frilanskompis nere i hörnet!"
+                delay={1.0}
+                characterDelay={0.015}
+              />
+            </p>
           </div>
 
           {/* Category tabs */}

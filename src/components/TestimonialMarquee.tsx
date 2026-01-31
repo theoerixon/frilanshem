@@ -494,8 +494,12 @@ const TestimonialMarquee = () => {
               characterDelay={0.04}
             />
           </h2>
-          <p className="body-md mt-4 text-muted-foreground">
-            Läs verkliga omdömen från kunder om våra frilansare
+          <p className="text-base md:text-lg mt-6 text-muted-foreground leading-relaxed">
+            <TypewriterText 
+              text="Läs verkliga omdömen från kunder om våra frilansare"
+              delay={1.2}
+              characterDelay={0.02}
+            />
           </p>
         </div>
       </div>

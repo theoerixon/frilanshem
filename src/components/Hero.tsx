@@ -1,5 +1,6 @@
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
+import TypewriterText from "./TypewriterText";
 
 interface HeroProps {
   onRequestFreelancer: () => void;
@@ -63,14 +64,13 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
             </span>
           </h1>
           
-          <motion.p 
-            className="text-lg md:text-xl leading-relaxed mt-8 max-w-2xl mx-auto text-white/90 px-4 will-change-transform"
-            initial={{ opacity: 0, transform: "translateY(30px)" }}
-            animate={{ opacity: 1, transform: "translateY(0px)" }}
-            transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
-          >
-            En plattform för företag och privatpersoner som vill hitta rätt frilansare för sitt uppdrag
-          </motion.p>
+          <p className="text-lg md:text-xl leading-relaxed mt-8 max-w-2xl mx-auto text-white/70 px-4">
+            <TypewriterText 
+              text="En plattform för företag och privatpersoner som vill hitta rätt frilansare för sitt uppdrag"
+              delay={0.8}
+              characterDelay={0.02}
+            />
+          </p>
 
           <motion.div 
             className="flex justify-center mt-10 will-change-transform"
