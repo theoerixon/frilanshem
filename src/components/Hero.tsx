@@ -64,14 +64,16 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
             </span>
           </h1>
           
-          <TextFluxUnveil 
-            text="En plattform för företag och privatpersoner som vill hitta rätt frilansare för sitt uppdrag"
-            className="text-lg md:text-xl leading-relaxed text-white/70"
-            fullRevealDistance={280}
-            initialOpacity={0.08}
-            fadeDuration={0.5}
-            as="p"
-          />
+          <div className="mt-16 md:mt-20 max-w-2xl mx-auto px-4">
+            <TextFluxUnveil 
+              text="En plattform för företag och privatpersoner som vill hitta rätt frilansare för sitt uppdrag"
+              className="text-lg md:text-xl leading-relaxed text-white/70"
+              fullRevealDistance={400}
+              initialOpacity={0.03}
+              fadeDuration={0.5}
+              as="p"
+            />
+          </div>
 
           <motion.div 
             className="flex justify-center mt-10 will-change-transform"

@@ -495,13 +495,13 @@ const TestimonialMarquee = () => {
               characterDelay={0.04}
             />
           </h2>
-          <div className="mt-6">
+          <div className="mt-12 md:mt-16">
             <TextFluxUnveil 
               text="Läs verkliga omdömen från kunder om våra frilansare"
               className="text-base md:text-lg text-muted-foreground leading-relaxed"
-              fullRevealDistance={250}
-              initialOpacity={0.08}
-              fadeDuration={0.45}
+              fullRevealDistance={400}
+              initialOpacity={0.03}
+              fadeDuration={0.5}
               as="p"
             />
           </div>

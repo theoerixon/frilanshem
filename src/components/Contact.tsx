@@ -114,13 +114,13 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
             </p>
           </motion.div>
 
-          <div className="mt-12 text-center">
+          <div className="mt-16 md:mt-20 text-center">
             <TextFluxUnveil 
               text="Vill du ansöka om en frilansare eller gå med som frilansare?"
               className="text-base md:text-lg text-muted-foreground leading-relaxed"
-              fullRevealDistance={250}
-              initialOpacity={0.08}
-              fadeDuration={0.45}
+              fullRevealDistance={400}
+              initialOpacity={0.03}
+              fadeDuration={0.5}
               as="p"
             />
             <div className="flex flex-col sm:flex-row gap-4 justify-center mt-6">
