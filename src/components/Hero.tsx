@@ -37,7 +37,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
   return (
     <section 
       ref={sectionRef} 
-      className="relative min-h-screen flex items-center pt-20 overflow-hidden"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden"
       aria-label="Hjälte-sektion"
     >
       {/* Content with Parallax */}
@@ -45,7 +45,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
         className="relative z-10 container-custom px-8 md:px-12 will-change-transform"
         style={{ y: contentY, opacity: contentOpacity }}
       >
-        <div className="max-w-5xl mx-auto text-center">
+        <div className="max-w-5xl mx-auto text-center flex flex-col items-center justify-center">
           <h1 className="heading-hero text-white px-4 leading-tight">
             <span className="text-white/90">Vi hjälper dig att hitta din </span>
             <span className="inline-block relative min-w-[260px] md:min-w-[420px]">
@@ -64,22 +64,22 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
             </span>
           </h1>
           
-          <div className="mt-16 md:mt-20 max-w-2xl mx-auto px-4">
-            <TextFluxUnveil 
-              text="En plattform för företag och privatpersoner som vill hitta rätt frilansare för sitt uppdrag"
-              className="text-lg md:text-xl leading-relaxed text-white/70"
-              fullRevealDistance={400}
-              initialOpacity={0.03}
-              fadeDuration={0.5}
-              as="p"
-            />
-          </div>
+          <motion.div 
+            className="mt-8 md:mt-10 max-w-2xl mx-auto px-4"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
+          >
+            <p className="text-lg md:text-xl leading-relaxed text-white/50">
+              En plattform för företag och privatpersoner som vill hitta rätt frilansare för sitt uppdrag
+            </p>
+          </motion.div>
 
           <motion.div 
-            className="flex justify-center mt-10 will-change-transform"
+            className="flex justify-center mt-10 md:mt-12 will-change-transform"
             initial={{ opacity: 0, transform: "translateY(30px)" }}
             animate={{ opacity: 1, transform: "translateY(0px)" }}
-            transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
+            transition={{ duration: 0.6, ease: "easeOut", delay: 0.5 }}
           >
             <motion.button 
               onClick={onRequestFreelancer}
