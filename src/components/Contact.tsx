@@ -19,9 +19,6 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.5 }}
           >
-            <span className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
-              Kontakt
-            </span>
             <h2 className="heading-lg mt-4">
               <TypewriterText 
                 text="Hur kan vi hjälpa dig?" 
