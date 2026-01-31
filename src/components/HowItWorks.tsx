@@ -2,6 +2,7 @@ import { FileText, Users, Briefcase, CheckCircle, ChevronDown, AlertCircle, Mess
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import TypewriterText from "./TypewriterText";
+import TextFluxUnveil from "./TextFluxUnveil";
 
 const steps = [
   {
@@ -128,13 +129,16 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
               characterDelay={0.04}
             />
           </h2>
-          <p className="text-base md:text-lg mt-6 text-muted-foreground max-w-xl mx-auto leading-relaxed">
-            <TypewriterText 
+          <div className="mt-6 max-w-xl mx-auto">
+            <TextFluxUnveil 
               text="En enkel och trygg process där du alltid har kontroll. Avtal sker direkt mellan dig och frilansaren."
-              delay={1.5}
-              characterDelay={0.015}
+              className="text-base md:text-lg text-muted-foreground leading-relaxed"
+              fullRevealDistance={180}
+              initialOpacity={0.15}
+              fadeDuration={0.35}
+              as="p"
             />
-          </p>
+          </div>
 
           {/* Progress Indicator */}
           <motion.div 

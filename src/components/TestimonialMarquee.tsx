@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 import TypewriterText from "./TypewriterText";
+import TextFluxUnveil from "./TextFluxUnveil";
 
 interface PublicReview {
   id: string;
@@ -494,13 +495,16 @@ const TestimonialMarquee = () => {
               characterDelay={0.04}
             />
           </h2>
-          <p className="text-base md:text-lg mt-6 text-muted-foreground leading-relaxed">
-            <TypewriterText 
+          <div className="mt-6">
+            <TextFluxUnveil 
               text="Läs verkliga omdömen från kunder om våra frilansare"
-              delay={1.2}
-              characterDelay={0.02}
+              className="text-base md:text-lg text-muted-foreground leading-relaxed"
+              fullRevealDistance={150}
+              initialOpacity={0.15}
+              fadeDuration={0.35}
+              as="p"
             />
-          </p>
+          </div>
         </div>
       </div>
 

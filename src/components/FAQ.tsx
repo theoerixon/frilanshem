@@ -6,6 +6,7 @@ import {
 } from "@/components/ui/accordion";
 import { memo, useEffect, useState, useRef } from "react";
 import TypewriterText from "./TypewriterText";
+import TextFluxUnveil from "./TextFluxUnveil";
 
 interface FAQItem {
   question: string;
@@ -179,13 +180,16 @@ const FAQ = memo(() => {
                 characterDelay={0.05}
               />
             </h2>
-            <p className="text-base md:text-lg mt-6 text-muted-foreground max-w-xl mx-auto leading-relaxed">
-              <TypewriterText 
+            <div className="mt-6 max-w-xl mx-auto">
+              <TextFluxUnveil 
                 text="Hittar du inte svaret du söker? Kontakta vår kundservice eller prata med Frilanskompis nere i hörnet!"
-                delay={1.0}
-                characterDelay={0.015}
+                className="text-base md:text-lg text-muted-foreground leading-relaxed"
+                fullRevealDistance={180}
+                initialOpacity={0.15}
+                fadeDuration={0.35}
+                as="p"
               />
-            </p>
+            </div>
           </div>
 
           {/* Category tabs */}
