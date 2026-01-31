@@ -487,9 +487,6 @@ const TestimonialMarquee = () => {
     <section className="py-16 bg-background/70 backdrop-blur-md overflow-hidden">
       <div className="container-custom mb-10">
         <div className="text-center max-w-2xl mx-auto">
-          <span className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
-            Omdömen
-          </span>
           <h2 className="heading-lg mt-4">
             <TypewriterText 
               text="Vad våra kunder säger" 

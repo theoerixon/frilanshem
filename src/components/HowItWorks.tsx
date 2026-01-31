@@ -121,15 +121,6 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
     <section id="hur-det-fungerar" className="section-padding bg-background/70 backdrop-blur-md">
       <div className="container-custom">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <motion.span
-            className="text-sm font-medium text-muted-foreground uppercase tracking-wider"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            Så fungerar Frilanshem
-          </motion.span>
           <h2 className="heading-lg mt-4">
             <TypewriterText 
               text="Från ansökan till leverans" 

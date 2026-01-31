@@ -172,11 +172,6 @@ const FAQ = memo(() => {
       <div className="container-custom">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
-            <FadeInOnView delay={0}>
-              <span className="text-sm font-medium text-muted-foreground uppercase tracking-wider inline-block">
-                FAQ
-              </span>
-            </FadeInOnView>
             <h2 className="heading-lg mt-4">
               <TypewriterText 
                 text="Vanliga frågor" 
