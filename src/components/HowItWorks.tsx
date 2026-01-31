@@ -133,9 +133,9 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
             <TextFluxUnveil 
               text="En enkel och trygg process där du alltid har kontroll. Avtal sker direkt mellan dig och frilansaren."
               className="text-base md:text-lg text-muted-foreground leading-relaxed"
-              fullRevealDistance={180}
-              initialOpacity={0.15}
-              fadeDuration={0.35}
+              fullRevealDistance={280}
+              initialOpacity={0.08}
+              fadeDuration={0.45}
               as="p"
             />
           </div>

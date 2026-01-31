@@ -184,9 +184,9 @@ const FAQ = memo(() => {
               <TextFluxUnveil 
                 text="Hittar du inte svaret du söker? Kontakta vår kundservice eller prata med Frilanskompis nere i hörnet!"
                 className="text-base md:text-lg text-muted-foreground leading-relaxed"
-                fullRevealDistance={180}
-                initialOpacity={0.15}
-                fadeDuration={0.35}
+                fullRevealDistance={300}
+                initialOpacity={0.08}
+                fadeDuration={0.45}
                 as="p"
               />
             </div>

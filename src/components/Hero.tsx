@@ -67,9 +67,9 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
           <TextFluxUnveil 
             text="En plattform för företag och privatpersoner som vill hitta rätt frilansare för sitt uppdrag"
             className="text-lg md:text-xl leading-relaxed text-white/70"
-            fullRevealDistance={150}
-            initialOpacity={0.2}
-            fadeDuration={0.4}
+            fullRevealDistance={280}
+            initialOpacity={0.08}
+            fadeDuration={0.5}
             as="p"
           />
 
