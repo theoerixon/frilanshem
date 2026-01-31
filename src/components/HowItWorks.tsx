@@ -319,7 +319,9 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
                               transition={{ delay: detailIndex * 0.1 }}
                               className="flex items-start gap-3 text-sm text-muted-foreground"
                             >
-                              <CheckCircle className="w-4 h-4 text-primary-foreground mt-0.5 flex-shrink-0" />
+                              <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <CheckCircle className="w-3.5 h-3.5 text-white" />
+                              </div>
                               <span>{detail}</span>
                             </motion.li>
                           ))}
