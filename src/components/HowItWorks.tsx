@@ -1,4 +1,4 @@
-import { FileText, Users, Briefcase, CheckCircle, ChevronDown, AlertCircle, MessageCircle, Phone, Headphones } from "lucide-react";
+import { FileText, Users, Briefcase, CheckCircle, ChevronDown } from "lucide-react";
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import TypewriterText from "./TypewriterText";
@@ -48,10 +48,6 @@ const steps = [
     iconColor: "text-white",
     iconBg: "bg-white/10 border border-white/20",
     iconBgHover: "bg-white/20 border border-white/30",
-    alert: {
-      icon: Headphones,
-      text: "Problem? Kontakta vår kundservice omgående – vi hjälper dig!"
-    }
   },
   {
     icon: CheckCircle,
@@ -67,10 +63,6 @@ const steps = [
     iconColor: "text-white",
     iconBg: "bg-white/10 border border-white/20",
     iconBgHover: "bg-white/20 border border-white/30",
-    alert: {
-      icon: AlertCircle,
-      text: "Begärs förskottsbetalning? Kontakta kundservice direkt!"
-    }
   },
 ];
 
@@ -132,7 +124,7 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
           <div className="mt-12 md:mt-16 max-w-3xl mx-auto">
             <TextFluxUnveil 
               text="En enkel och trygg process där du alltid har kontroll. Avtal sker direkt mellan dig och frilansaren."
-              className="text-xl md:text-2xl lg:text-3xl text-muted-foreground leading-relaxed font-light tracking-tight"
+              className="text-xl md:text-2xl lg:text-3xl text-foreground/50 leading-relaxed font-light tracking-tight"
               fullRevealDistance={400}
               initialOpacity={0.03}
               fadeDuration={0.5}
@@ -318,19 +310,6 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
                             </motion.li>
                           ))}
                         </ul>
-                        
-                        {/* Alert box for specific steps */}
-                        {step.alert && (
-                          <motion.div
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.3 }}
-                            className="mt-4 p-3 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-start gap-3"
-                          >
-                            <step.alert.icon className="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0" />
-                            <span className="text-sm text-amber-500">{step.alert.text}</span>
-                          </motion.div>
-                        )}
                       </div>
                     </motion.div>
                   )}
