@@ -1,6 +1,7 @@
 import { FileText, Users, Briefcase, CheckCircle, ChevronDown, AlertCircle, MessageCircle, Phone, Headphones } from "lucide-react";
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import TypewriterText from "./TypewriterText";
 
 const steps = [
   {
@@ -129,21 +130,19 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
           >
             Så fungerar Frilanshem
           </motion.span>
-          <motion.h2 
-            className="heading-lg mt-4"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-          >
-            Från ansökan till leverans
-          </motion.h2>
+          <h2 className="heading-lg mt-4">
+            <TypewriterText 
+              text="Från ansökan till leverans" 
+              delay={0.3}
+              characterDelay={0.04}
+            />
+          </h2>
           <motion.p 
             className="body-md mt-4"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
+            transition={{ duration: 0.5, delay: 1.2 }}
           >
             En enkel och trygg process där du alltid har kontroll. Avtal sker direkt mellan dig och frilansaren.
           </motion.p>

@@ -4,6 +4,7 @@ import { motion, PanInfo, AnimatePresence } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
+import TypewriterText from "./TypewriterText";
 
 interface PublicReview {
   id: string;
@@ -490,7 +491,11 @@ const TestimonialMarquee = () => {
             Omdömen
           </span>
           <h2 className="heading-lg mt-4">
-            Vad våra kunder säger
+            <TypewriterText 
+              text="Vad våra kunder säger" 
+              delay={0.2}
+              characterDelay={0.04}
+            />
           </h2>
           <p className="body-md mt-4 text-muted-foreground">
             Läs verkliga omdömen från kunder om våra frilansare
