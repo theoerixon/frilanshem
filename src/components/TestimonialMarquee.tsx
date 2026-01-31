@@ -1,7 +1,9 @@
 import { useState, useEffect, useRef, memo } from "react";
-import { Star, Quote } from "lucide-react";
+import { Star, Quote, ChevronLeft, ChevronRight } from "lucide-react";
+import { motion, PanInfo, AnimatePresence } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface PublicReview {
   id: string;
@@ -332,7 +334,10 @@ const TestimonialMarquee = () => {
   const [testimonials, setTestimonials] = useState<TestimonialData[]>(exampleTestimonials);
   const [isPaused, setIsPaused] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [dragDirection, setDragDirection] = useState<'left' | 'right' | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const isMobile = useIsMobile();
 
   useEffect(() => {
     fetchTestimonials();
@@ -438,7 +443,43 @@ const TestimonialMarquee = () => {
     return null;
   }
 
-  // Duplicate testimonials for seamless loop
+  // Mobile swipe handlers
+  const handleSwipe = (event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    const swipeThreshold = 40;
+    const velocityThreshold = 300;
+    
+    const isSwipeLeft = info.offset.x < -swipeThreshold || info.velocity.x < -velocityThreshold;
+    const isSwipeRight = info.offset.x > swipeThreshold || info.velocity.x > velocityThreshold;
+    
+    if (isSwipeLeft) {
+      setDragDirection('left');
+      setCurrentIndex((prev) => (prev + 1) % testimonials.length);
+    } else if (isSwipeRight) {
+      setDragDirection('right');
+      setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+    }
+  };
+
+  // Reset drag direction after animation
+  useEffect(() => {
+    if (dragDirection) {
+      const timer = setTimeout(() => setDragDirection(null), 400);
+      return () => clearTimeout(timer);
+    }
+  }, [dragDirection, currentIndex]);
+
+  // Get visible testimonials for mobile (current + neighbors)
+  const getVisibleTestimonials = () => {
+    const prev = (currentIndex - 1 + testimonials.length) % testimonials.length;
+    const next = (currentIndex + 1) % testimonials.length;
+    return [
+      { ...testimonials[prev], position: 'prev' },
+      { ...testimonials[currentIndex], position: 'current' },
+      { ...testimonials[next], position: 'next' },
+    ];
+  };
+
+  // Duplicate testimonials for seamless loop (desktop)
   const duplicatedTestimonials = [...testimonials, ...testimonials];
 
   return (
@@ -457,39 +498,120 @@ const TestimonialMarquee = () => {
         </div>
       </div>
 
-      {/* Marquee container */}
-      <div
-        ref={containerRef}
-        className="relative"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
-        onFocus={() => setIsPaused(true)}
-        onBlur={() => setIsPaused(false)}
-      >
-        {/* Gradient fade edges */}
-        <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
+      {isMobile ? (
+        /* Mobile: Swipeable carousel */
+        <div className="relative px-4">
+          {/* Swipe hint on first load */}
+          <div className="flex items-center justify-center gap-2 mb-4 text-muted-foreground text-xs">
+            <ChevronLeft className="w-4 h-4" />
+            <span>Svep för fler</span>
+            <ChevronRight className="w-4 h-4" />
+          </div>
 
-        {/* Scrolling content */}
-        <div
-          className={cn(
-            "flex",
-            isPaused ? "[animation-play-state:paused]" : ""
-          )}
-          style={{
-            animation: `scroll ${testimonials.length * 0.6}s linear infinite`,
-          }}
-        >
-          {duplicatedTestimonials.map((testimonial, index) => (
-            <TestimonialCard
-              key={`${testimonial.id}-${index}`}
-              testimonial={testimonial}
-            />
-          ))}
+          {/* Carousel container */}
+          <div className="relative h-[280px] overflow-hidden">
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.div
+                key={currentIndex}
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.15}
+                dragTransition={{ bounceStiffness: 300, bounceDamping: 30 }}
+                onDragEnd={handleSwipe}
+                initial={{ 
+                  opacity: 0, 
+                  x: dragDirection === 'left' ? 200 : dragDirection === 'right' ? -200 : 100,
+                  scale: 0.9
+                }}
+                animate={{ 
+                  opacity: 1, 
+                  x: 0,
+                  scale: 1
+                }}
+                exit={{ 
+                  opacity: 0, 
+                  x: dragDirection === 'left' ? -200 : 200,
+                  scale: 0.9
+                }}
+                transition={{ 
+                  type: "spring",
+                  stiffness: 350,
+                  damping: 30,
+                  mass: 0.8
+                }}
+                whileDrag={{ 
+                  scale: 0.95,
+                  cursor: "grabbing"
+                }}
+                className="absolute inset-0 flex justify-center touch-pan-y will-change-transform"
+              >
+                <div className="w-full max-w-[350px]">
+                  <TestimonialCard testimonial={testimonials[currentIndex]} />
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Dot indicators */}
+          <div className="flex justify-center gap-1.5 mt-4">
+            {testimonials.slice(0, Math.min(testimonials.length, 12)).map((_, index) => (
+              <button
+                key={index}
+                onClick={() => {
+                  setDragDirection(index > currentIndex ? 'left' : 'right');
+                  setCurrentIndex(index);
+                }}
+                className={cn(
+                  "w-2 h-2 rounded-full transition-all duration-300",
+                  index === currentIndex % Math.min(testimonials.length, 12)
+                    ? "bg-primary w-6"
+                    : "bg-muted-foreground/30 hover:bg-muted-foreground/50"
+                )}
+                aria-label={`Gå till omdöme ${index + 1}`}
+              />
+            ))}
+          </div>
+
+          {/* Counter */}
+          <p className="text-center text-xs text-muted-foreground mt-3">
+            {currentIndex + 1} / {testimonials.length}
+          </p>
         </div>
-      </div>
+      ) : (
+        /* Desktop: Auto-scrolling marquee */
+        <div
+          ref={containerRef}
+          className="relative"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onFocus={() => setIsPaused(true)}
+          onBlur={() => setIsPaused(false)}
+        >
+          {/* Gradient fade edges */}
+          <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
+          <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
 
-      {/* CSS for animation */}
+          {/* Scrolling content */}
+          <div
+            className={cn(
+              "flex",
+              isPaused ? "[animation-play-state:paused]" : ""
+            )}
+            style={{
+              animation: `scroll ${testimonials.length * 0.6}s linear infinite`,
+            }}
+          >
+            {duplicatedTestimonials.map((testimonial, index) => (
+              <TestimonialCard
+                key={`${testimonial.id}-${index}`}
+                testimonial={testimonial}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* CSS for animation (desktop only) */}
       <style>{`
         @keyframes scroll {
           0% {
