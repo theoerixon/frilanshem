@@ -438,10 +438,13 @@ const TestimonialMarquee = () => {
     }
   };
 
-  // Don't render while loading
-  if (isLoading) {
-    return null;
-  }
+  // Reset drag direction after animation - MUST be before any early return
+  useEffect(() => {
+    if (dragDirection) {
+      const timer = setTimeout(() => setDragDirection(null), 400);
+      return () => clearTimeout(timer);
+    }
+  }, [dragDirection, currentIndex]);
 
   // Mobile swipe handlers
   const handleSwipe = (event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
@@ -460,14 +463,6 @@ const TestimonialMarquee = () => {
     }
   };
 
-  // Reset drag direction after animation
-  useEffect(() => {
-    if (dragDirection) {
-      const timer = setTimeout(() => setDragDirection(null), 400);
-      return () => clearTimeout(timer);
-    }
-  }, [dragDirection, currentIndex]);
-
   // Get visible testimonials for mobile (current + neighbors)
   const getVisibleTestimonials = () => {
     const prev = (currentIndex - 1 + testimonials.length) % testimonials.length;
@@ -481,6 +476,11 @@ const TestimonialMarquee = () => {
 
   // Duplicate testimonials for seamless loop (desktop)
   const duplicatedTestimonials = [...testimonials, ...testimonials];
+
+  // Don't render while loading - AFTER all hooks
+  if (isLoading) {
+    return null;
+  }
 
   return (
     <section className="py-16 bg-background/70 backdrop-blur-md overflow-hidden">
