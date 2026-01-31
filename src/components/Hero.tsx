@@ -1,5 +1,6 @@
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
+import TypewriterText from "./TypewriterText";
 
 interface HeroProps {
   onRequestFreelancer: () => void;
@@ -46,7 +47,13 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
       >
         <div className="max-w-5xl mx-auto text-center">
           <h1 className="heading-hero text-white px-4 leading-tight">
-            <span className="text-white/90">Vi hjälper dig att hitta din </span>
+            <TypewriterText 
+              text="Vi hjälper dig att hitta din" 
+              className="text-white/90"
+              delay={0.2}
+              characterDelay={0.035}
+            />
+            <span className="inline-block"> </span>
             <span className="inline-block relative min-w-[260px] md:min-w-[420px]">
               <AnimatePresence mode="wait">
                 <motion.span
