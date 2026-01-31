@@ -3,6 +3,7 @@ import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ChevronLeft, ChevronRight, CheckCircle2, Mail, Clock } from "lucide-react";
+import { motion, AnimatePresence, PanInfo } from "framer-motion";
 import {
   Dialog,
   DialogContent,
@@ -392,6 +393,23 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
     }
   };
 
+  // Swipe handler for mobile navigation
+  const handleSwipe = async (event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    const swipeThreshold = 50;
+    const isLastStep = currentStep === mobileSteps.length - 1;
+    
+    if (info.offset.x < -swipeThreshold && !isLastStep) {
+      // Swipe left = next
+      const isValid = await validateCurrentStep();
+      if (isValid) {
+        setCurrentStep(prev => prev + 1);
+      }
+    } else if (info.offset.x > swipeThreshold && currentStep > 0) {
+      // Swipe right = previous
+      setCurrentStep(prev => prev - 1);
+    }
+  };
+
   const renderMobileField = (fieldName: string) => {
     switch (fieldName) {
       case "name":
@@ -654,7 +672,7 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
     if (isSubmitted) {
       return (
         <Dialog open={open} onOpenChange={handleClose}>
-          <DialogContent className="max-w-full h-auto max-h-[85dvh] p-0 bg-background rounded-t-3xl sm:rounded-lg fixed bottom-0 sm:relative">
+          <DialogContent className="max-w-full h-auto max-h-[85dvh] p-0 bg-background rounded-t-[2rem] sm:rounded-2xl fixed bottom-0 sm:relative">
             {renderConfirmation()}
           </DialogContent>
         </Dialog>
@@ -663,18 +681,23 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
 
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="max-w-full h-auto max-h-[85dvh] p-0 bg-background rounded-t-3xl sm:rounded-lg fixed bottom-0 sm:relative">
+        <DialogContent className="max-w-full h-auto max-h-[85dvh] p-0 bg-background rounded-t-[2rem] sm:rounded-2xl fixed bottom-0 sm:relative overflow-hidden">
           <div className="flex flex-col">
+            {/* Drag handle indicator */}
+            <div className="flex justify-center pt-3 pb-1">
+              <div className="w-10 h-1 bg-muted-foreground/30 rounded-full" />
+            </div>
+            
             {/* Progress bar */}
-            <div className="w-full bg-muted h-1">
+            <div className="w-full bg-muted h-1 mx-6" style={{ width: 'calc(100% - 3rem)' }}>
               <div 
-                className="bg-primary h-1 transition-all duration-300"
+                className="bg-primary h-1 transition-all duration-300 rounded-full"
                 style={{ width: `${((currentStep + 1) / mobileSteps.length) * 100}%` }}
               />
             </div>
 
             {/* Header - more compact */}
-            <DialogHeader className="px-6 pt-5 pb-3 text-center">
+            <DialogHeader className="px-6 pt-4 pb-2 text-center">
               <p className="text-xs text-muted-foreground mb-1">
                 Steg {currentStep + 1} av {mobileSteps.length}
               </p>
@@ -684,22 +707,35 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
               </DialogDescription>
             </DialogHeader>
 
-            {/* Form content - compact */}
+            {/* Form content - with swipe support */}
             <Form {...form}>
               <form className="flex flex-col px-6">
-                {step.isSummary ? (
-                  <div className="max-h-[45dvh] overflow-y-auto pb-2">
-                    {renderSummary()}
-                  </div>
-                ) : (
-                  <div className="py-4 max-w-sm mx-auto w-full">
-                    {step.fields.map(fieldName => (
-                      <div key={fieldName}>
-                        {renderMobileField(fieldName)}
-                      </div>
-                    ))}
-                  </div>
-                )}
+                <motion.div
+                  key={currentStep}
+                  drag="x"
+                  dragConstraints={{ left: 0, right: 0 }}
+                  dragElastic={0.2}
+                  onDragEnd={handleSwipe}
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -20 }}
+                  transition={{ duration: 0.2 }}
+                  className="touch-pan-y"
+                >
+                  {step.isSummary ? (
+                    <div className="max-h-[45dvh] overflow-y-auto pb-2">
+                      {renderSummary()}
+                    </div>
+                  ) : (
+                    <div className="py-4 max-w-sm mx-auto w-full">
+                      {step.fields.map(fieldName => (
+                        <div key={fieldName}>
+                          {renderMobileField(fieldName)}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </motion.div>
 
                 {/* Navigation - compact */}
                 <div className="pb-5 pt-3 space-y-2">

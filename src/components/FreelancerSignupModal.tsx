@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { X, Upload, Plus, Trash2, PenLine, ArrowLeft, ArrowRight, Check, AlertTriangle } from "lucide-react";
+import { motion, AnimatePresence, PanInfo } from "framer-motion";
 import {
   Dialog,
   DialogContent,
@@ -214,6 +215,22 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
 
   const handlePrev = () => {
     setCurrentStep((prev) => Math.max(prev - 1, 1));
+  };
+
+  // Swipe handler for mobile navigation
+  const handleSwipe = async (event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    const swipeThreshold = 50;
+    
+    if (info.offset.x < -swipeThreshold && currentStep < mobileSteps.length) {
+      // Swipe left = next
+      const isValid = await validateCurrentStep();
+      if (isValid) {
+        setCurrentStep((prev) => Math.min(prev + 1, mobileSteps.length));
+      }
+    } else if (info.offset.x > swipeThreshold && currentStep > 1) {
+      // Swipe right = previous
+      setCurrentStep((prev) => Math.max(prev - 1, 1));
+    }
   };
 
   const getExperienceLabel = (value: string) => {
@@ -633,18 +650,23 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
   if (isMobile) {
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="max-w-full h-auto max-h-[85dvh] p-0 bg-background rounded-t-3xl sm:rounded-lg fixed bottom-0 sm:relative">
+        <DialogContent className="max-w-full h-auto max-h-[85dvh] p-0 bg-background rounded-t-[2rem] sm:rounded-2xl fixed bottom-0 sm:relative overflow-hidden">
           <div className="flex flex-col">
+            {/* Drag handle indicator */}
+            <div className="flex justify-center pt-3 pb-1">
+              <div className="w-10 h-1 bg-muted-foreground/30 rounded-full" />
+            </div>
+            
             {/* Progress bar */}
-            <div className="w-full bg-muted h-1">
+            <div className="bg-muted h-1 mx-6 rounded-full">
               <div 
-                className="h-1 bg-primary transition-all duration-300"
+                className="h-1 bg-primary transition-all duration-300 rounded-full"
                 style={{ width: `${(currentStep / mobileSteps.length) * 100}%` }}
               />
             </div>
 
             {/* Header - compact */}
-            <div className="px-6 pt-5 pb-3 text-center">
+            <div className="px-6 pt-4 pb-2 text-center">
               <span className="text-xs text-muted-foreground mb-1 block">
                 Steg {currentStep} av {mobileSteps.length}
               </span>
@@ -653,11 +675,22 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
               </DialogTitle>
             </div>
 
-            {/* Content - compact */}
+            {/* Content - with swipe support */}
             <form onSubmit={handleSubmit(onSubmit)} className="px-6">
-              <div className="max-w-sm mx-auto w-full py-4 max-h-[50dvh] overflow-y-auto">
+              <motion.div
+                key={currentStep}
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.2}
+                onDragEnd={handleSwipe}
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.2 }}
+                className="touch-pan-y max-w-sm mx-auto w-full py-4 max-h-[50dvh] overflow-y-auto"
+              >
                 {renderMobileStep()}
-              </div>
+              </motion.div>
             </form>
 
             {/* Navigation - compact */}
