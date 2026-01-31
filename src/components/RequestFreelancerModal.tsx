@@ -93,14 +93,29 @@ const getTimelineLabel = (value: string) => timelines.find(t => t.value === valu
 
 const STORAGE_KEY = "freelancer_request_draft";
 
+const SWIPE_HINT_KEY = "freelancer_request_swipe_hint_seen";
+
 const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelancerModalProps>(({ open, onOpenChange, prefilledCategory }, ref) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submittedData, setSubmittedData] = useState<FormData | null>(null);
   const [currentStep, setCurrentStep] = useState(0);
   const [hasDraft, setHasDraft] = useState(false);
+  const [showSwipeHint, setShowSwipeHint] = useState(false);
   const { toast } = useToast();
   const isMobile = useIsMobile();
+
+  // Show swipe hint on first open
+  useEffect(() => {
+    if (open && isMobile && !localStorage.getItem(SWIPE_HINT_KEY)) {
+      setShowSwipeHint(true);
+      const timer = setTimeout(() => {
+        setShowSwipeHint(false);
+        localStorage.setItem(SWIPE_HINT_KEY, "true");
+      }, 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [open, isMobile]);
 
   // Load saved draft from localStorage
   const loadDraft = (): Partial<FormData> | null => {
@@ -672,7 +687,7 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
     if (isSubmitted) {
       return (
         <Dialog open={open} onOpenChange={handleClose}>
-          <DialogContent className="max-w-full h-auto max-h-[85dvh] p-0 bg-background rounded-t-[2rem] sm:rounded-2xl fixed bottom-0 sm:relative">
+          <DialogContent className="max-w-[calc(100%-2rem)] mx-4 h-auto max-h-[85dvh] p-0 bg-background rounded-[2rem] sm:rounded-2xl fixed bottom-4 sm:relative">
             {renderConfirmation()}
           </DialogContent>
         </Dialog>
@@ -681,7 +696,7 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
 
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="max-w-full h-auto max-h-[85dvh] p-0 bg-background rounded-t-[2rem] sm:rounded-2xl fixed bottom-0 sm:relative overflow-hidden">
+        <DialogContent className="max-w-[calc(100%-2rem)] mx-4 h-auto max-h-[85dvh] p-0 bg-background rounded-[2rem] sm:rounded-2xl fixed bottom-4 sm:relative overflow-hidden">
           <div className="flex flex-col">
             {/* Drag handle indicator */}
             <div className="flex justify-center pt-3 pb-1">
@@ -689,7 +704,7 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
             </div>
             
             {/* Progress bar */}
-            <div className="w-full bg-muted h-1 mx-6" style={{ width: 'calc(100% - 3rem)' }}>
+            <div className="bg-muted h-1 mx-6 rounded-full">
               <div 
                 className="bg-primary h-1 transition-all duration-300 rounded-full"
                 style={{ width: `${((currentStep + 1) / mobileSteps.length) * 100}%` }}
@@ -697,7 +712,7 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
             </div>
 
             {/* Header - more compact */}
-            <DialogHeader className="px-6 pt-4 pb-2 text-center">
+            <DialogHeader className="px-6 pt-4 pb-2 text-center relative">
               <p className="text-xs text-muted-foreground mb-1">
                 Steg {currentStep + 1} av {mobileSteps.length}
               </p>
@@ -706,6 +721,33 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
                 {step.subtitle}
               </DialogDescription>
             </DialogHeader>
+
+            {/* Swipe hint overlay */}
+            <AnimatePresence>
+              {showSwipeHint && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="absolute inset-0 bg-background/90 backdrop-blur-sm z-50 flex items-center justify-center rounded-[2rem]"
+                >
+                  <div className="text-center px-8">
+                    <motion.div
+                      animate={{ x: [-30, 30, -30] }}
+                      transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                      className="flex items-center justify-center gap-4 mb-4"
+                    >
+                      <ChevronLeft className="w-8 h-8 text-muted-foreground" />
+                      <div className="w-16 h-1 bg-primary/50 rounded-full" />
+                      <ChevronRight className="w-8 h-8 text-muted-foreground" />
+                    </motion.div>
+                    <p className="text-muted-foreground text-sm">
+                      Svep vänster eller höger för att navigera
+                    </p>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             {/* Form content - with swipe support */}
             <Form {...form}>
@@ -723,7 +765,7 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
                   className="touch-pan-y"
                 >
                   {step.isSummary ? (
-                    <div className="max-h-[45dvh] overflow-y-auto pb-2">
+                    <div className="max-h-[40dvh] overflow-y-auto pb-2">
                       {renderSummary()}
                     </div>
                   ) : (
