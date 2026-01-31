@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, memo } from "react";
+import { useState, useEffect, useRef, memo, forwardRef } from "react";
 import { Star, Quote, ChevronLeft, ChevronRight } from "lucide-react";
 import { motion, PanInfo, AnimatePresence } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
@@ -33,16 +33,17 @@ interface TestimonialData {
   rating: number;
 }
 
-const TestimonialCard = memo(({ testimonial }: { testimonial: TestimonialData }) => {
-  const initials = testimonial.freelancerName
-    .split(" ")
-    .map((n) => n[0])
-    .join("")
-    .toUpperCase()
-    .slice(0, 2);
+const TestimonialCard = memo(forwardRef<HTMLDivElement, { testimonial: TestimonialData }>(
+  ({ testimonial }, ref) => {
+    const initials = testimonial.freelancerName
+      .split(" ")
+      .map((n) => n[0])
+      .join("")
+      .toUpperCase()
+      .slice(0, 2);
 
-  return (
-    <div className="flex-shrink-0 w-[350px] md:w-[400px] mx-3 group">
+    return (
+      <div ref={ref} className="flex-shrink-0 w-[350px] md:w-[400px] mx-3 group">
       <div className="bg-background p-6 rounded-2xl border border-border/50 hover:border-primary/30 transition-all duration-300 h-full">
         {/* Quote icon */}
         <Quote className="w-8 h-8 text-primary/20 mb-4" />
@@ -106,8 +107,9 @@ const TestimonialCard = memo(({ testimonial }: { testimonial: TestimonialData })
         </div>
       </div>
     </div>
-  );
-});
+    );
+  }
+));
 
 TestimonialCard.displayName = "TestimonialCard";
 
