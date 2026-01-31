@@ -128,15 +128,13 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
               characterDelay={0.04}
             />
           </h2>
-          <motion.p 
-            className="body-md mt-4"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 1.2 }}
-          >
-            En enkel och trygg process där du alltid har kontroll. Avtal sker direkt mellan dig och frilansaren.
-          </motion.p>
+          <p className="text-base md:text-lg mt-6 text-muted-foreground max-w-xl mx-auto leading-relaxed">
+            <TypewriterText 
+              text="En enkel och trygg process där du alltid har kontroll. Avtal sker direkt mellan dig och frilansaren."
+              delay={1.5}
+              characterDelay={0.015}
+            />
+          </p>
 
           {/* Progress Indicator */}
           <motion.div 

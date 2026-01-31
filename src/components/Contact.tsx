@@ -113,15 +113,13 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
             </p>
           </motion.div>
 
-          <motion.div 
-            className="mt-12 text-center"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-          >
-            <p className="text-muted-foreground">
-              Vill du ansöka om en frilansare eller gå med som frilansare?
+          <div className="mt-12 text-center">
+            <p className="text-base md:text-lg text-muted-foreground max-w-lg mx-auto leading-relaxed">
+              <TypewriterText 
+                text="Vill du ansöka om en frilansare eller gå med som frilansare?"
+                delay={0.5}
+                characterDelay={0.02}
+              />
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center mt-6">
               <motion.button 
@@ -143,7 +141,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
                 Bli frilansare
               </motion.button>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
