@@ -180,10 +180,10 @@ const FAQ = memo(() => {
                 characterDelay={0.05}
               />
             </h2>
-            <div className="mt-12 md:mt-16 max-w-xl mx-auto">
+            <div className="mt-12 md:mt-16 max-w-3xl mx-auto">
               <TextFluxUnveil 
                 text="Hittar du inte svaret du söker? Kontakta vår kundservice eller prata med Frilanskompis nere i hörnet!"
-                className="text-base md:text-lg text-muted-foreground leading-relaxed"
+                className="text-xl md:text-2xl lg:text-3xl text-muted-foreground leading-relaxed font-light tracking-tight"
                 fullRevealDistance={400}
                 initialOpacity={0.03}
                 fadeDuration={0.5}
