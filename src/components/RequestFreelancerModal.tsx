@@ -408,22 +408,38 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
     }
   };
 
-  // Swipe handler for mobile navigation
+  // Swipe direction tracking for animations
+  const [swipeDirection, setSwipeDirection] = useState<'left' | 'right' | null>(null);
+
+  // Premium swipe handler with velocity-based detection
   const handleSwipe = async (event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-    const swipeThreshold = 50;
+    const swipeThreshold = 40; // Lower threshold for more responsive feel
+    const velocityThreshold = 300; // Velocity-based detection for quick swipes
     const isLastStep = currentStep === mobileSteps.length - 1;
     
-    if (info.offset.x < -swipeThreshold && !isLastStep) {
-      // Swipe left = next
+    // Use velocity for quick swipes, offset for slow drags
+    const isSwipeLeft = info.offset.x < -swipeThreshold || info.velocity.x < -velocityThreshold;
+    const isSwipeRight = info.offset.x > swipeThreshold || info.velocity.x > velocityThreshold;
+    
+    if (isSwipeLeft && !isLastStep) {
+      setSwipeDirection('left');
       const isValid = await validateCurrentStep();
       if (isValid) {
         setCurrentStep(prev => prev + 1);
       }
-    } else if (info.offset.x > swipeThreshold && currentStep > 0) {
-      // Swipe right = previous
+    } else if (isSwipeRight && currentStep > 0) {
+      setSwipeDirection('right');
       setCurrentStep(prev => prev - 1);
     }
   };
+
+  // Reset swipe direction after animation
+  useEffect(() => {
+    if (swipeDirection) {
+      const timer = setTimeout(() => setSwipeDirection(null), 400);
+      return () => clearTimeout(timer);
+    }
+  }, [swipeDirection, currentStep]);
 
   const renderMobileField = (fieldName: string) => {
     switch (fieldName) {
@@ -749,35 +765,59 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
               )}
             </AnimatePresence>
 
-            {/* Form content - with swipe support */}
+            {/* Form content - with premium swipe support */}
             <Form {...form}>
               <form className="flex flex-col px-6">
-                <motion.div
-                  key={currentStep}
-                  drag="x"
-                  dragConstraints={{ left: 0, right: 0 }}
-                  dragElastic={0.2}
-                  onDragEnd={handleSwipe}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  transition={{ duration: 0.2 }}
-                  className="touch-pan-y"
-                >
-                  {step.isSummary ? (
-                    <div className="max-h-[40dvh] overflow-y-auto pb-2">
-                      {renderSummary()}
-                    </div>
-                  ) : (
-                    <div className="py-4 max-w-sm mx-auto w-full">
-                      {step.fields.map(fieldName => (
-                        <div key={fieldName}>
-                          {renderMobileField(fieldName)}
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </motion.div>
+                <AnimatePresence mode="popLayout" initial={false}>
+                  <motion.div
+                    key={currentStep}
+                    drag="x"
+                    dragConstraints={{ left: 0, right: 0 }}
+                    dragElastic={0.15}
+                    dragTransition={{ bounceStiffness: 300, bounceDamping: 30 }}
+                    onDragEnd={handleSwipe}
+                    initial={{ 
+                      opacity: 0, 
+                      x: swipeDirection === 'left' ? 100 : swipeDirection === 'right' ? -100 : 50,
+                      scale: 0.95
+                    }}
+                    animate={{ 
+                      opacity: 1, 
+                      x: 0,
+                      scale: 1
+                    }}
+                    exit={{ 
+                      opacity: 0, 
+                      x: swipeDirection === 'left' ? -100 : 100,
+                      scale: 0.95
+                    }}
+                    transition={{ 
+                      type: "spring",
+                      stiffness: 350,
+                      damping: 30,
+                      mass: 0.8
+                    }}
+                    whileDrag={{ 
+                      scale: 0.98,
+                      cursor: "grabbing"
+                    }}
+                    className="touch-pan-y will-change-transform"
+                  >
+                    {step.isSummary ? (
+                      <div className="max-h-[40dvh] overflow-y-auto pb-2">
+                        {renderSummary()}
+                      </div>
+                    ) : (
+                      <div className="py-4 max-w-sm mx-auto w-full">
+                        {step.fields.map(fieldName => (
+                          <div key={fieldName}>
+                            {renderMobileField(fieldName)}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </motion.div>
+                </AnimatePresence>
 
                 {/* Navigation - compact */}
                 <div className="pb-5 pt-3 space-y-2">
