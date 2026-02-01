@@ -1,107 +1,194 @@
-import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 
-const blobs = [
+// Scene configurations for different freelancer themes
+const scenes = [
+  // Scene 1: Paparazzi (Flash photography)
   {
-    id: 1,
-    size: "90%",
-    color: "rgba(60, 55, 75, 1)",
-    initialX: "-5%",
-    initialY: "-10%",
-    duration: 55,
-    parallaxFactor: 0.12,
+    id: "paparazzi",
+    blobs: [
+      { id: 1, width: "35%", height: "35%", x: "10%", y: "15%", color: "rgba(100, 95, 115, 0.9)", delay: 0 },
+      { id: 2, width: "40%", height: "40%", x: "55%", y: "10%", color: "rgba(120, 115, 140, 0.85)", delay: 0.3 },
+      { id: 3, width: "30%", height: "30%", x: "75%", y: "50%", color: "rgba(90, 85, 105, 0.8)", delay: 0.6 },
+      { id: 4, width: "38%", height: "38%", x: "20%", y: "55%", color: "rgba(110, 105, 130, 0.75)", delay: 0.9 },
+      { id: 5, width: "32%", height: "32%", x: "45%", y: "65%", color: "rgba(95, 90, 110, 0.85)", delay: 1.2 },
+      { id: 6, width: "28%", height: "28%", x: "5%", y: "70%", color: "rgba(105, 100, 125, 0.7)", delay: 1.5 },
+    ],
+    animation: {
+      opacity: [0, 0.9, 0.1, 0.85, 0],
+      scale: [0.8, 1.1, 0.9, 1.05, 0.8],
+    },
+    duration: 0.8,
+    repeat: true,
   },
+  // Scene 2: Painter (Brushstrokes)
   {
-    id: 2,
-    size: "75%",
-    color: "rgba(90, 75, 110, 0.85)",
-    initialX: "50%",
-    initialY: "5%",
-    duration: 65,
-    parallaxFactor: 0.22,
+    id: "painter",
+    blobs: [
+      { id: 1, width: "90%", height: "25%", x: "-100%", y: "10%", color: "rgba(80, 70, 95, 0.85)", delay: 0 },
+      { id: 2, width: "85%", height: "30%", x: "-100%", y: "35%", color: "rgba(100, 85, 115, 0.75)", delay: 0.4 },
+      { id: 3, width: "80%", height: "22%", x: "-100%", y: "60%", color: "rgba(90, 78, 105, 0.8)", delay: 0.8 },
+      { id: 4, width: "75%", height: "28%", x: "-100%", y: "75%", color: "rgba(85, 72, 100, 0.7)", delay: 1.2 },
+    ],
+    animation: {
+      x: ["-100%", "110%"],
+      opacity: [0, 0.85, 0.85, 0],
+    },
+    duration: 4,
+    repeat: false,
   },
+  // Scene 3: People walking (Collaboration)
   {
-    id: 3,
-    size: "70%",
-    color: "rgba(75, 65, 95, 0.75)",
-    initialX: "15%",
-    initialY: "50%",
-    duration: 75,
-    parallaxFactor: 0.3,
+    id: "people",
+    blobs: [
+      { id: 1, width: "18%", height: "70%", x: "-20%", y: "15%", color: "rgba(70, 80, 100, 0.8)", delay: 0 },
+      { id: 2, width: "15%", height: "65%", x: "-15%", y: "20%", color: "rgba(85, 95, 115, 0.75)", delay: 0.5 },
+      { id: 3, width: "20%", height: "72%", x: "-25%", y: "12%", color: "rgba(75, 85, 105, 0.7)", delay: 1 },
+      { id: 4, width: "16%", height: "68%", x: "-18%", y: "18%", color: "rgba(80, 90, 110, 0.65)", delay: 1.5 },
+      { id: 5, width: "22%", height: "75%", x: "-22%", y: "10%", color: "rgba(72, 82, 102, 0.72)", delay: 2 },
+    ],
+    animation: {
+      x: ["-30%", "120%"],
+      opacity: [0, 0.8, 0.8, 0],
+    },
+    duration: 5,
+    repeat: false,
   },
+  // Scene 4: Drone (Flying sweeps)
   {
-    id: 4,
-    size: "80%",
-    color: "rgba(50, 45, 65, 0.9)",
-    initialX: "60%",
-    initialY: "55%",
-    duration: 50,
-    parallaxFactor: 0.18,
+    id: "drone",
+    blobs: [
+      { id: 1, width: "55%", height: "55%", x: "80%", y: "-30%", color: "rgba(85, 75, 110, 0.85)", delay: 0 },
+      { id: 2, width: "45%", height: "45%", x: "70%", y: "-25%", color: "rgba(110, 95, 140, 0.75)", delay: 0.3 },
+      { id: 3, width: "35%", height: "35%", x: "90%", y: "-20%", color: "rgba(95, 82, 125, 0.7)", delay: 0.6 },
+    ],
+    animation: {
+      x: ["80%", "30%", "-20%", "-50%"],
+      y: ["-30%", "20%", "60%", "100%"],
+      opacity: [0, 0.85, 0.8, 0],
+      scale: [0.8, 1, 1.1, 0.9],
+    },
+    duration: 4.5,
+    repeat: false,
+  },
+  // Scene 5: Building (Stacking up)
+  {
+    id: "building",
+    blobs: [
+      { id: 1, width: "50%", height: "20%", x: "25%", y: "100%", color: "rgba(75, 70, 85, 0.9)", delay: 0 },
+      { id: 2, width: "45%", height: "18%", x: "28%", y: "100%", color: "rgba(95, 88, 105, 0.85)", delay: 0.4 },
+      { id: 3, width: "40%", height: "16%", x: "30%", y: "100%", color: "rgba(85, 78, 95, 0.8)", delay: 0.8 },
+      { id: 4, width: "35%", height: "14%", x: "33%", y: "100%", color: "rgba(90, 82, 100, 0.75)", delay: 1.2 },
+      { id: 5, width: "30%", height: "12%", x: "35%", y: "100%", color: "rgba(80, 72, 92, 0.7)", delay: 1.6 },
+    ],
+    animation: null, // Uses custom stagger animation
+    duration: 4,
+    repeat: false,
   },
 ];
 
-interface BlobProps {
-  blob: typeof blobs[0];
-  isVisible: boolean;
-  scrollY: MotionValue<number>;
+interface SceneBlobProps {
+  blob: typeof scenes[0]["blobs"][0];
+  sceneAnimation: typeof scenes[0]["animation"];
+  duration: number;
+  repeat: boolean;
+  sceneId: string;
 }
 
-const Blob = ({ blob, isVisible, scrollY }: BlobProps) => {
-  const parallaxY = useTransform(
-    scrollY,
-    [0, 1],
-    ["0%", `${blob.parallaxFactor * 100}%`]
-  );
+const SceneBlob = ({ blob, sceneAnimation, duration, repeat, sceneId }: SceneBlobProps) => {
+  // Building scene has custom stagger animation
+  if (sceneId === "building") {
+    const targetY = 80 - blob.id * 15; // Stack from bottom
+    return (
+      <motion.div
+        className="absolute will-change-transform"
+        style={{
+          width: blob.width,
+          height: blob.height,
+          background: `radial-gradient(ellipse, ${blob.color} 0%, transparent 70%)`,
+          filter: "blur(60px)",
+          mixBlendMode: "lighten",
+          left: blob.x,
+          borderRadius: "20%",
+        }}
+        initial={{ y: "100%", opacity: 0 }}
+        animate={{ 
+          y: `${targetY}%`, 
+          opacity: [0, 0.85, 0.9, 0.85],
+        }}
+        transition={{
+          duration: 1.2,
+          delay: blob.delay,
+          ease: [0.25, 0.1, 0.25, 1],
+        }}
+      />
+    );
+  }
 
+  // Paparazzi has rapid flash pulses
+  if (sceneId === "paparazzi") {
+    return (
+      <motion.div
+        className="absolute rounded-full will-change-transform"
+        style={{
+          width: blob.width,
+          height: blob.height,
+          background: `radial-gradient(circle, ${blob.color} 0%, transparent 60%)`,
+          filter: "blur(70px)",
+          mixBlendMode: "lighten",
+          left: blob.x,
+          top: blob.y,
+        }}
+        animate={sceneAnimation}
+        transition={{
+          duration: duration,
+          delay: blob.delay,
+          repeat: repeat ? Infinity : 0,
+          repeatType: "loop",
+          ease: "easeInOut",
+        }}
+      />
+    );
+  }
+
+  // Default animation for other scenes
   return (
     <motion.div
-      className="absolute rounded-full will-change-transform"
+      className="absolute will-change-transform"
       style={{
-        width: blob.size,
-        height: blob.size,
-        background: `radial-gradient(circle, ${blob.color} 0%, transparent 60%)`,
-        filter: "blur(80px)",
+        width: blob.width,
+        height: blob.height,
+        background: `radial-gradient(${sceneId === "painter" ? "ellipse" : "circle"}, ${blob.color} 0%, transparent 65%)`,
+        filter: "blur(70px)",
         mixBlendMode: "lighten",
-        left: blob.initialX,
-        top: blob.initialY,
-        y: parallaxY,
+        top: blob.y,
+        borderRadius: sceneId === "painter" ? "50% 50% 50% 50% / 30% 30% 70% 70%" : "50%",
       }}
-      animate={
-        isVisible
-          ? {
-              x: [
-                "0%",
-                `${15 + blob.id * 3}%`,
-                `-${12 + blob.id * 2}%`,
-                `${8 - blob.id}%`,
-                "0%",
-              ],
-              y: [
-                "0%",
-                `-${12 + blob.id * 3}%`,
-                `${16 - blob.id * 2}%`,
-                `-${8 + blob.id}%`,
-                "0%",
-              ],
-              scale: [1, 1.08, 0.96, 1.04, 1],
-              opacity: [0.9, 0.7, 1, 0.8, 0.9],
-            }
-          : {}
-      }
+      initial={{ x: blob.x, opacity: 0 }}
+      animate={sceneAnimation}
       transition={{
-        duration: blob.duration,
-        repeat: Infinity,
-        ease: "easeInOut",
-        times: [0, 0.25, 0.5, 0.75, 1],
+        duration: duration,
+        delay: blob.delay,
+        ease: sceneId === "drone" ? [0.4, 0, 0.2, 1] : "easeInOut",
       }}
     />
   );
 };
 
 const GradientMeshBackground = () => {
+  const [currentScene, setCurrentScene] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
-  
-  const { scrollYProgress } = useScroll();
+
+  // Scene cycling every 5 seconds
+  useEffect(() => {
+    if (!isVisible) return;
+
+    const interval = setInterval(() => {
+      setCurrentScene((prev) => (prev + 1) % scenes.length);
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, [isVisible]);
 
   // Pause animation when tab is not visible (battery saving)
   useEffect(() => {
@@ -115,20 +202,35 @@ const GradientMeshBackground = () => {
     };
   }, []);
 
+  const activeScene = scenes[currentScene];
+
   return (
     <div
       className="fixed inset-0 z-0 overflow-hidden pointer-events-none"
       style={{ backgroundColor: "#050507" }}
       aria-hidden="true"
     >
-      {blobs.map((blob) => (
-        <Blob
-          key={blob.id}
-          blob={blob}
-          isVisible={isVisible}
-          scrollY={scrollYProgress}
-        />
-      ))}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={activeScene.id}
+          className="absolute inset-0"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 1, ease: "easeInOut" }}
+        >
+          {activeScene.blobs.map((blob) => (
+            <SceneBlob
+              key={`${activeScene.id}-${blob.id}`}
+              blob={blob}
+              sceneAnimation={activeScene.animation}
+              duration={activeScene.duration}
+              repeat={activeScene.repeat}
+              sceneId={activeScene.id}
+            />
+          ))}
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 };
