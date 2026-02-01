@@ -131,66 +131,6 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
               as="p"
             />
           </div>
-
-          {/* Progress Indicator */}
-          <motion.div 
-            className="flex items-center justify-center gap-3 mt-8"
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-          >
-            {steps.map((step, index) => (
-              <button
-                key={step.title}
-                onClick={() => handleIndicatorClick(index)}
-                className="flex items-center gap-2 group/indicator"
-              >
-                <motion.div 
-                  className={`relative flex items-center justify-center w-10 h-10 rounded-full border-2 transition-colors ${
-                    expandedStep === index 
-                      ? "border-primary bg-primary/10" 
-                      : "border-border bg-background hover:border-primary/50"
-                  }`}
-                  animate={expandedStep === index ? { scale: [1, 1.1, 1] } : {}}
-                  transition={{ duration: 0.3 }}
-                >
-                  <span className={`text-sm font-semibold transition-colors ${
-                    expandedStep === index ? "text-primary" : "text-muted-foreground group-hover/indicator:text-foreground"
-                  }`}>
-                    {index + 1}
-                  </span>
-                  
-                  {/* Active indicator ring */}
-                  <AnimatePresence>
-                    {expandedStep === index && (
-                      <motion.div
-                        className="absolute inset-0 rounded-full border-2 border-primary"
-                        initial={{ scale: 1, opacity: 1 }}
-                        animate={{ scale: 1.4, opacity: 0 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 1, repeat: Infinity }}
-                      />
-                    )}
-                  </AnimatePresence>
-                </motion.div>
-                
-                {/* Connector line between indicators */}
-                {index < steps.length - 1 && (
-                  <div className="hidden sm:block w-8 h-0.5 bg-border relative overflow-hidden">
-                    <motion.div
-                      className="absolute inset-y-0 left-0 bg-primary"
-                      initial={{ width: "0%" }}
-                      animate={{ 
-                        width: expandedStep !== null && expandedStep > index ? "100%" : "0%" 
-                      }}
-                      transition={{ duration: 0.3 }}
-                    />
-                  </div>
-                )}
-              </button>
-            ))}
-          </motion.div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-12">
