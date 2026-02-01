@@ -210,14 +210,18 @@ const GradientMeshBackground = () => {
       style={{ backgroundColor: "#050507" }}
       aria-hidden="true"
     >
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="sync">
         <motion.div
           key={activeScene.id}
           className="absolute inset-0"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 1, ease: "easeInOut" }}
+          initial={{ opacity: 0, scale: 0.98 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 1.02 }}
+          transition={{ 
+            duration: 1.8, 
+            ease: [0.25, 0.1, 0.25, 1],
+            opacity: { duration: 2 }
+          }}
         >
           {activeScene.blobs.map((blob) => (
             <SceneBlob
