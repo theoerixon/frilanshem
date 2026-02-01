@@ -384,7 +384,7 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
             aria-label="Öppna chatt"
           >
             {/* Avatar */}
-            <div className="relative w-full h-full rounded-full overflow-hidden">
+            <div className="w-full h-full rounded-full overflow-hidden">
               <img 
                 src={chatbotAvatar} 
                 alt="Frilanshjälparen" 
@@ -394,8 +394,6 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                 loading="lazy"
                 decoding="async"
               />
-              {/* Online indicator */}
-              <span className="absolute bottom-1 right-1 w-4 h-4 bg-green-500 rounded-full border-[3px] border-primary shadow-[0_0_8px_rgba(34,197,94,0.6)]" />
             </div>
           </motion.button>
         )}
