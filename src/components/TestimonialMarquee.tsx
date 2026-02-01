@@ -451,6 +451,13 @@ const TestimonialMarquee = () => {
   }, [dragDirection, currentIndex]);
 
   // Mobile swipe handlers
+  const handleDragStart = (event: MouseEvent | TouchEvent | PointerEvent) => {
+    // Prevent page scroll when starting a drag on the testimonial carousel
+    if ('touches' in event) {
+      event.preventDefault();
+    }
+  };
+
   const handleSwipe = (event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
     const swipeThreshold = 40;
     const velocityThreshold = 300;
@@ -520,8 +527,10 @@ const TestimonialMarquee = () => {
             <ChevronRight className="w-4 h-4" />
           </div>
 
-          {/* Carousel container */}
-          <div className="relative h-[280px] overflow-hidden">
+          <div 
+            className="relative h-[280px] overflow-hidden touch-none"
+            style={{ touchAction: 'none' }}
+          >
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.div
                 key={currentIndex}
@@ -529,6 +538,7 @@ const TestimonialMarquee = () => {
                 dragConstraints={{ left: 0, right: 0 }}
                 dragElastic={0.15}
                 dragTransition={{ bounceStiffness: 300, bounceDamping: 30 }}
+                onDragStart={handleDragStart}
                 onDragEnd={handleSwipe}
                 initial={{ 
                   opacity: 0, 
@@ -555,7 +565,8 @@ const TestimonialMarquee = () => {
                   scale: 0.95,
                   cursor: "grabbing"
                 }}
-                className="absolute inset-0 flex justify-center touch-pan-y will-change-transform"
+                className="absolute inset-0 flex justify-center will-change-transform"
+                style={{ touchAction: 'none' }}
               >
                 <div className="w-full max-w-[350px]">
                   <TestimonialCard testimonial={testimonials[currentIndex]} />
