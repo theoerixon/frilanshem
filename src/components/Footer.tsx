@@ -80,7 +80,7 @@ const Footer = () => {
               href="https://www.facebook.com/share/1BwHEXjcRD/?mibextid=wwXIfr" 
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gold-accent opacity-80 hover:opacity-100 hover:scale-125 hover:animate-gold-shimmer transition-all duration-200"
+              className="text-white opacity-70 hover:opacity-100 hover:scale-125 transition-all duration-200"
               aria-label="Facebook"
             >
               <Facebook className="h-5 w-5" />
@@ -89,7 +89,7 @@ const Footer = () => {
               href="https://www.linkedin.com/company/frilanshem/" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="text-gold-accent opacity-80 hover:opacity-100 hover:scale-125 hover:animate-gold-shimmer transition-all duration-200"
+              className="text-white opacity-70 hover:opacity-100 hover:scale-125 transition-all duration-200"
               aria-label="LinkedIn"
             >
               <Linkedin className="h-5 w-5" />
@@ -98,7 +98,7 @@ const Footer = () => {
               href="https://www.instagram.com/frilanshem.se?igsh=MWM2czJieGdnNnYxbA==" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="text-gold-accent opacity-80 hover:opacity-100 hover:scale-125 hover:animate-gold-shimmer transition-all duration-200"
+              className="text-white opacity-70 hover:opacity-100 hover:scale-125 transition-all duration-200"
               aria-label="Instagram"
             >
               <Instagram className="h-5 w-5" />
@@ -107,7 +107,7 @@ const Footer = () => {
               href="https://www.tiktok.com/@frilanshem?_r=1&_t=ZN-92ny1vCEHQM" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="text-gold-accent opacity-80 hover:opacity-100 hover:scale-125 hover:animate-gold-shimmer transition-all duration-200"
+              className="text-white opacity-70 hover:opacity-100 hover:scale-125 transition-all duration-200"
               aria-label="TikTok"
             >
               <TikTokIcon className="h-5 w-5" />
