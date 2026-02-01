@@ -86,6 +86,12 @@ const loadMessages = (): Message[] => {
     if (saved) {
       const parsed = JSON.parse(saved);
       if (Array.isArray(parsed) && parsed.length > 0) {
+        // Update the first message to always use the latest default message
+        if (parsed[0]?.role === "assistant" && parsed.length === 1) {
+          return [DEFAULT_MESSAGE];
+        }
+        // For longer conversations, keep history but update the first message
+        parsed[0] = DEFAULT_MESSAGE;
         return parsed;
       }
     }
