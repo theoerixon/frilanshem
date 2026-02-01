@@ -191,6 +191,12 @@
 
 .animate-gold-shimmer {
   animation: gold-shimmer 3s ease-in-out infinite;
+  transition: filter 0.3s ease, text-shadow 0.3s ease;
+}
+
+.animate-gold-shimmer:hover {
+  filter: drop-shadow(0 0 20px rgba(212, 164, 24, 0.7));
+  text-shadow: 0 0 8px rgba(212, 164, 24, 0.5);
 }
 
 .animation-delay-100 {
