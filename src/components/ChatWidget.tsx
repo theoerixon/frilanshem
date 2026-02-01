@@ -402,8 +402,8 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
               /* Desktop: positioned widget */
               md:inset-auto md:bottom-6 md:right-6 md:w-[420px] md:max-w-[calc(100vw-2rem)] md:h-[600px] md:max-h-[calc(100vh-6rem)] md:rounded-3xl"
           >
-            {/* Header - Simplified & cleaner */}
-            <div className="flex items-center justify-between px-5 py-4 bg-[#0c0c0e] border-b border-white/10">
+            {/* Header - Premium gradient */}
+            <div className="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-[#0c0c0e] via-[#12110f] to-[#0c0c0e] border-b border-gold-accent/20">
               <div className="flex items-center gap-4">
                 <div className="relative w-12 h-12 flex-shrink-0 rounded-full overflow-hidden ring-2 ring-white/10 shadow-lg">
                   <img 
