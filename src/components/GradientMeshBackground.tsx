@@ -1,5 +1,21 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
+
+// Flash particles for paparazzi scene
+const generateFlashParticles = () => {
+  const particles = [];
+  for (let i = 0; i < 12; i++) {
+    particles.push({
+      id: i,
+      x: Math.random() * 100,
+      y: Math.random() * 100,
+      size: 4 + Math.random() * 8,
+      delay: Math.random() * 2,
+      duration: 0.15 + Math.random() * 0.2,
+    });
+  }
+  return particles;
+};
 
 // Scene configurations for different freelancer themes
 const scenes = [
@@ -175,9 +191,40 @@ const SceneBlob = ({ blob, sceneAnimation, duration, repeat, sceneId }: SceneBlo
   );
 };
 
+// Flash particle component
+const FlashParticle = ({ particle }: { particle: ReturnType<typeof generateFlashParticles>[0] }) => {
+  return (
+    <motion.div
+      className="absolute rounded-full will-change-transform"
+      style={{
+        width: particle.size,
+        height: particle.size,
+        left: `${particle.x}%`,
+        top: `${particle.y}%`,
+        background: "radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(200, 195, 220, 0.6) 40%, transparent 70%)",
+        boxShadow: "0 0 20px 8px rgba(255, 255, 255, 0.4), 0 0 40px 16px rgba(180, 175, 200, 0.2)",
+      }}
+      animate={{
+        opacity: [0, 1, 0],
+        scale: [0.3, 1.5, 0.5],
+      }}
+      transition={{
+        duration: particle.duration,
+        delay: particle.delay,
+        repeat: Infinity,
+        repeatDelay: 0.8 + Math.random() * 1.2,
+        ease: "easeOut",
+      }}
+    />
+  );
+};
+
 const GradientMeshBackground = () => {
   const [currentScene, setCurrentScene] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
+  
+  // Memoize flash particles so they don't regenerate on every render
+  const flashParticles = useMemo(() => generateFlashParticles(), []);
 
   // Scene cycling every 5 seconds
   useEffect(() => {
@@ -219,6 +266,11 @@ const GradientMeshBackground = () => {
           exit={{ opacity: 0 }}
           transition={{ duration: 1, ease: "easeInOut" }}
         >
+          {/* Flash particles for paparazzi scene */}
+          {activeScene.id === "paparazzi" && flashParticles.map((particle) => (
+            <FlashParticle key={`flash-${particle.id}`} particle={particle} />
+          ))}
+          
           {activeScene.blobs.map((blob) => (
             <SceneBlob
               key={`${activeScene.id}-${blob.id}`}
