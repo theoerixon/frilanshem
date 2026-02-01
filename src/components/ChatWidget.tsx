@@ -370,61 +370,62 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
 
   return (
     <>
-      {/* Chat Button */}
+      {/* Chat Button - Kokoll-inspired clean design */}
       <AnimatePresence>
         {!isOpen && (
           <motion.button
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0, opacity: 0 }}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={{ scale: 1.02, y: -2 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => setIsOpen(true)}
-            className="fixed bottom-24 right-8 z-50 w-16 h-16 flex items-center justify-center rounded-2xl bg-gradient-to-br from-[#1a1a1a] to-[#0a0a0a] border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.5)] hover:shadow-[0_12px_48px_rgba(255,255,255,0.1)] hover:border-white/30 transition-all duration-500 overflow-hidden group"
+            className="fixed bottom-6 right-6 z-50 flex items-center gap-3 pl-3 pr-5 py-3 rounded-full bg-[#0a0a0c] border border-white/15 shadow-[0_8px_40px_rgba(0,0,0,0.5),0_2px_8px_rgba(0,0,0,0.3)] hover:shadow-[0_12px_48px_rgba(0,0,0,0.6),0_0_24px_rgba(255,255,255,0.05)] hover:border-white/25 transition-all duration-500 group"
             aria-label="Öppna chatt"
           >
-            {/* Avatar - always visible */}
-            <img 
-              src={chatbotAvatar} 
-              alt="Frilanshem Assistent" 
-              className="w-full h-full object-cover rounded-xl scale-110 group-hover:scale-125 transition-transform duration-500"
-              width={64}
-              height={64}
-              loading="lazy"
-              decoding="async"
-            />
+            {/* Avatar */}
+            <div className="relative w-10 h-10 rounded-full overflow-hidden ring-2 ring-white/20 shadow-lg flex-shrink-0">
+              <img 
+                src={chatbotAvatar} 
+                alt="Frilanshjälparen" 
+                className="w-full h-full object-cover scale-125"
+                width={40}
+                height={40}
+                loading="lazy"
+                decoding="async"
+              />
+              {/* Online indicator */}
+              <span className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-[#0a0a0c] shadow-[0_0_8px_rgba(34,197,94,0.6)]" />
+            </div>
             
-            {/* Premium glow animation - white */}
+            {/* Text */}
+            <div className="flex flex-col items-start">
+              <span className="text-sm font-semibold text-gold-accent animate-gold-shimmer tracking-tight">
+                Frilanshjälparen
+              </span>
+              <span className="text-xs text-white/50 font-medium">
+                Chatta med oss
+              </span>
+            </div>
+
+            {/* Subtle glow effect */}
             <motion.span
-              className="absolute inset-0 rounded-2xl bg-gradient-to-t from-white/10 to-transparent pointer-events-none"
+              className="absolute inset-0 rounded-full bg-gradient-to-r from-transparent via-white/5 to-transparent pointer-events-none"
               animate={{
-                opacity: [0.3, 0.6, 0.3],
+                x: ["-100%", "100%"],
               }}
               transition={{
                 duration: 3,
                 repeat: Infinity,
                 ease: "easeInOut",
+                repeatDelay: 2,
               }}
             />
-            {/* Outer ring pulse */}
-            <motion.span
-              className="absolute -inset-1 rounded-2xl border border-white/20 pointer-events-none"
-              animate={{
-                scale: [1, 1.15, 1.15],
-                opacity: [0.6, 0, 0],
-              }}
-              transition={{
-                duration: 2.5,
-                repeat: Infinity,
-                ease: "easeOut",
-              }}
-            />
-            
           </motion.button>
         )}
       </AnimatePresence>
 
-      {/* Chat Window */}
+      {/* Chat Window - Cleaner Kokoll-inspired design */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -436,62 +437,40 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
               /* Mobile: fullscreen */
               inset-0 rounded-none
               /* Desktop: positioned widget */
-              md:inset-auto md:bottom-24 md:right-8 md:w-[400px] md:max-w-[calc(100vw-2rem)] md:h-[580px] md:max-h-[calc(100vh-8rem)] md:rounded-3xl"
+              md:inset-auto md:bottom-6 md:right-6 md:w-[420px] md:max-w-[calc(100vw-2rem)] md:h-[600px] md:max-h-[calc(100vh-6rem)] md:rounded-3xl"
           >
-            {/* Header */}
-            <div className="flex items-center justify-between px-5 py-4 bg-[#0c0c0e]/95 backdrop-blur-xl border-b border-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.3)]">
-              <div className="flex items-center gap-3">
-                <div className="relative w-12 h-12 flex-shrink-0">
-                  {/* Elegant pulsing glow */}
-                  <motion.div
-                    className="absolute inset-0 rounded-xl bg-gradient-to-br from-white/20 to-transparent"
-                    animate={{
-                      scale: [1, 1.15, 1],
-                      opacity: [0.3, 0.1, 0.3],
-                    }}
-                    transition={{
-                      duration: 3,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
+            {/* Header - Simplified & cleaner */}
+            <div className="flex items-center justify-between px-5 py-4 bg-[#0c0c0e] border-b border-white/10">
+              <div className="flex items-center gap-4">
+                <div className="relative w-12 h-12 flex-shrink-0 rounded-full overflow-hidden ring-2 ring-white/10 shadow-lg">
+                  <img 
+                    src={chatbotAvatar} 
+                    alt="Frilanshjälparen" 
+                    className="w-full h-full object-cover scale-125" 
+                    width={48} 
+                    height={48} 
+                    loading="eager" 
+                    decoding="async" 
                   />
-                  <motion.div
-                    className="absolute inset-0 rounded-xl overflow-hidden ring-1 ring-white/20 shadow-[0_4px_20px_rgba(255,255,255,0.1)]"
-                    animate={{
-                      boxShadow: [
-                        "0 4px 20px rgba(255,255,255,0.1), 0 0 0px rgba(255,255,255,0.05)",
-                        "0 4px 20px rgba(255,255,255,0.1), 0 0 20px rgba(255,255,255,0.1)",
-                        "0 4px 20px rgba(255,255,255,0.1), 0 0 0px rgba(255,255,255,0.05)",
-                      ],
-                    }}
-                    transition={{
-                      duration: 2.5,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                  >
-                    <img src={chatbotAvatar} alt="Frilanshem Assistent" className="w-full h-full object-cover scale-125" width={48} height={48} loading="eager" decoding="async" />
-                  </motion.div>
+                  {/* Online dot */}
+                  <span className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 rounded-full border-2 border-[#0c0c0e] shadow-[0_0_8px_rgba(34,197,94,0.6)]" />
                 </div>
                 <div>
-                  <p className="font-semibold text-base tracking-tight text-gold-accent animate-gold-shimmer">Frilanshjälparen</p>
-                  <p className="text-xs text-white/50 flex items-center gap-1.5 font-medium tracking-wide">
-                    <motion.span 
-                      className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]"
-                      animate={{ opacity: [1, 0.5, 1], scale: [1, 0.9, 1] }}
-                      transition={{ duration: 2, repeat: Infinity }}
-                    />
-                    Online
+                  <p className="font-semibold text-base tracking-tight text-gold-accent animate-gold-shimmer">
+                    Frilanshjälparen
+                  </p>
+                  <p className="text-sm text-white/50 font-medium">
+                    Alltid redo att hjälpa dig
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-0.5">
+              <div className="flex items-center gap-1">
                 <AlertDialog>
                   <AlertDialogTrigger asChild>
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="h-9 w-9 rounded-xl text-white/60 hover:bg-white/[0.08] hover:text-white transition-all"
+                      className="h-10 w-10 rounded-full text-white/50 hover:bg-white/[0.08] hover:text-white transition-all"
                       title="Rensa chatt"
                     >
                       <RotateCcw className="w-4 h-4" />
@@ -522,9 +501,9 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                   variant="ghost"
                   size="icon"
                   onClick={() => setIsOpen(false)}
-                  className="h-9 w-9 rounded-xl text-white/60 hover:bg-white/[0.08] hover:text-white transition-all"
+                  className="h-10 w-10 rounded-full text-white/50 hover:bg-white/[0.08] hover:text-white transition-all"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-5 h-5" />
                 </Button>
               </div>
             </div>
@@ -634,25 +613,27 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
               </div>
             </div>
 
-            {/* Input */}
-            <div className="p-4 border-t border-white/10 bg-[#0c0c0e]/95 backdrop-blur-xl shadow-[0_-4px_24px_rgba(0,0,0,0.3)]">
-              <div className="flex gap-3">
-                <Input
-                  ref={inputRef}
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  onKeyDown={handleKeyDown}
-                  placeholder="Skriv ett meddelande..."
-                  disabled={isLoading}
-                  className="flex-1 h-12 bg-[#141416] border-white/10 rounded-xl text-[15px] text-white placeholder:text-white/30 focus-visible:ring-1 focus-visible:ring-white/30 focus-visible:border-white/20 transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.3)]"
-                />
+            {/* Input - Clean, spacious design */}
+            <div className="p-5 border-t border-white/10 bg-[#0c0c0e]">
+              <div className="flex gap-3 items-center">
+                <div className="flex-1 relative">
+                  <Input
+                    ref={inputRef}
+                    value={input}
+                    onChange={(e) => setInput(e.target.value)}
+                    onKeyDown={handleKeyDown}
+                    placeholder="Skriv ett meddelande..."
+                    disabled={isLoading}
+                    className="w-full h-14 pl-5 pr-4 bg-[#141416] border-white/10 rounded-full text-[15px] text-white placeholder:text-white/40 focus-visible:ring-2 focus-visible:ring-white/20 focus-visible:border-white/20 transition-all"
+                  />
+                </div>
                 <Button
                   onClick={() => sendMessage()}
                   disabled={!input.trim() || isLoading}
                   size="icon"
-                  className="shrink-0 h-12 w-12 rounded-xl bg-white text-black hover:bg-white/90 shadow-[0_4px_16px_rgba(255,255,255,0.2)] transition-all hover:scale-[1.02] active:scale-[0.98]"
+                  className="shrink-0 h-14 w-14 rounded-full bg-white text-black hover:bg-white/90 shadow-[0_4px_20px_rgba(255,255,255,0.15)] transition-all hover:scale-[1.03] active:scale-[0.97] disabled:opacity-40"
                 >
-                  <Send className="w-4 h-4" />
+                  <Send className="w-5 h-5" />
                 </Button>
               </div>
             </div>
