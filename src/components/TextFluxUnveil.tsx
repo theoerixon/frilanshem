@@ -54,7 +54,7 @@ const TextFluxUnveil = ({
   // Update scroll progress based on scroll position
   useEffect(() => {
     const unsubscribe = scrollY.on("change", (latest) => {
-      const triggerPoint = elementTop - windowHeight * 0.8;
+      const triggerPoint = elementTop - windowHeight * 0.95;
       const progress = Math.max(0, Math.min(1, (latest - triggerPoint) / fullRevealDistance));
       startTransition(() => setScrollProgress(progress));
     });
