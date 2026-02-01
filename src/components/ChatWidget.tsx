@@ -1,21 +1,10 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Send, User, RotateCcw, FileEdit } from "lucide-react";
+import { X, Send, User, FileEdit } from "lucide-react";
 import chatbotAvatar from "@/assets/chatbot-avatar.png";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
 
 type FollowUp = {
   question: string;
@@ -88,7 +77,7 @@ const MessageSkeleton = () => (
 
 const DEFAULT_MESSAGE: Message = {
   role: "assistant",
-  content: "Hej! 👋 Vad kan jag hjälpa dig med idag?",
+  content: "Hej på dig! 👋 Vad kan jag hjälpa dig med idag? ☺️",
 };
 
 const loadMessages = (): Message[] => {
@@ -426,60 +415,21 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                     loading="eager" 
                     decoding="async" 
                   />
-                  {/* Online dot */}
-                  <span className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 rounded-full border-2 border-[#0c0c0e] shadow-[0_0_8px_rgba(34,197,94,0.6)]" />
                 </div>
-                <div>
-                  <p className="font-semibold text-base tracking-tight text-gold-accent animate-gold-shimmer">
+                <div className="flex items-center">
+                  <p className="font-bold text-xl tracking-tight text-gold-accent animate-gold-shimmer">
                     Frilanshjälparen
                   </p>
-                  <p className="text-sm text-white/50 font-medium">
-                    Alltid redo att hjälpa dig
-                  </p>
                 </div>
               </div>
-              <div className="flex items-center gap-1">
-                <AlertDialog>
-                  <AlertDialogTrigger asChild>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-10 w-10 rounded-full text-white/50 hover:bg-white/[0.08] hover:text-white transition-all"
-                      title="Rensa chatt"
-                    >
-                      <RotateCcw className="w-4 h-4" />
-                    </Button>
-                  </AlertDialogTrigger>
-                  <AlertDialogContent>
-                    <AlertDialogHeader>
-                      <AlertDialogTitle>Rensa chatthistorik?</AlertDialogTitle>
-                      <AlertDialogDescription>
-                        Detta kommer att radera hela din konversationshistorik. Denna åtgärd kan inte ångras.
-                      </AlertDialogDescription>
-                    </AlertDialogHeader>
-                    <AlertDialogFooter>
-                      <AlertDialogCancel>Avbryt</AlertDialogCancel>
-                      <AlertDialogAction
-                        onClick={() => {
-                          setMessages([DEFAULT_MESSAGE]);
-                          setShowQuickReplies(true);
-                          localStorage.removeItem(STORAGE_KEY);
-                        }}
-                      >
-                        Rensa
-                      </AlertDialogAction>
-                    </AlertDialogFooter>
-                  </AlertDialogContent>
-                </AlertDialog>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={() => setIsOpen(false)}
-                  className="h-10 w-10 rounded-full text-white/50 hover:bg-white/[0.08] hover:text-white transition-all"
-                >
-                  <X className="w-5 h-5" />
-                </Button>
-              </div>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setIsOpen(false)}
+                className="h-10 w-10 rounded-full text-white/50 hover:bg-white/[0.08] hover:text-white transition-all"
+              >
+                <X className="w-5 h-5" />
+              </Button>
             </div>
 
             {/* Messages */}
