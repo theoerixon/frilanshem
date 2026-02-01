@@ -1,101 +1,167 @@
 
-# Plan: Gradient Mesh Animerad Bakgrund
+
+# Plan: Avancerad Gradient Mesh Animation med Scen-Växlingar
 
 ## Sammanfattning
-Ersätter den befintliga bakgrundsbilden (hero-background.jpeg) med en dynamisk gradient mesh-animation i monokrom stil. Bakgrunden kommer att ha mjuka, flytande gradienter som rör sig långsamt över hela hemsidan – en elegant och premium-känsla som passar ert monokroma tema.
+Skapar en dynamisk gradient mesh-bakgrund som cyklar genom fem olika "scener" som representerar olika frilansarkategorier. Varje scen har unika blob-formationer, rörelsemönster och subtila visuella ledtrådar som skapar en abstrakt känsla av den aktuella aktiviteten - allt i en lyxig, mörk premiumestetik.
 
 ---
 
-## Visuell Koncept
+## Visuellt Koncept
 
 ```text
-┌─────────────────────────────────────────────────────┐
-│  ░░░░▓▓▓▓▓▓░░░░░░░░░░░▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░░░  │
-│  ░░▓▓▓▓▓▓▓▓▓▓░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░  │
-│  ░▓▓▓▓▓▓▓▓▓▓▓▓░░░░░▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░  │
-│  ░░▓▓▓▓▓▓▓▓▓▓░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░  │
-│  ░░░░▓▓▓▓▓▓░░░░░░░░░░░▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░░░  │
-│  ░░░░░░░░░░░░░░░░▒▒▒▒▒▒░░░░░░░░░░░░▓▓▓▓▓▓░░░░░░░░░  │
-│  ░░░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒░░░░░░░░▓▓▓▓▓▓▓▓▓▓░░░░░░░  │
-│  ░░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░  │
-│                                                     │
-│           [ Hero-innehåll ovanpå ]                  │
-│                                                     │
-└─────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────┐
+│  SCEN 1: PAPARAZZI (Fotograf)                                   │
+│  ┌───────────────────────────────────────────────────────────┐  │
+│  │  ░░░░████░░░░░░░░████░░░░░░░░████░░░░░░░░████░░░░░░░░░░░  │  │
+│  │  ░░████████░░░░████████░░░░████████░░░░████████░░░░░░░░░  │  │
+│  │  ░░░░████░░░░░░░░████░░░░░░░░████░░░░░░░░████░░░░░░░░░░░  │  │
+│  │        ⚡ Snabba, pulserande blixtljus (flash-effekt)       │  │
+│  └───────────────────────────────────────────────────────────┘  │
+│                              ↓ 5 sek                            │
+│  SCEN 2: MÅLARE (Hantverkare)                                   │
+│  ┌───────────────────────────────────────────────────────────┐  │
+│  │  ░▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  │  │
+│  │  ░░░▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  │  │
+│  │  ░░░░░▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░  │  │
+│  │        🎨 Horisontella penseldrag som sveper över          │  │
+│  └───────────────────────────────────────────────────────────┘  │
+│                              ↓ 5 sek                            │
+│  SCEN 3: FOLK SOM GÅR (Samarbete/Team)                          │
+│  ┌───────────────────────────────────────────────────────────┐  │
+│  │  ░░░░░░▓▓▓░░░░░░░░░▓▓▓░░░░░░░░░▓▓▓░░░░░░░░░▓▓▓░░░░░░░░░░  │  │
+│  │  ░░░░░░▓▓▓░░░░░░░░░▓▓▓░░░░░░░░░▓▓▓░░░░░░░░░▓▓▓░░░░░░░░░░  │  │
+│  │  ░░░░→→→→→→→░░░→→→→→→→→░░░→→→→→→→→░░░→→→→→→→→░░░░░░░░░░  │  │
+│  │        👥 Vertikala former som rör sig horisontellt        │  │
+│  └───────────────────────────────────────────────────────────┘  │
+│                              ↓ 5 sek                            │
+│  SCEN 4: DRÖNARE (Flygande)                                     │
+│  ┌───────────────────────────────────────────────────────────┐  │
+│  │  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  │  │
+│  │  ░░░░░░░░░░░░░░░░░░████████████░░░░░░░░░░░░░░░░░░░░░░░░░  │  │
+│  │  ░░░░░░░░░░░░░░░░░░░░░░░░↗↗↗░░░░░░░░░░░░░░░░░░░░░░░░░░░  │  │
+│  │        🚁 Svepande rörelse uppifrån ner med kurvor         │  │
+│  └───────────────────────────────────────────────────────────┘  │
+│                              ↓ 5 sek                            │
+│  SCEN 5: BYGGNADSARBETE                                         │
+│  ┌───────────────────────────────────────────────────────────┐  │
+│  │  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  │  │
+│  │  ░░░░░░░░░░░░░▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░  │  │
+│  │  ░░░░░░░░░░░░▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░  │  │
+│  │        🏗️ Former som bygger upp från botten               │  │
+│  └───────────────────────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────────┘
 ```
 
-**Dynamiska funktioner:**
-- 3-4 mjuka gradient-blobbar som flyter organiskt
-- Varierande gråtoner från djup svart till ljusgrå
-- Långsam, hypnotisk rörelse (40-60 sekunder per cykel)
-- Blur-effekt för att skapa mjuka övergångar mellan blobbar
-- Subtil pulsering i opacitet för extra liv
+---
+
+## Scenspecifikationer
+
+| Scen | Tema | Visuell Effekt | Blobrörelse | Färgtoner |
+|------|------|----------------|-------------|-----------|
+| 1 - Paparazzi | Fotografer | Snabba, korta pulseringar | Blixtar från olika håll | Ljusgrå bursts mot djup svart |
+| 2 - Målare | Hantverkare | Penseldrag-liknande svep | Horisontella breda drag | Varma mörkgrå med lila undertoner |
+| 3 - Folkrörelse | Samarbete | Vertikala former i rörelse | Parallell horisontell rörelse | Blågrå toner |
+| 4 - Drönare | Flygfotograf | Flygande kurvor | Svepande diagonaler | Djupa lila/violetta toner |
+| 5 - Byggande | Hantverkare | Uppbyggande former | Vertikalt stigande | Jordiga gråtoner |
 
 ---
 
 ## Teknisk Implementation
 
-### Steg 1: Skapa `GradientMeshBackground.tsx`
-**Ny fil:** `src/components/GradientMeshBackground.tsx`
+### Steg 1: Omstrukturera `GradientMeshBackground.tsx`
 
-En CSS-baserad gradient mesh-animation med Framer Motion:
+**Ny arkitektur:**
 
+```text
+GradientMeshBackground
+├── State: currentScene (0-4)
+├── useEffect: Scenväxling var 5:e sekund
+├── AnimatePresence: Smooth övergångar mellan scener
+└── SceneBlobs: Dynamiska blob-konfigurationer per scen
+```
+
+**Nya funktioner:**
+- `scenes`-array med 5 olika scen-konfigurationer
+- Varje scen har unika blobbar med specifika:
+  - Startpositioner
+  - Animationsbanor (x/y keyframes)
+  - Storlekar och former
+  - Opacitetsvariationer
+  - Animationshastigheter
+- Smooth fade-övergång mellan scener (1 sek)
+
+---
+
+### Steg 2: Scen-konfigurationer
+
+**Scen 1 - Paparazzi (Blixtljus):**
 | Egenskap | Värde |
 |----------|-------|
-| Antal blobbar | 4 stycken |
-| Storlek | 50-80% av viewporten |
-| Färger | Nyanser av grå (#1a1a1a → #4a4a4a → #2a2a2a) |
-| Animationscykel | 40-60 sekunder |
-| Blur | 80-120px för mjuka kanter |
-| Rörelse | Oregelbunden, organisk path |
+| Antal blobbar | 6-8 mindre |
+| Beteende | Snabba pulser (0.5s on/off) |
+| Storlek | 30-50% av viewport |
+| Opacitet | 0 → 0.9 → 0 (flash) |
+| Position | Slumpmässig spridning |
 
-**Teknisk approach:**
-- Använder CSS `radial-gradient` för varje blob
-- Framer Motion för smooth animation av position och skala
-- `mix-blend-mode: screen` för mjuka överlappningar
-- `filter: blur()` för drömlik känsla
+**Scen 2 - Målare (Penseldrag):**
+| Egenskap | Värde |
+|----------|-------|
+| Antal blobbar | 3-4 breda |
+| Beteende | Horisontella svep L→R |
+| Form | Elliptiska (breda) |
+| Storlek | 60-90% bredd, 30% höjd |
+| Rörelse | translateX: -100% → 100% |
+
+**Scen 3 - Folkrörelse (Vertikala siluetter):**
+| Egenskap | Värde |
+|----------|-------|
+| Antal blobbar | 4-6 höga |
+| Beteende | Parallell rörelse |
+| Form | Vertikalt avlånga |
+| Storlek | 15-25% bredd, 70% höjd |
+| Rörelse | translateX med offset timing |
+
+**Scen 4 - Drönare (Svepande flykt):**
+| Egenskap | Värde |
+|----------|-------|
+| Antal blobbar | 2-3 |
+| Beteende | Kurvig diagonal rörelse |
+| Storlek | 50-70% |
+| Rörelse | Bezier-kurva uppifrån → ner → ut |
+| Extra | Subtil skuggeffekt under |
+
+**Scen 5 - Byggande (Uppbyggnad):**
+| Egenskap | Värde |
+|----------|-------|
+| Antal blobbar | 4-5 block-liknande |
+| Beteende | Staplas underifrån |
+| Form | Mer rektangulära |
+| Rörelse | translateY: 100% → 0 (stagger) |
+| Extra | Varje blob dyker upp sekventiellt |
 
 ---
 
-### Steg 2: Uppdatera `Hero.tsx`
-**Ändringar:**
-- Ta bort `import heroBackground from "@/assets/hero-background.jpeg"`
-- Ta bort `<motion.img>` med bakgrundsbilden och zoom-animationen
-- Behåll Hero-innehållet och parallax-effekter på texten
-- Ändra section-bakgrund till transparent
+### Steg 3: Färgpalett (Premium Dark)
+
+| Scen | Primär färg | Sekundär färg |
+|------|-------------|---------------|
+| Paparazzi | `rgba(90, 85, 100, 0.9)` | `rgba(120, 115, 140, 0.7)` |
+| Målare | `rgba(80, 70, 95, 0.85)` | `rgba(100, 85, 115, 0.65)` |
+| Folk | `rgba(70, 80, 100, 0.8)` | `rgba(85, 95, 115, 0.6)` |
+| Drönare | `rgba(85, 75, 110, 0.85)` | `rgba(110, 95, 140, 0.7)` |
+| Byggande | `rgba(75, 70, 85, 0.9)` | `rgba(95, 88, 105, 0.7)` |
 
 ---
 
-### Steg 3: Uppdatera `Index.tsx`
-**Ändringar:**
-- Importera `GradientMeshBackground`
-- Lägg till bakgrunden som fixed element på root-nivå
-- Placera med `z-index: 0` under allt innehåll
-- Allt innehåll ligger ovanpå med `position: relative`
+### Steg 4: Synkronisering med Hero
 
----
-
-### Steg 4: Uppdatera sektionsbakgrunder
-Ändra bakgrunderna på sektioner så att gradient mesh syns subtilt igenom:
-
-| Komponent | Nuvarande | Ny |
-|-----------|-----------|-----|
-| `HowItWorks.tsx` | `bg-secondary/30` | `bg-background/80 backdrop-blur-sm` |
-| `FAQ.tsx` | `bg-secondary/30` | `bg-background/80 backdrop-blur-sm` |
-| `Contact.tsx` | (ingen specifik) | `bg-background/60 backdrop-blur-sm` |
-| `TestimonialMarquee.tsx` | `bg-background` | `bg-background/90` |
-
----
-
-## Färgschema (Monokrom)
-
-| Element | Färg |
-|---------|------|
-| Bakgrund (bas) | `#0a0a0c` (nästan svart) |
-| Blob 1 | `rgba(40, 40, 40, 0.8)` (mörkgrå) |
-| Blob 2 | `rgba(60, 60, 60, 0.6)` (mellangrå) |
-| Blob 3 | `rgba(80, 80, 80, 0.5)` (ljusare grå) |
-| Blob 4 | `rgba(30, 30, 30, 0.7)` (djup grå) |
+**Valfri bonus:** Synka scen-index med Hero-komponentens `currentIndex` för att matcha:
+- Scen 1 (Paparazzi) ↔ "fotograf"
+- Scen 2 (Målare) ↔ "hantverkare"  
+- Scen 3 (Folk) ↔ "webbutvecklare" (samarbete)
+- Scen 4 (Drönare) ↔ "bröllopsfixare" (event-dokumentation)
+- Scen 5 (Byggande) ↔ "grafisk designer" (skapar/bygger)
 
 ---
 
@@ -103,26 +169,22 @@ En CSS-baserad gradient mesh-animation med Framer Motion:
 
 | Aspekt | Lösning |
 |--------|---------|
-| GPU-acceleration | CSS transforms + `will-change: transform` |
-| Batterivänlig | Pausar animation vid `visibilitychange` |
-| Smooth animation | Framer Motion keyframes med `ease: "easeInOut"` |
-| Minneshantering | Inga canvas-operationer, ren CSS/SVG |
+| GPU-acceleration | CSS transforms + `will-change: transform, opacity` |
+| Batterivänlig | Pausar vid `visibilitychange` |
+| Minneshantering | Återanvänd blob-komponenter, endast ändra props |
+| Smooth övergångar | Framer Motion AnimatePresence med `mode="wait"` |
+| Reducerad komplexitet | Max 6-8 blobbar per scen |
 
 ---
 
-## Filer som skapas/ändras
+## Filer som ändras
 
 | Fil | Åtgärd |
 |-----|--------|
-| `src/components/GradientMeshBackground.tsx` | **Skapas** – Ny gradient mesh-komponent |
-| `src/components/Hero.tsx` | Ändras – Ta bort statisk bild |
-| `src/pages/Index.tsx` | Ändras – Lägg till global bakgrund |
-| `src/components/HowItWorks.tsx` | Ändras – Transparent bakgrund |
-| `src/components/FAQ.tsx` | Ändras – Anpassad bakgrund |
-| `src/components/Contact.tsx` | Ändras – Anpassad bakgrund |
-| `src/components/TestimonialMarquee.tsx` | Ändras – Anpassad bakgrund |
+| `src/components/GradientMeshBackground.tsx` | **Omskriven** – Ny scen-baserad animation |
 
 ---
 
 ## Resultat
-En elegant, flytande gradient mesh-bakgrund som täcker hela hemsidan. De mjuka, organiska rörelserna skapar en premium och modern känsla som passar perfekt med det monokroma designsystemet. Effekten är subtil nog att inte distrahera från innehållet, men tillräckligt dynamisk för att ge liv åt sidan.
+En levande, narrativ bakgrund som subtilt berättar historien om olika frilansare och deras arbete. De abstrakta formerna skapar en känsla av rörelse och kreativitet utan att distrahera - perfekt för ett premium varumärke som vill kommunicera mångfald och samarbete.
+
