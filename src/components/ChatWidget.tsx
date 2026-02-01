@@ -370,57 +370,33 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
 
   return (
     <>
-      {/* Chat Button - Kokoll-inspired clean design */}
+      {/* Chat Button - Simple circular avatar */}
       <AnimatePresence>
         {!isOpen && (
           <motion.button
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0, opacity: 0 }}
-            whileHover={{ scale: 1.02, y: -2 }}
-            whileTap={{ scale: 0.98 }}
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.95 }}
             onClick={() => setIsOpen(true)}
-            className="fixed bottom-6 right-6 z-50 flex items-center gap-3 pl-3 pr-5 py-3 rounded-full bg-[#0a0a0c] border border-white/15 shadow-[0_8px_40px_rgba(0,0,0,0.5),0_2px_8px_rgba(0,0,0,0.3)] hover:shadow-[0_12px_48px_rgba(0,0,0,0.6),0_0_24px_rgba(255,255,255,0.05)] hover:border-white/25 transition-all duration-500 group"
+            className="fixed bottom-6 right-6 z-50 w-16 h-16 rounded-full bg-primary shadow-[0_8px_32px_rgba(0,0,0,0.4)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.5)] transition-all duration-300"
             aria-label="Öppna chatt"
           >
             {/* Avatar */}
-            <div className="relative w-10 h-10 rounded-full overflow-hidden ring-2 ring-white/20 shadow-lg flex-shrink-0">
+            <div className="relative w-full h-full rounded-full overflow-hidden">
               <img 
                 src={chatbotAvatar} 
                 alt="Frilanshjälparen" 
                 className="w-full h-full object-cover scale-125"
-                width={40}
-                height={40}
+                width={64}
+                height={64}
                 loading="lazy"
                 decoding="async"
               />
               {/* Online indicator */}
-              <span className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-[#0a0a0c] shadow-[0_0_8px_rgba(34,197,94,0.6)]" />
+              <span className="absolute bottom-1 right-1 w-4 h-4 bg-green-500 rounded-full border-[3px] border-primary shadow-[0_0_8px_rgba(34,197,94,0.6)]" />
             </div>
-            
-            {/* Text */}
-            <div className="flex flex-col items-start">
-              <span className="text-sm font-semibold text-gold-accent animate-gold-shimmer tracking-tight">
-                Frilanshjälparen
-              </span>
-              <span className="text-xs text-white/50 font-medium">
-                Chatta med oss
-              </span>
-            </div>
-
-            {/* Subtle glow effect */}
-            <motion.span
-              className="absolute inset-0 rounded-full bg-gradient-to-r from-transparent via-white/5 to-transparent pointer-events-none"
-              animate={{
-                x: ["-100%", "100%"],
-              }}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-                ease: "easeInOut",
-                repeatDelay: 2,
-              }}
-            />
           </motion.button>
         )}
       </AnimatePresence>
