@@ -184,7 +184,7 @@ const FAQ = memo(() => {
               <p className="text-xl md:text-2xl lg:text-3xl text-foreground/60 leading-relaxed font-light tracking-tight">
                 Hittar du inte svaret du söker? Kontakta vår kundservice eller prata med{" "}
                 <span className="text-gold-accent font-medium animate-gold-shimmer">
-                  Frilanskompis
+                  Frilanshjälparen
                 </span>{" "}
                 nere i hörnet!
               </p>
