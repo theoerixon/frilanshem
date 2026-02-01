@@ -3,86 +3,86 @@ import { useEffect, useState } from "react";
 
 // Scene configurations for different freelancer themes
 const scenes = [
-  // Scene 1: Paparazzi (Flash photography) - More visible with higher opacity and brighter colors
+  // Scene 1: Paparazzi (Flash photography) - Bright flashes
   {
     id: "paparazzi",
     blobs: [
-      { id: 1, width: "45%", height: "45%", x: "5%", y: "10%", color: "rgba(140, 130, 170, 1)", delay: 0 },
-      { id: 2, width: "50%", height: "50%", x: "50%", y: "5%", color: "rgba(160, 150, 190, 0.95)", delay: 0.2 },
-      { id: 3, width: "40%", height: "40%", x: "70%", y: "45%", color: "rgba(130, 120, 160, 0.9)", delay: 0.4 },
-      { id: 4, width: "48%", height: "48%", x: "15%", y: "50%", color: "rgba(150, 140, 180, 0.95)", delay: 0.6 },
-      { id: 5, width: "42%", height: "42%", x: "40%", y: "60%", color: "rgba(135, 125, 165, 1)", delay: 0.8 },
-      { id: 6, width: "38%", height: "38%", x: "0%", y: "65%", color: "rgba(145, 135, 175, 0.9)", delay: 1.0 },
+      { id: 1, width: "50%", height: "50%", x: "5%", y: "5%", color: "rgba(180, 170, 210, 1)", delay: 0 },
+      { id: 2, width: "55%", height: "55%", x: "45%", y: "0%", color: "rgba(200, 190, 230, 1)", delay: 0.15 },
+      { id: 3, width: "45%", height: "45%", x: "65%", y: "40%", color: "rgba(170, 160, 200, 1)", delay: 0.3 },
+      { id: 4, width: "52%", height: "52%", x: "10%", y: "45%", color: "rgba(190, 180, 220, 1)", delay: 0.45 },
+      { id: 5, width: "48%", height: "48%", x: "35%", y: "55%", color: "rgba(175, 165, 205, 1)", delay: 0.6 },
+      { id: 6, width: "42%", height: "42%", x: "-5%", y: "60%", color: "rgba(185, 175, 215, 1)", delay: 0.75 },
     ],
     animation: {
-      opacity: [0, 1, 0.15, 1, 0],
-      scale: [0.7, 1.2, 0.85, 1.15, 0.7],
+      opacity: [0, 1, 0.1, 1, 0],
+      scale: [0.6, 1.3, 0.8, 1.2, 0.6],
     },
-    duration: 0.6,
+    duration: 0.5,
     repeat: true,
   },
-  // Scene 2: Painter (Brushstrokes) - Bolder colors and higher opacity
+  // Scene 2: Painter (Brushstrokes) - Bold sweeping strokes
   {
     id: "painter",
     blobs: [
-      { id: 1, width: "100%", height: "30%", x: "-100%", y: "5%", color: "rgba(120, 100, 150, 1)", delay: 0 },
-      { id: 2, width: "95%", height: "35%", x: "-100%", y: "30%", color: "rgba(140, 115, 170, 0.95)", delay: 0.3 },
-      { id: 3, width: "90%", height: "28%", x: "-100%", y: "55%", color: "rgba(130, 105, 160, 0.9)", delay: 0.6 },
-      { id: 4, width: "85%", height: "32%", x: "-100%", y: "72%", color: "rgba(125, 100, 155, 0.95)", delay: 0.9 },
+      { id: 1, width: "110%", height: "35%", x: "-100%", y: "0%", color: "rgba(160, 130, 200, 1)", delay: 0 },
+      { id: 2, width: "105%", height: "40%", x: "-100%", y: "25%", color: "rgba(180, 150, 220, 1)", delay: 0.25 },
+      { id: 3, width: "100%", height: "32%", x: "-100%", y: "50%", color: "rgba(170, 140, 210, 1)", delay: 0.5 },
+      { id: 4, width: "95%", height: "38%", x: "-100%", y: "68%", color: "rgba(165, 135, 205, 1)", delay: 0.75 },
     ],
     animation: {
       x: ["-100%", "110%"],
       opacity: [0, 1, 1, 0],
     },
-    duration: 3.5,
+    duration: 3,
     repeat: false,
   },
-  // Scene 3: People walking (Collaboration) - More prominent silhouettes
+  // Scene 3: People walking (Collaboration) - Prominent silhouettes
   {
     id: "people",
     blobs: [
-      { id: 1, width: "22%", height: "80%", x: "-25%", y: "10%", color: "rgba(100, 115, 150, 0.95)", delay: 0 },
-      { id: 2, width: "18%", height: "75%", x: "-20%", y: "15%", color: "rgba(115, 130, 165, 0.9)", delay: 0.4 },
-      { id: 3, width: "25%", height: "82%", x: "-30%", y: "8%", color: "rgba(105, 120, 155, 0.95)", delay: 0.8 },
-      { id: 4, width: "20%", height: "78%", x: "-22%", y: "12%", color: "rgba(110, 125, 160, 0.9)", delay: 1.2 },
-      { id: 5, width: "28%", height: "85%", x: "-28%", y: "5%", color: "rgba(95, 110, 145, 1)", delay: 1.6 },
+      { id: 1, width: "28%", height: "90%", x: "-30%", y: "5%", color: "rgba(140, 160, 200, 1)", delay: 0 },
+      { id: 2, width: "24%", height: "85%", x: "-25%", y: "10%", color: "rgba(160, 180, 220, 1)", delay: 0.35 },
+      { id: 3, width: "30%", height: "92%", x: "-35%", y: "3%", color: "rgba(150, 170, 210, 1)", delay: 0.7 },
+      { id: 4, width: "26%", height: "88%", x: "-28%", y: "7%", color: "rgba(155, 175, 215, 1)", delay: 1.05 },
+      { id: 5, width: "32%", height: "95%", x: "-32%", y: "0%", color: "rgba(135, 155, 195, 1)", delay: 1.4 },
     ],
     animation: {
-      x: ["-35%", "125%"],
+      x: ["-40%", "130%"],
       opacity: [0, 1, 1, 0],
-    },
-    duration: 4.5,
-    repeat: false,
-  },
-  // Scene 4: Drone (Flying sweeps) - Larger and more vibrant
-  {
-    id: "drone",
-    blobs: [
-      { id: 1, width: "65%", height: "65%", x: "85%", y: "-35%", color: "rgba(125, 105, 160, 1)", delay: 0 },
-      { id: 2, width: "55%", height: "55%", x: "75%", y: "-30%", color: "rgba(150, 125, 190, 0.95)", delay: 0.2 },
-      { id: 3, width: "45%", height: "45%", x: "95%", y: "-25%", color: "rgba(135, 112, 175, 0.9)", delay: 0.4 },
-    ],
-    animation: {
-      x: ["85%", "35%", "-15%", "-45%"],
-      y: ["-35%", "25%", "65%", "105%"],
-      opacity: [0, 1, 0.95, 0],
-      scale: [0.75, 1.05, 1.15, 0.85],
     },
     duration: 4,
     repeat: false,
   },
-  // Scene 5: Building (Stacking up) - Stronger presence
+  // Scene 4: Drone (Flying sweeps) - Dramatic flight path
+  {
+    id: "drone",
+    blobs: [
+      { id: 1, width: "70%", height: "70%", x: "90%", y: "-40%", color: "rgba(165, 140, 210, 1)", delay: 0 },
+      { id: 2, width: "60%", height: "60%", x: "80%", y: "-35%", color: "rgba(190, 165, 235, 1)", delay: 0.15 },
+      { id: 3, width: "50%", height: "50%", x: "100%", y: "-30%", color: "rgba(175, 150, 220, 1)", delay: 0.3 },
+    ],
+    animation: {
+      x: ["90%", "40%", "-10%", "-40%"],
+      y: ["-40%", "20%", "60%", "110%"],
+      opacity: [0, 1, 1, 0],
+      scale: [0.7, 1.1, 1.2, 0.8],
+    },
+    duration: 3.5,
+    repeat: false,
+  },
+  // Scene 5: Building (Stacking up) - Strong block presence
   {
     id: "building",
     blobs: [
-      { id: 1, width: "60%", height: "24%", x: "20%", y: "100%", color: "rgba(110, 100, 130, 1)", delay: 0 },
-      { id: 2, width: "55%", height: "22%", x: "23%", y: "100%", color: "rgba(130, 118, 150, 0.95)", delay: 0.3 },
-      { id: 3, width: "50%", height: "20%", x: "25%", y: "100%", color: "rgba(120, 108, 140, 0.95)", delay: 0.6 },
-      { id: 4, width: "45%", height: "18%", x: "28%", y: "100%", color: "rgba(125, 112, 145, 0.9)", delay: 0.9 },
-      { id: 5, width: "40%", height: "16%", x: "30%", y: "100%", color: "rgba(115, 102, 135, 1)", delay: 1.2 },
+      { id: 1, width: "65%", height: "28%", x: "18%", y: "100%", color: "rgba(150, 140, 180, 1)", delay: 0 },
+      { id: 2, width: "60%", height: "26%", x: "20%", y: "100%", color: "rgba(170, 158, 200, 1)", delay: 0.25 },
+      { id: 3, width: "55%", height: "24%", x: "23%", y: "100%", color: "rgba(160, 148, 190, 1)", delay: 0.5 },
+      { id: 4, width: "50%", height: "22%", x: "25%", y: "100%", color: "rgba(165, 152, 195, 1)", delay: 0.75 },
+      { id: 5, width: "45%", height: "20%", x: "28%", y: "100%", color: "rgba(155, 142, 185, 1)", delay: 1.0 },
     ],
-    animation: null, // Uses custom stagger animation
-    duration: 3.5,
+    animation: null,
+    duration: 3,
     repeat: false,
   },
 ];
@@ -98,26 +98,26 @@ interface SceneBlobProps {
 const SceneBlob = ({ blob, sceneAnimation, duration, repeat, sceneId }: SceneBlobProps) => {
   // Building scene has custom stagger animation
   if (sceneId === "building") {
-    const targetY = 80 - blob.id * 15; // Stack from bottom
+    const targetY = 75 - blob.id * 16;
     return (
       <motion.div
         className="absolute will-change-transform"
         style={{
           width: blob.width,
           height: blob.height,
-          background: `radial-gradient(ellipse, ${blob.color} 0%, transparent 65%)`,
-          filter: "blur(45px)",
+          background: `radial-gradient(ellipse, ${blob.color} 0%, transparent 60%)`,
+          filter: "blur(35px)",
           mixBlendMode: "lighten",
           left: blob.x,
-          borderRadius: "20%",
+          borderRadius: "15%",
         }}
         initial={{ y: "100%", opacity: 0 }}
         animate={{ 
           y: `${targetY}%`, 
-          opacity: [0, 1, 1, 0.95],
+          opacity: [0, 1, 1, 1],
         }}
         transition={{
-          duration: 1,
+          duration: 0.8,
           delay: blob.delay,
           ease: [0.25, 0.1, 0.25, 1],
         }}
@@ -133,8 +133,8 @@ const SceneBlob = ({ blob, sceneAnimation, duration, repeat, sceneId }: SceneBlo
         style={{
           width: blob.width,
           height: blob.height,
-          background: `radial-gradient(circle, ${blob.color} 0%, transparent 55%)`,
-          filter: "blur(50px)",
+          background: `radial-gradient(circle, ${blob.color} 0%, transparent 50%)`,
+          filter: "blur(30px)",
           mixBlendMode: "lighten",
           left: blob.x,
           top: blob.y,
@@ -158,8 +158,8 @@ const SceneBlob = ({ blob, sceneAnimation, duration, repeat, sceneId }: SceneBlo
       style={{
         width: blob.width,
         height: blob.height,
-        background: `radial-gradient(${sceneId === "painter" ? "ellipse" : "circle"}, ${blob.color} 0%, transparent 60%)`,
-        filter: "blur(50px)",
+        background: `radial-gradient(${sceneId === "painter" ? "ellipse" : "circle"}, ${blob.color} 0%, transparent 55%)`,
+        filter: "blur(35px)",
         mixBlendMode: "lighten",
         top: blob.y,
         borderRadius: sceneId === "painter" ? "50% 50% 50% 50% / 30% 30% 70% 70%" : "50%",
