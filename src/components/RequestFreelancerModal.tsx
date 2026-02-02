@@ -705,9 +705,9 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
             </div>
             
             {/* Progress bar */}
-            <div className="bg-muted h-1 mx-6 rounded-full">
+            <div className="bg-muted h-1.5 mx-6 rounded-full">
               <div 
-                className="bg-primary h-1 transition-all duration-300 rounded-full"
+                className="bg-primary h-1.5 transition-all duration-300 rounded-full"
                 style={{ width: `${((currentStep + 1) / mobileSteps.length) * 100}%` }}
               />
             </div>
