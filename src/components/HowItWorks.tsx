@@ -4,7 +4,7 @@ import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import TypewriterText from "./TypewriterText";
 import TextFluxUnveil from "./TextFluxUnveil";
 import StepProgressBar from "./StepProgressBar";
-import { useIsMobile } from "@/hooks/use-mobile";
+
 
 const steps = [
   {
@@ -84,7 +84,6 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
   const [hoveredStep, setHoveredStep] = useState<number | null>(null);
   const [activeStep, setActiveStep] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
-  const isMobile = useIsMobile();
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
