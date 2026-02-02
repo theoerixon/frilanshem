@@ -115,9 +115,14 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
           </motion.div>
 
           <div className="mt-16 md:mt-20 text-center max-w-3xl mx-auto">
-            <p className="text-xl md:text-2xl lg:text-3xl text-white leading-relaxed font-medium tracking-tight">
-              Vill du ansöka om en frilansare eller gå med som frilansare?
-            </p>
+            <TextFluxUnveil 
+              text="Vill du ansöka om en frilansare eller gå med som frilansare?"
+              className="text-xl md:text-2xl lg:text-3xl text-white leading-relaxed font-medium tracking-tight"
+              fullRevealDistance={400}
+              initialOpacity={0.03}
+              fadeDuration={0.5}
+              as="p"
+            />
             <div className="flex flex-col sm:flex-row gap-4 justify-center mt-6">
               <motion.button 
                 onClick={onRequestFreelancer}
