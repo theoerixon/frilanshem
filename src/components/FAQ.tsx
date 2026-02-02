@@ -212,7 +212,7 @@ const FAQ = memo(() => {
 
           {/* Category description */}
           <FadeInOnView delay={300}>
-            <p className="text-center text-muted-foreground mb-6">
+            <p className="text-center text-white mb-6">
               {faqCategories[activeCategory].description}
             </p>
           </FadeInOnView>
