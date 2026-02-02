@@ -24,32 +24,32 @@ const VideoBackdrop = () => {
     };
   }, []);
 
-  // Sync both videos and set smooth playback
+  // Smooth playback setup
   const handleVideoLoad = (video: HTMLVideoElement) => {
-    video.playbackRate = 0.75; // Slightly faster for smoother playback
+    video.playbackRate = 0.8; // Smooth but not too slow to avoid choppiness
     video.play().catch(() => {});
   };
 
   return (
     <div
       className="fixed inset-0 z-0 overflow-hidden pointer-events-none"
-      style={{ backgroundColor: "#050507" }}
+      style={{ backgroundColor: "#0a0a0c" }}
       aria-hidden="true"
     >
-      {/* Base video layer - heavy blur for gradient mesh effect */}
+      {/* Base gradient mesh layer - soft blur */}
       <motion.div
         className="absolute inset-0"
-        initial={{ opacity: 0, scale: 1.05 }}
+        initial={{ opacity: 0, scale: 1.02 }}
         animate={{ opacity: isLoaded ? 1 : 0, scale: 1 }}
-        transition={{ duration: 1.8, ease: [0.25, 0.1, 0.25, 1] }}
+        transition={{ duration: 1.5, ease: [0.25, 0.1, 0.25, 1] }}
       >
         <video
           ref={videoRef}
           className="absolute inset-0 w-full h-full object-cover"
           style={{
-            filter: "blur(40px) saturate(0.4) brightness(0.3)",
-            transform: "scale(1.2) translateZ(0)",
-            willChange: "transform",
+            filter: "blur(50px) saturate(0.5) brightness(0.4)",
+            transform: "scale(1.25) translate3d(0, 0, 0)",
+            backfaceVisibility: "hidden",
           }}
           autoPlay
           muted
@@ -65,21 +65,21 @@ const VideoBackdrop = () => {
         </video>
       </motion.div>
 
-      {/* Silhouette layer - clearer to show people shapes */}
+      {/* Silhouette layer - visible people shapes */}
       <motion.div
         className="absolute inset-0"
         initial={{ opacity: 0 }}
-        animate={{ opacity: isLoaded ? 0.7 : 0 }}
-        transition={{ duration: 2, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
+        animate={{ opacity: isLoaded ? 0.85 : 0 }}
+        transition={{ duration: 1.8, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
       >
         <video
           ref={silhouetteRef}
           className="absolute inset-0 w-full h-full object-cover"
           style={{
-            filter: "blur(3px) saturate(0.15) brightness(0.4) contrast(1.2)",
+            filter: "blur(1px) saturate(0.1) brightness(0.55) contrast(1.3)",
             mixBlendMode: "screen",
-            transform: "scale(1.02) translateZ(0)",
-            willChange: "transform",
+            transform: "scale(1.01) translate3d(0, 0, 0)",
+            backfaceVisibility: "hidden",
           }}
           autoPlay
           muted
@@ -92,31 +92,33 @@ const VideoBackdrop = () => {
         </video>
       </motion.div>
 
-      {/* Dark gradient overlay for depth */}
+      {/* Subtle radial gradient for depth */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background: `
-            radial-gradient(ellipse 90% 70% at 50% 45%, transparent 0%, rgba(5, 5, 7, 0.5) 60%, rgba(5, 5, 7, 0.95) 100%),
-            linear-gradient(to bottom, rgba(5, 5, 7, 0.4) 0%, transparent 25%, transparent 75%, rgba(5, 5, 7, 0.85) 100%)
+            radial-gradient(ellipse 100% 80% at 50% 50%, transparent 20%, rgba(10, 10, 12, 0.4) 70%, rgba(10, 10, 12, 0.85) 100%)
           `,
         }}
       />
 
-      {/* Subtle color tint */}
+      {/* Edge fade for premium finish */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          background: "radial-gradient(ellipse at 50% 50%, rgba(90, 70, 120, 0.06) 0%, transparent 60%)",
-          mixBlendMode: "overlay",
+          background: `
+            linear-gradient(to right, rgba(10, 10, 12, 0.6) 0%, transparent 15%, transparent 85%, rgba(10, 10, 12, 0.6) 100%),
+            linear-gradient(to bottom, rgba(10, 10, 12, 0.5) 0%, transparent 20%, transparent 80%, rgba(10, 10, 12, 0.7) 100%)
+          `,
         }}
       />
 
-      {/* Vignette */}
+      {/* Subtle purple accent glow */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          background: "radial-gradient(ellipse at center, transparent 40%, rgba(5, 5, 7, 0.5) 100%)",
+          background: "radial-gradient(ellipse 60% 50% at 50% 55%, rgba(100, 80, 140, 0.05) 0%, transparent 50%)",
+          mixBlendMode: "overlay",
         }}
       />
     </div>
