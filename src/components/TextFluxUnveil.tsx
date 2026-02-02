@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef, useMemo, startTransition } from "react";
+import { useEffect, useState, useRef, useMemo, startTransition, forwardRef, ElementType } from "react";
 import { useScroll, useInView } from "framer-motion";
 
 interface TextFluxUnveilProps {
@@ -13,7 +13,7 @@ interface TextFluxUnveilProps {
   as?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p" | "span";
 }
 
-const TextFluxUnveil = ({
+const TextFluxUnveil = forwardRef<HTMLDivElement, TextFluxUnveilProps>(({
   text,
   className = "",
   textAlign = "center",
@@ -22,14 +22,16 @@ const TextFluxUnveil = ({
   fadeDuration = 0.3,
   fadeEasing = "ease-out",
   fullRevealDistance = 200,
-  as: Component = "p",
-}: TextFluxUnveilProps) => {
+  as = "p",
+}, ref) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { margin: "-10% 0px -10% 0px" });
   const { scrollY } = useScroll();
   const [elementTop, setElementTop] = useState(0);
   const [windowHeight, setWindowHeight] = useState(0);
   const [scrollProgress, setScrollProgress] = useState(0);
+
+  const Tag = as as ElementType;
 
   // Calculate element position and window height
   useEffect(() => {
@@ -71,7 +73,15 @@ const TextFluxUnveil = ({
 
   return (
     <div
-      ref={containerRef}
+      ref={(node) => {
+        // Handle both refs
+        (containerRef as React.MutableRefObject<HTMLDivElement | null>).current = node;
+        if (typeof ref === 'function') {
+          ref(node);
+        } else if (ref) {
+          ref.current = node;
+        }
+      }}
       style={{
         width: "100%",
         display: "flex",
@@ -79,7 +89,7 @@ const TextFluxUnveil = ({
         justifyContent: textAlign === "center" ? "center" : textAlign === "right" ? "flex-end" : "flex-start",
       }}
     >
-      <Component
+      <Tag
         className={className}
         style={{
           textAlign,
@@ -133,9 +143,11 @@ const TextFluxUnveil = ({
             </span>
           );
         })}
-      </Component>
+      </Tag>
     </div>
   );
-};
+});
+
+TextFluxUnveil.displayName = "TextFluxUnveil";
 
 export default TextFluxUnveil;
