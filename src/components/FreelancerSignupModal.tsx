@@ -26,7 +26,7 @@ import SignaturePad from "./SignaturePad";
 import { supabase } from "@/integrations/supabase/client";
 import { useIsMobile } from "@/hooks/use-mobile";
 import CategoryCombobox from "./CategoryCombobox";
-import { freelancerCategories, getCategoryLabel, requiresCertification } from "@/data/freelancerCategories";
+import { getCategoryLabel, requiresCertification } from "@/data/freelancerCategories";
 
 // Swedish personnummer validation (YYYYMMDD-XXXX or YYMMDD-XXXX)
 const personnummerRegex = /^(\d{6}|\d{8})[-]?\d{4}$/;
@@ -51,18 +51,22 @@ interface FreelancerSignupModalProps {
   onOpenChange: (open: boolean) => void;
 }
 
-// Mobile steps configuration
+// Mobile steps configuration - ONE FIELD PER STEP for optimal UX
 const mobileSteps = [
-  { id: 1, title: "Personuppgifter", fields: ["firstName", "lastName", "personnummer"] },
-  { id: 2, title: "Kontaktuppgifter", fields: ["email", "phone", "city"] },
-  { id: 3, title: "Profession", fields: ["category", "experience"] },
-  { id: 4, title: "Om dig", fields: ["bio", "portfolioUrl"] },
-  { id: 5, title: "Dokument", fields: [] },
-  { id: 6, title: "Signatur", fields: [] },
-  { id: 7, title: "Bekräftelse", fields: [] },
+  { id: 1, title: "Förnamn", fields: ["firstName"] },
+  { id: 2, title: "Efternamn", fields: ["lastName"] },
+  { id: 3, title: "Personnummer", fields: ["personnummer"] },
+  { id: 4, title: "E-post", fields: ["email"] },
+  { id: 5, title: "Telefon", fields: ["phone"] },
+  { id: 6, title: "Stad", fields: ["city"] },
+  { id: 7, title: "Kategori", fields: ["category"] },
+  { id: 8, title: "Erfarenhet", fields: ["experience"] },
+  { id: 9, title: "Om dig", fields: ["bio"] },
+  { id: 10, title: "Portfolio", fields: ["portfolioUrl"] },
+  { id: 11, title: "Dokument", fields: [] },
+  { id: 12, title: "Signatur", fields: [] },
+  { id: 13, title: "Bekräftelse", fields: [] },
 ];
-
-const SWIPE_HINT_KEY = "freelancer_signup_swipe_hint_seen";
 
 const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupModalProps>(({ open, onOpenChange }, ref) => {
   const [files, setFiles] = useState<File[]>([]);
@@ -70,20 +74,7 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
   const [links, setLinks] = useState<string[]>([""]);
   const [signatureData, setSignatureData] = useState<string | null>(null);
   const [currentStep, setCurrentStep] = useState(1);
-  const [showSwipeHint, setShowSwipeHint] = useState(false);
   const isMobile = useIsMobile();
-
-  // Show swipe hint on first open
-  useEffect(() => {
-    if (open && isMobile && !localStorage.getItem(SWIPE_HINT_KEY)) {
-      setShowSwipeHint(true);
-      const timer = setTimeout(() => {
-        setShowSwipeHint(false);
-        localStorage.setItem(SWIPE_HINT_KEY, "true");
-      }, 3000);
-      return () => clearTimeout(timer);
-    }
-  }, [open, isMobile]);
 
   const {
     register,
@@ -237,10 +228,9 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
 
   // Premium swipe handler with velocity-based detection
   const handleSwipe = async (event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-    const swipeThreshold = 40; // Lower threshold for more responsive feel
-    const velocityThreshold = 300; // Velocity-based detection for quick swipes
+    const swipeThreshold = 40;
+    const velocityThreshold = 300;
     
-    // Use velocity for quick swipes, offset for slow drags
     const isSwipeLeft = info.offset.x < -swipeThreshold || info.velocity.x < -velocityThreshold;
     const isSwipeRight = info.offset.x > swipeThreshold || info.velocity.x > velocityThreshold;
     
@@ -275,175 +265,205 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
     return labels[value] || "Inte valt";
   };
 
-  // Render mobile step content
+  // Navigate to specific step from summary
+  const goToStep = (stepId: number) => {
+    setCurrentStep(stepId);
+  };
+
+  // Render mobile step content - ONE FIELD PER STEP
   const renderMobileStep = () => {
     switch (currentStep) {
       case 1:
         return (
-          <div className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="firstName">Förnamn *</Label>
-              <Input
-                id="firstName"
-                {...register("firstName")}
-                placeholder="Ditt förnamn"
-              />
-              {errors.firstName && (
-                <p className="text-sm text-destructive">{errors.firstName.message}</p>
-              )}
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="lastName">Efternamn *</Label>
-              <Input
-                id="lastName"
-                {...register("lastName")}
-                placeholder="Ditt efternamn"
-              />
-              {errors.lastName && (
-                <p className="text-sm text-destructive">{errors.lastName.message}</p>
-              )}
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="personnummer">Personnummer *</Label>
-              <Input
-                id="personnummer"
-                {...register("personnummer")}
-                placeholder="YYYYMMDD-XXXX"
-              />
-              <p className="text-xs text-muted-foreground">Format: YYYYMMDD-XXXX eller YYMMDD-XXXX</p>
-              {errors.personnummer && (
-                <p className="text-sm text-destructive">{errors.personnummer.message}</p>
-              )}
-            </div>
+          <div className="space-y-3">
+            <Label htmlFor="firstName" className="text-base font-semibold">Vad heter du i förnamn?</Label>
+            <Input
+              id="firstName"
+              {...register("firstName")}
+              placeholder="Ditt förnamn"
+              className="h-14 text-lg"
+              autoFocus
+            />
+            {errors.firstName && (
+              <p className="text-sm text-destructive">{errors.firstName.message}</p>
+            )}
           </div>
         );
       case 2:
         return (
-          <div className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="email">E-post *</Label>
-              <Input
-                id="email"
-                type="email"
-                {...register("email")}
-                placeholder="din@email.se"
-              />
-              {errors.email && (
-                <p className="text-sm text-destructive">{errors.email.message}</p>
-              )}
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="phone">Telefon *</Label>
-              <Input
-                id="phone"
-                {...register("phone")}
-                placeholder="070-123 45 67"
-              />
-              {errors.phone && (
-                <p className="text-sm text-destructive">{errors.phone.message}</p>
-              )}
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="city">Stad *</Label>
-              <Input
-                id="city"
-                {...register("city")}
-                placeholder="Var bor du?"
-              />
-              {errors.city && (
-                <p className="text-sm text-destructive">{errors.city.message}</p>
-              )}
-            </div>
+          <div className="space-y-3">
+            <Label htmlFor="lastName" className="text-base font-semibold">Vad heter du i efternamn?</Label>
+            <Input
+              id="lastName"
+              {...register("lastName")}
+              placeholder="Ditt efternamn"
+              className="h-14 text-lg"
+              autoFocus
+            />
+            {errors.lastName && (
+              <p className="text-sm text-destructive">{errors.lastName.message}</p>
+            )}
           </div>
         );
       case 3:
         return (
-          <div className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="category">Kategori *</Label>
-              <CategoryCombobox
-                value={formValues.category || ""}
-                onValueChange={(value) => {
-                  setValue("category", value, { shouldValidate: true });
-                  // Clear certification files if category changes
-                  setCertificationFiles([]);
-                }}
-              />
-              {errors.category && (
-                <p className="text-sm text-destructive">{errors.category.message}</p>
-              )}
-              
-              {/* Certification requirement warning */}
-              {certificationRequirement && (
-                <div className="mt-3 p-3 bg-amber-500/10 border border-amber-500/30 rounded-lg">
-                  <div className="flex items-start gap-2">
-                    <AlertTriangle className="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0" />
-                    <div>
-                      <p className="text-sm font-medium text-amber-500">Certifiering krävs</p>
-                      <p className="text-xs text-muted-foreground mt-1">{certificationRequirement}</p>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="experience">Erfarenhet *</Label>
-              <Select onValueChange={(value) => setValue("experience", value, { shouldValidate: true })} value={formValues.experience}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Antal år" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="0-1">0-1 år</SelectItem>
-                  <SelectItem value="1-3">1-3 år</SelectItem>
-                  <SelectItem value="3-5">3-5 år</SelectItem>
-                  <SelectItem value="5-10">5-10 år</SelectItem>
-                  <SelectItem value="10+">10+ år</SelectItem>
-                </SelectContent>
-              </Select>
-              {errors.experience && (
-                <p className="text-sm text-destructive">{errors.experience.message}</p>
-              )}
-            </div>
+          <div className="space-y-3">
+            <Label htmlFor="personnummer" className="text-base font-semibold">Ditt personnummer</Label>
+            <Input
+              id="personnummer"
+              {...register("personnummer")}
+              placeholder="YYYYMMDD-XXXX"
+              className="h-14 text-lg"
+              autoFocus
+            />
+            <p className="text-xs text-muted-foreground">Format: YYYYMMDD-XXXX eller YYMMDD-XXXX</p>
+            {errors.personnummer && (
+              <p className="text-sm text-destructive">{errors.personnummer.message}</p>
+            )}
           </div>
         );
       case 4:
         return (
-          <div className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="bio">Om dig *</Label>
-              <Textarea
-                id="bio"
-                {...register("bio")}
-                placeholder="Berätta om din erfarenhet, specialområden och vad du erbjuder..."
-                rows={5}
-              />
-              {errors.bio && (
-                <p className="text-sm text-destructive">{errors.bio.message}</p>
-              )}
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="portfolioUrl">Portfolio-länk (valfritt)</Label>
-              <Input
-                id="portfolioUrl"
-                {...register("portfolioUrl")}
-                placeholder="https://din-portfolio.se"
-              />
-              {errors.portfolioUrl && (
-                <p className="text-sm text-destructive">{errors.portfolioUrl.message}</p>
-              )}
-            </div>
+          <div className="space-y-3">
+            <Label htmlFor="email" className="text-base font-semibold">Din e-postadress</Label>
+            <Input
+              id="email"
+              type="email"
+              {...register("email")}
+              placeholder="din@email.se"
+              className="h-14 text-lg"
+              autoFocus
+            />
+            {errors.email && (
+              <p className="text-sm text-destructive">{errors.email.message}</p>
+            )}
           </div>
         );
       case 5:
         return (
+          <div className="space-y-3">
+            <Label htmlFor="phone" className="text-base font-semibold">Ditt telefonnummer</Label>
+            <Input
+              id="phone"
+              {...register("phone")}
+              placeholder="070-123 45 67"
+              className="h-14 text-lg"
+              autoFocus
+            />
+            {errors.phone && (
+              <p className="text-sm text-destructive">{errors.phone.message}</p>
+            )}
+          </div>
+        );
+      case 6:
+        return (
+          <div className="space-y-3">
+            <Label htmlFor="city" className="text-base font-semibold">Vilken stad bor du i?</Label>
+            <Input
+              id="city"
+              {...register("city")}
+              placeholder="Stockholm"
+              className="h-14 text-lg"
+              autoFocus
+            />
+            {errors.city && (
+              <p className="text-sm text-destructive">{errors.city.message}</p>
+            )}
+          </div>
+        );
+      case 7:
+        return (
+          <div className="space-y-3">
+            <Label htmlFor="category" className="text-base font-semibold">Vilken kategori passar dig bäst?</Label>
+            <CategoryCombobox
+              value={formValues.category || ""}
+              onValueChange={(value) => {
+                setValue("category", value, { shouldValidate: true });
+                setCertificationFiles([]);
+              }}
+            />
+            {errors.category && (
+              <p className="text-sm text-destructive">{errors.category.message}</p>
+            )}
+            
+            {certificationRequirement && (
+              <div className="mt-3 p-3 bg-amber-500/10 border border-amber-500/30 rounded-lg">
+                <div className="flex items-start gap-2">
+                  <AlertTriangle className="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <p className="text-sm font-medium text-amber-500">Certifiering krävs</p>
+                    <p className="text-xs text-muted-foreground mt-1">{certificationRequirement}</p>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        );
+      case 8:
+        return (
+          <div className="space-y-3">
+            <Label htmlFor="experience" className="text-base font-semibold">Hur många års erfarenhet har du?</Label>
+            <Select onValueChange={(value) => setValue("experience", value, { shouldValidate: true })} value={formValues.experience}>
+              <SelectTrigger className="h-14 text-lg">
+                <SelectValue placeholder="Välj antal år" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="0-1">0-1 år</SelectItem>
+                <SelectItem value="1-3">1-3 år</SelectItem>
+                <SelectItem value="3-5">3-5 år</SelectItem>
+                <SelectItem value="5-10">5-10 år</SelectItem>
+                <SelectItem value="10+">10+ år</SelectItem>
+              </SelectContent>
+            </Select>
+            {errors.experience && (
+              <p className="text-sm text-destructive">{errors.experience.message}</p>
+            )}
+          </div>
+        );
+      case 9:
+        return (
+          <div className="space-y-3">
+            <Label htmlFor="bio" className="text-base font-semibold">Berätta om dig själv</Label>
+            <Textarea
+              id="bio"
+              {...register("bio")}
+              placeholder="Berätta om din erfarenhet, specialområden och vad du erbjuder..."
+              rows={5}
+              className="text-base"
+              autoFocus
+            />
+            <p className="text-xs text-muted-foreground">Minst 50 tecken</p>
+            {errors.bio && (
+              <p className="text-sm text-destructive">{errors.bio.message}</p>
+            )}
+          </div>
+        );
+      case 10:
+        return (
+          <div className="space-y-3">
+            <Label htmlFor="portfolioUrl" className="text-base font-semibold">Länk till din portfolio (valfritt)</Label>
+            <Input
+              id="portfolioUrl"
+              {...register("portfolioUrl")}
+              placeholder="https://din-portfolio.se"
+              className="h-14 text-lg"
+              autoFocus
+            />
+            <p className="text-xs text-muted-foreground">Du kan hoppa över detta steg</p>
+            {errors.portfolioUrl && (
+              <p className="text-sm text-destructive">{errors.portfolioUrl.message}</p>
+            )}
+          </div>
+        );
+      case 11:
+        return (
           <div className="space-y-4">
-            {/* Certification files section - only show if required */}
             {certificationRequirement && (
               <div className="space-y-3 pb-4 border-b border-border">
                 <div className="flex items-start gap-2">
                   <AlertTriangle className="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0" />
                   <div>
-                    <p className="text-sm font-medium">Certifiering / Utbildningsbevis *</p>
+                    <p className="text-sm font-medium">Certifiering krävs *</p>
                     <p className="text-xs text-muted-foreground mt-1">{certificationRequirement}</p>
                   </div>
                 </div>
@@ -491,7 +511,7 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
             )}
             
             <p className="text-sm text-muted-foreground">
-              Ladda upp CV, portfolio eller andra relevanta dokument (valfritt).
+              Ladda upp CV eller portfolio (valfritt)
             </p>
             
             <div className="border-2 border-dashed border-border rounded-xl p-6 text-center hover:border-primary/50 transition-colors">
@@ -535,7 +555,7 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
             )}
 
             <div className="space-y-3 pt-4">
-              <p className="text-sm font-medium">Länkar till tidigare arbeten</p>
+              <p className="text-sm font-medium">Länkar till arbeten</p>
               {links.map((link, index) => (
                 <div key={index} className="flex gap-2">
                   <Input
@@ -570,11 +590,11 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
             </div>
           </div>
         );
-      case 6:
+      case 12:
         return (
           <div className="space-y-4">
             <p className="text-sm text-muted-foreground">
-              Genom att signera godkänner du våra användarvillkor och bekräftar att uppgifterna är korrekta.
+              Genom att signera godkänner du våra villkor och bekräftar att uppgifterna är korrekta.
             </p>
             
             {!signatureData ? (
@@ -608,65 +628,67 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
             )}
           </div>
         );
-      case 7:
+      case 13:
         return (
           <div className="space-y-4">
-            <div className="bg-muted/50 rounded-lg p-4 space-y-3">
-              <h4 className="font-medium">Granska dina uppgifter</h4>
+            <div className="bg-muted/50 rounded-lg p-4 space-y-2">
+              <h4 className="font-semibold text-base mb-3">Granska dina uppgifter</h4>
               
-              <div className="grid gap-2 text-sm">
-                <div className="flex justify-between">
+              <div className="space-y-1 text-sm">
+                <button type="button" onClick={() => goToStep(1)} className="flex justify-between w-full py-1.5 hover:bg-muted rounded px-2 -mx-2 transition-colors">
                   <span className="text-muted-foreground">Namn:</span>
-                  <span>{formValues.firstName} {formValues.lastName}</span>
-                </div>
-                <div className="flex justify-between">
+                  <span className="font-medium">{formValues.firstName} {formValues.lastName}</span>
+                </button>
+                <button type="button" onClick={() => goToStep(3)} className="flex justify-between w-full py-1.5 hover:bg-muted rounded px-2 -mx-2 transition-colors">
                   <span className="text-muted-foreground">Personnummer:</span>
-                  <span>{formValues.personnummer}</span>
-                </div>
-                <div className="flex justify-between">
+                  <span className="font-medium">{formValues.personnummer}</span>
+                </button>
+                <button type="button" onClick={() => goToStep(4)} className="flex justify-between w-full py-1.5 hover:bg-muted rounded px-2 -mx-2 transition-colors">
                   <span className="text-muted-foreground">E-post:</span>
-                  <span>{formValues.email}</span>
-                </div>
-                <div className="flex justify-between">
+                  <span className="font-medium truncate max-w-[150px]">{formValues.email}</span>
+                </button>
+                <button type="button" onClick={() => goToStep(5)} className="flex justify-between w-full py-1.5 hover:bg-muted rounded px-2 -mx-2 transition-colors">
                   <span className="text-muted-foreground">Telefon:</span>
-                  <span>{formValues.phone}</span>
-                </div>
-                <div className="flex justify-between">
+                  <span className="font-medium">{formValues.phone}</span>
+                </button>
+                <button type="button" onClick={() => goToStep(6)} className="flex justify-between w-full py-1.5 hover:bg-muted rounded px-2 -mx-2 transition-colors">
                   <span className="text-muted-foreground">Stad:</span>
-                  <span>{formValues.city}</span>
-                </div>
-                <div className="flex justify-between">
+                  <span className="font-medium">{formValues.city}</span>
+                </button>
+                <button type="button" onClick={() => goToStep(7)} className="flex justify-between w-full py-1.5 hover:bg-muted rounded px-2 -mx-2 transition-colors">
                   <span className="text-muted-foreground">Kategori:</span>
-                  <span>{getCategoryLabel(formValues.category)}</span>
-                </div>
-                <div className="flex justify-between">
+                  <span className="font-medium">{getCategoryLabel(formValues.category)}</span>
+                </button>
+                <button type="button" onClick={() => goToStep(8)} className="flex justify-between w-full py-1.5 hover:bg-muted rounded px-2 -mx-2 transition-colors">
                   <span className="text-muted-foreground">Erfarenhet:</span>
-                  <span>{getExperienceLabel(formValues.experience)}</span>
-                </div>
-                <div className="flex justify-between">
+                  <span className="font-medium">{getExperienceLabel(formValues.experience)}</span>
+                </button>
+                <button type="button" onClick={() => goToStep(11)} className="flex justify-between w-full py-1.5 hover:bg-muted rounded px-2 -mx-2 transition-colors">
                   <span className="text-muted-foreground">Filer:</span>
-                  <span>{files.length} st</span>
-                </div>
+                  <span className="font-medium">{files.length} st</span>
+                </button>
                 {certificationRequirement && (
-                  <div className="flex justify-between">
+                  <button type="button" onClick={() => goToStep(11)} className="flex justify-between w-full py-1.5 hover:bg-muted rounded px-2 -mx-2 transition-colors">
                     <span className="text-muted-foreground">Certifiering:</span>
-                    <span className={certificationFiles.length > 0 ? "text-green-600" : "text-destructive"}>
+                    <span className={certificationFiles.length > 0 ? "text-green-600 font-medium" : "text-destructive font-medium"}>
                       {certificationFiles.length > 0 ? `${certificationFiles.length} st` : "Saknas!"}
                     </span>
-                  </div>
+                  </button>
                 )}
-                <div className="flex justify-between">
+                <button type="button" onClick={() => goToStep(12)} className="flex justify-between w-full py-1.5 hover:bg-muted rounded px-2 -mx-2 transition-colors">
                   <span className="text-muted-foreground">Signatur:</span>
-                  <span>{signatureData ? "✓ Signerad" : "Ej signerad"}</span>
-                </div>
+                  <span className={signatureData ? "text-green-600 font-medium" : "text-destructive font-medium"}>
+                    {signatureData ? "✓ Signerad" : "Ej signerad"}
+                  </span>
+                </button>
               </div>
             </div>
 
             {!signatureData && (
-              <p className="text-sm text-destructive">Du måste signera innan du kan skicka ansökan.</p>
+              <p className="text-sm text-destructive">Du måste signera innan du kan skicka.</p>
             )}
             {certificationRequirement && certificationFiles.length === 0 && (
-              <p className="text-sm text-destructive">Du måste ladda upp certifiering för denna kategori.</p>
+              <p className="text-sm text-destructive">Du måste ladda upp certifiering.</p>
             )}
           </div>
         );
@@ -689,9 +711,9 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
             </div>
             
             {/* Progress bar */}
-            <div className="bg-muted h-1 mx-6 rounded-full">
+            <div className="bg-muted h-1.5 mx-6 rounded-full">
               <div 
-                className="h-1 bg-primary transition-all duration-300 rounded-full"
+                className="h-1.5 bg-primary transition-all duration-300 rounded-full"
                 style={{ width: `${(currentStep / mobileSteps.length) * 100}%` }}
               />
             </div>
@@ -705,33 +727,6 @@ const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupM
                 {mobileSteps[currentStep - 1].title}
               </DialogTitle>
             </div>
-
-            {/* Swipe hint overlay */}
-            <AnimatePresence>
-              {showSwipeHint && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="absolute inset-0 bg-background/90 backdrop-blur-sm z-50 flex items-center justify-center rounded-[2rem]"
-                >
-                  <div className="text-center px-8">
-                    <motion.div
-                      animate={{ x: [-30, 30, -30] }}
-                      transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-                      className="flex items-center justify-center gap-4 mb-4"
-                    >
-                      <ArrowLeft className="w-8 h-8 text-muted-foreground" />
-                      <div className="w-16 h-1 bg-primary/50 rounded-full" />
-                      <ArrowRight className="w-8 h-8 text-muted-foreground" />
-                    </motion.div>
-                    <p className="text-muted-foreground text-sm">
-                      Svep vänster eller höger för att navigera
-                    </p>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
 
             {/* Content - with premium swipe support */}
             <form onSubmit={handleSubmit(onSubmit)} className="px-6">
