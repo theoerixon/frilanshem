@@ -93,29 +93,14 @@ const getTimelineLabel = (value: string) => timelines.find(t => t.value === valu
 
 const STORAGE_KEY = "freelancer_request_draft";
 
-const SWIPE_HINT_KEY = "freelancer_request_swipe_hint_seen";
-
 const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelancerModalProps>(({ open, onOpenChange, prefilledCategory }, ref) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submittedData, setSubmittedData] = useState<FormData | null>(null);
   const [currentStep, setCurrentStep] = useState(0);
   const [hasDraft, setHasDraft] = useState(false);
-  const [showSwipeHint, setShowSwipeHint] = useState(false);
   const { toast } = useToast();
   const isMobile = useIsMobile();
-
-  // Show swipe hint on first open
-  useEffect(() => {
-    if (open && isMobile && !localStorage.getItem(SWIPE_HINT_KEY)) {
-      setShowSwipeHint(true);
-      const timer = setTimeout(() => {
-        setShowSwipeHint(false);
-        localStorage.setItem(SWIPE_HINT_KEY, "true");
-      }, 3000);
-      return () => clearTimeout(timer);
-    }
-  }, [open, isMobile]);
 
   // Load saved draft from localStorage
   const loadDraft = (): Partial<FormData> | null => {
@@ -737,33 +722,6 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
                 {step.subtitle}
               </DialogDescription>
             </DialogHeader>
-
-            {/* Swipe hint overlay */}
-            <AnimatePresence>
-              {showSwipeHint && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="absolute inset-0 bg-background/90 backdrop-blur-sm z-50 flex items-center justify-center rounded-[2rem]"
-                >
-                  <div className="text-center px-8">
-                    <motion.div
-                      animate={{ x: [-30, 30, -30] }}
-                      transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-                      className="flex items-center justify-center gap-4 mb-4"
-                    >
-                      <ChevronLeft className="w-8 h-8 text-muted-foreground" />
-                      <div className="w-16 h-1 bg-primary/50 rounded-full" />
-                      <ChevronRight className="w-8 h-8 text-muted-foreground" />
-                    </motion.div>
-                    <p className="text-muted-foreground text-sm">
-                      Svep vänster eller höger för att navigera
-                    </p>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
 
             {/* Form content - with premium swipe support */}
             <Form {...form}>
