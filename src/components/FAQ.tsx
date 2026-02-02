@@ -181,27 +181,13 @@ const FAQ = memo(() => {
               />
             </h2>
             <div className="mt-12 md:mt-16 max-w-3xl mx-auto text-center">
-              <TextFluxUnveil 
-                text="Hittar du inte svaret du söker? Kontakta vår kundservice eller prata med"
-                className="text-xl md:text-2xl lg:text-3xl text-white leading-relaxed font-medium tracking-tight inline"
-                fullRevealDistance={400}
-                initialOpacity={0.03}
-                fadeDuration={0.5}
-                as="span"
-              />
-              {" "}
-              <span className="text-gold-accent font-semibold animate-gold-shimmer text-xl md:text-2xl lg:text-3xl">
-                Frilanshjälparen
-              </span>
-              {" "}
-              <TextFluxUnveil 
-                text="nere i hörnet!"
-                className="text-xl md:text-2xl lg:text-3xl text-white leading-relaxed font-medium tracking-tight inline"
-                fullRevealDistance={400}
-                initialOpacity={0.03}
-                fadeDuration={0.5}
-                as="span"
-              />
+              <p className="text-xl md:text-2xl lg:text-3xl text-white leading-relaxed font-medium tracking-tight">
+                Hittar du inte svaret du söker? Kontakta vår kundservice eller prata med{" "}
+                <span className="text-gold-accent font-semibold animate-gold-shimmer">
+                  Frilanshjälparen
+                </span>{" "}
+                nere i hörnet!
+              </p>
             </div>
           </div>
 
