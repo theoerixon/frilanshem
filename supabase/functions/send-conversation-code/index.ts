@@ -72,6 +72,36 @@ const handler = async (req: Request): Promise<Response> => {
       );
     }
 
+    // AUTHORIZATION CHECK: Verify the authenticated user owns the freelancer profile
+    const { data: profileData, error: profileError } = await supabase
+      .from("freelancer_profiles")
+      .select("id")
+      .eq("user_id", claimsData.user.id)
+      .single();
+
+    if (profileError || !profileData || profileData.id !== freelancerId) {
+      return new Response(
+        JSON.stringify({ error: "Forbidden: Not your profile" }),
+        { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    // AUTHORIZATION CHECK: Verify assignment is accepted by this freelancer
+    const { data: assignmentData, error: assignmentError } = await supabase
+      .from("assignments")
+      .select("assigned_freelancer_id, status")
+      .eq("id", assignmentId)
+      .single();
+
+    if (assignmentError || !assignmentData || 
+        assignmentData.assigned_freelancer_id !== freelancerId ||
+        assignmentData.status !== "accepted") {
+      return new Response(
+        JSON.stringify({ error: "Forbidden: Assignment not assigned to you" }),
+        { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
     if (!isValidEmail(customerEmail)) {
       return new Response(
         JSON.stringify({ error: "Invalid email" }),
