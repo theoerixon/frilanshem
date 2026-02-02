@@ -1,5 +1,6 @@
-import { motion, useScroll, useTransform, useSpring, MotionValue } from "framer-motion";
+import { motion, useTransform, useSpring, MotionValue } from "framer-motion";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { useScroll } from "framer-motion";
 
 interface StepProgressBarProps {
   totalSteps: number;
@@ -85,7 +86,7 @@ const DesktopProgressBar = ({ smoothProgress, totalSteps, activeStep }: Progress
               {/* Outer glow ring for active/current */}
               {(isActive || isCurrent) && (
                 <motion.div
-                  className="absolute w-10 h-10 rounded-full"
+                  className="absolute w-8 h-8 rounded-full"
                   initial={{ scale: 0.5, opacity: 0 }}
                   animate={{ scale: 1.8, opacity: 0 }}
                   transition={{ duration: 1.5, repeat: Infinity, ease: "easeOut" }}
@@ -95,16 +96,14 @@ const DesktopProgressBar = ({ smoothProgress, totalSteps, activeStep }: Progress
                 />
               )}
               
-              {/* Step number circle */}
+              {/* Step dot */}
               <motion.div
-                className={`w-7 h-7 rounded-full flex items-center justify-center border-2 transition-all duration-300 text-xs font-bold ${
+                className={`w-4 h-4 rounded-full border-2 transition-all duration-300 ${
                   isActive || isCurrent
-                    ? "bg-white border-white text-background shadow-[0_0_20px_rgba(255,255,255,0.6)]"
-                    : "bg-background border-white/30 text-white/50"
+                    ? "bg-white border-white shadow-[0_0_20px_rgba(255,255,255,0.6)]"
+                    : "bg-background border-white/30"
                 }`}
-              >
-                {index + 1}
-              </motion.div>
+              />
             </motion.div>
           );
         })}
@@ -164,7 +163,7 @@ const MobileProgressBar = ({ smoothProgress, totalSteps, activeStep }: ProgressB
             {/* Pulse ring for active */}
             {(isActive || isCurrent) && (
               <motion.div
-                className="absolute inset-0 w-8 h-8 -ml-[12px] -mt-[12px] rounded-full"
+                className="absolute inset-0 w-6 h-6 -ml-[9px] -mt-[9px] rounded-full"
                 initial={{ scale: 0.5, opacity: 0.5 }}
                 animate={{ scale: 2, opacity: 0 }}
                 transition={{ duration: 1.5, repeat: Infinity }}
@@ -174,16 +173,14 @@ const MobileProgressBar = ({ smoothProgress, totalSteps, activeStep }: ProgressB
               />
             )}
             
-            {/* Step number circle */}
+            {/* Step dot */}
             <motion.div
-              className={`w-6 h-6 rounded-full flex items-center justify-center border-2 transition-all duration-300 text-xs font-bold ${
+              className={`w-3 h-3 rounded-full border-2 transition-all duration-300 ${
                 isActive || isCurrent
-                  ? "bg-white border-white text-background shadow-[0_0_15px_rgba(255,255,255,0.5)]"
-                  : "bg-background border-white/30 text-white/50"
+                  ? "bg-white border-white shadow-[0_0_15px_rgba(255,255,255,0.5)]"
+                  : "bg-background border-white/30"
               }`}
-            >
-              {index + 1}
-            </motion.div>
+            />
           </motion.div>
         );
       })}
