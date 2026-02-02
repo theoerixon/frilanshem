@@ -3,6 +3,7 @@ import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import TypewriterText from "./TypewriterText";
 import TextFluxUnveil from "./TextFluxUnveil";
+import StepProgressBar from "./StepProgressBar";
 
 const steps = [
   {
@@ -93,6 +94,7 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
   const [expandedStep, setExpandedStep] = useState<number | null>(null);
   const [hoveredStep, setHoveredStep] = useState<number | null>(null);
   const stepRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const sectionRef = useRef<HTMLElement>(null);
 
   const toggleStep = (index: number) => {
     setExpandedStep(expandedStep === index ? null : index);
@@ -111,7 +113,7 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
   };
 
   return (
-    <section id="hur-det-fungerar" className="section-padding bg-background/70 backdrop-blur-md">
+    <section id="hur-det-fungerar" ref={sectionRef} className="section-padding bg-background/70 backdrop-blur-md">
       <div className="container-custom">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <h2 className="heading-lg mt-4">
@@ -133,7 +135,9 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-12">
+        <div className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-12">
+          {/* Animated Progress Bar */}
+          <StepProgressBar totalSteps={4} containerRef={sectionRef} />
           {steps.map((step, index) => {
             const IconComponent = step.icon;
             return (
@@ -147,17 +151,6 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
                 viewport={{ once: true }}
                 custom={index}
               >
-                {/* Connector line */}
-                {index < steps.length - 1 && (
-                  <motion.div 
-                    className="hidden lg:block absolute top-10 left-[60%] w-full h-px bg-border"
-                    initial={{ scaleX: 0 }}
-                    whileInView={{ scaleX: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.15 + 0.3, duration: 0.5 }}
-                    style={{ originX: 0 }}
-                  />
-                )}
                 
                 <motion.div 
                   className={`relative bg-background rounded-2xl p-8 hover-lift border cursor-pointer transition-colors ${
