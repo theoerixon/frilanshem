@@ -1,9 +1,10 @@
 import { FileText, Users, Briefcase, CheckCircle, ChevronDown } from "lucide-react";
-import { useState, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useRef, useEffect } from "react";
+import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import TypewriterText from "./TypewriterText";
 import TextFluxUnveil from "./TextFluxUnveil";
 import StepProgressBar from "./StepProgressBar";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const steps = [
   {
@@ -16,9 +17,6 @@ const steps = [
       "Uppdraget publiceras och blir synligt för kvalificerade frilansare",
       "Du får notifikation via e-post när en frilansare accepterar uppdraget"
     ],
-    iconColor: "text-white",
-    iconBg: "bg-white/10 border border-white/20",
-    iconBgHover: "bg-white/20 border border-white/30",
   },
   {
     icon: Users,
@@ -31,9 +29,6 @@ const steps = [
       "Om du nekar återställs uppdraget – frilansaren kan inte återta det",
       "När båda parter godkänner uppstår ett bindande avtal"
     ],
-    iconColor: "text-white",
-    iconBg: "bg-white/10 border border-white/20",
-    iconBgHover: "bg-white/20 border border-white/30",
   },
   {
     icon: Briefcase,
@@ -46,9 +41,6 @@ const steps = [
       "Vid problem eller om frilansaren inte återkopplar – kontakta kundservice",
       "Vi finns tillgängliga för att hjälpa och medla vid behov"
     ],
-    iconColor: "text-white",
-    iconBg: "bg-white/10 border border-white/20",
-    iconBgHover: "bg-white/20 border border-white/30",
   },
   {
     icon: CheckCircle,
@@ -61,9 +53,6 @@ const steps = [
       "Du ska aldrig betala i förskott – kontakta kundservice om det begärs",
       "Vid avvikelser efter betalning – kontakta vår kundservice"
     ],
-    iconColor: "text-white",
-    iconBg: "bg-white/10 border border-white/20",
-    iconBgHover: "bg-white/20 border border-white/30",
   },
 ];
 
@@ -93,23 +82,31 @@ interface HowItWorksProps {
 const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
   const [expandedStep, setExpandedStep] = useState<number | null>(null);
   const [hoveredStep, setHoveredStep] = useState<number | null>(null);
-  const stepRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [activeStep, setActiveStep] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
+  const isMobile = useIsMobile();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start 0.6", "end 0.4"],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 80,
+    damping: 25,
+  });
+
+  // Calculate active step based on scroll progress
+  useEffect(() => {
+    const unsubscribe = smoothProgress.on("change", (value) => {
+      const step = Math.min(Math.floor(value * steps.length) + 1, steps.length);
+      setActiveStep(step);
+    });
+    return () => unsubscribe();
+  }, [smoothProgress]);
 
   const toggleStep = (index: number) => {
     setExpandedStep(expandedStep === index ? null : index);
-  };
-
-  const handleIndicatorClick = (index: number) => {
-    setExpandedStep(expandedStep === index ? null : index);
-    
-    // Scroll to the step card
-    if (stepRefs.current[index]) {
-      stepRefs.current[index]?.scrollIntoView({
-        behavior: "smooth",
-        block: "center",
-      });
-    }
   };
 
   return (
@@ -135,125 +132,206 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
           </div>
         </div>
 
-        <div className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-12">
-          {/* Animated Progress Bar */}
-          <StepProgressBar totalSteps={4} containerRef={sectionRef} />
-          {steps.map((step, index) => {
-            const IconComponent = step.icon;
-            return (
-              <motion.div 
+        {/* Desktop Grid Layout */}
+        <div className="hidden lg:block relative mt-12">
+          {/* Progress Bar - positioned between header and cards */}
+          <StepProgressBar totalSteps={4} containerRef={sectionRef} activeStep={activeStep} />
+          
+          <div className="grid grid-cols-4 gap-8 pt-16">
+            {steps.map((step, index) => (
+              <StepCard
                 key={step.title}
-                ref={(el) => { stepRefs.current[index] = el; }}
-                className="relative group"
-                variants={containerVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                custom={index}
-              >
-                
-                <motion.div 
-                  className={`relative bg-background rounded-2xl p-8 hover-lift border cursor-pointer transition-colors ${
-                    hoveredStep === index ? "border-primary/30" : "border-border/50"
-                  }`}
-                  onClick={() => toggleStep(index)}
-                  onHoverStart={() => setHoveredStep(index)}
-                  onHoverEnd={() => setHoveredStep(null)}
-                >
-                  <div 
-                    className={`w-16 h-16 rounded-full flex items-center justify-center mb-6 relative overflow-visible transition-all duration-300 ${
-                      hoveredStep === index ? step.iconBgHover : step.iconBg
-                    }`}
-                    style={{
-                      boxShadow: hoveredStep === index 
-                        ? '0 0 30px rgba(255, 255, 255, 0.3), 0 0 60px rgba(255, 255, 255, 0.15), inset 0 0 20px rgba(255, 255, 255, 0.1)'
-                        : '0 0 20px rgba(255, 255, 255, 0.15), 0 0 40px rgba(255, 255, 255, 0.08)'
-                    }}
-                  >
-                    <motion.div
-                      initial="initial"
-                      animate={hoveredStep === index ? "hover" : "initial"}
-                      whileTap="tap"
-                      variants={iconAnimations}
-                      transition={{ duration: 0.5 }}
-                    >
-                      <IconComponent className={`w-7 h-7 ${step.iconColor}`} strokeWidth={1.5} />
-                    </motion.div>
-                    
-                    {/* Pulse ring animation on hover */}
-                    <AnimatePresence>
-                      {hoveredStep === index && (
-                        <motion.div
-                          className="absolute inset-0 rounded-full border-2 border-white/30"
-                          initial={{ scale: 0.8, opacity: 0 }}
-                          animate={{ scale: 1.4, opacity: 0 }}
-                          exit={{ opacity: 0 }}
-                          transition={{ duration: 0.8, repeat: Infinity }}
-                        />
-                      )}
-                    </AnimatePresence>
-                  </div>
-                
-                <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                  Steg {index + 1}
-                </span>
-                
-                <h3 className="text-xl font-semibold mt-2 mb-3">
-                  {step.title}
-                </h3>
-                
-                <p className="text-muted-foreground text-sm leading-relaxed mb-4">
-                  {step.description}
-                </p>
-
-                <div className="flex items-center justify-center text-primary text-sm font-medium">
-                  <span>{expandedStep === index ? "Dölj detaljer" : "Visa detaljer"}</span>
-                  <motion.div
-                    animate={{ rotate: expandedStep === index ? 180 : 0 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <ChevronDown className="w-4 h-4 ml-1" />
-                  </motion.div>
-                </div>
-                </motion.div>
-
-                <AnimatePresence>
-                  {expandedStep === index && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.3 }}
-                      className="overflow-hidden"
-                    >
-                      <div className="mt-4 bg-background/80 backdrop-blur-sm rounded-xl p-6 border border-border/50">
-                        <ul className="space-y-3">
-                          {step.details.map((detail, detailIndex) => (
-                            <motion.li
-                              key={detailIndex}
-                              initial={{ opacity: 0, x: -10 }}
-                              animate={{ opacity: 1, x: 0 }}
-                              transition={{ delay: detailIndex * 0.1 }}
-                              className="flex items-start gap-3 text-sm text-muted-foreground"
-                            >
-                              <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                                <CheckCircle className="w-3.5 h-3.5 text-white" />
-                              </div>
-                              <span>{detail}</span>
-                            </motion.li>
-                          ))}
-                        </ul>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
-            );
-          })}
+                step={step}
+                index={index}
+                isActive={index < activeStep}
+                isCurrent={index === activeStep - 1}
+                isExpanded={expandedStep === index}
+                isHovered={hoveredStep === index}
+                onToggle={() => toggleStep(index)}
+                onHoverStart={() => setHoveredStep(index)}
+                onHoverEnd={() => setHoveredStep(null)}
+              />
+            ))}
+          </div>
         </div>
 
+        {/* Mobile Vertical Layout */}
+        <div className="lg:hidden relative mt-12 pl-12">
+          {/* Vertical Progress Bar */}
+          <StepProgressBar totalSteps={4} containerRef={sectionRef} activeStep={activeStep} />
+          
+          <div className="flex flex-col gap-8">
+            {steps.map((step, index) => (
+              <StepCard
+                key={step.title}
+                step={step}
+                index={index}
+                isActive={index < activeStep}
+                isCurrent={index === activeStep - 1}
+                isExpanded={expandedStep === index}
+                isHovered={hoveredStep === index}
+                onToggle={() => toggleStep(index)}
+                onHoverStart={() => setHoveredStep(index)}
+                onHoverEnd={() => setHoveredStep(null)}
+              />
+            ))}
+          </div>
+        </div>
       </div>
     </section>
+  );
+};
+
+interface StepCardProps {
+  step: typeof steps[0];
+  index: number;
+  isActive: boolean;
+  isCurrent: boolean;
+  isExpanded: boolean;
+  isHovered: boolean;
+  onToggle: () => void;
+  onHoverStart: () => void;
+  onHoverEnd: () => void;
+}
+
+const StepCard = ({ step, index, isActive, isCurrent, isExpanded, isHovered, onToggle, onHoverStart, onHoverEnd }: StepCardProps) => {
+  const IconComponent = step.icon;
+
+  return (
+    <div className="relative group">
+      <motion.div 
+        className={`relative bg-background rounded-2xl p-6 md:p-8 border cursor-pointer transition-all duration-500 ${
+          isActive || isCurrent
+            ? "border-white/30 shadow-[0_0_30px_rgba(255,255,255,0.1)]"
+            : isHovered 
+              ? "border-white/20" 
+              : "border-border/50"
+        }`}
+        onClick={onToggle}
+        onHoverStart={onHoverStart}
+        onHoverEnd={onHoverEnd}
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ delay: index * 0.1, duration: 0.5 }}
+        style={{
+          background: isActive || isCurrent
+            ? "linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%)"
+            : undefined,
+        }}
+      >
+        {/* Active/Current glow effect */}
+        {(isActive || isCurrent) && (
+          <motion.div
+            className="absolute inset-0 rounded-2xl pointer-events-none"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            style={{
+              background: "radial-gradient(ellipse at top, rgba(255,255,255,0.1) 0%, transparent 60%)",
+            }}
+          />
+        )}
+
+        <div 
+          className={`w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center mb-4 md:mb-6 relative overflow-visible transition-all duration-300 ${
+            isActive || isCurrent
+              ? "bg-white/20 border border-white/40"
+              : isHovered 
+                ? "bg-white/15 border border-white/25" 
+                : "bg-white/10 border border-white/20"
+          }`}
+          style={{
+            boxShadow: isActive || isCurrent
+              ? '0 0 40px rgba(255, 255, 255, 0.3), 0 0 80px rgba(255, 255, 255, 0.15), inset 0 0 20px rgba(255, 255, 255, 0.1)'
+              : isHovered 
+                ? '0 0 30px rgba(255, 255, 255, 0.2), 0 0 60px rgba(255, 255, 255, 0.1)'
+                : '0 0 20px rgba(255, 255, 255, 0.1)'
+          }}
+        >
+          <motion.div
+            initial="initial"
+            animate={isHovered ? "hover" : "initial"}
+            whileTap="tap"
+            variants={iconAnimations}
+            transition={{ duration: 0.5 }}
+          >
+            <IconComponent className="w-6 h-6 md:w-7 md:h-7 text-white" strokeWidth={1.5} />
+          </motion.div>
+          
+          {/* Pulse ring animation */}
+          <AnimatePresence>
+            {(isActive || isCurrent || isHovered) && (
+              <motion.div
+                className="absolute inset-0 rounded-full border-2 border-white/30"
+                initial={{ scale: 0.8, opacity: 0 }}
+                animate={{ scale: 1.5, opacity: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 1, repeat: Infinity }}
+              />
+            )}
+          </AnimatePresence>
+        </div>
+      
+        <span className={`text-xs font-medium uppercase tracking-wider transition-colors duration-300 ${
+          isActive || isCurrent ? "text-white/80" : "text-muted-foreground"
+        }`}>
+          Steg {index + 1}
+        </span>
+        
+        <h3 className={`text-lg md:text-xl font-semibold mt-2 mb-3 transition-colors duration-300 ${
+          isActive || isCurrent ? "text-white" : "text-foreground"
+        }`}>
+          {step.title}
+        </h3>
+        
+        <p className={`text-sm leading-relaxed mb-4 transition-colors duration-300 ${
+          isActive || isCurrent ? "text-white/70" : "text-muted-foreground"
+        }`}>
+          {step.description}
+        </p>
+
+        <div className="flex items-center justify-center text-primary text-sm font-medium">
+          <span>{isExpanded ? "Dölj detaljer" : "Visa detaljer"}</span>
+          <motion.div
+            animate={{ rotate: isExpanded ? 180 : 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <ChevronDown className="w-4 h-4 ml-1" />
+          </motion.div>
+        </div>
+      </motion.div>
+
+      <AnimatePresence>
+        {isExpanded && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3 }}
+            className="overflow-hidden"
+          >
+            <div className="mt-4 bg-background/80 backdrop-blur-sm rounded-xl p-5 md:p-6 border border-border/50">
+              <ul className="space-y-3">
+                {step.details.map((detail, detailIndex) => (
+                  <motion.li
+                    key={detailIndex}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: detailIndex * 0.1 }}
+                    className="flex items-start gap-3 text-sm text-muted-foreground"
+                  >
+                    <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <CheckCircle className="w-3.5 h-3.5 text-white" />
+                    </div>
+                    <span>{detail}</span>
+                  </motion.li>
+                ))}
+              </ul>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 };
 
