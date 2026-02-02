@@ -201,7 +201,7 @@ const FAQ = memo(() => {
                   className={`px-4 py-2.5 rounded-full text-sm font-medium transition-all text-center ${
                     activeCategory === index
                       ? "bg-white text-black shadow-[0_0_20px_rgba(255,255,255,0.4),0_0_40px_rgba(255,255,255,0.2)]"
-                      : "bg-white/10 text-muted-foreground hover:bg-white/20 hover:text-foreground"
+                      : "bg-white/10 text-white/80 hover:bg-white/20 hover:text-white"
                   }`}
                 >
                   {category.title}
