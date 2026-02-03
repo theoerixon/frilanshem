@@ -44,11 +44,11 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup, onOpenCustomerPortal 
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 bg-black/40 backdrop-blur-xl border-b border-white/10">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-transparent backdrop-blur-md">
         <div className="container-custom flex items-center justify-between h-20">
           <Link to="/" className="flex items-center gap-3">
             <img src={logo} alt="Frilanshem" className="h-10 w-10 object-contain" width={40} height={40} loading="eager" />
-            <span className="text-xl font-bold tracking-tight text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">Frilanshem</span>
+            <span className="text-xl font-semibold tracking-tight text-white">Frilanshem</span>
           </Link>
           
           <nav className="hidden md:flex items-center gap-8">
