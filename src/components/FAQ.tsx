@@ -169,7 +169,7 @@ const FAQ = memo(() => {
   const [activeCategory, setActiveCategory] = useState(0);
 
   return (
-    <section id="faq" className="section-padding bg-background/70 backdrop-blur-md">
+    <section id="faq" className="section-padding bg-[#050505]/90 backdrop-blur-xl border-t border-white/5">
       <div className="container-custom">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
@@ -223,7 +223,7 @@ const FAQ = memo(() => {
               <FadeInOnView key={`${activeCategory}-${index}`} delay={350 + index * 50}>
                 <AccordionItem 
                   value={`item-${activeCategory}-${index}`}
-                  className="bg-background rounded-xl px-6 border border-border/50 data-[state=open]:shadow-sm data-[state=open]:border-white/20 data-[state=open]:shadow-white/5 transition-shadow duration-300"
+                  className="bg-[#0a0a0a] rounded-xl px-6 border border-white/10 data-[state=open]:shadow-sm data-[state=open]:border-white/20 data-[state=open]:shadow-white/5 transition-shadow duration-300"
                 >
                   <AccordionTrigger className="text-left font-medium hover:no-underline py-5">
                     {faq.question}

@@ -109,7 +109,7 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
   };
 
   return (
-    <section id="hur-det-fungerar" ref={sectionRef} className="section-padding bg-background/70 backdrop-blur-md">
+    <section id="hur-det-fungerar" ref={sectionRef} className="section-padding bg-[#050505]/90 backdrop-blur-xl border-t border-white/5">
       <div className="container-custom">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <h2 className="heading-lg mt-4">
@@ -199,12 +199,12 @@ const StepCard = ({ step, index, isActive, isCurrent, isExpanded, isHovered, onT
   return (
     <div className="relative group">
       <motion.div 
-        className={`relative bg-background rounded-2xl p-6 md:p-8 border cursor-pointer transition-all duration-500 ${
+        className={`relative bg-[#0a0a0a] rounded-2xl p-6 md:p-8 border cursor-pointer transition-all duration-500 ${
           isActive || isCurrent
-            ? "border-white/30 shadow-[0_0_30px_rgba(255,255,255,0.1)]"
+            ? "border-white/30 shadow-[0_0_30px_rgba(255,255,255,0.08)]"
             : isHovered 
               ? "border-white/20" 
-              : "border-border/50"
+              : "border-white/10"
         }`}
         onClick={onToggle}
         onHoverStart={onHoverStart}
@@ -309,7 +309,7 @@ const StepCard = ({ step, index, isActive, isCurrent, isExpanded, isHovered, onT
             transition={{ duration: 0.3 }}
             className="overflow-hidden"
           >
-            <div className="mt-4 bg-background/80 backdrop-blur-sm rounded-xl p-5 md:p-6 border border-border/50">
+            <div className="mt-4 bg-[#0a0a0a] backdrop-blur-sm rounded-xl p-5 md:p-6 border border-white/10">
               <ul className="space-y-3">
                 {step.details.map((detail, detailIndex) => (
                   <motion.li
