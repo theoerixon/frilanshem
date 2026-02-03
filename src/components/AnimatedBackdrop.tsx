@@ -33,46 +33,31 @@ const AnimatedBackdrop = () => {
         }}
       />
 
-      {/* Strategic Vertical Gradient - Hides faces, reveals handshake */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background: `linear-gradient(
-            to bottom,
-            rgba(0, 0, 0, 0.95) 0%,
-            rgba(0, 0, 0, 0.85) 20%,
-            rgba(0, 0, 0, 0.25) 35%,
-            rgba(0, 0, 0, 0.05) 50%,
-            rgba(0, 0, 0, 0.25) 65%,
-            rgba(0, 0, 0, 0.80) 80%,
-            rgba(0, 0, 0, 0.95) 100%
-          )`,
-          willChange: "transform",
-          transform: "translateZ(0)",
-        }}
-      />
-
-      {/* Radial Spotlight - Draws focus to center (handshake area) */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background: `radial-gradient(
-            ellipse 80% 60% at 50% 50%,
-            transparent 0%,
-            rgba(0, 0, 0, 0.30) 50%,
-            rgba(0, 0, 0, 0.70) 100%
-          )`,
-          willChange: "transform",
-          transform: "translateZ(0)",
-        }}
-      />
-
-      {/* Side Gradients - Darken edges for premium feel */}
+      {/* Gradient Mesh Overlay - Multiple layered radial gradients */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background: `
-            linear-gradient(to right, rgba(0, 0, 0, 0.80) 0%, transparent 30%, transparent 70%, rgba(0, 0, 0, 0.80) 100%)
+            radial-gradient(ellipse 120% 80% at 50% 0%, rgba(0, 0, 0, 0.95) 0%, transparent 60%),
+            radial-gradient(ellipse 120% 80% at 50% 100%, rgba(0, 0, 0, 0.95) 0%, transparent 60%),
+            radial-gradient(ellipse 80% 120% at 0% 50%, rgba(0, 0, 0, 0.85) 0%, transparent 50%),
+            radial-gradient(ellipse 80% 120% at 100% 50%, rgba(0, 0, 0, 0.85) 0%, transparent 50%),
+            radial-gradient(ellipse 60% 50% at 50% 50%, transparent 0%, rgba(0, 0, 0, 0.15) 100%)
+          `,
+          willChange: "transform",
+          transform: "translateZ(0)",
+        }}
+      />
+
+      {/* Corner Mesh Points */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background: `
+            radial-gradient(ellipse 80% 80% at 0% 0%, rgba(0, 0, 0, 0.90) 0%, transparent 50%),
+            radial-gradient(ellipse 80% 80% at 100% 0%, rgba(0, 0, 0, 0.90) 0%, transparent 50%),
+            radial-gradient(ellipse 80% 80% at 0% 100%, rgba(0, 0, 0, 0.85) 0%, transparent 50%),
+            radial-gradient(ellipse 80% 80% at 100% 100%, rgba(0, 0, 0, 0.85) 0%, transparent 50%)
           `,
           willChange: "transform",
           transform: "translateZ(0)",
@@ -83,7 +68,7 @@ const AnimatedBackdrop = () => {
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          boxShadow: "inset 0 0 250px 100px rgba(0, 0, 0, 0.90)",
+          boxShadow: "inset 0 0 200px 80px rgba(0, 0, 0, 0.70)",
           willChange: "transform",
           transform: "translateZ(0)",
         }}
