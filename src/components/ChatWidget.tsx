@@ -408,10 +408,10 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
               /* Desktop: positioned widget */
               md:inset-auto md:bottom-6 md:right-6 md:w-[420px] md:max-w-[calc(100vw-2rem)] md:h-[600px] md:max-h-[calc(100vh-6rem)] md:rounded-3xl"
           >
-            {/* Header - Premium gradient */}
-            <div className="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-[#0c0c0e] via-[#12110f] to-[#0c0c0e] border-b border-gold-accent/20">
+            {/* Header - Premium chrome gradient */}
+            <div className="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-[#0c0c0e] via-[#141418] to-[#0c0c0e] border-b border-[#8a9bb5]/20">
               <div className="flex items-center gap-4">
-                <div className="relative w-12 h-12 flex-shrink-0 rounded-full overflow-hidden ring-2 ring-white/10 shadow-lg">
+                <div className="relative w-12 h-12 flex-shrink-0 rounded-full overflow-hidden ring-2 ring-[#8a9bb5]/30 shadow-lg">
                   <img 
                     src={chatbotAvatar} 
                     alt="Frilanshjälparen" 
@@ -423,7 +423,13 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                   />
                 </div>
                 <div className="flex items-center">
-                  <p className="font-bold text-xl tracking-tight text-gold-accent animate-gold-shimmer">
+                  <p 
+                    className="font-bold text-xl tracking-tight bg-gradient-to-r from-[#8a9bb5] via-[#c5d3e8] to-[#8a9bb5] bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(180,195,220,0.5)]"
+                    style={{
+                      backgroundSize: '200% 100%',
+                      animation: 'chrome-shift 3s ease-in-out infinite alternate'
+                    }}
+                  >
                     Frilanshjälparen
                   </p>
                 </div>

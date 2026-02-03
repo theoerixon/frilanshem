@@ -56,7 +56,11 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
                   animate={{ opacity: 1, transform: "translateY(0px)", filter: "blur(0px)" }}
                   exit={{ opacity: 0, transform: "translateY(-20px)", filter: "blur(8px)" }}
                   transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
-                  className="inline-block bg-gradient-to-r from-gold via-gold-light to-gold bg-clip-text text-transparent drop-shadow-[0_2px_10px_rgba(212,164,24,0.3)]"
+                  className="inline-block bg-gradient-to-r from-[#8a9bb5] via-[#c5d3e8] to-[#8a9bb5] bg-clip-text text-transparent drop-shadow-[0_2px_15px_rgba(180,195,220,0.4)]"
+                  style={{
+                    backgroundSize: '200% 100%',
+                    animation: 'chrome-shift 3s ease-in-out infinite alternate'
+                  }}
                 >
                   {freelancerCategories[currentIndex]}
                 </motion.span>
