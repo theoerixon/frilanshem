@@ -1,156 +1,111 @@
 import { useEffect, useRef, useCallback } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
 
-interface Particle {
+interface MeshBlob {
+  baseX: number;
+  baseY: number;
   x: number;
   y: number;
-  vx: number;
-  vy: number;
   radius: number;
-  baseOpacity: number;
-  pulsePhase: number;
-  isPulsing: boolean;
-  pulseStartTime: number;
+  opacity: number;
+  speedX: number;
+  speedY: number;
+  phaseX: number;
+  phaseY: number;
+  wobbleX: number;
+  wobbleY: number;
 }
 
-const DESKTOP_PARTICLE_COUNT = 22;
-const MOBILE_PARTICLE_COUNT = 10;
-const CONNECTION_DISTANCE = 180;
-const PARTICLE_MIN_RADIUS = 2;
-const PARTICLE_MAX_RADIUS = 5;
-const PARTICLE_SPEED = 0.15;
-const PULSE_DURATION = 3000;
-const PULSE_INTERVAL = 4000;
+const DESKTOP_BLOB_COUNT = 5;
+const MOBILE_BLOB_COUNT = 3;
+const BACKGROUND_COLOR = "#030303";
 
 const AnimatedBackdrop = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const particlesRef = useRef<Particle[]>([]);
+  const blobsRef = useRef<MeshBlob[]>([]);
   const animationFrameRef = useRef<number>();
   const isVisibleRef = useRef(true);
-  const lastPulseTimeRef = useRef(0);
+  const timeRef = useRef(0);
   const isMobile = useIsMobile();
 
-  const initParticles = useCallback((width: number, height: number) => {
-    const count = isMobile ? MOBILE_PARTICLE_COUNT : DESKTOP_PARTICLE_COUNT;
-    const particles: Particle[] = [];
+  const initBlobs = useCallback((width: number, height: number) => {
+    const count = isMobile ? MOBILE_BLOB_COUNT : DESKTOP_BLOB_COUNT;
+    const blobs: MeshBlob[] = [];
+    const minDimension = Math.min(width, height);
+
+    // Predefined positions for balanced distribution
+    const positions = [
+      { x: 0.2, y: 0.3 },
+      { x: 0.7, y: 0.2 },
+      { x: 0.5, y: 0.6 },
+      { x: 0.15, y: 0.8 },
+      { x: 0.85, y: 0.7 },
+    ];
 
     for (let i = 0; i < count; i++) {
-      particles.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * PARTICLE_SPEED * 2,
-        vy: (Math.random() - 0.5) * PARTICLE_SPEED * 2,
-        radius: PARTICLE_MIN_RADIUS + Math.random() * (PARTICLE_MAX_RADIUS - PARTICLE_MIN_RADIUS),
-        baseOpacity: 0.08 + Math.random() * 0.07,
-        pulsePhase: Math.random() * Math.PI * 2,
-        isPulsing: false,
-        pulseStartTime: 0,
+      const pos = positions[i % positions.length];
+      blobs.push({
+        baseX: pos.x,
+        baseY: pos.y,
+        x: pos.x,
+        y: pos.y,
+        radius: (0.3 + Math.random() * 0.2) * minDimension,
+        opacity: 0.03 + Math.random() * 0.05,
+        speedX: 0.0002 + Math.random() * 0.0003,
+        speedY: 0.0002 + Math.random() * 0.0003,
+        phaseX: Math.random() * Math.PI * 2,
+        phaseY: Math.random() * Math.PI * 2,
+        wobbleX: 0.05 + Math.random() * 0.1,
+        wobbleY: 0.05 + Math.random() * 0.1,
       });
     }
 
-    particlesRef.current = particles;
+    blobsRef.current = blobs;
   }, [isMobile]);
 
-  const updateParticles = useCallback((width: number, height: number) => {
-    const particles = particlesRef.current;
-    const now = Date.now();
+  const updateBlobs = useCallback((deltaTime: number) => {
+    const blobs = blobsRef.current;
+    timeRef.current += deltaTime;
+    const t = timeRef.current;
 
-    // Trigger random pulse
-    if (now - lastPulseTimeRef.current > PULSE_INTERVAL) {
-      const randomIndex = Math.floor(Math.random() * particles.length);
-      particles[randomIndex].isPulsing = true;
-      particles[randomIndex].pulseStartTime = now;
-      lastPulseTimeRef.current = now;
-    }
-
-    particles.forEach((particle) => {
-      // Update position
-      particle.x += particle.vx;
-      particle.y += particle.vy;
-
-      // Bounce off edges with smooth deceleration
-      if (particle.x < 0 || particle.x > width) {
-        particle.vx *= -1;
-        particle.x = Math.max(0, Math.min(width, particle.x));
-      }
-      if (particle.y < 0 || particle.y > height) {
-        particle.vy *= -1;
-        particle.y = Math.max(0, Math.min(height, particle.y));
-      }
-
-      // Update pulse state
-      if (particle.isPulsing && now - particle.pulseStartTime > PULSE_DURATION) {
-        particle.isPulsing = false;
-      }
+    blobs.forEach((blob) => {
+      // Sinusoidal movement for smooth, organic motion
+      blob.x = blob.baseX + Math.sin(t * blob.speedX + blob.phaseX) * blob.wobbleX;
+      blob.y = blob.baseY + Math.cos(t * blob.speedY + blob.phaseY) * blob.wobbleY;
     });
   }, []);
 
-  const drawConnections = useCallback((ctx: CanvasRenderingContext2D) => {
-    const particles = particlesRef.current;
+  const drawBlobs = useCallback((ctx: CanvasRenderingContext2D, width: number, height: number) => {
+    const blobs = blobsRef.current;
 
-    for (let i = 0; i < particles.length; i++) {
-      for (let j = i + 1; j < particles.length; j++) {
-        const dx = particles[i].x - particles[j].x;
-        const dy = particles[i].y - particles[j].y;
-        const distance = Math.sqrt(dx * dx + dy * dy);
+    blobs.forEach((blob) => {
+      const centerX = blob.x * width;
+      const centerY = blob.y * height;
+      
+      // Create radial gradient for soft, blurred edges
+      const gradient = ctx.createRadialGradient(
+        centerX,
+        centerY,
+        0,
+        centerX,
+        centerY,
+        blob.radius
+      );
+      
+      // White center fading to transparent edge
+      gradient.addColorStop(0, `rgba(255, 255, 255, ${blob.opacity})`);
+      gradient.addColorStop(0.4, `rgba(255, 255, 255, ${blob.opacity * 0.6})`);
+      gradient.addColorStop(0.7, `rgba(255, 255, 255, ${blob.opacity * 0.2})`);
+      gradient.addColorStop(1, "rgba(255, 255, 255, 0)");
 
-        if (distance < CONNECTION_DISTANCE) {
-          const opacity = (1 - distance / CONNECTION_DISTANCE) * 0.06;
-          ctx.beginPath();
-          ctx.strokeStyle = `rgba(255, 255, 255, ${opacity})`;
-          ctx.lineWidth = 0.5;
-          ctx.moveTo(particles[i].x, particles[i].y);
-          ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.stroke();
-        }
-      }
-    }
-  }, []);
-
-  const drawParticles = useCallback((ctx: CanvasRenderingContext2D) => {
-    const particles = particlesRef.current;
-    const now = Date.now();
-
-    particles.forEach((particle) => {
-      let opacity = particle.baseOpacity;
-      let glowRadius = 0;
-
-      // Calculate pulse effect
-      if (particle.isPulsing) {
-        const pulseProgress = (now - particle.pulseStartTime) / PULSE_DURATION;
-        const pulseIntensity = Math.sin(pulseProgress * Math.PI);
-        opacity += pulseIntensity * 0.15;
-        glowRadius = pulseIntensity * 15;
-      }
-
-      // Draw glow effect for pulsing particles
-      if (glowRadius > 0) {
-        const gradient = ctx.createRadialGradient(
-          particle.x,
-          particle.y,
-          0,
-          particle.x,
-          particle.y,
-          glowRadius + particle.radius
-        );
-        gradient.addColorStop(0, `rgba(212, 164, 24, 0.15)`);
-        gradient.addColorStop(0.5, `rgba(212, 164, 24, 0.05)`);
-        gradient.addColorStop(1, `rgba(212, 164, 24, 0)`);
-        ctx.beginPath();
-        ctx.fillStyle = gradient;
-        ctx.arc(particle.x, particle.y, glowRadius + particle.radius, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // Draw particle
       ctx.beginPath();
-      ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`;
-      ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+      ctx.fillStyle = gradient;
+      ctx.arc(centerX, centerY, blob.radius, 0, Math.PI * 2);
       ctx.fill();
     });
   }, []);
 
-  const animate = useCallback(() => {
+  const animate = useCallback((currentTime: number) => {
     if (!isVisibleRef.current) {
       animationFrameRef.current = requestAnimationFrame(animate);
       return;
@@ -162,19 +117,24 @@ const AnimatedBackdrop = () => {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const { width, height } = canvas;
+    const dpr = window.devicePixelRatio || 1;
+    const width = canvas.width / dpr;
+    const height = canvas.height / dpr;
 
-    // Clear canvas
-    ctx.fillStyle = "#050507";
-    ctx.fillRect(0, 0, width, height);
+    // Clear canvas with deep black
+    ctx.fillStyle = BACKGROUND_COLOR;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Update and draw
-    updateParticles(width, height);
-    drawConnections(ctx);
-    drawParticles(ctx);
+    // Update and draw blobs
+    updateBlobs(16); // Approximate 60fps delta
+    
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    drawBlobs(ctx, width, height);
+    ctx.restore();
 
     animationFrameRef.current = requestAnimationFrame(animate);
-  }, [updateParticles, drawConnections, drawParticles]);
+  }, [updateBlobs, drawBlobs]);
 
   const handleResize = useCallback(() => {
     const canvas = canvasRef.current;
@@ -186,16 +146,9 @@ const AnimatedBackdrop = () => {
     canvas.width = rect.width * dpr;
     canvas.height = rect.height * dpr;
 
-    const ctx = canvas.getContext("2d");
-    if (ctx) {
-      ctx.scale(dpr, dpr);
-    }
-
-    // Reinitialize particles if needed
-    if (particlesRef.current.length === 0) {
-      initParticles(rect.width, rect.height);
-    }
-  }, [initParticles]);
+    // Reinitialize blobs with new dimensions
+    initBlobs(rect.width, rect.height);
+  }, [initBlobs]);
 
   useEffect(() => {
     handleResize();
@@ -211,7 +164,7 @@ const AnimatedBackdrop = () => {
     if (!canvas) return;
 
     const rect = canvas.getBoundingClientRect();
-    initParticles(rect.width, rect.height);
+    initBlobs(rect.width, rect.height);
     animationFrameRef.current = requestAnimationFrame(animate);
 
     return () => {
@@ -219,7 +172,7 @@ const AnimatedBackdrop = () => {
         cancelAnimationFrame(animationFrameRef.current);
       }
     };
-  }, [initParticles, animate]);
+  }, [initBlobs, animate]);
 
   useEffect(() => {
     const handleVisibilityChange = () => {
@@ -240,7 +193,7 @@ const AnimatedBackdrop = () => {
       style={{ 
         width: "100%", 
         height: "100%",
-        backgroundColor: "#050507"
+        backgroundColor: BACKGROUND_COLOR
       }}
       aria-hidden="true"
     />
