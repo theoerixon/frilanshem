@@ -1,8 +1,9 @@
 
-# Plan: Premium Animerad Backdrop för Frilanssökning
+
+# Plan: Premium Gradient Mesh Backdrop
 
 ## Sammanfattning
-Skapar en helt ny, elegant animerad bakgrund som kommunicerar professionalism och kreativt samarbete. Designen fokuserar på subtila, organiska rörelser som antyder mänsklig aktivitet och kreativt arbete - perfekt för en plattform som kopplar samman företag med frilansare.
+Ersatter det nuvarande partikelnätverket med en elegant, canvas-baserad gradient mesh-animation. Designen fokuserar på ett strikt svart-vitt tema med subtila, organiska rorelser som skapar en sofistikerad, professionell atmosfar.
 
 ---
 
@@ -11,116 +12,82 @@ Skapar en helt ny, elegant animerad bakgrund som kommunicerar professionalism oc
 ```text
 +------------------------------------------------------------------+
 |                                                                  |
-|    LAYER 1: Djup mattsvart bas (#050507)                         |
-|    =========================================                     |
+|    LAYER 1: Djup svart bas (#030303)                             |
+|    ================================                              |
 |                                                                  |
-|    LAYER 2: Ambient Gradient Orbs (Floating)                     |
-|    -----------------------------------------                     |
-|         ●                                                        |
-|              ○    Subtila, langsammt svavande orbs               |
-|                         ●                                        |
-|                   ○           med mjuka kanter                   |
-|         ●                                                        |
+|    LAYER 2: Gradient Mesh Blobs                                  |
+|    ---------------------------                                   |
 |                                                                  |
-|    LAYER 3: Connection Lines (Particle Network)                  |
-|    --------------------------------------------                  |
-|         ●----●                                                   |
-|          \    \      Tunna linjer som kopplar                    |
-|           \    ●     samman noderna - symboliserar               |
-|            ●---/     samarbete och matchning                     |
+|         ████████                                                 |
+|       ██████████████        Stora, mjuka gradient-former         |
+|     ████████████████████    som svajar langsammt                 |
+|       ██████████████        med subtil opacitet                  |
+|         ████████                                                 |
 |                                                                  |
-|    LAYER 4: Subtle Pulse Effects                                 |
-|    -----------------------------                                 |
-|         ◯ ← Pulserande glows vid noder                           |
-|              som "aktiveras" sporadiskt                          |
+|                    ██████████                                    |
+|                  ████████████████                                |
+|                    ██████████                                    |
+|                                                                  |
+|    LAYER 3: Noise Overlay (valfritt)                             |
+|    ---------------------------------                             |
+|    Subtil textur for att bryta upp digitaliteten                 |
 |                                                                  |
 +------------------------------------------------------------------+
 ```
 
 ---
 
-## Design-filosofi
+## Design-specifikation
 
-| Element | Betydelse | Visuellt uttryck |
-|---------|-----------|------------------|
-| Flytande orbs | Frilansare i rorelse | Langsammt svavande cirklar |
-| Kopplingslinjer | Matchning av uppdrag | Subtila linjer mellan noder |
-| Pulserande glows | Aktiva uppdrag | Mjuka ljusblinkningar |
-| Mork bas | Professionalism | Djup #050507 bakgrund |
-
----
-
-## Teknisk Implementation
-
-### Alternativ A: Particle Network (Rekommenderat)
-En canvas-baserad losning med interaktiva partiklar som representerar frilansare och foretag.
-
-**Komponenter:**
-- **Particles**: 15-25 subtila punkter som ror sig langsammt
-- **Connections**: Linjer som dyker upp nar partiklar ar nara varandra
-- **Glow Effects**: Mjuka pulserande effekter pa slumpade partiklar
-- **Mouse Interaction** (valfritt): Partiklar reagerar subtilt pa muspekaren
-
-**Fardpalett:**
-| Element | Farg |
-|---------|------|
-| Bakgrund | `#050507` (mattsvart) |
-| Partiklar | `rgba(255, 255, 255, 0.08)` - `rgba(255, 255, 255, 0.15)` |
-| Linjer | `rgba(255, 255, 255, 0.03)` - `rgba(255, 255, 255, 0.06)` |
-| Glow | `rgba(212, 164, 24, 0.1)` (subtil guld-accent) |
-
-### Alternativ B: Refined Gradient Mesh
-Forbattra befintlig GradientMeshBackground med:
-- Langsmare, mer organiska rorelser
-- Daempade farger (nastan monokroma)
-- Battre synkronisering med Hero-sektionen
-- Finare overganger mellan scener
+| Element | Varde |
+|---------|-------|
+| Bakgrundsfarg | `#030303` (djup svart) |
+| Blob-farger | Vit till transparent gradienter |
+| Opacitetsomfang | 0.02 - 0.08 (mycket subtilt) |
+| Antal blobs | 4-6 (desktop), 3-4 (mobil) |
+| Rorelsehas | Extremt langsammt (0.0002 - 0.0005) |
+| Blob-storlek | 30-50% av skarmens storlek |
+| Blur-effekt | Mjuka kanter via radial gradients |
 
 ---
 
-## Detaljerad Specifikation: Particle Network
+## Mesh Blob-struktur
 
-### Struktur
+Varje blob har foljande egenskaper:
+
+| Egenskap | Beskrivning |
+|----------|-------------|
+| `x, y` | Nuvarande position (0-1 normaliserad) |
+| `baseX, baseY` | Ursprungsposition for svajrorelse |
+| `radius` | Storlek som procent av skarmen |
+| `opacity` | Basopacitet (0.02-0.08) |
+| `speed` | Rorelshastighet |
+| `phase` | Offsetfas for sinusrorelse |
+| `wobbleX, wobbleY` | Amplitud for rorelse |
+
+---
+
+## Rorelselogik
+
 ```text
-AnimatedBackdrop
-├── Canvas Element (fullskarm)
-├── Particle System
-│   ├── initParticles() - Skapar partikelarray
-│   ├── updateParticles() - Uppdaterar positioner
-│   ├── drawParticles() - Renderar till canvas
-│   └── drawConnections() - Ritar linjer mellan nara partiklar
-├── Animation Loop (requestAnimationFrame)
-├── Visibility Observer (pausar vid flikbyte)
-└── Responsive Handler (justerar antal partiklar)
+Rorelse = Sinusvag-baserad svajning
+
+x(t) = baseX + sin(t * speedX + phaseX) * wobbleX
+y(t) = baseY + cos(t * speedY + phaseY) * wobbleY
+
+Resultat: Langsamm, organisk rorelse som aldrig upprepas exakt
 ```
 
-### Partikel-konfiguration
-| Egenskap | Varde |
-|----------|-------|
-| Antal (desktop) | 20-25 |
-| Antal (mobil) | 10-12 |
-| Storlek | 2-6px radie |
-| Hastighet | 0.1-0.3 px/frame |
-| Kopplingsavstand | 150-200px |
-| Linje-tjocklek | 0.5-1px |
-
-### Animation Timing
-| Fas | Varaktighet |
-|-----|-------------|
-| Initial fade-in | 2 sekunder |
-| Partikelrorelse | Kontinuerlig, 60fps |
-| Glow-puls | 3-5 sek intervall |
-| Visibility pause | Omedelbar |
-
 ---
 
-## Alternativ: Video Backdrop
+## Färgpalett (Strikt Svart & Vit)
 
-Om du foredrar en videobaserad losning:
-- **Pexels/Unsplash**: Sok efter "abstract dark particles", "network connections dark"
-- **Genererad video**: Kan skapas med After Effects eller liknande
-- **Format**: WebM + MP4 fallback, komprimerad till under 2MB
-- **Stil**: Mork, abstrakt, subtila rorelser
+| Element | RGB | Opacitet |
+|---------|-----|----------|
+| Bakgrund | `#030303` | 100% |
+| Blob center | `#FFFFFF` | 6-10% |
+| Blob edge | `#FFFFFF` | 0% (transparent) |
+| Overlay (optional) | `#080808` | 20-30% |
 
 ---
 
@@ -128,42 +95,74 @@ Om du foredrar en videobaserad losning:
 
 | Aspekt | Losning |
 |--------|---------|
-| GPU-acceleration | Canvas 2D med willReadFrequently: false |
-| Batterivanlig | Pausar animation vid visibilitychange |
-| Responsiv | Farre partiklar pa mobil (50% minskning) |
-| Smooth | requestAnimationFrame med throttling |
-| Lazy loading | Startar animation efter Hero ar synlig |
+| GPU-acceleration | Canvas 2D med radial gradients |
+| Batterivanlig | Pausar vid `visibilitychange` |
+| Responsiv | Farre och mindre blobs pa mobil |
+| Smooth animation | `requestAnimationFrame` med delta-tid |
+| Lazy rendering | Skippar frames om sidan inte ar synlig |
 
 ---
 
-## Filer som skapas/andras
+## Teknisk Implementation
+
+### Komponentstruktur
+
+```text
+GradientMeshBackdrop
+├── Canvas Element (fullskarm)
+├── Blob System
+│   ├── initBlobs() - Skapar blob-array med varierande egenskaper
+│   ├── updateBlobs() - Uppdaterar positioner med sinusvag-rorelse
+│   └── drawBlobs() - Renderar mjuka radiala gradienter
+├── Animation Loop (requestAnimationFrame)
+├── Visibility Observer (pausar vid flikbyte)
+├── Resize Handler (justerar blob-storlekar)
+└── Device Pixel Ratio Handling (skarpa kanter)
+```
+
+### Rendering-process
+
+1. Rensa canvas med djup svart
+2. For varje blob:
+   - Berakna ny position baserat pa tid och sinusfunktioner
+   - Skapa radial gradient (vit center → transparent edge)
+   - Rita gradient-cirkel pa canvas
+3. (Valfritt) Applicera subtil noise-overlay
+
+---
+
+## Filforandringar
 
 | Fil | Atgard |
 |-----|--------|
-| `src/components/AnimatedBackdrop.tsx` | **Ny fil** - Particle network component |
-| `src/components/GradientMeshBackground.tsx` | **Tas bort** eller behalls som fallback |
-| `src/pages/Index.tsx` | **Uppdateras** - Byter till nya bakgrunden |
+| `src/components/AnimatedBackdrop.tsx` | **Ersatts** - Ny gradient mesh-implementation |
+| `src/pages/Index.tsx` | **Ingen andring** - Anvander redan AnimatedBackdrop |
+| `src/index.css` | **Ingen andring** - Kompatibel med befintlig dark mode |
 
 ---
 
-## Visuell Preview
+## Jamforelse
 
 ```text
-Före (GradientMesh):               Efter (Particle Network):
-+------------------+              +------------------+
-|  ████            |              |      ●    ●      |
-|      ████        |              |    ●--●    \     |
-|   ████           |              |   /    \    ●    |
-|        ████      |              |  ●      ●---/    |
-|  (stora blobs)   |              | (subtila noder)  |
-+------------------+              +------------------+
+Fore (Particle Network):         Efter (Gradient Mesh):
++--------------------+          +--------------------+
+|    ●    ●          |          |     ░░░░░          |
+|  ●--●    \         |          |   ░░░░░░░░░        |
+| /    \    ●        |          |  ░░░░░░░░░░░       |
+|●      ●---/        |          |   ░░░░░░░░░        |
+|                    |          |        ░░░░░░      |
+| (Distinkta noder)  |          | (Mjuka gradienter) |
++--------------------+          +--------------------+
 ```
 
 ---
 
 ## Resultat
-En elegant, professionell bakgrund som subtilt kommunicerar:
-- **Natverk och kopplingar** - frilansare och foretag som moter varandra
-- **Aktivitet och rorelse** - en levande plattform
-- **Premium-kansla** - mork, sofistikerad estetik
-- **Icke-distraherande** - fokus forblir pa innehallet
+
+En premium, professionell bakgrund som kommunicerar:
+- **Elegans** - Mjuka, organiska former
+- **Sofistikering** - Strikt svart-vitt tema
+- **Lugn** - Extremt langsamma, hypnotiska rorelser
+- **Premium-kansla** - Apple-inspirerad estetik
+- **Fokus pa innehall** - Subtilt nog att inte distrahera
+
