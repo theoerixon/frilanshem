@@ -1,28 +1,10 @@
 import { useEffect, useRef, useCallback, useState } from "react";
 
-interface MeshBlob {
-  baseX: number;
-  baseY: number;
-  x: number;
-  y: number;
-  radius: number;
-  opacity: number;
-  speedX: number;
-  speedY: number;
-  phaseX: number;
-  phaseY: number;
-  wobbleX: number;
-  wobbleY: number;
-}
-
-const DESKTOP_BLOB_COUNT = 5;
-const MOBILE_BLOB_COUNT = 3;
 const BACKGROUND_COLOR = "#030303";
 const MOBILE_BREAKPOINT = 768;
 
 const AnimatedBackdrop = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const blobsRef = useRef<MeshBlob[]>([]);
   const animationFrameRef = useRef<number>();
   const isVisibleRef = useRef(true);
   const timeRef = useRef(0);
@@ -30,82 +12,108 @@ const AnimatedBackdrop = () => {
     typeof window !== "undefined" ? window.innerWidth < MOBILE_BREAKPOINT : false
   );
 
-  const initBlobs = useCallback((width: number, height: number) => {
-    const count = isMobile ? MOBILE_BLOB_COUNT : DESKTOP_BLOB_COUNT;
-    const blobs: MeshBlob[] = [];
-    const minDimension = Math.min(width, height);
+  // Draw a single arm with hand
+  const drawArm = useCallback((
+    ctx: CanvasRenderingContext2D,
+    startX: number,
+    startY: number,
+    endX: number,
+    endY: number,
+    handAngle: number,
+    opacity: number,
+    isLeftArm: boolean,
+    time: number
+  ) => {
+    const wobble = Math.sin(time * 0.0003) * 5;
+    const adjustedEndX = endX + wobble * (isLeftArm ? 1 : -1);
+    const adjustedEndY = endY + Math.cos(time * 0.0002) * 3;
 
-    // Predefined positions for balanced distribution
-    const positions = [
-      { x: 0.2, y: 0.3 },
-      { x: 0.7, y: 0.2 },
-      { x: 0.5, y: 0.6 },
-      { x: 0.15, y: 0.8 },
-      { x: 0.85, y: 0.7 },
-    ];
+    // Create gradient for the arm
+    const gradient = ctx.createLinearGradient(startX, startY, adjustedEndX, adjustedEndY);
+    gradient.addColorStop(0, `rgba(255, 255, 255, 0)`);
+    gradient.addColorStop(0.3, `rgba(255, 255, 255, ${opacity * 0.5})`);
+    gradient.addColorStop(0.7, `rgba(255, 255, 255, ${opacity})`);
+    gradient.addColorStop(1, `rgba(255, 255, 255, ${opacity * 0.8})`);
 
-    for (let i = 0; i < count; i++) {
-      const pos = positions[i % positions.length];
-      blobs.push({
-        baseX: pos.x,
-        baseY: pos.y,
-        x: pos.x,
-        y: pos.y,
-        radius: (0.3 + Math.random() * 0.2) * minDimension,
-        opacity: 0.08 + Math.random() * 0.10,
-        speedX: 0.0002 + Math.random() * 0.0003,
-        speedY: 0.0002 + Math.random() * 0.0003,
-        phaseX: Math.random() * Math.PI * 2,
-        phaseY: Math.random() * Math.PI * 2,
-        wobbleX: 0.05 + Math.random() * 0.1,
-        wobbleY: 0.05 + Math.random() * 0.1,
-      });
-    }
+    ctx.save();
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
 
-    blobsRef.current = blobs;
-  }, [isMobile]);
+    // Draw forearm (thicker part)
+    const armWidth = isMobile ? 40 : 60;
+    ctx.beginPath();
+    ctx.strokeStyle = gradient;
+    ctx.lineWidth = armWidth;
+    ctx.filter = "blur(20px)";
+    
+    // Bezier curve for natural arm shape
+    const controlX = (startX + adjustedEndX) / 2;
+    const controlY = startY + (isLeftArm ? -30 : -30) + Math.sin(time * 0.00025) * 10;
+    
+    ctx.moveTo(startX, startY);
+    ctx.quadraticCurveTo(controlX, controlY, adjustedEndX, adjustedEndY);
+    ctx.stroke();
 
-  const updateBlobs = useCallback((deltaTime: number) => {
-    const blobs = blobsRef.current;
-    timeRef.current += deltaTime;
-    const t = timeRef.current;
+    // Draw hand (slightly larger blob at the end)
+    const handSize = isMobile ? 35 : 50;
+    const handGradient = ctx.createRadialGradient(
+      adjustedEndX, adjustedEndY, 0,
+      adjustedEndX, adjustedEndY, handSize
+    );
+    handGradient.addColorStop(0, `rgba(255, 255, 255, ${opacity * 1.2})`);
+    handGradient.addColorStop(0.5, `rgba(255, 255, 255, ${opacity * 0.8})`);
+    handGradient.addColorStop(1, `rgba(255, 255, 255, 0)`);
 
-    blobs.forEach((blob) => {
-      // Sinusoidal movement for smooth, organic motion
-      blob.x = blob.baseX + Math.sin(t * blob.speedX + blob.phaseX) * blob.wobbleX;
-      blob.y = blob.baseY + Math.cos(t * blob.speedY + blob.phaseY) * blob.wobbleY;
-    });
-  }, []);
+    ctx.beginPath();
+    ctx.fillStyle = handGradient;
+    ctx.arc(adjustedEndX, adjustedEndY, handSize, 0, Math.PI * 2);
+    ctx.fill();
 
-  const drawBlobs = useCallback((ctx: CanvasRenderingContext2D, width: number, height: number) => {
-    const blobs = blobsRef.current;
-
-    blobs.forEach((blob) => {
-      const centerX = blob.x * width;
-      const centerY = blob.y * height;
+    // Draw fingers as subtle extensions
+    const fingerCount = 4;
+    const fingerLength = isMobile ? 15 : 25;
+    const fingerSpread = 0.15;
+    
+    for (let i = 0; i < fingerCount; i++) {
+      const angle = handAngle + (i - fingerCount / 2 + 0.5) * fingerSpread;
+      const fingerEndX = adjustedEndX + Math.cos(angle) * fingerLength;
+      const fingerEndY = adjustedEndY + Math.sin(angle) * fingerLength;
       
-      // Create radial gradient for soft, blurred edges
-      const gradient = ctx.createRadialGradient(
-        centerX,
-        centerY,
-        0,
-        centerX,
-        centerY,
-        blob.radius
+      const fingerGradient = ctx.createLinearGradient(
+        adjustedEndX, adjustedEndY, fingerEndX, fingerEndY
       );
-      
-      // White center fading to transparent edge
-      gradient.addColorStop(0, `rgba(255, 255, 255, ${blob.opacity})`);
-      gradient.addColorStop(0.4, `rgba(255, 255, 255, ${blob.opacity * 0.6})`);
-      gradient.addColorStop(0.7, `rgba(255, 255, 255, ${blob.opacity * 0.2})`);
-      gradient.addColorStop(1, "rgba(255, 255, 255, 0)");
+      fingerGradient.addColorStop(0, `rgba(255, 255, 255, ${opacity * 0.6})`);
+      fingerGradient.addColorStop(1, `rgba(255, 255, 255, 0)`);
 
       ctx.beginPath();
-      ctx.fillStyle = gradient;
-      ctx.arc(centerX, centerY, blob.radius, 0, Math.PI * 2);
-      ctx.fill();
-    });
-  }, []);
+      ctx.strokeStyle = fingerGradient;
+      ctx.lineWidth = isMobile ? 8 : 12;
+      ctx.moveTo(adjustedEndX, adjustedEndY);
+      ctx.lineTo(fingerEndX, fingerEndY);
+      ctx.stroke();
+    }
+
+    // Draw thumb
+    const thumbAngle = handAngle + (isLeftArm ? -0.5 : 0.5);
+    const thumbLength = isMobile ? 12 : 20;
+    const thumbEndX = adjustedEndX + Math.cos(thumbAngle) * thumbLength;
+    const thumbEndY = adjustedEndY + Math.sin(thumbAngle) * thumbLength;
+    
+    const thumbGradient = ctx.createLinearGradient(
+      adjustedEndX, adjustedEndY, thumbEndX, thumbEndY
+    );
+    thumbGradient.addColorStop(0, `rgba(255, 255, 255, ${opacity * 0.6})`);
+    thumbGradient.addColorStop(1, `rgba(255, 255, 255, 0)`);
+
+    ctx.beginPath();
+    ctx.strokeStyle = thumbGradient;
+    ctx.lineWidth = isMobile ? 10 : 14;
+    ctx.moveTo(adjustedEndX, adjustedEndY);
+    ctx.lineTo(thumbEndX, thumbEndY);
+    ctx.stroke();
+
+    ctx.restore();
+  }, [isMobile]);
 
   const animate = useCallback((currentTime: number) => {
     if (!isVisibleRef.current) {
@@ -127,16 +135,78 @@ const AnimatedBackdrop = () => {
     ctx.fillStyle = BACKGROUND_COLOR;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Update and draw blobs
-    updateBlobs(16); // Approximate 60fps delta
-    
     ctx.save();
     ctx.scale(dpr, dpr);
-    drawBlobs(ctx, width, height);
+
+    timeRef.current += 16;
+    const time = timeRef.current;
+
+    // Calculate center point for handshake
+    const centerX = width / 2;
+    const centerY = height / 2;
+
+    // Opacity pulsing for subtle breathing effect
+    const baseOpacity = 0.08;
+    const opacityPulse = Math.sin(time * 0.0001) * 0.02;
+    const opacity = baseOpacity + opacityPulse;
+
+    // Left arm - coming from bottom-left
+    const leftStartX = -width * 0.1;
+    const leftStartY = height * 1.1;
+    const leftEndX = centerX - (isMobile ? 20 : 30);
+    const leftEndY = centerY + Math.sin(time * 0.0002) * 10;
+    
+    drawArm(
+      ctx,
+      leftStartX,
+      leftStartY,
+      leftEndX,
+      leftEndY,
+      -0.3, // hand angle pointing slightly up-right
+      opacity,
+      true,
+      time
+    );
+
+    // Right arm - coming from bottom-right
+    const rightStartX = width * 1.1;
+    const rightStartY = height * 1.1;
+    const rightEndX = centerX + (isMobile ? 20 : 30);
+    const rightEndY = centerY + Math.cos(time * 0.0002) * 10;
+    
+    drawArm(
+      ctx,
+      rightStartX,
+      rightStartY,
+      rightEndX,
+      rightEndY,
+      Math.PI + 0.3, // hand angle pointing slightly up-left
+      opacity,
+      false,
+      time
+    );
+
+    // Draw subtle glow at handshake point
+    const glowSize = isMobile ? 80 : 120;
+    const glowOpacity = 0.05 + Math.sin(time * 0.0003) * 0.02;
+    const glowGradient = ctx.createRadialGradient(
+      centerX, centerY, 0,
+      centerX, centerY, glowSize
+    );
+    glowGradient.addColorStop(0, `rgba(255, 255, 255, ${glowOpacity})`);
+    glowGradient.addColorStop(0.5, `rgba(255, 255, 255, ${glowOpacity * 0.5})`);
+    glowGradient.addColorStop(1, `rgba(255, 255, 255, 0)`);
+
+    ctx.beginPath();
+    ctx.filter = "blur(30px)";
+    ctx.fillStyle = glowGradient;
+    ctx.arc(centerX, centerY, glowSize, 0, Math.PI * 2);
+    ctx.fill();
+
     ctx.restore();
 
     animationFrameRef.current = requestAnimationFrame(animate);
-  }, [updateBlobs, drawBlobs]);
+  }, [drawArm, isMobile]);
 
   const handleResize = useCallback(() => {
     const canvas = canvasRef.current;
@@ -147,10 +217,7 @@ const AnimatedBackdrop = () => {
 
     canvas.width = rect.width * dpr;
     canvas.height = rect.height * dpr;
-
-    // Reinitialize blobs with new dimensions
-    initBlobs(rect.width, rect.height);
-  }, [initBlobs]);
+  }, []);
 
   useEffect(() => {
     const handleMobileChange = () => {
@@ -168,11 +235,6 @@ const AnimatedBackdrop = () => {
   }, [handleResize]);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const rect = canvas.getBoundingClientRect();
-    initBlobs(rect.width, rect.height);
     animationFrameRef.current = requestAnimationFrame(animate);
 
     return () => {
@@ -180,7 +242,7 @@ const AnimatedBackdrop = () => {
         cancelAnimationFrame(animationFrameRef.current);
       }
     };
-  }, [initBlobs, animate]);
+  }, [animate]);
 
   useEffect(() => {
     const handleVisibilityChange = () => {
