@@ -12,109 +12,6 @@ const AnimatedBackdrop = () => {
     typeof window !== "undefined" ? window.innerWidth < MOBILE_BREAKPOINT : false
   );
 
-  // Draw a single arm with hand
-  const drawArm = useCallback((
-    ctx: CanvasRenderingContext2D,
-    startX: number,
-    startY: number,
-    endX: number,
-    endY: number,
-    handAngle: number,
-    opacity: number,
-    isLeftArm: boolean,
-    time: number
-  ) => {
-    const wobble = Math.sin(time * 0.0003) * 5;
-    const adjustedEndX = endX + wobble * (isLeftArm ? 1 : -1);
-    const adjustedEndY = endY + Math.cos(time * 0.0002) * 3;
-
-    // Create gradient for the arm
-    const gradient = ctx.createLinearGradient(startX, startY, adjustedEndX, adjustedEndY);
-    gradient.addColorStop(0, `rgba(255, 255, 255, 0)`);
-    gradient.addColorStop(0.3, `rgba(255, 255, 255, ${opacity * 0.5})`);
-    gradient.addColorStop(0.7, `rgba(255, 255, 255, ${opacity})`);
-    gradient.addColorStop(1, `rgba(255, 255, 255, ${opacity * 0.8})`);
-
-    ctx.save();
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-
-    // Draw forearm (thicker part)
-    const armWidth = isMobile ? 40 : 60;
-    ctx.beginPath();
-    ctx.strokeStyle = gradient;
-    ctx.lineWidth = armWidth;
-    ctx.filter = "blur(20px)";
-    
-    // Bezier curve for natural arm shape
-    const controlX = (startX + adjustedEndX) / 2;
-    const controlY = startY + (isLeftArm ? -30 : -30) + Math.sin(time * 0.00025) * 10;
-    
-    ctx.moveTo(startX, startY);
-    ctx.quadraticCurveTo(controlX, controlY, adjustedEndX, adjustedEndY);
-    ctx.stroke();
-
-    // Draw hand (slightly larger blob at the end)
-    const handSize = isMobile ? 35 : 50;
-    const handGradient = ctx.createRadialGradient(
-      adjustedEndX, adjustedEndY, 0,
-      adjustedEndX, adjustedEndY, handSize
-    );
-    handGradient.addColorStop(0, `rgba(255, 255, 255, ${opacity * 1.2})`);
-    handGradient.addColorStop(0.5, `rgba(255, 255, 255, ${opacity * 0.8})`);
-    handGradient.addColorStop(1, `rgba(255, 255, 255, 0)`);
-
-    ctx.beginPath();
-    ctx.fillStyle = handGradient;
-    ctx.arc(adjustedEndX, adjustedEndY, handSize, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Draw fingers as subtle extensions
-    const fingerCount = 4;
-    const fingerLength = isMobile ? 15 : 25;
-    const fingerSpread = 0.15;
-    
-    for (let i = 0; i < fingerCount; i++) {
-      const angle = handAngle + (i - fingerCount / 2 + 0.5) * fingerSpread;
-      const fingerEndX = adjustedEndX + Math.cos(angle) * fingerLength;
-      const fingerEndY = adjustedEndY + Math.sin(angle) * fingerLength;
-      
-      const fingerGradient = ctx.createLinearGradient(
-        adjustedEndX, adjustedEndY, fingerEndX, fingerEndY
-      );
-      fingerGradient.addColorStop(0, `rgba(255, 255, 255, ${opacity * 0.6})`);
-      fingerGradient.addColorStop(1, `rgba(255, 255, 255, 0)`);
-
-      ctx.beginPath();
-      ctx.strokeStyle = fingerGradient;
-      ctx.lineWidth = isMobile ? 8 : 12;
-      ctx.moveTo(adjustedEndX, adjustedEndY);
-      ctx.lineTo(fingerEndX, fingerEndY);
-      ctx.stroke();
-    }
-
-    // Draw thumb
-    const thumbAngle = handAngle + (isLeftArm ? -0.5 : 0.5);
-    const thumbLength = isMobile ? 12 : 20;
-    const thumbEndX = adjustedEndX + Math.cos(thumbAngle) * thumbLength;
-    const thumbEndY = adjustedEndY + Math.sin(thumbAngle) * thumbLength;
-    
-    const thumbGradient = ctx.createLinearGradient(
-      adjustedEndX, adjustedEndY, thumbEndX, thumbEndY
-    );
-    thumbGradient.addColorStop(0, `rgba(255, 255, 255, ${opacity * 0.6})`);
-    thumbGradient.addColorStop(1, `rgba(255, 255, 255, 0)`);
-
-    ctx.beginPath();
-    ctx.strokeStyle = thumbGradient;
-    ctx.lineWidth = isMobile ? 10 : 14;
-    ctx.moveTo(adjustedEndX, adjustedEndY);
-    ctx.lineTo(thumbEndX, thumbEndY);
-    ctx.stroke();
-
-    ctx.restore();
-  }, [isMobile]);
-
   const animate = useCallback((currentTime: number) => {
     if (!isVisibleRef.current) {
       animationFrameRef.current = requestAnimationFrame(animate);
@@ -145,60 +42,166 @@ const AnimatedBackdrop = () => {
     const centerX = width / 2;
     const centerY = height / 2;
 
-    // Opacity pulsing for subtle breathing effect
-    const baseOpacity = 0.08;
-    const opacityPulse = Math.sin(time * 0.0001) * 0.02;
+    // Breathing effect
+    const breathe = Math.sin(time * 0.0002) * 5;
+    const baseOpacity = 0.12;
+    const opacityPulse = Math.sin(time * 0.00015) * 0.03;
     const opacity = baseOpacity + opacityPulse;
 
-    // Left arm - coming from bottom-left
-    const leftStartX = -width * 0.1;
-    const leftStartY = height * 1.1;
-    const leftEndX = centerX - (isMobile ? 20 : 30);
-    const leftEndY = centerY + Math.sin(time * 0.0002) * 10;
-    
-    drawArm(
-      ctx,
-      leftStartX,
-      leftStartY,
-      leftEndX,
-      leftEndY,
-      -0.3, // hand angle pointing slightly up-right
-      opacity,
-      true,
-      time
-    );
+    ctx.filter = "blur(25px)";
 
-    // Right arm - coming from bottom-right
-    const rightStartX = width * 1.1;
-    const rightStartY = height * 1.1;
-    const rightEndX = centerX + (isMobile ? 20 : 30);
-    const rightEndY = centerY + Math.cos(time * 0.0002) * 10;
-    
-    drawArm(
-      ctx,
-      rightStartX,
-      rightStartY,
-      rightEndX,
-      rightEndY,
-      Math.PI + 0.3, // hand angle pointing slightly up-left
-      opacity,
-      false,
-      time
-    );
+    // Left hand (palm facing right)
+    const leftHandX = centerX - (isMobile ? 25 : 40) + breathe * 0.5;
+    const leftHandY = centerY + Math.sin(time * 0.00025) * 3;
+    const handSize = isMobile ? 45 : 70;
 
-    // Draw subtle glow at handshake point
-    const glowSize = isMobile ? 80 : 120;
-    const glowOpacity = 0.05 + Math.sin(time * 0.0003) * 0.02;
+    // Draw left palm
+    const leftPalmGradient = ctx.createRadialGradient(
+      leftHandX, leftHandY, 0,
+      leftHandX, leftHandY, handSize
+    );
+    leftPalmGradient.addColorStop(0, `rgba(255, 255, 255, ${opacity * 1.2})`);
+    leftPalmGradient.addColorStop(0.6, `rgba(255, 255, 255, ${opacity * 0.6})`);
+    leftPalmGradient.addColorStop(1, `rgba(255, 255, 255, 0)`);
+
+    ctx.beginPath();
+    ctx.fillStyle = leftPalmGradient;
+    ctx.ellipse(leftHandX, leftHandY, handSize * 0.8, handSize, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Left hand fingers (wrapping around right hand)
+    const leftFingerLength = isMobile ? 30 : 50;
+    const leftFingerWidth = isMobile ? 12 : 18;
+    const leftFingerAngles = [0.2, 0.5, 0.8, 1.1]; // Curved around
+
+    leftFingerAngles.forEach((angle, i) => {
+      const fingerStartX = leftHandX + Math.cos(angle) * (handSize * 0.5);
+      const fingerStartY = leftHandY + Math.sin(angle) * (handSize * 0.4);
+      const curve = Math.sin(time * 0.0003 + i * 0.5) * 2;
+      const fingerEndX = fingerStartX + Math.cos(angle + 0.8) * leftFingerLength + curve;
+      const fingerEndY = fingerStartY + Math.sin(angle + 0.8) * leftFingerLength;
+
+      const fingerGradient = ctx.createLinearGradient(
+        fingerStartX, fingerStartY, fingerEndX, fingerEndY
+      );
+      fingerGradient.addColorStop(0, `rgba(255, 255, 255, ${opacity * 0.8})`);
+      fingerGradient.addColorStop(1, `rgba(255, 255, 255, 0)`);
+
+      ctx.beginPath();
+      ctx.strokeStyle = fingerGradient;
+      ctx.lineWidth = leftFingerWidth - i * 1.5;
+      ctx.lineCap = "round";
+      ctx.moveTo(fingerStartX, fingerStartY);
+      ctx.quadraticCurveTo(
+        fingerStartX + leftFingerLength * 0.5,
+        fingerStartY + leftFingerLength * 0.3,
+        fingerEndX,
+        fingerEndY
+      );
+      ctx.stroke();
+    });
+
+    // Left thumb (pointing up-right)
+    const leftThumbX = leftHandX - handSize * 0.3;
+    const leftThumbY = leftHandY - handSize * 0.2;
+    const leftThumbEndX = leftThumbX + (isMobile ? 20 : 35);
+    const leftThumbEndY = leftThumbY - (isMobile ? 15 : 25);
+
+    const leftThumbGradient = ctx.createLinearGradient(
+      leftThumbX, leftThumbY, leftThumbEndX, leftThumbEndY
+    );
+    leftThumbGradient.addColorStop(0, `rgba(255, 255, 255, ${opacity * 0.7})`);
+    leftThumbGradient.addColorStop(1, `rgba(255, 255, 255, 0)`);
+
+    ctx.beginPath();
+    ctx.strokeStyle = leftThumbGradient;
+    ctx.lineWidth = isMobile ? 14 : 20;
+    ctx.lineCap = "round";
+    ctx.moveTo(leftThumbX, leftThumbY);
+    ctx.lineTo(leftThumbEndX, leftThumbEndY);
+    ctx.stroke();
+
+    // Right hand (palm facing left)
+    const rightHandX = centerX + (isMobile ? 25 : 40) - breathe * 0.5;
+    const rightHandY = centerY + Math.cos(time * 0.00025) * 3;
+
+    // Draw right palm
+    const rightPalmGradient = ctx.createRadialGradient(
+      rightHandX, rightHandY, 0,
+      rightHandX, rightHandY, handSize
+    );
+    rightPalmGradient.addColorStop(0, `rgba(255, 255, 255, ${opacity * 1.2})`);
+    rightPalmGradient.addColorStop(0.6, `rgba(255, 255, 255, ${opacity * 0.6})`);
+    rightPalmGradient.addColorStop(1, `rgba(255, 255, 255, 0)`);
+
+    ctx.beginPath();
+    ctx.fillStyle = rightPalmGradient;
+    ctx.ellipse(rightHandX, rightHandY, handSize * 0.8, handSize, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Right hand fingers (wrapping around left hand)
+    const rightFingerAngles = [Math.PI - 0.2, Math.PI - 0.5, Math.PI - 0.8, Math.PI - 1.1];
+
+    rightFingerAngles.forEach((angle, i) => {
+      const fingerStartX = rightHandX + Math.cos(angle) * (handSize * 0.5);
+      const fingerStartY = rightHandY + Math.sin(angle) * (handSize * 0.4);
+      const curve = Math.sin(time * 0.0003 + i * 0.5 + 1) * 2;
+      const fingerEndX = fingerStartX + Math.cos(angle - 0.8) * leftFingerLength + curve;
+      const fingerEndY = fingerStartY + Math.sin(angle - 0.8) * leftFingerLength;
+
+      const fingerGradient = ctx.createLinearGradient(
+        fingerStartX, fingerStartY, fingerEndX, fingerEndY
+      );
+      fingerGradient.addColorStop(0, `rgba(255, 255, 255, ${opacity * 0.8})`);
+      fingerGradient.addColorStop(1, `rgba(255, 255, 255, 0)`);
+
+      ctx.beginPath();
+      ctx.strokeStyle = fingerGradient;
+      ctx.lineWidth = leftFingerWidth - i * 1.5;
+      ctx.lineCap = "round";
+      ctx.moveTo(fingerStartX, fingerStartY);
+      ctx.quadraticCurveTo(
+        fingerStartX - leftFingerLength * 0.5,
+        fingerStartY + leftFingerLength * 0.3,
+        fingerEndX,
+        fingerEndY
+      );
+      ctx.stroke();
+    });
+
+    // Right thumb (pointing up-left)
+    const rightThumbX = rightHandX + handSize * 0.3;
+    const rightThumbY = rightHandY - handSize * 0.2;
+    const rightThumbEndX = rightThumbX - (isMobile ? 20 : 35);
+    const rightThumbEndY = rightThumbY - (isMobile ? 15 : 25);
+
+    const rightThumbGradient = ctx.createLinearGradient(
+      rightThumbX, rightThumbY, rightThumbEndX, rightThumbEndY
+    );
+    rightThumbGradient.addColorStop(0, `rgba(255, 255, 255, ${opacity * 0.7})`);
+    rightThumbGradient.addColorStop(1, `rgba(255, 255, 255, 0)`);
+
+    ctx.beginPath();
+    ctx.strokeStyle = rightThumbGradient;
+    ctx.lineWidth = isMobile ? 14 : 20;
+    ctx.lineCap = "round";
+    ctx.moveTo(rightThumbX, rightThumbY);
+    ctx.lineTo(rightThumbEndX, rightThumbEndY);
+    ctx.stroke();
+
+    // Central glow where hands meet
+    const glowSize = isMobile ? 100 : 150;
+    const glowOpacity = 0.06 + Math.sin(time * 0.0002) * 0.02;
     const glowGradient = ctx.createRadialGradient(
       centerX, centerY, 0,
       centerX, centerY, glowSize
     );
     glowGradient.addColorStop(0, `rgba(255, 255, 255, ${glowOpacity})`);
-    glowGradient.addColorStop(0.5, `rgba(255, 255, 255, ${glowOpacity * 0.5})`);
+    glowGradient.addColorStop(0.4, `rgba(255, 255, 255, ${glowOpacity * 0.5})`);
     glowGradient.addColorStop(1, `rgba(255, 255, 255, 0)`);
 
     ctx.beginPath();
-    ctx.filter = "blur(30px)";
+    ctx.filter = "blur(40px)";
     ctx.fillStyle = glowGradient;
     ctx.arc(centerX, centerY, glowSize, 0, Math.PI * 2);
     ctx.fill();
@@ -206,7 +209,7 @@ const AnimatedBackdrop = () => {
     ctx.restore();
 
     animationFrameRef.current = requestAnimationFrame(animate);
-  }, [drawArm, isMobile]);
+  }, [isMobile]);
 
   const handleResize = useCallback(() => {
     const canvas = canvasRef.current;
