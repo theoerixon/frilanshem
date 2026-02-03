@@ -1,5 +1,5 @@
 import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { useRef, forwardRef } from "react";
 
 interface TypewriterTextProps {
   text: string;
@@ -9,15 +9,16 @@ interface TypewriterTextProps {
   as?: "h1" | "h2" | "h3" | "p" | "span";
 }
 
-const TypewriterText = ({
+const TypewriterText = forwardRef<HTMLElement, TypewriterTextProps>(({
   text,
   className = "",
   delay = 0,
   characterDelay = 0.03,
   as: Component = "span",
-}: TypewriterTextProps) => {
-  const ref = useRef<HTMLElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
+}, ref) => {
+  const internalRef = useRef<HTMLElement>(null);
+  const combinedRef = ref || internalRef;
+  const isInView = useInView(combinedRef as React.RefObject<HTMLElement>, { once: true, margin: "-50px" });
 
   const characters = text.split("");
 
@@ -50,7 +51,7 @@ const TypewriterText = ({
 
   return (
     <Component
-      ref={ref as React.RefObject<any>}
+      ref={combinedRef as React.Ref<any>}
       className={className}
     >
       <motion.span
@@ -72,6 +73,8 @@ const TypewriterText = ({
       </motion.span>
     </Component>
   );
-};
+});
+
+TypewriterText.displayName = "TypewriterText";
 
 export default TypewriterText;
