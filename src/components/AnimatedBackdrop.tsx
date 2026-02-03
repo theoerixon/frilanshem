@@ -1,43 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import partnershipBackdrop from "@/assets/partnership-backdrop.jpeg";
 
 const AnimatedBackdrop = () => {
-  const videoRef = useRef<HTMLVideoElement>(null);
   const [isLoaded, setIsLoaded] = useState(false);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    const handleCanPlay = () => {
-      video.playbackRate = 0.5; // Slightly faster for smoother playback
-      setIsLoaded(true);
-    };
-
-    video.addEventListener("canplaythrough", handleCanPlay);
-
-    return () => {
-      video.removeEventListener("canplaythrough", handleCanPlay);
-    };
-  }, []);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    const handleVisibilityChange = () => {
-      if (document.hidden) {
-        video.pause();
-      } else {
-        video.play().catch(() => {});
-      }
-    };
-
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-
-    return () => {
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
-    };
-  }, []);
 
   return (
     <div 
@@ -45,65 +10,80 @@ const AnimatedBackdrop = () => {
       aria-hidden="true"
       style={{ contain: "strict" }}
     >
-      {/* Fallback background while video loads */}
+      {/* Fallback background while image loads */}
       <div 
         className={`absolute inset-0 bg-[#030303] transition-opacity duration-1000 ${
           isLoaded ? "opacity-0 pointer-events-none" : "opacity-100"
         }`}
       />
 
-      {/* Video Layer - GPU accelerated */}
-      <video
-        ref={videoRef}
-        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
-          isLoaded ? "opacity-100" : "opacity-0"
+      {/* Image Layer with subtle zoom animation */}
+      <img
+        src={partnershipBackdrop}
+        alt=""
+        onLoad={() => setIsLoaded(true)}
+        className={`absolute inset-0 w-full h-full transition-all duration-[1500ms] ease-out ${
+          isLoaded ? "opacity-100 scale-100" : "opacity-0 scale-[1.02]"
         }`}
         style={{ 
-          willChange: "transform",
+          objectFit: "cover",
+          objectPosition: "center 35%",
+          willChange: "transform, opacity",
           transform: "translateZ(0)",
-          backfaceVisibility: "hidden",
         }}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-      >
-        <source src="/videos/backdrop.mp4" type="video/mp4" />
-      </video>
+      />
 
-      {/* Primary Dark Gradient Overlay - Static, no blur */}
+      {/* Strategic Vertical Gradient - Hides faces, reveals handshake */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          background: `radial-gradient(ellipse at center, 
-            transparent 0%, 
-            rgba(0, 0, 0, 0.5) 50%, 
-            rgba(0, 0, 0, 0.85) 100%)`,
+          background: `linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.95) 0%,
+            rgba(0, 0, 0, 0.85) 20%,
+            rgba(0, 0, 0, 0.60) 35%,
+            rgba(0, 0, 0, 0.40) 50%,
+            rgba(0, 0, 0, 0.60) 65%,
+            rgba(0, 0, 0, 0.80) 80%,
+            rgba(0, 0, 0, 0.95) 100%
+          )`,
           willChange: "transform",
           transform: "translateZ(0)",
         }}
       />
 
-      {/* Simplified Mesh Overlay - No blur, using opacity gradients */}
-      <div 
+      {/* Radial Spotlight - Draws focus to center (handshake area) */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background: `radial-gradient(
+            ellipse 80% 60% at 50% 50%,
+            transparent 0%,
+            rgba(0, 0, 0, 0.30) 50%,
+            rgba(0, 0, 0, 0.70) 100%
+          )`,
+          willChange: "transform",
+          transform: "translateZ(0)",
+        }}
+      />
+
+      {/* Side Gradients - Darken edges for premium feel */}
+      <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background: `
-            radial-gradient(ellipse at 0% 0%, rgba(0,0,0,0.7) 0%, transparent 50%),
-            radial-gradient(ellipse at 100% 100%, rgba(0,0,0,0.6) 0%, transparent 50%),
-            radial-gradient(ellipse at 50% 100%, rgba(0,0,0,0.5) 0%, transparent 40%)
+            linear-gradient(to right, rgba(0, 0, 0, 0.80) 0%, transparent 30%, transparent 70%, rgba(0, 0, 0, 0.80) 100%)
           `,
           willChange: "transform",
           transform: "translateZ(0)",
         }}
       />
 
-      {/* Vignette Effect - Static */}
+      {/* Premium Vignette Effect */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          boxShadow: "inset 0 0 200px 80px rgba(0, 0, 0, 0.85)",
+          boxShadow: "inset 0 0 250px 100px rgba(0, 0, 0, 0.90)",
           willChange: "transform",
           transform: "translateZ(0)",
         }}
