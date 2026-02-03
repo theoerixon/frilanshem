@@ -26,7 +26,7 @@ const AnimatedBackdrop = () => {
         alt=""
         onLoad={() => setIsLoaded(true)}
         className={`absolute inset-0 w-full h-full transition-all duration-[1500ms] ease-out ${
-          isLoaded ? "opacity-40 scale-100" : "opacity-0 scale-[1.02]"
+          isLoaded ? "opacity-60 scale-100" : "opacity-0 scale-[1.02]"
         }`}
         style={{ 
           objectFit: "cover",
@@ -41,10 +41,10 @@ const AnimatedBackdrop = () => {
         className="absolute inset-0 pointer-events-none"
         style={{
           background: `
-            radial-gradient(ellipse 140% 90% at 50% 0%, rgba(5, 5, 5, 0.98) 0%, rgba(5, 5, 5, 0.7) 30%, transparent 55%),
-            radial-gradient(ellipse 140% 90% at 50% 100%, rgba(5, 5, 5, 0.98) 0%, rgba(5, 5, 5, 0.7) 30%, transparent 55%),
-            radial-gradient(ellipse 90% 130% at 0% 50%, rgba(5, 5, 5, 0.90) 0%, transparent 50%),
-            radial-gradient(ellipse 90% 130% at 100% 50%, rgba(5, 5, 5, 0.90) 0%, transparent 50%)
+            radial-gradient(ellipse 140% 70% at 50% 0%, rgba(5, 5, 5, 0.85) 0%, rgba(5, 5, 5, 0.4) 25%, transparent 50%),
+            radial-gradient(ellipse 140% 70% at 50% 100%, rgba(5, 5, 5, 0.85) 0%, rgba(5, 5, 5, 0.4) 25%, transparent 50%),
+            radial-gradient(ellipse 70% 130% at 0% 50%, rgba(5, 5, 5, 0.6) 0%, transparent 45%),
+            radial-gradient(ellipse 70% 130% at 100% 50%, rgba(5, 5, 5, 0.6) 0%, transparent 45%)
           `,
           willChange: "transform",
           transform: "translateZ(0)",
@@ -56,10 +56,10 @@ const AnimatedBackdrop = () => {
         className="absolute inset-0 pointer-events-none"
         style={{
           background: `
-            radial-gradient(ellipse 100% 100% at 0% 0%, rgba(5, 5, 5, 0.95) 0%, transparent 50%),
-            radial-gradient(ellipse 100% 100% at 100% 0%, rgba(5, 5, 5, 0.95) 0%, transparent 50%),
-            radial-gradient(ellipse 100% 100% at 0% 100%, rgba(5, 5, 5, 0.90) 0%, transparent 50%),
-            radial-gradient(ellipse 100% 100% at 100% 100%, rgba(5, 5, 5, 0.90) 0%, transparent 50%)
+            radial-gradient(ellipse 80% 80% at 0% 0%, rgba(5, 5, 5, 0.7) 0%, transparent 45%),
+            radial-gradient(ellipse 80% 80% at 100% 0%, rgba(5, 5, 5, 0.7) 0%, transparent 45%),
+            radial-gradient(ellipse 80% 80% at 0% 100%, rgba(5, 5, 5, 0.6) 0%, transparent 45%),
+            radial-gradient(ellipse 80% 80% at 100% 100%, rgba(5, 5, 5, 0.6) 0%, transparent 45%)
           `,
           willChange: "transform",
           transform: "translateZ(0)",
@@ -71,7 +71,7 @@ const AnimatedBackdrop = () => {
         className="absolute inset-0 pointer-events-none"
         style={{
           background: `
-            radial-gradient(ellipse 70% 60% at 50% 50%, transparent 0%, rgba(5, 5, 5, 0.20) 40%, rgba(5, 5, 5, 0.50) 100%)
+            radial-gradient(ellipse 80% 70% at 50% 50%, transparent 0%, rgba(5, 5, 5, 0.10) 50%, rgba(5, 5, 5, 0.30) 100%)
           `,
           willChange: "transform",
           transform: "translateZ(0)",
@@ -82,7 +82,7 @@ const AnimatedBackdrop = () => {
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          boxShadow: "inset 0 0 250px 100px rgba(5, 5, 5, 0.70)",
+          boxShadow: "inset 0 0 200px 80px rgba(5, 5, 5, 0.50)",
           willChange: "transform",
           transform: "translateZ(0)",
         }}
