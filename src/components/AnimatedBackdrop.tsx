@@ -27,7 +27,7 @@ const AnimatedBackdrop = () => {
         }`}
         style={{ 
           objectFit: "cover",
-          objectPosition: "center 35%",
+          objectPosition: "center 45%",
           willChange: "transform, opacity",
           transform: "translateZ(0)",
         }}
