@@ -3,8 +3,6 @@ import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import TypewriterText from "./TypewriterText";
 import TextFluxUnveil from "./TextFluxUnveil";
-import StepProgressBar from "./StepProgressBar";
-
 
 const steps = [
   {
@@ -133,10 +131,7 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
 
         {/* Desktop Grid Layout */}
         <div className="hidden lg:block relative mt-12">
-          {/* Progress Bar - positioned between header and cards */}
-          <StepProgressBar totalSteps={4} containerRef={sectionRef} activeStep={activeStep} />
-          
-          <div className="grid grid-cols-4 gap-8 pt-16">
+          <div className="grid grid-cols-4 gap-8">
             {steps.map((step, index) => (
               <StepCard
                 key={step.title}
@@ -155,10 +150,7 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
         </div>
 
         {/* Mobile Vertical Layout */}
-        <div className="lg:hidden relative mt-12 pl-12">
-          {/* Vertical Progress Bar */}
-          <StepProgressBar totalSteps={4} containerRef={sectionRef} activeStep={activeStep} />
-          
+        <div className="lg:hidden relative mt-12">
           <div className="flex flex-col gap-8">
             {steps.map((step, index) => (
               <StepCard
