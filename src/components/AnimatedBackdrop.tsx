@@ -1,5 +1,4 @@
-import { useEffect, useRef, useCallback } from "react";
-import { useIsMobile } from "@/hooks/use-mobile";
+import { useEffect, useRef, useCallback, useState } from "react";
 
 interface MeshBlob {
   baseX: number;
@@ -19,6 +18,7 @@ interface MeshBlob {
 const DESKTOP_BLOB_COUNT = 5;
 const MOBILE_BLOB_COUNT = 3;
 const BACKGROUND_COLOR = "#030303";
+const MOBILE_BREAKPOINT = 768;
 
 const AnimatedBackdrop = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -26,7 +26,9 @@ const AnimatedBackdrop = () => {
   const animationFrameRef = useRef<number>();
   const isVisibleRef = useRef(true);
   const timeRef = useRef(0);
-  const isMobile = useIsMobile();
+  const [isMobile, setIsMobile] = useState(() => 
+    typeof window !== "undefined" ? window.innerWidth < MOBILE_BREAKPOINT : false
+  );
 
   const initBlobs = useCallback((width: number, height: number) => {
     const count = isMobile ? MOBILE_BLOB_COUNT : DESKTOP_BLOB_COUNT;
@@ -151,11 +153,17 @@ const AnimatedBackdrop = () => {
   }, [initBlobs]);
 
   useEffect(() => {
+    const handleMobileChange = () => {
+      setIsMobile(window.innerWidth < MOBILE_BREAKPOINT);
+    };
+
     handleResize();
     window.addEventListener("resize", handleResize);
+    window.addEventListener("resize", handleMobileChange);
 
     return () => {
       window.removeEventListener("resize", handleResize);
+      window.removeEventListener("resize", handleMobileChange);
     };
   }, [handleResize]);
 
