@@ -1,9 +1,9 @@
 
 
-# Plan: Premium Gradient Mesh Backdrop
+# Plan: Premium Video Backdrop med Slow Motion & Gradient Mesh
 
 ## Sammanfattning
-Ersatter det nuvarande partikelnätverket med en elegant, canvas-baserad gradient mesh-animation. Designen fokuserar på ett strikt svart-vitt tema med subtila, organiska rorelser som skapar en sofistikerad, professionell atmosfar.
+Ersätter den nuvarande canvas-baserade handskakning-animationen med en fullskärms-video som spelas i slow motion, med ett elegant mörkt gradient mesh-overlay för premium-känsla.
 
 ---
 
@@ -12,25 +12,26 @@ Ersatter det nuvarande partikelnätverket med en elegant, canvas-baserad gradien
 ```text
 +------------------------------------------------------------------+
 |                                                                  |
-|    LAYER 1: Djup svart bas (#030303)                             |
-|    ================================                              |
+|    LAYER 1: Videobakgrund                                        |
+|    =======================                                       |
+|    - Fullskärm, cover-fit                                        |
+|    - Slow motion (0.3-0.5x hastighet)                            |
+|    - Loopad uppspelning                                          |
+|    - Autoplay, muted                                             |
 |                                                                  |
-|    LAYER 2: Gradient Mesh Blobs                                  |
-|    ---------------------------                                   |
+|    LAYER 2: Mörk Gradient Mesh Overlay                           |
+|    ====================================                          |
 |                                                                  |
-|         ████████                                                 |
-|       ██████████████        Stora, mjuka gradient-former         |
-|     ████████████████████    som svajar langsammt                 |
-|       ██████████████        med subtil opacitet                  |
-|         ████████                                                 |
+|    ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓                  |
+|    ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓                  |
+|    ▓▓▓▓        Radiala gradienter         ▓▓▓▓                   |
+|    ▓▓▓▓        som skapar djup            ▓▓▓▓                   |
+|    ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓                  |
+|    ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓                  |
 |                                                                  |
-|                    ██████████                                    |
-|                  ████████████████                                |
-|                    ██████████                                    |
-|                                                                  |
-|    LAYER 3: Noise Overlay (valfritt)                             |
-|    ---------------------------------                             |
-|    Subtil textur for att bryta upp digitaliteten                 |
+|    LAYER 3: Kantvinjettering                                     |
+|    ==========================                                    |
+|    Mörkare kanter för fokus på mitten                            |
 |                                                                  |
 +------------------------------------------------------------------+
 ```
@@ -39,67 +40,25 @@ Ersatter det nuvarande partikelnätverket med en elegant, canvas-baserad gradien
 
 ## Design-specifikation
 
-| Element | Varde |
+| Element | Värde |
 |---------|-------|
-| Bakgrundsfarg | `#030303` (djup svart) |
-| Blob-farger | Vit till transparent gradienter |
-| Opacitetsomfang | 0.02 - 0.08 (mycket subtilt) |
-| Antal blobs | 4-6 (desktop), 3-4 (mobil) |
-| Rorelsehas | Extremt langsammt (0.0002 - 0.0005) |
-| Blob-storlek | 30-50% av skarmens storlek |
-| Blur-effekt | Mjuka kanter via radial gradients |
+| Video-hastighet | `0.35` (slow motion) |
+| Overlay-bakgrund | Svart till transparent gradient |
+| Overlay-opacitet | 70-85% (anpassningsbar) |
+| Vinjett-styrka | Subtil mörkläggning vid kanter |
+| Blend mode | `multiply` eller `overlay` |
 
 ---
 
-## Mesh Blob-struktur
+## Premium-effekter
 
-Varje blob har foljande egenskaper:
-
-| Egenskap | Beskrivning |
-|----------|-------------|
-| `x, y` | Nuvarande position (0-1 normaliserad) |
-| `baseX, baseY` | Ursprungsposition for svajrorelse |
-| `radius` | Storlek som procent av skarmen |
-| `opacity` | Basopacitet (0.02-0.08) |
-| `speed` | Rorelshastighet |
-| `phase` | Offsetfas for sinusrorelse |
-| `wobbleX, wobbleY` | Amplitud for rorelse |
-
----
-
-## Rorelselogik
-
-```text
-Rorelse = Sinusvag-baserad svajning
-
-x(t) = baseX + sin(t * speedX + phaseX) * wobbleX
-y(t) = baseY + cos(t * speedY + phaseY) * wobbleY
-
-Resultat: Langsamm, organisk rorelse som aldrig upprepas exakt
-```
-
----
-
-## Färgpalett (Strikt Svart & Vit)
-
-| Element | RGB | Opacitet |
-|---------|-----|----------|
-| Bakgrund | `#030303` | 100% |
-| Blob center | `#FFFFFF` | 6-10% |
-| Blob edge | `#FFFFFF` | 0% (transparent) |
-| Overlay (optional) | `#080808` | 20-30% |
-
----
-
-## Prestandaoptimering
-
-| Aspekt | Losning |
-|--------|---------|
-| GPU-acceleration | Canvas 2D med radial gradients |
-| Batterivanlig | Pausar vid `visibilitychange` |
-| Responsiv | Farre och mindre blobs pa mobil |
-| Smooth animation | `requestAnimationFrame` med delta-tid |
-| Lazy rendering | Skippar frames om sidan inte ar synlig |
+| Effekt | Beskrivning |
+|--------|-------------|
+| **Slow Motion** | `playbackRate = 0.35` för drömlikt tempo |
+| **Gradient Mesh** | Flera lager av radiala gradienter |
+| **Vinjett** | Mörkare kanter som ramar in innehållet |
+| **Subtil animation** | Långsam pulsering av overlay-opacitet |
+| **Grain/Noise** | Valfri filmisk textur |
 
 ---
 
@@ -108,61 +67,102 @@ Resultat: Langsamm, organisk rorelse som aldrig upprepas exakt
 ### Komponentstruktur
 
 ```text
-GradientMeshBackdrop
-├── Canvas Element (fullskarm)
-├── Blob System
-│   ├── initBlobs() - Skapar blob-array med varierande egenskaper
-│   ├── updateBlobs() - Uppdaterar positioner med sinusvag-rorelse
-│   └── drawBlobs() - Renderar mjuka radiala gradienter
-├── Animation Loop (requestAnimationFrame)
-├── Visibility Observer (pausar vid flikbyte)
-├── Resize Handler (justerar blob-storlekar)
-└── Device Pixel Ratio Handling (skarpa kanter)
+AnimatedBackdrop (omskriven)
+├── Video Element
+│   ├── autoPlay, muted, loop, playsInline
+│   ├── playbackRate = 0.35 (slow motion)
+│   └── object-fit: cover (fullskärm)
+├── Gradient Overlay Container
+│   ├── Primär mörk gradient (70% opacitet)
+│   ├── Radiala gradient-blobs för mesh-effekt
+│   └── Vinjett-gradient (kanter)
+├── CSS Animation
+│   └── Subtil opacity-pulsering
+└── Performance Handling
+    ├── Visibility Observer (pausar video)
+    └── Preload för snabb start
 ```
 
-### Rendering-process
-
-1. Rensa canvas med djup svart
-2. For varje blob:
-   - Berakna ny position baserat pa tid och sinusfunktioner
-   - Skapa radial gradient (vit center → transparent edge)
-   - Rita gradient-cirkel pa canvas
-3. (Valfritt) Applicera subtil noise-overlay
-
----
-
-## Filforandringar
-
-| Fil | Atgard |
-|-----|--------|
-| `src/components/AnimatedBackdrop.tsx` | **Ersatts** - Ny gradient mesh-implementation |
-| `src/pages/Index.tsx` | **Ingen andring** - Anvander redan AnimatedBackdrop |
-| `src/index.css` | **Ingen andring** - Kompatibel med befintlig dark mode |
-
----
-
-## Jamforelse
+### Video-hantering
 
 ```text
-Fore (Particle Network):         Efter (Gradient Mesh):
-+--------------------+          +--------------------+
-|    ●    ●          |          |     ░░░░░          |
-|  ●--●    \         |          |   ░░░░░░░░░        |
-| /    \    ●        |          |  ░░░░░░░░░░░       |
-|●      ●---/        |          |   ░░░░░░░░░        |
-|                    |          |        ░░░░░░      |
-| (Distinkta noder)  |          | (Mjuka gradienter) |
-+--------------------+          +--------------------+
+1. Kopiera användarens video till public/videos/
+2. Referera via absolut sökväg i video-element
+3. Sätt playbackRate efter canplaythrough-event
+4. Implementera fallback för äldre enheter
+```
+
+---
+
+## Overlay-struktur (CSS)
+
+```text
+Lager från botten till toppen:
+
+1. VIDEO (z-index: 0)
+   └── Fullskärm, slow motion
+
+2. GRADIENT OVERLAY (z-index: 1)
+   └── background: radial-gradient(ellipse at center, 
+         transparent 0%, 
+         rgba(0,0,0,0.4) 50%, 
+         rgba(0,0,0,0.85) 100%)
+
+3. MESH BLOBS (z-index: 2)
+   └── Subtila rörliga gradient-cirklar
+       med mix-blend-mode: overlay
+
+4. VINJETT (z-index: 3)
+   └── box-shadow: inset 0 0 200px rgba(0,0,0,0.8)
+
+5. GRAIN (valfritt, z-index: 4)
+   └── Filmisk textur via CSS filter
+```
+
+---
+
+## Prestandaoptimering
+
+| Aspekt | Lösning |
+|--------|---------|
+| Video-laddning | `preload="auto"` + loading state |
+| Batterisnål | Pausar vid `visibilitychange` |
+| Mobil-vänlig | `playsInline` för iOS-stöd |
+| GPU-acceleration | `will-change: transform` |
+| Fallback | Statisk bakgrund tills video laddat |
+
+---
+
+## Filändringar
+
+| Fil | Åtgärd |
+|-----|--------|
+| `public/videos/backdrop.mp4` | **Ny** - Kopierad video från upload |
+| `src/components/AnimatedBackdrop.tsx` | **Ersätts** - Video + gradient mesh implementation |
+
+---
+
+## Jämförelse
+
+```text
+Före (Canvas Handshake):     Efter (Video + Mesh):
++--------------------+       +--------------------+
+|                    |       |  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ |
+|    ✋🤝🤚          |       |  ▓ [VIDEO]       ▓ |
+|                    |  -->  |  ▓  Slow Motion  ▓ |
+| (Canvas-renderad)  |       |  ▓  + Dark Mesh  ▓ |
+|                    |       |  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ |
++--------------------+       +--------------------+
 ```
 
 ---
 
 ## Resultat
 
-En premium, professionell bakgrund som kommunicerar:
-- **Elegans** - Mjuka, organiska former
-- **Sofistikering** - Strikt svart-vitt tema
-- **Lugn** - Extremt langsamma, hypnotiska rorelser
-- **Premium-kansla** - Apple-inspirerad estetik
-- **Fokus pa innehall** - Subtilt nog att inte distrahera
+En premium, professionell video-bakgrund som kommunicerar:
+- **Elegans** - Slow motion ger ett sofistikerat intryck
+- **Djup** - Gradient mesh skapar visuella lager
+- **Fokus** - Vinjett drar ögat mot innehållet
+- **Premium-känsla** - Filmisk kvalitet och finish
+- **Varumärkesidentitet** - Video förstärker budskapet
 
