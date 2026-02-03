@@ -475,7 +475,7 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                       )}
                     </div>
                     <div
-                      className={`max-w-[78%] px-5 py-4 text-[28px] leading-relaxed whitespace-pre-wrap break-words tracking-[-0.01em] ${
+                      className={`max-w-[78%] px-5 py-4 text-[20px] leading-relaxed whitespace-pre-wrap break-words tracking-[-0.01em] ${
                         message.role === "user"
                           ? "bg-white text-[#0a0a0c] rounded-2xl rounded-tr-md shadow-[0_2px_12px_rgba(255,255,255,0.1)]"
                           : "bg-[#141416] text-white/90 rounded-2xl rounded-tl-md border border-white/[0.06] shadow-[0_2px_8px_rgba(0,0,0,0.3)]"
