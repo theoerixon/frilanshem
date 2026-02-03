@@ -408,10 +408,10 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
               /* Desktop: positioned widget */
               md:inset-auto md:bottom-6 md:right-6 md:w-[420px] md:max-w-[calc(100vw-2rem)] md:h-[600px] md:max-h-[calc(100vh-6rem)] md:rounded-3xl"
           >
-            {/* Header - Premium chrome gradient */}
-            <div className="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-[#0c0c0e] via-[#141418] to-[#0c0c0e] border-b border-[#8a9bb5]/20">
+            {/* Header - Premium gradient */}
+            <div className="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-[#0c0c0e] via-[#12110f] to-[#0c0c0e] border-b border-gold-accent/20">
               <div className="flex items-center gap-4">
-                <div className="relative w-12 h-12 flex-shrink-0 rounded-full overflow-hidden ring-2 ring-[#8a9bb5]/30 shadow-lg">
+                <div className="relative w-12 h-12 flex-shrink-0 rounded-full overflow-hidden ring-2 ring-white/10 shadow-lg">
                   <img 
                     src={chatbotAvatar} 
                     alt="Frilanshjälparen" 
@@ -423,13 +423,7 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                   />
                 </div>
                 <div className="flex items-center">
-                  <p 
-                    className="font-bold text-xl tracking-tight bg-gradient-to-r from-[#8a9bb5] via-[#c5d3e8] to-[#8a9bb5] bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(180,195,220,0.5)]"
-                    style={{
-                      backgroundSize: '200% 100%',
-                      animation: 'chrome-shift 3s ease-in-out infinite alternate'
-                    }}
-                  >
+                  <p className="font-bold text-xl tracking-tight text-gold-accent animate-gold-shimmer">
                     Frilanshjälparen
                   </p>
                 </div>
@@ -475,7 +469,7 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                       )}
                     </div>
                     <div
-                      className={`max-w-[78%] px-5 py-4 text-[28px] leading-relaxed whitespace-pre-wrap break-words tracking-[-0.01em] ${
+                      className={`max-w-[78%] px-4 py-3.5 text-[15px] leading-relaxed whitespace-pre-wrap break-words tracking-[-0.01em] ${
                         message.role === "user"
                           ? "bg-white text-[#0a0a0c] rounded-2xl rounded-tr-md shadow-[0_2px_12px_rgba(255,255,255,0.1)]"
                           : "bg-[#141416] text-white/90 rounded-2xl rounded-tl-md border border-white/[0.06] shadow-[0_2px_8px_rgba(0,0,0,0.3)]"
