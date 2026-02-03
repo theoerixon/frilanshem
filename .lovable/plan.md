@@ -1,9 +1,9 @@
 
 
-# Plan: Premium Video Backdrop med Slow Motion & Gradient Mesh
+# Plan: Premium Bildbackdrop med Samarbetskänsla
 
 ## Sammanfattning
-Ersätter den nuvarande canvas-baserade handskakning-animationen med en fullskärms-video som spelas i slow motion, med ett elegant mörkt gradient mesh-overlay för premium-känsla.
+Ersätter den nuvarande video-backdropen med den uppladdade handskakning-bilden. Implementerar en sofistikerad mörk gradient-overlay som döljer ansiktena men bevarar samarbetskänslan, med fokus på själva handskakningen i centrum.
 
 ---
 
@@ -12,26 +12,27 @@ Ersätter den nuvarande canvas-baserade handskakning-animationen med en fullskä
 ```text
 +------------------------------------------------------------------+
 |                                                                  |
-|    LAYER 1: Videobakgrund                                        |
+|    LAYER 1: Bakgrundsbild                                        |
 |    =======================                                       |
-|    - Fullskärm, cover-fit                                        |
-|    - Slow motion (0.3-0.5x hastighet)                            |
-|    - Loopad uppspelning                                          |
-|    - Autoplay, muted                                             |
+|    - Fullskärm, object-cover                                     |
+|    - Subtil zoom-animation vid laddning                          |
+|    - Handskakningen centrerad                                    |
 |                                                                  |
-|    LAYER 2: Mörk Gradient Mesh Overlay                           |
+|    LAYER 2: Strategisk Gradient Overlay                          |
 |    ====================================                          |
 |                                                                  |
 |    ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓                  |
+|    ▓▓▓▓   Mörk topp (döljer ansikten)    ▓▓▓▓                    |
 |    ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓                  |
-|    ▓▓▓▓        Radiala gradienter         ▓▓▓▓                   |
-|    ▓▓▓▓        som skapar djup            ▓▓▓▓                   |
+|    ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░                  |
+|    ░░░░   Ljusare mitt (handskakning)    ░░░░                    |
+|    ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░                  |
 |    ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓                  |
-|    ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓                  |
+|    ▓▓▓▓   Mörk botten + kanter           ▓▓▓▓                    |
 |                                                                  |
-|    LAYER 3: Kantvinjettering                                     |
-|    ==========================                                    |
-|    Mörkare kanter för fokus på mitten                            |
+|    LAYER 3: Vinjett & Premium-finish                             |
+|    ==================================                            |
+|    Kraftig vinjett vid kanter                                    |
 |                                                                  |
 +------------------------------------------------------------------+
 ```
@@ -42,11 +43,11 @@ Ersätter den nuvarande canvas-baserade handskakning-animationen med en fullskä
 
 | Element | Värde |
 |---------|-------|
-| Video-hastighet | `0.35` (slow motion) |
-| Overlay-bakgrund | Svart till transparent gradient |
-| Overlay-opacitet | 70-85% (anpassningsbar) |
-| Vinjett-styrka | Subtil mörkläggning vid kanter |
-| Blend mode | `multiply` eller `overlay` |
+| Bild-positionering | `object-position: center 35%` (fokus på händerna) |
+| Topp-gradient | 90% opacitet (döljer ansikten helt) |
+| Mitt-gradient | 40-50% opacitet (synlig handskakning) |
+| Botten-gradient | 80% opacitet (fade till mörkt) |
+| Vinjett-styrka | Stark mörkläggning vid kanter |
 
 ---
 
@@ -54,11 +55,11 @@ Ersätter den nuvarande canvas-baserade handskakning-animationen med en fullskä
 
 | Effekt | Beskrivning |
 |--------|-------------|
-| **Slow Motion** | `playbackRate = 0.35` för drömlikt tempo |
-| **Gradient Mesh** | Flera lager av radiala gradienter |
-| **Vinjett** | Mörkare kanter som ramar in innehållet |
-| **Subtil animation** | Långsam pulsering av overlay-opacitet |
-| **Grain/Noise** | Valfri filmisk textur |
+| **Strategisk gradient** | Döljer ansikten men framhäver handskakningen |
+| **Subtil zoom** | `scale(1.02)` animation vid laddning |
+| **Djup-lager** | Flera gradient-lager för sofistikerat djup |
+| **Vinjett** | Ramar in bilden och drar fokus mot mitten |
+| **Fade-in** | Smooth transition när bilden laddat |
 
 ---
 
@@ -68,68 +69,49 @@ Ersätter den nuvarande canvas-baserade handskakning-animationen med en fullskä
 
 ```text
 AnimatedBackdrop (omskriven)
-├── Video Element
-│   ├── autoPlay, muted, loop, playsInline
-│   ├── playbackRate = 0.35 (slow motion)
-│   └── object-fit: cover (fullskärm)
-├── Gradient Overlay Container
-│   ├── Primär mörk gradient (70% opacitet)
-│   ├── Radiala gradient-blobs för mesh-effekt
-│   └── Vinjett-gradient (kanter)
-├── CSS Animation
-│   └── Subtil opacity-pulsering
-└── Performance Handling
-    ├── Visibility Observer (pausar video)
-    └── Preload för snabb start
-```
-
-### Video-hantering
-
-```text
-1. Kopiera användarens video till public/videos/
-2. Referera via absolut sökväg i video-element
-3. Sätt playbackRate efter canplaythrough-event
-4. Implementera fallback för äldre enheter
+├── Image Element
+│   ├── object-fit: cover
+│   ├── object-position: center 35%
+│   └── Subtle scale animation
+├── Top Gradient (döljer ansikten)
+│   └── linear-gradient: svart 0-40%
+├── Radial Spotlight Gradient
+│   └── Ljusare på handskakningen
+├── Bottom Gradient
+│   └── Fade till svart nedtill
+├── Vinjett
+│   └── box-shadow: inset
+└── Loading State
+    └── Fade-in transition
 ```
 
 ---
 
-## Overlay-struktur (CSS)
+## Gradient-strategi för att dölja ansikten
 
 ```text
-Lager från botten till toppen:
+Vertikal gradientfördelning:
 
-1. VIDEO (z-index: 0)
-   └── Fullskärm, slow motion
-
-2. GRADIENT OVERLAY (z-index: 1)
-   └── background: radial-gradient(ellipse at center, 
-         transparent 0%, 
-         rgba(0,0,0,0.4) 50%, 
-         rgba(0,0,0,0.85) 100%)
-
-3. MESH BLOBS (z-index: 2)
-   └── Subtila rörliga gradient-cirklar
-       med mix-blend-mode: overlay
-
-4. VINJETT (z-index: 3)
-   └── box-shadow: inset 0 0 200px rgba(0,0,0,0.8)
-
-5. GRAIN (valfritt, z-index: 4)
-   └── Filmisk textur via CSS filter
+0%   ████████████████████████  Helt mörkt (95% opacity)
+20%  ████████████████████████  Fortfarande mörkt (85%)
+35%  ████████████████          Börjar ljusna (60%) - Ansiktenas nederkant
+50%  ████████                  Ljusast (40%) - HANDSKAKNINGEN
+65%  ████████████████          Mörknar igen (60%)
+80%  ████████████████████████  Mörkt (80%)
+100% ████████████████████████  Helt mörkt (95%)
 ```
 
 ---
 
-## Prestandaoptimering
+## Förändring från video till bild
 
-| Aspekt | Lösning |
-|--------|---------|
-| Video-laddning | `preload="auto"` + loading state |
-| Batterisnål | Pausar vid `visibilitychange` |
-| Mobil-vänlig | `playsInline` för iOS-stöd |
-| GPU-acceleration | `will-change: transform` |
-| Fallback | Statisk bakgrund tills video laddat |
+| Före (Video) | Efter (Bild) |
+|--------------|--------------|
+| Video-element | Img-element |
+| playbackRate-hantering | Ingen (statisk) |
+| canplaythrough-event | onLoad-event |
+| visibility-hantering | Inte nödvändigt |
+| Större filstorlek | Lättare laddning |
 
 ---
 
@@ -137,32 +119,17 @@ Lager från botten till toppen:
 
 | Fil | Åtgärd |
 |-----|--------|
-| `public/videos/backdrop.mp4` | **Ny** - Kopierad video från upload |
-| `src/components/AnimatedBackdrop.tsx` | **Ersätts** - Video + gradient mesh implementation |
-
----
-
-## Jämförelse
-
-```text
-Före (Canvas Handshake):     Efter (Video + Mesh):
-+--------------------+       +--------------------+
-|                    |       |  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ |
-|    ✋🤝🤚          |       |  ▓ [VIDEO]       ▓ |
-|                    |  -->  |  ▓  Slow Motion  ▓ |
-| (Canvas-renderad)  |       |  ▓  + Dark Mesh  ▓ |
-|                    |       |  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ |
-+--------------------+       +--------------------+
-```
+| `src/assets/partnership-backdrop.jpeg` | **Ny** - Kopierad bild |
+| `src/components/AnimatedBackdrop.tsx` | **Ersätts** - Bild + gradients |
 
 ---
 
 ## Resultat
 
-En premium, professionell video-bakgrund som kommunicerar:
-- **Elegans** - Slow motion ger ett sofistikerat intryck
-- **Djup** - Gradient mesh skapar visuella lager
-- **Fokus** - Vinjett drar ögat mot innehållet
-- **Premium-känsla** - Filmisk kvalitet och finish
-- **Varumärkesidentitet** - Video förstärker budskapet
+En premium, professionell bildbackdrop som kommunicerar:
+- **Samarbete** - Handskakningen är tydligt synlig och fokuserad
+- **Professionalitet** - Mörka gradienter ger exklusiv känsla
+- **Anonymitet** - Ansiktena är diskret dolda
+- **Elegans** - Subtila animationer och mjuka övergångar
+- **Prestanda** - Lättare än video, snabbare laddning
 
