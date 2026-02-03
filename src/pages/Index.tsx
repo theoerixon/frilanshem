@@ -2,7 +2,7 @@ import { useState, lazy, Suspense } from "react";
 import PageTransition from "@/components/PageTransition";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import GradientMeshBackground from "@/components/GradientMeshBackground";
+import AnimatedBackdrop from "@/components/AnimatedBackdrop";
 
 // Lazy load below-the-fold components
 const HowItWorks = lazy(() => import("@/components/HowItWorks"));
@@ -32,7 +32,7 @@ const Index = () => {
 
   return (
     <PageTransition>
-      <GradientMeshBackground />
+      <AnimatedBackdrop />
       <div className="min-h-screen relative z-10">
         <Header
           onRequestFreelancer={handleOpenRequestModal} 
