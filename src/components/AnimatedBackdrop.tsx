@@ -52,7 +52,7 @@ const AnimatedBackdrop = () => {
         x: pos.x,
         y: pos.y,
         radius: (0.3 + Math.random() * 0.2) * minDimension,
-        opacity: 0.03 + Math.random() * 0.05,
+        opacity: 0.08 + Math.random() * 0.10,
         speedX: 0.0002 + Math.random() * 0.0003,
         speedY: 0.0002 + Math.random() * 0.0003,
         phaseX: Math.random() * Math.PI * 2,
