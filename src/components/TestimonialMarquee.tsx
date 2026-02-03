@@ -44,7 +44,7 @@ const TestimonialCard = memo(forwardRef<HTMLDivElement, { testimonial: Testimoni
 
     return (
       <div ref={ref} className="flex-shrink-0 w-[350px] md:w-[400px] mx-3 group">
-      <div className="bg-background p-6 rounded-2xl border border-border/50 hover:border-primary/30 transition-all duration-300 h-full">
+      <div className="bg-[#0a0a0a] p-6 rounded-2xl border border-white/10 hover:border-white/20 transition-all duration-300 h-full">
         {/* Quote icon */}
         <Quote className="w-8 h-8 text-primary/20 mb-4" />
         
@@ -494,7 +494,7 @@ const TestimonialMarquee = () => {
   }
 
   return (
-    <section className="py-16 bg-background/70 backdrop-blur-md overflow-hidden">
+    <section className="py-16 bg-[#050505]/90 backdrop-blur-xl border-t border-white/5 overflow-hidden">
       <div className="container-custom mb-10">
         <div className="text-center max-w-2xl mx-auto">
           <h2 className="heading-lg mt-4">

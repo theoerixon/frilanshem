@@ -10,7 +10,7 @@ interface ContactProps {
 
 const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
   return (
-    <section id="kontakt" className="section-padding bg-background/70 backdrop-blur-md">
+    <section id="kontakt" className="section-padding bg-[#050505]/90 backdrop-blur-xl border-t border-white/5">
       <div className="container-custom">
         <div className="max-w-4xl mx-auto">
           <motion.div 
@@ -32,7 +32,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
           <div className="grid md:grid-cols-2 gap-6">
             <motion.a 
               href="mailto:ekonomi@frilanshem.se"
-              className="group bg-secondary/50 hover:bg-secondary rounded-2xl p-8 transition-colors text-center"
+              className="group bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 rounded-2xl p-8 transition-all text-center"
               initial={{ opacity: 0, x: -40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-50px" }}
@@ -61,7 +61,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
 
             <motion.a 
               href="mailto:support@frilanshem.se"
-              className="group bg-secondary/50 hover:bg-secondary rounded-2xl p-8 transition-colors text-center"
+              className="group bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 rounded-2xl p-8 transition-all text-center"
               initial={{ opacity: 0, x: 40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-50px" }}
@@ -90,7 +90,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
           </div>
 
             <motion.div 
-            className="mt-8 p-5 bg-secondary/30 rounded-2xl text-center max-w-md mx-auto"
+            className="mt-8 p-5 bg-white/5 border border-white/10 rounded-2xl text-center max-w-md mx-auto"
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-50px" }}
