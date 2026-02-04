@@ -48,46 +48,46 @@ export default function SubscriptionGate({ children }: SubscriptionGateProps) {
   }
 
   return (
-    <div className="relative">
+    <div className="relative min-h-[500px]">
       {/* Blurred background content */}
       <div className="relative">
         <div 
           className="pointer-events-none select-none"
           style={{ 
             filter: "blur(8px)",
-            opacity: 0.4
+            opacity: 0.3
           }}
         >
           {children}
         </div>
 
         {/* Overlay gradient */}
-        <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/80 to-background" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/70 to-background/95" />
       </div>
 
-      {/* Subscription CTA overlay */}
+      {/* Subscription CTA overlay - positioned within the content area */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="absolute inset-0 flex items-center justify-center p-4"
+        className="absolute inset-0 flex items-start justify-center pt-8 px-4 overflow-y-auto"
       >
-        <div className="w-full max-w-4xl">
+        <div className="w-full max-w-4xl pb-8">
           {/* Lock icon and message */}
           <div className="text-center mb-8">
             <motion.div
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
-              className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/20 mb-6"
+              className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-primary/20 to-primary/10 border border-primary/30 mb-6 shadow-lg shadow-primary/10"
             >
               <Lock className="w-10 h-10 text-primary" />
             </motion.div>
             
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-3">
+            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
               Aktivera ditt abonnemang
             </h2>
-            <p className="text-muted-foreground max-w-md mx-auto">
+            <p className="text-muted-foreground max-w-md mx-auto text-base leading-relaxed">
               För att få tillgång till dashboarden och börja ta emot uppdrag behöver du ett aktivt abonnemang.
             </p>
           </div>
