@@ -1,135 +1,155 @@
 
 
-# Plan: Premium Bildbackdrop med Samarbetskänsla
+# Plan: Interaktiv Karta-Dashboard för Frilansare
 
 ## Sammanfattning
-Ersätter den nuvarande video-backdropen med den uppladdade handskakning-bilden. Implementerar en sofistikerad mörk gradient-overlay som döljer ansiktena men bevarar samarbetskänslan, med fokus på själva handskakningen i centrum.
+Omdesigna frilansarens dashboard med en interaktiv karta över Sverige som visar tillgängliga uppdrag. Kartan kommer visa bubblor med antal uppdrag per region och vara synkroniserad med uppdragslistan.
 
----
+## Hur det kommer fungera
 
-## Visuellt Koncept
+### Användarupplevelse
+1. **Kartvy**: En snygg SVG-karta över Sverige visas på vänster sida
+2. **Bubblor på kartan**: Varje län som har uppdrag visar en bubbla med antal
+3. **Klickbar navigering**: 
+   - Klicka på ett län (t.ex. Västra Götaland) → Visa kommuner
+   - Klicka på en kommun (t.ex. Göteborg) → Visa alla uppdrag i det området
+4. **Synkroniserad lista**: Höger sida visar uppdrag filtrerade efter valt område
+5. **Breadcrumb-navigation**: "Sverige → Västra Götaland → Göteborg" för enkel tillbaka-navigering
 
+### Layout (Desktop)
 ```text
-+------------------------------------------------------------------+
-|                                                                  |
-|    LAYER 1: Bakgrundsbild                                        |
-|    =======================                                       |
-|    - Fullskärm, object-cover                                     |
-|    - Subtil zoom-animation vid laddning                          |
-|    - Handskakningen centrerad                                    |
-|                                                                  |
-|    LAYER 2: Strategisk Gradient Overlay                          |
-|    ====================================                          |
-|                                                                  |
-|    ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓                  |
-|    ▓▓▓▓   Mörk topp (döljer ansikten)    ▓▓▓▓                    |
-|    ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓                  |
-|    ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░                  |
-|    ░░░░   Ljusare mitt (handskakning)    ░░░░                    |
-|    ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░                  |
-|    ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓                  |
-|    ▓▓▓▓   Mörk botten + kanter           ▓▓▓▓                    |
-|                                                                  |
-|    LAYER 3: Vinjett & Premium-finish                             |
-|    ==================================                            |
-|    Kraftig vinjett vid kanter                                    |
-|                                                                  |
-+------------------------------------------------------------------+
+┌─────────────────────────────────────────────────────────────┐
+│  Header: Frilanshem                                         │
+├───────────────────────────────┬─────────────────────────────┤
+│                               │                             │
+│      🗺️ KARTA ÖVER SVERIGE    │   📋 UPPDRAGSLISTA          │
+│                               │                             │
+│    ┌─────┐                    │   ┌──────────────────────┐  │
+│    │  3  │ ← Bubbla           │   │ Uppdrag 1           │  │
+│    └─────┘   (Västra Götaland)│   │ Göteborg • Design   │  │
+│                               │   └──────────────────────┘  │
+│         ┌──┐                  │   ┌──────────────────────┐  │
+│         │1 │ ← Stockholm      │   │ Uppdrag 2           │  │
+│         └──┘                  │   │ Mölndal • Webb      │  │
+│                               │   └──────────────────────┘  │
+│                               │                             │
+├───────────────────────────────┴─────────────────────────────┤
+│  Breadcrumb: Sverige > Västra Götaland                      │
+└─────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## Design-specifikation
+## Tekniska Detaljer
 
-| Element | Värde |
-|---------|-------|
-| Bild-positionering | `object-position: center 35%` (fokus på händerna) |
-| Topp-gradient | 90% opacitet (döljer ansikten helt) |
-| Mitt-gradient | 40-50% opacitet (synlig handskakning) |
-| Botten-gradient | 80% opacitet (fade till mörkt) |
-| Vinjett-styrka | Stark mörkläggning vid kanter |
+### 1. Databasändringar
+Lägga till geografiska fält i `assignments` och `freelancer_requests`:
 
----
+```sql
+-- Ny kolumn för län, kommun och stad
+ALTER TABLE assignments 
+ADD COLUMN county TEXT,           -- Län (t.ex. "vastra_gotaland")
+ADD COLUMN municipality TEXT,     -- Kommun (t.ex. "goteborg")  
+ADD COLUMN city TEXT;             -- Stad (t.ex. "Göteborg")
 
-## Premium-effekter
-
-| Effekt | Beskrivning |
-|--------|-------------|
-| **Strategisk gradient** | Döljer ansikten men framhäver handskakningen |
-| **Subtil zoom** | `scale(1.02)` animation vid laddning |
-| **Djup-lager** | Flera gradient-lager för sofistikerat djup |
-| **Vinjett** | Ramar in bilden och drar fokus mot mitten |
-| **Fade-in** | Smooth transition när bilden laddat |
-
----
-
-## Teknisk Implementation
-
-### Komponentstruktur
-
-```text
-AnimatedBackdrop (omskriven)
-├── Image Element
-│   ├── object-fit: cover
-│   ├── object-position: center 35%
-│   └── Subtle scale animation
-├── Top Gradient (döljer ansikten)
-│   └── linear-gradient: svart 0-40%
-├── Radial Spotlight Gradient
-│   └── Ljusare på handskakningen
-├── Bottom Gradient
-│   └── Fade till svart nedtill
-├── Vinjett
-│   └── box-shadow: inset
-└── Loading State
-    └── Fade-in transition
+ALTER TABLE freelancer_requests
+ADD COLUMN county TEXT,
+ADD COLUMN municipality TEXT,
+ADD COLUMN city TEXT;
 ```
 
----
+**Sveriges 21 län** kommer vara fördefinierade med ID och namn.
 
-## Gradient-strategi för att dölja ansikten
+### 2. Nya Komponenter
 
-```text
-Vertikal gradientfördelning:
+#### `SwedenMap.tsx`
+- SVG-baserad interaktiv karta
+- Visar alla 21 svenska län som klickbara områden
+- Bubblor med antal uppdrag per län
+- Hover-effekter och animationer
+- Zoom-funktion för att visa kommuner
 
-0%   ████████████████████████  Helt mörkt (95% opacity)
-20%  ████████████████████████  Fortfarande mörkt (85%)
-35%  ████████████████          Börjar ljusna (60%) - Ansiktenas nederkant
-50%  ████████                  Ljusast (40%) - HANDSKAKNINGEN
-65%  ████████████████          Mörknar igen (60%)
-80%  ████████████████████████  Mörkt (80%)
-100% ████████████████████████  Helt mörkt (95%)
+#### `MapDashboard.tsx`
+- Huvudcontainer med tvåkolumnslayout
+- Hanterar state för valt län/kommun/stad
+- Synkroniserar filtrering mellan karta och lista
+
+#### `LocationBreadcrumb.tsx`
+- Visar aktuell navigeringsväg
+- Klickbar för att gå tillbaka
+
+#### `FilteredAssignmentList.tsx`
+- Listar uppdrag baserat på kartval
+- Visar antal träffar
+- Smooth scroll och animationer
+
+### 3. Geodata
+Skapa en statisk datafil med Sveriges geografiska struktur:
+
+```typescript
+// src/data/swedenGeoData.ts
+export const SWEDISH_COUNTIES = {
+  stockholm: {
+    name: "Stockholms län",
+    municipalities: {
+      stockholm: { name: "Stockholm", cities: ["Stockholm", "Kista", "Bromma"] },
+      solna: { name: "Solna", cities: ["Solna", "Hagalund"] },
+      // ...
+    }
+  },
+  vastra_gotaland: {
+    name: "Västra Götalands län",
+    municipalities: {
+      goteborg: { name: "Göteborg", cities: ["Göteborg", "Angered", "Majorna"] },
+      molndal: { name: "Mölndal", cities: ["Mölndal"] },
+      // ...
+    }
+  },
+  // ... alla 21 län
+};
 ```
 
----
+### 4. Uppdatera Ansökningsformuläret
+Lägga till platsval i `RequestFreelancerModal.tsx`:
+- Nytt steg: "Var befinner du dig?"
+- Dropdown: Välj län → kommun → stad
+- Spara till databasen
 
-## Förändring från video till bild
-
-| Före (Video) | Efter (Bild) |
-|--------------|--------------|
-| Video-element | Img-element |
-| playbackRate-hantering | Ingen (statisk) |
-| canplaythrough-event | onLoad-event |
-| visibility-hantering | Inte nödvändigt |
-| Större filstorlek | Lättare laddning |
+### 5. Befintliga Flikar Bevaras
+De andra flikarna (Portfolio, Profil, Abonnemang, Gemenskap) behålls men flyttas till en sidopanel eller meny.
 
 ---
 
-## Filändringar
+## Implementation (Steg-för-steg)
 
-| Fil | Åtgärd |
-|-----|--------|
-| `src/assets/partnership-backdrop.jpeg` | **Ny** - Kopierad bild |
-| `src/components/AnimatedBackdrop.tsx` | **Ersätts** - Bild + gradients |
+### Fas 1: Databasmigrering
+1. Skapa migrering för nya kolumner i `assignments` och `freelancer_requests`
+2. Uppdatera `assignments_public` view
+
+### Fas 2: Geodata
+1. Skapa `src/data/swedenGeoData.ts` med alla län, kommuner och städer
+2. Skapa SVG-kartdata för Sverige
+
+### Fas 3: Kartkomponent
+1. Bygga `SwedenMap.tsx` med interaktiv SVG
+2. Implementera bubblor med antal uppdrag
+3. Lägg till klick-hantering och zoom
+
+### Fas 4: Dashboard-omdesign
+1. Skapa `MapDashboard.tsx` med tvåkolumnslayout
+2. Implementera synkroniserad filtrering
+3. Lägg till breadcrumb-navigation
+4. Behåll tillgång till övriga flikar via meny
+
+### Fas 5: Formuläruppdatering
+1. Lägg till platsval i ansökningsformuläret
+2. Validera och spara platsinformation
 
 ---
 
-## Resultat
-
-En premium, professionell bildbackdrop som kommunicerar:
-- **Samarbete** - Handskakningen är tydligt synlig och fokuserad
-- **Professionalitet** - Mörka gradienter ger exklusiv känsla
-- **Anonymitet** - Ansiktena är diskret dolda
-- **Elegans** - Subtila animationer och mjuka övergångar
-- **Prestanda** - Lättare än video, snabbare laddning
+## Fördelar
+- **Visuellt**: Snyggt och minimalistiskt med kartfokus
+- **Användarvänligt**: Enkelt att se var uppdrag finns
+- **Effektivt**: Snabb filtrering per geografiskt område
+- **Skalbart**: Lätt att lägga till fler filter i framtiden
 
