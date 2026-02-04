@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { SWEDISH_COUNTIES } from "@/data/swedenGeoData";
 import { MapPin } from "lucide-react";
@@ -68,6 +68,9 @@ export default function SwedenMapPremium({
   onCountyClick,
   onReset 
 }: SwedenMapPremiumProps) {
+  const [hoveredCounty, setHoveredCounty] = useState<string | null>(null);
+  const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
+
   const countsByCounty = useMemo(() => {
     const map = new Map<string, number>();
     assignmentCounts.forEach(({ countyId, count }) => {
@@ -170,6 +173,7 @@ export default function SwedenMapPremium({
             const count = countsByCounty.get(countyId) || 0;
             const county = SWEDISH_COUNTIES[countyId];
             const isSelected = selectedCounty === countyId;
+            const isHovered = hoveredCounty === countyId;
             const hasAssignments = count > 0;
             const opacity = getCountyOpacity(count);
             
@@ -180,25 +184,31 @@ export default function SwedenMapPremium({
                   fill={
                     isSelected 
                       ? "url(#selectedGradient)" 
-                      : hasAssignments 
-                        ? `rgba(59, 130, 246, ${opacity})`
-                        : "rgba(248, 250, 252, 0.8)"
+                      : isHovered
+                        ? "rgba(59, 130, 246, 0.5)"
+                        : hasAssignments 
+                          ? `rgba(59, 130, 246, ${opacity})`
+                          : "rgba(248, 250, 252, 0.8)"
                   }
-                  stroke={isSelected ? "#0f172a" : hasAssignments ? "#3b82f6" : "#e2e8f0"}
-                  strokeWidth={isSelected ? 2.5 : 1.5}
-                  className="cursor-pointer"
-                  filter={isSelected ? "url(#dropShadow)" : undefined}
+                  stroke={isSelected ? "#0f172a" : isHovered ? "#1d4ed8" : hasAssignments ? "#3b82f6" : "#e2e8f0"}
+                  strokeWidth={isSelected ? 2.5 : isHovered ? 2 : 1.5}
+                  className="cursor-pointer transition-colors"
+                  filter={isSelected || isHovered ? "url(#dropShadow)" : undefined}
                   whileHover={{ 
                     scale: 1.02,
                     transition: { duration: 0.2 }
                   }}
                   onClick={() => onCountyClick(countyId)}
+                  onMouseEnter={(e) => {
+                    setHoveredCounty(countyId);
+                    const rect = (e.target as SVGPathElement).getBoundingClientRect();
+                    setTooltipPos({ x: rect.left + rect.width / 2, y: rect.top });
+                  }}
+                  onMouseLeave={() => setHoveredCounty(null)}
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 0.02 * index, duration: 0.3 }}
                 />
-                
-                <title>{county?.name}: {count} uppdrag</title>
               </g>
             );
           })}
@@ -259,6 +269,29 @@ export default function SwedenMapPremium({
           })}
         </svg>
       </div>
+
+      {/* Tooltip */}
+      {hoveredCounty && (
+        <motion.div
+          initial={{ opacity: 0, y: 5 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 5 }}
+          className="absolute z-50 pointer-events-none"
+          style={{
+            left: tooltipPos.x,
+            top: tooltipPos.y - 60,
+            transform: 'translateX(-50%)'
+          }}
+        >
+          <div className="bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-xl border border-slate-700">
+            <div className="font-semibold text-sm">{SWEDISH_COUNTIES[hoveredCounty]?.name}</div>
+            <div className="text-xs text-slate-300 mt-0.5">
+              {countsByCounty.get(hoveredCounty) || 0} {(countsByCounty.get(hoveredCounty) || 0) === 1 ? 'uppdrag' : 'uppdrag'}
+            </div>
+          </div>
+          <div className="w-3 h-3 bg-slate-900 rotate-45 mx-auto -mt-1.5 border-r border-b border-slate-700" />
+        </motion.div>
+      )}
 
       {/* Legend */}
       <div className="flex items-center justify-center gap-6 mt-4 text-xs text-muted-foreground">
