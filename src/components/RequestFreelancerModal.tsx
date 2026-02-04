@@ -697,15 +697,10 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
 
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="max-w-[calc(100%-2rem)] mx-4 h-auto max-h-[85dvh] p-0 bg-background rounded-[2rem] sm:rounded-2xl fixed bottom-4 sm:relative overflow-hidden">
-          <div className="flex flex-col">
-            {/* Drag handle indicator */}
-            <div className="flex justify-center pt-3 pb-1">
-              <div className="w-10 h-1 bg-muted-foreground/30 rounded-full" />
-            </div>
-            
+        <DialogContent className="w-full h-[100dvh] max-w-full max-h-full p-0 bg-background rounded-none fixed inset-0 overflow-hidden">
+          <div className="flex flex-col h-full">
             {/* Progress bar */}
-            <div className="bg-muted h-1.5 mx-6 rounded-full">
+            <div className="bg-muted h-1.5 mx-6 mt-4 rounded-full">
               <div 
                 className="bg-primary h-1.5 transition-all duration-300 rounded-full"
                 style={{ width: `${((currentStep + 1) / mobileSteps.length) * 100}%` }}
@@ -725,7 +720,7 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
 
             {/* Form content - with premium swipe support */}
             <Form {...form}>
-              <form className="flex flex-col px-6">
+              <form className="flex flex-col flex-1 px-6 overflow-hidden">
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.div
                     key={currentStep}
@@ -759,14 +754,14 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
                       scale: 0.98,
                       cursor: "grabbing"
                     }}
-                    className="touch-pan-y will-change-transform"
+                    className="touch-pan-y will-change-transform flex-1"
                   >
                     {step.isSummary ? (
-                      <div className="max-h-[40dvh] overflow-y-auto pb-2">
+                      <div className="flex-1 overflow-y-auto pb-2">
                         {renderSummary()}
                       </div>
                     ) : (
-                      <div className="py-4 max-w-sm mx-auto w-full">
+                      <div className="py-6 max-w-sm mx-auto w-full">
                         {step.fields.map(fieldName => (
                           <div key={fieldName}>
                             {renderMobileField(fieldName)}
@@ -777,8 +772,8 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
                   </motion.div>
                 </AnimatePresence>
 
-                {/* Navigation - compact */}
-                <div className="pb-5 pt-3 space-y-2">
+                {/* Navigation - fixed at bottom */}
+                <div className="pb-8 pt-4 space-y-2 mt-auto">
                   <div className="flex gap-3">
                     {currentStep > 0 && (
                       <button
