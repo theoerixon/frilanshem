@@ -1,10 +1,11 @@
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
-import SwedenMap from "./SwedenMap";
+import SwedenMapPremium from "./SwedenMapPremium";
 import LocationBreadcrumb from "./LocationBreadcrumb";
 import FilteredAssignmentList from "./FilteredAssignmentList";
-import { getMunicipalitiesArray, getCitiesArray } from "@/data/swedenGeoData";
+import { getMunicipalitiesArray, getCitiesArray, getCountyName } from "@/data/swedenGeoData";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { MapPin, Filter } from "lucide-react";
 
 interface Assignment {
   id: string;
@@ -21,7 +22,7 @@ interface Assignment {
   city: string | null;
 }
 
-interface MapDashboardProps {
+interface PremiumMapDashboardProps {
   assignments: Assignment[];
   loading: boolean;
   categoryLabels: Record<string, string>;
@@ -30,14 +31,14 @@ interface MapDashboardProps {
   canAccept: boolean;
 }
 
-export default function MapDashboard({
+export default function PremiumMapDashboard({
   assignments,
   loading,
   categoryLabels,
   onAccept,
   onDecline,
   canAccept
-}: MapDashboardProps) {
+}: PremiumMapDashboardProps) {
   const [selectedCounty, setSelectedCounty] = useState<string | null>(null);
   const [selectedMunicipality, setSelectedMunicipality] = useState<string | null>(null);
   const [selectedCity, setSelectedCity] = useState<string | null>(null);
@@ -106,14 +107,24 @@ export default function MapDashboard({
   return (
     <div className="space-y-6">
       {/* Breadcrumb navigation */}
-      <div className="bg-card border border-border rounded-xl p-4">
+      <motion.div 
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="bg-gradient-to-r from-slate-50 to-blue-50/50 dark:from-slate-900/50 dark:to-blue-950/30 border border-primary/10 rounded-2xl p-5 shadow-sm"
+      >
+        <div className="flex items-center gap-3 mb-3">
+          <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
+            <MapPin className="w-4 h-4 text-primary" />
+          </div>
+          <h3 className="font-semibold text-sm text-foreground">Platsfilter</h3>
+        </div>
         <LocationBreadcrumb
           county={selectedCounty}
           municipality={selectedMunicipality}
           city={selectedCity}
           onNavigate={handleBreadcrumbNavigate}
         />
-      </div>
+      </motion.div>
 
       {/* Two-column layout */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -121,10 +132,13 @@ export default function MapDashboard({
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
-          className="bg-card border border-border rounded-xl p-4 lg:p-6"
+          className="bg-white dark:bg-card border border-primary/10 rounded-2xl p-6 shadow-sm"
         >
-          <h2 className="text-lg font-semibold mb-4">Uppdrag i Sverige</h2>
-          <SwedenMap
+          <div className="flex items-center gap-3 mb-4">
+            <h2 className="text-lg font-semibold text-foreground">Uppdrag i Sverige</h2>
+          </div>
+          
+          <SwedenMapPremium
             assignmentCounts={assignmentCounts}
             selectedCounty={selectedCounty}
             onCountyClick={handleCountyClick}
@@ -136,8 +150,13 @@ export default function MapDashboard({
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mt-4 space-y-3"
+              className="mt-6 space-y-4 p-4 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-primary/5"
             >
+              <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground mb-2">
+                <Filter className="w-4 h-4" />
+                Filtrera inom {getCountyName(selectedCounty)}
+              </div>
+              
               <Select
                 value={selectedMunicipality || ""}
                 onValueChange={(value) => {
@@ -145,7 +164,7 @@ export default function MapDashboard({
                   setSelectedCity(null);
                 }}
               >
-                <SelectTrigger className="w-full">
+                <SelectTrigger className="w-full bg-white dark:bg-card">
                   <SelectValue placeholder="Välj kommun (valfritt)" />
                 </SelectTrigger>
                 <SelectContent>
@@ -162,7 +181,7 @@ export default function MapDashboard({
                   value={selectedCity || ""}
                   onValueChange={(value) => setSelectedCity(value || null)}
                 >
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger className="w-full bg-white dark:bg-card">
                     <SelectValue placeholder="Välj stad (valfritt)" />
                   </SelectTrigger>
                   <SelectContent>
@@ -182,9 +201,15 @@ export default function MapDashboard({
         <motion.div
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
-          className="bg-card border border-border rounded-xl p-4 lg:p-6 max-h-[700px] overflow-y-auto"
+          className="bg-white dark:bg-card border border-primary/10 rounded-2xl p-6 shadow-sm max-h-[750px] overflow-y-auto"
         >
-          <h2 className="text-lg font-semibold mb-4">Tillgängliga uppdrag</h2>
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-lg font-semibold text-foreground">Tillgängliga uppdrag</h2>
+            <span className="text-sm text-muted-foreground bg-primary/5 px-3 py-1 rounded-full">
+              {filteredAssignments.length} st
+            </span>
+          </div>
+          
           <FilteredAssignmentList
             assignments={filteredAssignments}
             loading={loading}
