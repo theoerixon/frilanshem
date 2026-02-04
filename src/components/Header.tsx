@@ -13,7 +13,7 @@ interface HeaderProps {
 
 const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { user, profile, isAdmin } = useAuth();
+  const { user, profile } = useAuth();
   const navigate = useNavigate();
 
   const navLinks: { href: string; label: string }[] = [];
@@ -34,11 +34,7 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
   };
 
   const handleDashboardClick = () => {
-    if (isAdmin) {
-      navigate("/admin");
-    } else {
-      navigate("/dashboard");
-    }
+    navigate("/dashboard");
   };
 
   return (

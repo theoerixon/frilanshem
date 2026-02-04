@@ -11,7 +11,6 @@ const CookiePolicy = lazy(() => import("@/pages/CookiePolicy"));
 const GDPR = lazy(() => import("@/pages/GDPR"));
 const FreelancerAuth = lazy(() => import("@/pages/FreelancerAuth"));
 const Dashboard = lazy(() => import("@/pages/Dashboard"));
-const Admin = lazy(() => import("@/pages/Admin"));
 const ForFreelancersPage = lazy(() => import("@/pages/ForFreelancersPage"));
 const AboutUs = lazy(() => import("@/pages/AboutUs"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
@@ -42,7 +41,6 @@ export default function AnimatedRoutes() {
           <Route path="/om-oss" element={<AboutUs />} />
           <Route path="/frilansare/logga-in" element={<FreelancerAuth />} />
           <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/admin" element={<Admin />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
