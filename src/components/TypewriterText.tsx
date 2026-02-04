@@ -15,10 +15,10 @@ const TypewriterText = forwardRef<HTMLElement, TypewriterTextProps>(({
   delay = 0,
   characterDelay = 0.03,
   as: Component = "span",
-}, ref) => {
+}, forwardedRef) => {
   const internalRef = useRef<HTMLElement>(null);
-  const combinedRef = ref || internalRef;
-  const isInView = useInView(combinedRef as React.RefObject<HTMLElement>, { once: true, margin: "-50px" });
+  // Always use internalRef for useInView - this is the ref attached to DOM
+  const isInView = useInView(internalRef, { once: true, margin: "-50px" });
 
   const characters = text.split("");
 
@@ -49,9 +49,19 @@ const TypewriterText = forwardRef<HTMLElement, TypewriterTextProps>(({
     },
   };
 
+  // Combine refs properly
+  const setRefs = (node: HTMLElement | null) => {
+    (internalRef as React.MutableRefObject<HTMLElement | null>).current = node;
+    if (typeof forwardedRef === 'function') {
+      forwardedRef(node);
+    } else if (forwardedRef) {
+      forwardedRef.current = node;
+    }
+  };
+
   return (
     <Component
-      ref={combinedRef as React.Ref<any>}
+      ref={setRefs as React.Ref<any>}
       className={className}
     >
       <motion.span
