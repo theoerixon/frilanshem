@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -111,10 +111,10 @@
   }
 
   .heading-hero {
-    font-family: 'Anton', -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
-    @apply text-5xl md:text-6xl lg:text-7xl font-normal tracking-tight leading-none;
+    font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+    @apply text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight leading-none;
     text-shadow: 0 2px 40px rgba(0, 0, 0, 0.3);
-    letter-spacing: 0.01em;
+    letter-spacing: -0.02em;
     text-transform: none;
   }
 
