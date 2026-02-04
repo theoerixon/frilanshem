@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ChevronLeft, ChevronRight, CheckCircle2, Mail, Clock } from "lucide-react";
+import { ChevronLeft, ChevronRight, CheckCircle2, Mail, Clock, MapPin } from "lucide-react";
 import { motion, AnimatePresence, PanInfo } from "framer-motion";
 import {
   Dialog,
@@ -33,6 +33,13 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { supabase } from "@/integrations/supabase/client";
 import { getCategoryLabel } from "@/data/freelancerCategories";
 import CategoryCombobox from "@/components/CategoryCombobox";
+import { 
+  getCountiesArray, 
+  getMunicipalitiesArray, 
+  getCitiesArray,
+  getCountyName,
+  getMunicipalityName 
+} from "@/data/swedenGeoData";
 
 const formSchema = z.object({
   name: z.string().trim().min(2, "Ange ditt namn").max(100, "Max 100 tecken"),
@@ -45,6 +52,9 @@ const formSchema = z.object({
   description: z.string().trim().min(20, "Beskriv uppdraget mer utförligt (minst 20 tecken)").max(2000, "Max 2000 tecken"),
   budget: z.string().min(1, "Välj en budget"),
   timeline: z.string().min(1, "Välj en tidsram"),
+  county: z.string().min(1, "Välj ett län"),
+  municipality: z.string().optional(),
+  city: z.string().optional(),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -84,12 +94,20 @@ const mobileSteps = [
   { fields: ["description"], title: "Beskrivning", subtitle: "Berätta mer om uppdraget", isSummary: false },
   { fields: ["budget"], title: "Din budget", subtitle: "Välj budgetintervall", isSummary: false },
   { fields: ["timeline"], title: "Tidsram", subtitle: "När behöver du hjälp?", isSummary: false },
+  { fields: ["location"], title: "Var befinner du dig?", subtitle: "Välj plats för uppdraget", isSummary: false },
   { fields: [], title: "Granska dina svar", subtitle: "Kontrollera att allt stämmer", isSummary: true },
 ];
 
 // Helper functions for displaying values
 const getBudgetLabel = (value: string) => budgets.find(b => b.value === value)?.label || value;
 const getTimelineLabel = (value: string) => timelines.find(t => t.value === value)?.label || value;
+const getLocationLabel = (county: string, municipality?: string, city?: string) => {
+  const parts = [];
+  if (county) parts.push(getCountyName(county));
+  if (municipality && county) parts.push(getMunicipalityName(county, municipality));
+  if (city) parts.push(city);
+  return parts.join(", ") || "Ej valt";
+};
 
 const STORAGE_KEY = "freelancer_request_draft";
 
@@ -148,8 +166,15 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
       description: "",
       budget: "",
       timeline: "",
+      county: "",
+      municipality: "",
+      city: "",
     },
   });
+
+  // Watch county and municipality for cascading selects
+  const watchedCounty = form.watch("county");
+  const watchedMunicipality = form.watch("municipality");
 
   // Check for existing draft on mount
   useEffect(() => {
@@ -231,6 +256,9 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
           description: data.description,
           budget: data.budget,
           timeline: data.timeline,
+          county: data.county || null,
+          municipality: data.municipality || null,
+          city: data.city || null,
         })
         .select('id')
         .single();
@@ -609,6 +637,102 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
             )}
           />
         );
+      case "location":
+        return (
+          <div className="space-y-4">
+            <FormField
+              control={form.control}
+              name="county"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-muted-foreground">Län *</FormLabel>
+                  <Select 
+                    onValueChange={(value) => {
+                      field.onChange(value);
+                      form.setValue("municipality", "");
+                      form.setValue("city", "");
+                    }} 
+                    value={field.value}
+                  >
+                    <FormControl>
+                      <SelectTrigger className="h-14 text-lg">
+                        <SelectValue placeholder="Välj län" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent className="max-h-[300px]">
+                      {getCountiesArray().map((c) => (
+                        <SelectItem key={c.id} value={c.id}>
+                          {c.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            
+            {watchedCounty && (
+              <FormField
+                control={form.control}
+                name="municipality"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-muted-foreground">Kommun (valfritt)</FormLabel>
+                    <Select 
+                      onValueChange={(value) => {
+                        field.onChange(value);
+                        form.setValue("city", "");
+                      }} 
+                      value={field.value}
+                    >
+                      <FormControl>
+                        <SelectTrigger className="h-14 text-lg">
+                          <SelectValue placeholder="Välj kommun" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent className="max-h-[300px]">
+                        {getMunicipalitiesArray(watchedCounty).map((m) => (
+                          <SelectItem key={m.id} value={m.id}>
+                            {m.name}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            )}
+            
+            {watchedCounty && watchedMunicipality && (
+              <FormField
+                control={form.control}
+                name="city"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-muted-foreground">Stad (valfritt)</FormLabel>
+                    <Select onValueChange={field.onChange} value={field.value}>
+                      <FormControl>
+                        <SelectTrigger className="h-14 text-lg">
+                          <SelectValue placeholder="Välj stad" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent className="max-h-[300px]">
+                        {getCitiesArray(watchedCounty, watchedMunicipality).map((city) => (
+                          <SelectItem key={city} value={city}>
+                            {city}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            )}
+          </div>
+        );
       default:
         return null;
     }
@@ -678,6 +802,20 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
             <div className="space-y-1">
               <SummaryRow label="Budget" value={getBudgetLabel(formValues.budget)} stepIndex={8} />
               <SummaryRow label="Tidsram" value={getTimelineLabel(formValues.timeline)} stepIndex={9} />
+            </div>
+          </div>
+
+          <div className="bg-muted/50 rounded-lg p-4">
+            <h4 className="text-sm font-medium text-muted-foreground mb-2 flex items-center gap-2">
+              <MapPin className="w-4 h-4" />
+              Plats
+            </h4>
+            <div className="space-y-1">
+              <SummaryRow 
+                label="Plats" 
+                value={getLocationLabel(formValues.county, formValues.municipality, formValues.city)} 
+                stepIndex={10} 
+              />
             </div>
           </div>
         </div>
@@ -1023,6 +1161,109 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
                           {timelines.map((t) => (
                             <SelectItem key={t.value} value={t.value}>
                               {t.label}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+            </div>
+
+            {/* Location */}
+            <div className="space-y-4 pt-4 border-t border-border">
+              <h3 className="font-medium text-sm text-muted-foreground uppercase tracking-wider flex items-center gap-2">
+                <MapPin className="w-4 h-4" />
+                Plats
+              </h3>
+
+              <div className="grid sm:grid-cols-3 gap-4">
+                <FormField
+                  control={form.control}
+                  name="county"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Län *</FormLabel>
+                      <Select 
+                        onValueChange={(value) => {
+                          field.onChange(value);
+                          form.setValue("municipality", "");
+                          form.setValue("city", "");
+                        }} 
+                        value={field.value}
+                      >
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Välj län" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent className="max-h-[300px]">
+                          {getCountiesArray().map((c) => (
+                            <SelectItem key={c.id} value={c.id}>
+                              {c.name}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="municipality"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Kommun</FormLabel>
+                      <Select 
+                        onValueChange={(value) => {
+                          field.onChange(value);
+                          form.setValue("city", "");
+                        }} 
+                        value={field.value}
+                        disabled={!watchedCounty}
+                      >
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Välj kommun" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent className="max-h-[300px]">
+                          {watchedCounty && getMunicipalitiesArray(watchedCounty).map((m) => (
+                            <SelectItem key={m.id} value={m.id}>
+                              {m.name}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="city"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Stad</FormLabel>
+                      <Select 
+                        onValueChange={field.onChange} 
+                        value={field.value}
+                        disabled={!watchedMunicipality}
+                      >
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Välj stad" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent className="max-h-[300px]">
+                          {watchedCounty && watchedMunicipality && getCitiesArray(watchedCounty, watchedMunicipality).map((city) => (
+                            <SelectItem key={city} value={city}>
+                              {city}
                             </SelectItem>
                           ))}
                         </SelectContent>
