@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -109,10 +111,11 @@
   }
 
   .heading-hero {
-    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
-    @apply text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight;
+    font-family: 'Anton', -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+    @apply text-5xl md:text-6xl lg:text-7xl font-normal tracking-tight leading-none;
     text-shadow: 0 2px 40px rgba(0, 0, 0, 0.3);
-    letter-spacing: -0.025em;
+    letter-spacing: 0.01em;
+    text-transform: none;
   }
 
   .heading-lg {
