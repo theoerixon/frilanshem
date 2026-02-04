@@ -13,6 +13,7 @@ import {
   Shield,
   CreditCard,
   MessageSquare,
+  Map,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useSubscription } from "@/hooks/useSubscription";
@@ -25,6 +26,7 @@ import ProfileCard from "@/components/dashboard/ProfileCard";
 import PortfolioGrid from "@/components/dashboard/PortfolioGrid";
 import SubscriptionTab from "@/components/dashboard/SubscriptionTab";
 import CommunityChat from "@/components/dashboard/CommunityChat";
+import MapDashboard from "@/components/dashboard/MapDashboard";
 
 interface Assignment {
   id: string;
@@ -38,6 +40,9 @@ interface Assignment {
   deadline: string | null;
   status: string;
   created_at: string;
+  county: string | null;
+  municipality: string | null;
+  city: string | null;
 }
 
 interface PortfolioItem {
@@ -59,7 +64,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   copywriter: "Copywriter",
 };
 
-type TabType = "assignments" | "portfolio" | "profile" | "subscription" | "community";
+type TabType = "map" | "assignments" | "portfolio" | "profile" | "subscription" | "community";
 
 const Dashboard = () => {
   const { user, profile, categories, isAdmin, loading, signOut, refreshProfile } = useAuth();
@@ -67,7 +72,7 @@ const Dashboard = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
 
-  const [activeTab, setActiveTab] = useState<TabType>("assignments");
+  const [activeTab, setActiveTab] = useState<TabType>("map");
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [portfolioItems, setPortfolioItems] = useState<PortfolioItem[]>([]);
   const [loadingAssignments, setLoadingAssignments] = useState(true);
@@ -370,6 +375,17 @@ const Dashboard = () => {
           {/* Tabs */}
           <div className="flex gap-1 mb-6 border-b border-border overflow-x-auto">
             <button
+              onClick={() => setActiveTab("map")}
+              className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 -mb-px transition-colors whitespace-nowrap ${
+                activeTab === "map"
+                  ? "border-white text-foreground"
+                  : "border-transparent text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              <Map className="w-4 h-4" />
+              Karta
+            </button>
+            <button
               onClick={() => setActiveTab("assignments")}
               className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 -mb-px transition-colors whitespace-nowrap ${
                 activeTab === "assignments"
@@ -429,6 +445,18 @@ const Dashboard = () => {
           </div>
 
           {/* Tab content */}
+          {/* Map tab - new default */}
+          {activeTab === "map" && (
+            <MapDashboard
+              assignments={pendingAssignments}
+              loading={loadingAssignments}
+              categoryLabels={CATEGORY_LABELS}
+              onAccept={hasIncompleteAssignment ? undefined : handleAcceptAssignment}
+              onDecline={handleDeclineAssignment}
+              canAccept={!hasIncompleteAssignment && subscribed && canAcceptAssignments}
+            />
+          )}
+
           {activeTab === "assignments" && (
             <div className="space-y-6">
               {loadingAssignments ? (

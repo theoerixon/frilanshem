@@ -19,9 +19,11 @@ export type Database = {
           accepted_at: string | null
           assigned_freelancer_id: string | null
           budget_range: string | null
+          city: string | null
           company_name: string
           contact_email: string
           contact_phone: string | null
+          county: string | null
           created_at: string
           customer_approved_at: string | null
           customer_declined_at: string | null
@@ -29,6 +31,7 @@ export type Database = {
           declined_at: string | null
           description: string
           id: string
+          municipality: string | null
           required_category: Database["public"]["Enums"]["freelancer_category"]
           status: Database["public"]["Enums"]["assignment_status"]
           title: string
@@ -38,9 +41,11 @@ export type Database = {
           accepted_at?: string | null
           assigned_freelancer_id?: string | null
           budget_range?: string | null
+          city?: string | null
           company_name: string
           contact_email: string
           contact_phone?: string | null
+          county?: string | null
           created_at?: string
           customer_approved_at?: string | null
           customer_declined_at?: string | null
@@ -48,6 +53,7 @@ export type Database = {
           declined_at?: string | null
           description: string
           id?: string
+          municipality?: string | null
           required_category: Database["public"]["Enums"]["freelancer_category"]
           status?: Database["public"]["Enums"]["assignment_status"]
           title: string
@@ -57,9 +63,11 @@ export type Database = {
           accepted_at?: string | null
           assigned_freelancer_id?: string | null
           budget_range?: string | null
+          city?: string | null
           company_name?: string
           contact_email?: string
           contact_phone?: string | null
+          county?: string | null
           created_at?: string
           customer_approved_at?: string | null
           customer_declined_at?: string | null
@@ -67,6 +75,7 @@ export type Database = {
           declined_at?: string | null
           description?: string
           id?: string
+          municipality?: string | null
           required_category?: Database["public"]["Enums"]["freelancer_category"]
           status?: Database["public"]["Enums"]["assignment_status"]
           title?: string
@@ -376,11 +385,14 @@ export type Database = {
         Row: {
           budget: string
           category: string
+          city: string | null
           company: string | null
+          county: string | null
           created_at: string
           description: string
           email: string
           id: string
+          municipality: string | null
           name: string
           personnummer: string
           phone: string
@@ -392,11 +404,14 @@ export type Database = {
         Insert: {
           budget: string
           category: string
+          city?: string | null
           company?: string | null
+          county?: string | null
           created_at?: string
           description: string
           email: string
           id?: string
+          municipality?: string | null
           name: string
           personnummer: string
           phone: string
@@ -408,11 +423,14 @@ export type Database = {
         Update: {
           budget?: string
           category?: string
+          city?: string | null
           company?: string | null
+          county?: string | null
           created_at?: string
           description?: string
           email?: string
           id?: string
+          municipality?: string | null
           name?: string
           personnummer?: string
           phone?: string
@@ -938,14 +956,17 @@ export type Database = {
           accepted_at: string | null
           assigned_freelancer_id: string | null
           budget_range: string | null
+          city: string | null
           company_name: string | null
           contact_email: string | null
           contact_phone: string | null
+          county: string | null
           created_at: string | null
           deadline: string | null
           declined_at: string | null
           description: string | null
           id: string | null
+          municipality: string | null
           required_category:
             | Database["public"]["Enums"]["freelancer_category"]
             | null
@@ -957,14 +978,17 @@ export type Database = {
           accepted_at?: string | null
           assigned_freelancer_id?: string | null
           budget_range?: string | null
+          city?: string | null
           company_name?: string | null
           contact_email?: never
           contact_phone?: never
+          county?: string | null
           created_at?: string | null
           deadline?: string | null
           declined_at?: string | null
           description?: string | null
           id?: string | null
+          municipality?: string | null
           required_category?:
             | Database["public"]["Enums"]["freelancer_category"]
             | null
@@ -976,14 +1000,17 @@ export type Database = {
           accepted_at?: string | null
           assigned_freelancer_id?: string | null
           budget_range?: string | null
+          city?: string | null
           company_name?: string | null
           contact_email?: never
           contact_phone?: never
+          county?: string | null
           created_at?: string | null
           deadline?: string | null
           declined_at?: string | null
           description?: string | null
           id?: string | null
+          municipality?: string | null
           required_category?:
             | Database["public"]["Enums"]["freelancer_category"]
             | null
