@@ -697,7 +697,7 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
 
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="w-full h-[100dvh] max-w-full max-h-full p-0 bg-background rounded-none fixed inset-0 overflow-hidden">
+        <DialogContent className="w-full h-[100dvh] max-w-full max-h-full p-0 bg-background rounded-none left-0 top-0 translate-x-0 translate-y-0 overflow-hidden">
           <div className="flex flex-col h-full">
             {/* Progress bar */}
             <div className="bg-muted h-1.5 mx-6 mt-4 rounded-full">
