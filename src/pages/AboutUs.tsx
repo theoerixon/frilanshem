@@ -40,9 +40,8 @@ const AboutUs = () => {
     <PageTransition>
       <div className="min-h-screen">
         <Header
-        onRequestFreelancer={() => setIsRequestModalOpen(true)} 
-        onFreelancerSignup={() => setIsSignupModalOpen(true)}
-      />
+          onRequestFreelancer={() => setIsRequestModalOpen(true)} 
+        />
       
       <main>
         {/* Hero Section */}

@@ -36,7 +36,6 @@ const Index = () => {
       <div className="min-h-screen relative z-10">
         <Header
           onRequestFreelancer={handleOpenRequestModal} 
-          onFreelancerSignup={() => setIsSignupModalOpen(true)}
           onOpenCustomerPortal={handleOpenCustomerPortal}
         />
         <main>
