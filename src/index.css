@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -105,8 +105,8 @@
   }
 
   .heading-xl {
-    @apply text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight;
-    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
+    @apply text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight;
+    font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
     letter-spacing: -0.02em;
   }
 
@@ -120,13 +120,13 @@
 
   .heading-lg {
     @apply text-3xl md:text-4xl font-bold tracking-tight;
-    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
+    font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
     letter-spacing: -0.02em;
   }
 
   .heading-md {
     @apply text-2xl md:text-3xl font-bold tracking-tight;
-    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
+    font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
     letter-spacing: -0.015em;
   }
 
