@@ -26,10 +26,10 @@ const Footer = () => {
           transition={{ duration: 0.6 }}
         >
           <div className="md:col-span-1">
-            <a href="#" className="flex items-center gap-3">
+            <Link to="/" className="flex items-center gap-3" onClick={() => window.scrollTo({ top: 0, behavior: 'instant' })}>
               <img src={logo} alt="Frilanshem" className="h-10 w-10 object-contain" width={40} height={40} loading="lazy" />
               <span className="text-xl font-semibold">Frilanshem</span>
-            </a>
+            </Link>
             <p className="text-sm opacity-60 mt-4 max-w-xs">
               Vi kopplar ihop talang med möjligheter. Enklare frilansning för alla.
             </p>
