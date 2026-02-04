@@ -8,11 +8,10 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 interface HeaderProps {
   onRequestFreelancer: () => void;
-  onFreelancerSignup: () => void;
   onOpenCustomerPortal?: () => void;
 }
 
-const Header = ({ onRequestFreelancer, onFreelancerSignup, onOpenCustomerPortal }: HeaderProps) => {
+const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { user, profile, isAdmin } = useAuth();
   const navigate = useNavigate();
@@ -192,19 +191,6 @@ const Header = ({ onRequestFreelancer, onFreelancerSignup, onOpenCustomerPortal 
                       Ange din kod
                     </motion.button>
                     
-                    {/* Bli frilansare */}
-                    <motion.button 
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.1 }}
-                      onClick={() => {
-                        onFreelancerSignup();
-                        closeMobileMenu();
-                      }}
-                      className="w-full flex items-center justify-center h-12 px-5 text-sm font-medium border border-foreground/30 text-foreground rounded-xl hover:bg-foreground hover:text-background transition-colors"
-                    >
-                      Bli frilansare
-                    </motion.button>
                     
                     {/* Logga in link */}
                     <motion.div

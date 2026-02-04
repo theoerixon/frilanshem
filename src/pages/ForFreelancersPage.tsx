@@ -57,7 +57,6 @@ const ForFreelancersPage = () => {
       <div className="min-h-screen">
         <Header
           onRequestFreelancer={() => setIsRequestModalOpen(true)}
-          onFreelancerSignup={() => setIsSignupModalOpen(true)}
         />
 
         <main>
