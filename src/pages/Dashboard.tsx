@@ -23,6 +23,7 @@ import logo from "@/assets/logo-small.png";
 import AddPortfolioModal from "@/components/dashboard/AddPortfolioModal";
 import AssignmentCard from "@/components/dashboard/AssignmentCard";
 import ProfileCard from "@/components/dashboard/ProfileCard";
+import EditableProfileCard from "@/components/dashboard/EditableProfileCard";
 import PortfolioGrid from "@/components/dashboard/PortfolioGrid";
 import SubscriptionTab from "@/components/dashboard/SubscriptionTab";
 import CommunityChat from "@/components/dashboard/CommunityChat";
@@ -287,54 +288,63 @@ const Dashboard = () => {
             </p>
           </div>
 
-          {/* Premium Stats Cards */}
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-4 mb-8">
-            <div className="bg-white dark:bg-card rounded-2xl p-5 border border-primary/5 shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex items-center gap-3 mb-2">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/30 flex items-center justify-center">
-                  <Clock className="w-5 h-5 text-blue-500" />
-                </div>
-              </div>
-              <p className="text-2xl font-bold text-foreground">{pendingAssignments.length}</p>
-              <p className="text-xs text-muted-foreground mt-1">Nya uppdrag</p>
+          {/* Profile Edit Section - replaces stats cards */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            <div className="lg:col-span-2">
+              <EditableProfileCard
+                profile={profile}
+                verifiedCategories={verifiedCategories}
+                pendingCategories={pendingCategories}
+                categoryLabels={CATEGORY_LABELS}
+                onProfileUpdate={refreshProfile}
+              />
             </div>
-            <div className="bg-white dark:bg-card rounded-2xl p-5 border border-primary/5 shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex items-center gap-3 mb-2">
-                <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/30 flex items-center justify-center">
-                  <Briefcase className="w-5 h-5 text-amber-500" />
+            
+            {/* Quick stats sidebar */}
+            <div className="space-y-4">
+              <div className="bg-white dark:bg-card rounded-2xl p-5 border border-primary/5 shadow-sm">
+                <h3 className="text-sm font-medium text-muted-foreground mb-4">Statistik</h3>
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/30 flex items-center justify-center">
+                        <Clock className="w-4 h-4 text-blue-500" />
+                      </div>
+                      <span className="text-sm text-muted-foreground">Nya uppdrag</span>
+                    </div>
+                    <span className="font-semibold text-foreground">{pendingAssignments.length}</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <div className="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/30 flex items-center justify-center">
+                        <Briefcase className="w-4 h-4 text-amber-500" />
+                      </div>
+                      <span className="text-sm text-muted-foreground">Pågående</span>
+                    </div>
+                    <span className="font-semibold text-foreground">{acceptedAssignments.length}</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <div className="w-8 h-8 rounded-lg bg-green-50 dark:bg-green-950/30 flex items-center justify-center">
+                        <CheckCircle2 className="w-4 h-4 text-green-500" />
+                      </div>
+                      <span className="text-sm text-muted-foreground">Slutförda</span>
+                    </div>
+                    <span className="font-semibold text-foreground">{completedAssignments.length}</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <div className="w-8 h-8 rounded-lg bg-violet-50 dark:bg-violet-950/30 flex items-center justify-center">
+                        <CreditCard className="w-4 h-4 text-violet-500" />
+                      </div>
+                      <span className="text-sm text-muted-foreground">Denna månad</span>
+                    </div>
+                    <span className="font-semibold text-foreground">
+                      {monthlyUsage}{monthlyLimit > 0 ? <span className="text-muted-foreground text-sm">/{monthlyLimit}</span> : ""}
+                    </span>
+                  </div>
                 </div>
               </div>
-              <p className="text-2xl font-bold text-foreground">{acceptedAssignments.length}</p>
-              <p className="text-xs text-muted-foreground mt-1">Pågående</p>
-            </div>
-            <div className="bg-white dark:bg-card rounded-2xl p-5 border border-primary/5 shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex items-center gap-3 mb-2">
-                <div className="w-10 h-10 rounded-xl bg-green-50 dark:bg-green-950/30 flex items-center justify-center">
-                  <CheckCircle2 className="w-5 h-5 text-green-500" />
-                </div>
-              </div>
-              <p className="text-2xl font-bold text-foreground">{completedAssignments.length}</p>
-              <p className="text-xs text-muted-foreground mt-1">Slutförda</p>
-            </div>
-            <div className="bg-white dark:bg-card rounded-2xl p-5 border border-primary/5 shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex items-center gap-3 mb-2">
-                <div className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-800 flex items-center justify-center">
-                  <FolderOpen className="w-5 h-5 text-slate-500" />
-                </div>
-              </div>
-              <p className="text-2xl font-bold text-foreground">{portfolioItems.length}</p>
-              <p className="text-xs text-muted-foreground mt-1">Portfolio</p>
-            </div>
-            <div className="bg-white dark:bg-card rounded-2xl p-5 border border-primary/5 shadow-sm hover:shadow-md transition-shadow col-span-2 sm:col-span-1">
-              <div className="flex items-center gap-3 mb-2">
-                <div className="w-10 h-10 rounded-xl bg-violet-50 dark:bg-violet-950/30 flex items-center justify-center">
-                  <CreditCard className="w-5 h-5 text-violet-500" />
-                </div>
-              </div>
-              <p className="text-2xl font-bold text-foreground">
-                {monthlyUsage}{monthlyLimit > 0 ? <span className="text-muted-foreground text-lg">/{monthlyLimit}</span> : ""}
-              </p>
-              <p className="text-xs text-muted-foreground mt-1">Denna månad</p>
             </div>
           </div>
 
@@ -484,6 +494,10 @@ const Dashboard = () => {
                               isAccepted
                               freelancerId={profile.id}
                               freelancerName={profile.full_name}
+                              freelancerAvatar={profile.avatar_url || undefined}
+                              freelancerBio={profile.bio || undefined}
+                              freelancerEmail={profile.email}
+                              freelancerPhone={profile.phone || undefined}
                               onComplete={fetchAssignments}
                             />
                           ))}
@@ -512,6 +526,10 @@ const Dashboard = () => {
                               onDecline={() => handleDeclineAssignment(assignment.id)}
                               freelancerId={profile.id}
                               freelancerName={profile.full_name}
+                              freelancerAvatar={profile.avatar_url || undefined}
+                              freelancerBio={profile.bio || undefined}
+                              freelancerEmail={profile.email}
+                              freelancerPhone={profile.phone || undefined}
                             />
                           ))}
                         </div>
@@ -533,6 +551,10 @@ const Dashboard = () => {
                               isAccepted
                               freelancerId={profile.id}
                               freelancerName={profile.full_name}
+                              freelancerAvatar={profile.avatar_url || undefined}
+                              freelancerBio={profile.bio || undefined}
+                              freelancerEmail={profile.email}
+                              freelancerPhone={profile.phone || undefined}
                             />
                           ))}
                         </div>

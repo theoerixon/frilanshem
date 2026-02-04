@@ -45,6 +45,10 @@ interface AssignmentCardProps {
   isAccepted?: boolean;
   freelancerId?: string;
   freelancerName?: string;
+  freelancerAvatar?: string;
+  freelancerBio?: string;
+  freelancerEmail?: string;
+  freelancerPhone?: string;
 }
 
 const STATUS_CONFIG = {
@@ -79,6 +83,10 @@ const AssignmentCard = ({
   isAccepted = false,
   freelancerId,
   freelancerName,
+  freelancerAvatar,
+  freelancerBio,
+  freelancerEmail,
+  freelancerPhone,
 }: AssignmentCardProps) => {
   const [confirmDialog, setConfirmDialog] = useState<"accept" | "decline" | "complete" | null>(null);
   const [conversation, setConversation] = useState<Conversation | null>(null);
@@ -127,6 +135,10 @@ const AssignmentCard = ({
               customerName: assignment.company_name,
               assignmentTitle: assignment.title,
               freelancerName: freelancerName || "Frilansare",
+              freelancerAvatar: freelancerAvatar || null,
+              freelancerBio: freelancerBio || null,
+              freelancerEmail: freelancerEmail || null,
+              freelancerPhone: freelancerPhone || null,
             },
           });
 

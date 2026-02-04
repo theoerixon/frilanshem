@@ -14,6 +14,10 @@ interface SendCodeRequest {
   customerName: string;
   assignmentTitle: string;
   freelancerName: string;
+  freelancerAvatar?: string;
+  freelancerBio?: string;
+  freelancerEmail?: string;
+  freelancerPhone?: string;
 }
 
 const escapeHtml = (text: string): string => {
@@ -62,7 +66,7 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     const body: SendCodeRequest = await req.json();
-    const { assignmentId, freelancerId, customerEmail, customerName, assignmentTitle, freelancerName } = body;
+    const { assignmentId, freelancerId, customerEmail, customerName, assignmentTitle, freelancerName, freelancerAvatar, freelancerBio, freelancerEmail, freelancerPhone } = body;
 
     // Validate inputs
     if (!assignmentId || !freelancerId || !customerEmail || !customerName) {
@@ -142,54 +146,134 @@ const handler = async (req: Request): Promise<Response> => {
     const safeCustomerName = escapeHtml(customerName.slice(0, 100));
     const safeAssignmentTitle = escapeHtml(assignmentTitle.slice(0, 200));
     const safeFreelancerName = escapeHtml(freelancerName.slice(0, 100));
+    const safeFreelancerBio = freelancerBio ? escapeHtml(freelancerBio.slice(0, 300)) : null;
+    const safeFreelancerEmail = freelancerEmail ? escapeHtml(freelancerEmail.slice(0, 100)) : null;
+    const safeFreelancerPhone = freelancerPhone ? escapeHtml(freelancerPhone.slice(0, 20)) : null;
+
+    // Build freelancer profile section with avatar
+    const avatarSection = freelancerAvatar 
+      ? `<img src="${freelancerAvatar}" alt="${safeFreelancerName}" style="width: 80px; height: 80px; border-radius: 16px; object-fit: cover; border: 3px solid #2563eb;" />`
+      : `<div style="width: 80px; height: 80px; border-radius: 16px; background: linear-gradient(135deg, #e0e7ff, #c7d2fe); display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: bold; color: #4f46e5;">${safeFreelancerName.charAt(0).toUpperCase()}</div>`;
+
+    const contactInfo = [];
+    if (safeFreelancerEmail) contactInfo.push(`📧 ${safeFreelancerEmail}`);
+    if (safeFreelancerPhone) contactInfo.push(`📞 ${safeFreelancerPhone}`);
 
     const htmlBody = `
       <!DOCTYPE html>
       <html>
       <head>
         <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <style>
-          body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
+          body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #1e293b; margin: 0; padding: 0; background-color: #f1f5f9; }
           .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-          .header { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: white; padding: 30px; border-radius: 12px 12px 0 0; text-align: center; }
-          .content { background: #f8fafc; padding: 30px; border: 1px solid #e2e8f0; }
-          .code-box { background: white; border: 2px dashed #2563eb; border-radius: 12px; padding: 20px; text-align: center; margin: 20px 0; }
-          .code { font-size: 32px; font-weight: bold; color: #2563eb; letter-spacing: 4px; font-family: monospace; }
-          .info { background: white; border-radius: 8px; padding: 15px; margin: 15px 0; }
-          .footer { text-align: center; padding: 20px; color: #64748b; font-size: 14px; }
-          .btn { display: inline-block; background: #2563eb; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500; }
+          .email-card { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); }
+          .header { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 50%, #1e40af 100%); color: white; padding: 40px 30px; text-align: center; }
+          .header h1 { margin: 0 0 8px 0; font-size: 24px; font-weight: 700; }
+          .header p { margin: 0; opacity: 0.9; font-size: 15px; }
+          .content { padding: 30px; }
+          .freelancer-card { background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); border-radius: 16px; padding: 24px; margin: 20px 0; border: 1px solid #e2e8f0; }
+          .freelancer-header { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 16px; }
+          .freelancer-info { flex: 1; }
+          .freelancer-name { font-size: 20px; font-weight: 700; color: #1e293b; margin: 0 0 4px 0; }
+          .freelancer-badge { display: inline-block; background: linear-gradient(135deg, #22c55e, #16a34a); color: white; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 20px; margin-bottom: 8px; }
+          .freelancer-bio { color: #64748b; font-size: 14px; margin: 12px 0 0 0; line-height: 1.5; font-style: italic; }
+          .freelancer-contact { margin-top: 12px; font-size: 13px; color: #475569; }
+          .freelancer-contact span { display: block; margin-bottom: 4px; }
+          .message-box { background: #eff6ff; border-left: 4px solid #2563eb; border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 24px 0; }
+          .message-box p { margin: 0; color: #1e40af; font-size: 15px; }
+          .assignment-info { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin: 20px 0; }
+          .assignment-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: #64748b; margin: 0 0 4px 0; }
+          .assignment-title { font-size: 16px; font-weight: 600; color: #1e293b; margin: 0; }
+          .code-box { background: linear-gradient(135deg, #fefce8 0%, #fef9c3 100%); border: 2px dashed #ca8a04; border-radius: 12px; padding: 24px; text-align: center; margin: 24px 0; }
+          .code-label { font-size: 13px; color: #854d0e; margin: 0 0 8px 0; font-weight: 500; }
+          .code { font-size: 36px; font-weight: 800; color: #854d0e; letter-spacing: 6px; font-family: 'SF Mono', 'Monaco', 'Inconsolata', monospace; margin: 0; }
+          .btn { display: inline-block; background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: white; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 15px; box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.4); }
+          .btn:hover { background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%); }
+          .cta-section { text-align: center; margin: 30px 0; }
+          .steps { margin: 24px 0; }
+          .step { display: flex; gap: 12px; margin-bottom: 12px; }
+          .step-number { width: 28px; height: 28px; background: #2563eb; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; flex-shrink: 0; }
+          .step-text { color: #475569; font-size: 14px; padding-top: 4px; }
+          .footer { background: #f8fafc; padding: 24px 30px; text-align: center; border-top: 1px solid #e2e8f0; }
+          .footer p { margin: 0; color: #64748b; font-size: 13px; }
+          .footer a { color: #2563eb; text-decoration: none; }
+          .important { background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 12px 16px; margin: 20px 0; }
+          .important p { margin: 0; color: #991b1b; font-size: 13px; }
         </style>
       </head>
       <body>
         <div class="container">
-          <div class="header">
-            <h1 style="margin: 0;">🎉 Din frilansare har accepterat!</h1>
-          </div>
-          <div class="content">
-            <p>Hej ${safeCustomerName},</p>
-            <p>Goda nyheter! <strong>${safeFreelancerName}</strong> har accepterat ditt uppdrag och är redo att börja diskutera detaljerna med dig.</p>
-            
-            <div class="info">
-              <strong>Uppdrag:</strong> ${safeAssignmentTitle}
+          <div class="email-card">
+            <div class="header">
+              <h1>🎉 Din frilansare har accepterat!</h1>
+              <p>Grattis! Du är ett steg närmare att få ditt uppdrag utfört.</p>
             </div>
             
-            <p>Använd din unika kod för att starta en konversation:</p>
-            
-            <div class="code-box">
-              <p style="margin: 0 0 10px 0; color: #64748b;">Din konversationskod</p>
-              <div class="code">${conversationCode}</div>
+            <div class="content">
+              <p style="font-size: 16px; margin: 0 0 20px 0;">Hej <strong>${safeCustomerName}</strong>,</p>
+              
+              <!-- Freelancer Profile Card -->
+              <div class="freelancer-card">
+                <div class="freelancer-header">
+                  ${avatarSection}
+                  <div class="freelancer-info">
+                    <span class="freelancer-badge">✓ Verifierad frilansare</span>
+                    <h3 class="freelancer-name">${safeFreelancerName}</h3>
+                    ${contactInfo.length > 0 ? `<div class="freelancer-contact">${contactInfo.map(c => `<span>${c}</span>`).join('')}</div>` : ''}
+                  </div>
+                </div>
+                ${safeFreelancerBio ? `<p class="freelancer-bio">"${safeFreelancerBio}"</p>` : ''}
+              </div>
+              
+              <!-- Personal Message -->
+              <div class="message-box">
+                <p>💬 "Hej! Jag tar gärna mig an ditt uppdrag. Jag ser fram emot att diskutera detaljerna med dig och hjälpa dig uppnå det resultat du önskar."</p>
+              </div>
+              
+              <!-- Assignment Info -->
+              <div class="assignment-info">
+                <p class="assignment-label">Ditt uppdrag</p>
+                <p class="assignment-title">${safeAssignmentTitle}</p>
+              </div>
+              
+              <!-- Conversation Code -->
+              <div class="code-box">
+                <p class="code-label">🔑 Din unika konversationskod</p>
+                <p class="code">${conversationCode}</p>
+              </div>
+              
+              <!-- Steps -->
+              <div class="steps">
+                <p style="font-weight: 600; margin: 0 0 12px 0; color: #1e293b;">Så här kommer du igång:</p>
+                <div class="step">
+                  <div class="step-number">1</div>
+                  <div class="step-text">Gå till <a href="https://frilanshem.lovable.app" style="color: #2563eb;">frilanshem.lovable.app</a></div>
+                </div>
+                <div class="step">
+                  <div class="step-number">2</div>
+                  <div class="step-text">Klicka på chattikonen längst ner till höger</div>
+                </div>
+                <div class="step">
+                  <div class="step-number">3</div>
+                  <div class="step-text">Skriv in din kod och börja diskutera uppdraget</div>
+                </div>
+              </div>
+              
+              <div class="cta-section">
+                <a href="https://frilanshem.lovable.app" class="btn">Starta konversationen →</a>
+              </div>
+              
+              <div class="important">
+                <p>⚠️ <strong>Viktigt:</strong> Spara denna kod! Du behöver den för att fortsätta konversationen med din frilansare.</p>
+              </div>
             </div>
             
-            <p>Gå till vår hemsida och klicka på chattikonen. Skriv in din kod för att börja prata med din frilansare. Ni kan diskutera uppdraget och komma överens om ett pris.</p>
-            
-            <div style="text-align: center; margin: 30px 0;">
-              <a href="https://frilanshem.lovable.app" class="btn">Gå till Frilanshem</a>
+            <div class="footer">
+              <p>Med vänliga hälsningar,<br><strong>Teamet på Frilanshem</strong></p>
+              <p style="margin-top: 12px;"><a href="https://frilanshem.lovable.app">frilanshem.lovable.app</a></p>
             </div>
-            
-            <p><strong>Viktigt:</strong> Spara denna kod! Du behöver den för att fortsätta konversationen.</p>
-          </div>
-          <div class="footer">
-            <p>Med vänliga hälsningar,<br>Teamet på Frilanshem</p>
           </div>
         </div>
       </body>
