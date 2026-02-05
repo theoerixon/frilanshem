@@ -414,15 +414,10 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
           >
             {/* Header - Premium gradient */}
             <div className="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-[#0c0c0e] via-[#12110f] to-[#0c0c0e] border-b border-gold-accent/20">
-              <div className="flex items-center gap-4">
-                <div className="relative w-12 h-12 flex-shrink-0 rounded-full overflow-hidden ring-2 ring-white/10 shadow-lg">
-                  <AnimatedAvatar />
-                </div>
-                <div className="flex items-center">
-                  <p className="font-bold text-xl tracking-tight text-gold-accent animate-gold-shimmer">
-                    Frilanshjälparen
-                  </p>
-                </div>
+              <div className="flex items-center">
+                <p className="font-bold text-xl tracking-tight text-gold-accent animate-gold-shimmer">
+                  Frilanshjälparen
+                </p>
               </div>
               <Button
                 variant="ghost"
