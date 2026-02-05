@@ -49,11 +49,11 @@ const ForFreelancersPage = () => {
                     characterDelay={0.03}
                   />
                 </div>
-                <div className="max-w-2xl mx-auto">
+                <div className="max-w-3xl mx-auto">
                   <TypewriterText
                     text="Välj ett abonnemang och få tillgång till spännande uppdrag från både företag och privatpersoner som söker just din kompetens."
                     as="p"
-                    className="text-lg md:text-xl font-medium text-white/70 leading-relaxed"
+                    className="text-lg md:text-xl font-medium text-white leading-relaxed"
                     delay={1.2}
                     characterDelay={0.02}
                   />
@@ -74,11 +74,11 @@ const ForFreelancersPage = () => {
                     characterDelay={0.04}
                   />
                 </div>
-                <div className="max-w-lg mx-auto">
+                <div className="max-w-xl mx-auto">
                   <TypewriterText
                     text="Två enkla abonnemang – välj det som passar dig bäst."
                     as="p"
-                    className="text-base md:text-lg font-medium text-white/60 leading-relaxed"
+                    className="text-base md:text-lg font-medium text-white leading-relaxed"
                     characterDelay={0.025}
                   />
                 </div>
