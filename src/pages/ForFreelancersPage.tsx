@@ -53,7 +53,7 @@ const ForFreelancersPage = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.2 }}
                 >
-                  Välj ett abonnemang och få tillgång till spännande uppdrag från företag som söker
+                  Välj ett abonnemang och få tillgång till spännande uppdrag från både företag och privatpersoner som söker
                   just din kompetens.
                 </motion.p>
               </div>
