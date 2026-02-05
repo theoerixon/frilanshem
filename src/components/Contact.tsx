@@ -116,14 +116,14 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
 
           <div className="mt-16 md:mt-20 text-center max-w-3xl mx-auto">
             <TextFluxUnveil 
-              text="Vill du ansöka om en frilansare eller gå med som frilansare?"
+              text="Vill du ansöka om en frilansare?"
               className="text-xl md:text-2xl lg:text-3xl text-white leading-relaxed font-medium tracking-tight"
               fullRevealDistance={400}
               initialOpacity={0.03}
               fadeDuration={0.5}
               as="p"
             />
-            <div className="flex flex-col sm:flex-row gap-4 justify-center mt-6">
+            <div className="flex justify-center mt-6">
               <motion.button 
                 onClick={onRequestFreelancer}
                 className="inline-flex items-center justify-center h-12 px-6 text-sm font-medium bg-white text-black rounded-full transition-all"
@@ -132,15 +132,6 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
                 transition={{ type: "spring", stiffness: 400, damping: 17 }}
               >
                 Ansök om frilansare
-              </motion.button>
-              <motion.button 
-                onClick={onFreelancerSignup}
-                className="inline-flex items-center justify-center h-12 px-6 text-sm font-medium border-2 border-white/30 text-foreground rounded-full transition-all"
-                whileHover={{ scale: 1.03, y: -2, backgroundColor: "rgba(255,255,255,1)", color: "#000" }}
-                whileTap={{ scale: 0.98 }}
-                transition={{ type: "spring", stiffness: 400, damping: 17 }}
-              >
-                Bli frilansare
               </motion.button>
             </div>
           </div>
