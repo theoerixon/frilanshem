@@ -71,7 +71,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
             transition={{ duration: 0.8, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
           >
             <p className="text-xl md:text-2xl lg:text-3xl leading-relaxed text-white/90 font-semibold tracking-tight">
-              En plattform för företag och privatpersoner som vill hitta rätt frilansare för sitt uppdrag
+              Sveriges smidigaste plattform för företag och privatpersoner som vill hitta rätt frilansare för sitt uppdrag
             </p>
           </motion.div>
 
