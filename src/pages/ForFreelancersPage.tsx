@@ -30,31 +30,33 @@ const ForFreelancersPage = () => {
 
         <main>
           {/* Hero Section */}
-          <section className="pt-32 pb-20 bg-gradient-to-br from-[#0c0c0f] via-[#0a0a0c] to-[#0c0c0f] text-foreground border-b border-white/10">
+          <section className="pt-36 pb-24 bg-[#050505]/90 backdrop-blur-xl text-foreground border-b border-white/5">
             <div className="container-custom">
-              <div className="max-w-3xl mx-auto text-center">
+              <div className="max-w-4xl mx-auto text-center">
                 <motion.span
-                  className="text-sm font-medium opacity-60 uppercase tracking-wider"
+                  className="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-white/50 mb-6"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5 }}
+                  transition={{ duration: 0.6, ease: "easeOut" }}
                 >
                   För frilansare
                 </motion.span>
-                <TypewriterText
-                  text="Bygg din karriär med Frilanshem"
-                  as="h1"
-                  className="text-4xl md:text-5xl lg:text-6xl font-bold mt-4"
-                  delay={0.3}
-                  characterDelay={0.035}
-                />
-                <div className="mt-6 max-w-2xl mx-auto">
+                <div className="mb-8">
+                  <TypewriterText
+                    text="Bygg din karriär med Frilanshem"
+                    as="h1"
+                    className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight tracking-tight"
+                    delay={0.2}
+                    characterDelay={0.03}
+                  />
+                </div>
+                <div className="max-w-2xl mx-auto">
                   <TextFluxUnveil
                     text="Välj ett abonnemang och få tillgång till spännande uppdrag från både företag och privatpersoner som söker just din kompetens."
-                    className="text-lg md:text-xl text-foreground/80"
+                    className="text-lg md:text-xl font-medium text-white/70 leading-relaxed"
                     textAlign="center"
-                    initialOpacity={0.15}
-                    fullRevealDistance={300}
+                    initialOpacity={0.08}
+                    fullRevealDistance={350}
                   />
                 </div>
               </div>
@@ -62,101 +64,108 @@ const ForFreelancersPage = () => {
           </section>
 
           {/* Subscription Plans Section */}
-          <section className="section-padding">
+          <section className="py-24 bg-[#050505]/90 backdrop-blur-xl">
             <div className="container-custom">
-              <motion.div 
-                className="text-center mb-12"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.6, ease: "easeOut" }}
-              >
-                <TypewriterText
-                  text="Våra abonnemang"
-                  as="h2"
-                  className="heading-lg"
-                  characterDelay={0.04}
-                />
-                <div className="mt-4">
-                  <TextFluxUnveil
-                    text="Två enkla abonnemang – välj det som passar dig bäst."
-                    className="body-md text-muted-foreground"
-                    textAlign="center"
-                    initialOpacity={0.15}
-                    fullRevealDistance={250}
+              <div className="text-center mb-16">
+                <div className="mb-4">
+                  <TypewriterText
+                    text="Våra abonnemang"
+                    as="h2"
+                    className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight"
+                    characterDelay={0.04}
                   />
                 </div>
-              </motion.div>
+                <div className="max-w-lg mx-auto">
+                  <TextFluxUnveil
+                    text="Två enkla abonnemang – välj det som passar dig bäst."
+                    className="text-base md:text-lg font-medium text-white/60 leading-relaxed"
+                    textAlign="center"
+                    initialOpacity={0.08}
+                    fullRevealDistance={200}
+                  />
+                </div>
+              </div>
 
-              <SubscriptionPlanCards showSelectButton={false} />
+              <motion.div
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.7, ease: "easeOut" }}
+              >
+                <SubscriptionPlanCards showSelectButton={false} />
+              </motion.div>
             </div>
           </section>
 
           {/* Billing Info Section */}
-          <section className="section-padding bg-secondary/30">
+          <section className="py-24 bg-[#0a0a0a] border-t border-white/5">
             <div className="container-custom">
               <div className="max-w-2xl mx-auto">
-                <div className="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-6 mb-8">
-                  <div className="flex items-start gap-4">
-                    <AlertTriangle className="w-6 h-6 text-amber-500 flex-shrink-0 mt-1" />
+                <motion.div 
+                  className="bg-amber-500/5 border border-amber-500/20 rounded-2xl p-8 mb-12 backdrop-blur-sm"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5 }}
+                >
+                  <div className="flex items-start gap-5">
+                    <div className="w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center flex-shrink-0">
+                      <AlertTriangle className="w-5 h-5 text-amber-400" />
+                    </div>
                     <div>
-                      <h3 className="font-semibold text-amber-100 mb-2">Viktig information om fakturering</h3>
-                      <p className="text-sm text-amber-100/70 mb-4">
+                      <h3 className="font-semibold text-amber-100 mb-3 text-lg">Viktig information om fakturering</h3>
+                      <p className="text-sm text-amber-100/60 mb-4 leading-relaxed">
                         Som frilansare på Frilanshem ansvarar du själv för att fakturera dina uppdrag
                         via ditt eget företag med F-skattsedel.
                       </p>
-                      <p className="text-sm text-amber-100/70">
-                        <strong>Saknar du företag eller F-skatt?</strong> Vi rekommenderar att du
+                      <p className="text-sm text-amber-100/60 leading-relaxed">
+                        <strong className="text-amber-100/80">Saknar du företag eller F-skatt?</strong> Vi rekommenderar att du
                         använder en faktureringspartner:
                       </p>
-                      <ul className="mt-2 space-y-1 text-sm text-amber-100/70">
-                        <li>
-                          •{" "}
-                          <a
-                            href="https://frilansfinans.se"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="underline hover:text-amber-100"
-                          >
-                            Frilans Finans
-                          </a>
-                        </li>
-                        <li>
-                          •{" "}
-                          <a
-                            href="https://coolcompany.com"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="underline hover:text-amber-100"
-                          >
-                            Cool Company
-                          </a>
-                        </li>
-                      </ul>
+                      <div className="mt-3 flex flex-wrap gap-4">
+                        <a
+                          href="https://frilansfinans.se"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-sm text-amber-400 hover:text-amber-300 transition-colors underline underline-offset-2"
+                        >
+                          Frilans Finans
+                        </a>
+                        <a
+                          href="https://coolcompany.com"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-sm text-amber-400 hover:text-amber-300 transition-colors underline underline-offset-2"
+                        >
+                          Cool Company
+                        </a>
+                      </div>
                     </div>
                   </div>
-                </div>
+                </motion.div>
 
-                <div className="text-center mb-8">
+                <div className="text-center mb-10">
                   <TypewriterText
                     text="Det här får du som frilansare"
                     as="h2"
-                    className="heading-lg"
-                    characterDelay={0.035}
+                    className="text-3xl md:text-4xl font-bold tracking-tight"
+                    characterDelay={0.03}
                   />
                 </div>
-                <ul className="space-y-4">
+                <ul className="space-y-3">
                   {benefits.map((benefit, index) => (
                     <motion.li
                       key={index}
-                      className="flex items-start gap-4 bg-background p-5 rounded-xl"
+                      className="flex items-center gap-4 bg-[#0f0f0f] border border-white/5 p-5 rounded-xl hover:border-white/10 transition-colors"
                       initial={{ opacity: 0, x: -20 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.4, delay: index * 0.1 }}
+                      transition={{ duration: 0.4, delay: index * 0.08, ease: "easeOut" }}
                     >
-                      <CheckCircle className="w-6 h-6 text-white flex-shrink-0 mt-0.5" />
-                      <span className="text-lg">{benefit}</span>
+                      <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center flex-shrink-0">
+                        <CheckCircle className="w-4 h-4 text-white/80" />
+                      </div>
+                      <span className="text-base md:text-lg font-medium text-white/80">{benefit}</span>
                     </motion.li>
                   ))}
                 </ul>
