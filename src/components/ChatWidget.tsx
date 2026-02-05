@@ -1,7 +1,8 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Send, User, FileEdit } from "lucide-react";
-import chatbotAvatar from "@/assets/chatbot-avatar.png";
+import chatbotAvatarVideo from "@/assets/chatbot-avatar.mp4";
+import chatbotAvatarImage from "@/assets/chatbot-avatar.png";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -65,7 +66,7 @@ const MessageSkeleton = () => (
     className="flex gap-3"
   >
     <div className="w-9 h-9 rounded-xl overflow-hidden flex-shrink-0 ring-1 ring-white/10 shadow-lg">
-      <img src={chatbotAvatar} alt="" className="w-full h-full object-cover scale-125" />
+      <video src={chatbotAvatarVideo} autoPlay loop muted playsInline className="w-full h-full object-cover scale-125" />
     </div>
     <div className="bg-[#141416] border border-white/[0.06] px-4 py-4 rounded-2xl rounded-tl-md shadow-[0_2px_8px_rgba(0,0,0,0.3)] space-y-2.5 min-w-[220px]">
       <Skeleton className="h-4 w-[180px] bg-white/10" />
@@ -380,14 +381,13 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
           >
             {/* Avatar */}
             <div className="w-full h-full rounded-full overflow-hidden">
-              <img 
-                src={chatbotAvatar} 
-                alt="Frilanshjälparen" 
+              <video 
+                src={chatbotAvatarVideo} 
+                autoPlay 
+                loop 
+                muted 
+                playsInline
                 className="w-full h-full object-cover scale-125"
-                width={64}
-                height={64}
-                loading="lazy"
-                decoding="async"
               />
             </div>
           </motion.button>
@@ -412,14 +412,13 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
             <div className="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-[#0c0c0e] via-[#12110f] to-[#0c0c0e] border-b border-gold-accent/20">
               <div className="flex items-center gap-4">
                 <div className="relative w-12 h-12 flex-shrink-0 rounded-full overflow-hidden ring-2 ring-white/10 shadow-lg">
-                  <img 
-                    src={chatbotAvatar} 
-                    alt="Frilanshjälparen" 
+                  <video 
+                    src={chatbotAvatarVideo} 
+                    autoPlay 
+                    loop 
+                    muted 
+                    playsInline
                     className="w-full h-full object-cover scale-125" 
-                    width={48} 
-                    height={48} 
-                    loading="eager" 
-                    decoding="async" 
                   />
                 </div>
                 <div className="flex items-center">
@@ -462,10 +461,10 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                           : "ring-1 ring-white/10"
                       }`}
                     >
-                      {message.role === "user" ? (
+                    {message.role === "user" ? (
                         <User className="w-4 h-4" />
                       ) : (
-                        <img src={chatbotAvatar} alt="" className="w-full h-full object-cover scale-125" />
+                        <video src={chatbotAvatarVideo} autoPlay loop muted playsInline className="w-full h-full object-cover scale-125" />
                       )}
                     </div>
                     <div
