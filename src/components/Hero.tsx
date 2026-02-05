@@ -65,21 +65,10 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
           </h1>
           
           <motion.div 
-            className="mt-8 md:mt-10 max-w-3xl mx-auto px-4"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
-          >
-            <p className="text-xl md:text-2xl lg:text-3xl leading-relaxed text-white/90 font-semibold tracking-tight">
-              Sveriges smidigaste plattform för företag och privatpersoner som vill hitta rätt frilansare för sitt uppdrag
-            </p>
-          </motion.div>
-
-          <motion.div 
-            className="flex justify-center mt-10 md:mt-12 will-change-transform"
+            className="flex justify-center mt-8 md:mt-10 will-change-transform"
             initial={{ opacity: 0, transform: "translateY(30px)" }}
             animate={{ opacity: 1, transform: "translateY(0px)" }}
-            transition={{ duration: 0.6, ease: "easeOut", delay: 0.5 }}
+            transition={{ duration: 0.6, ease: "easeOut", delay: 0.3 }}
           >
             <motion.button 
               onClick={onRequestFreelancer}
