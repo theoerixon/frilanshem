@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Send, User, FileEdit } from "lucide-react";
-import chatbotAvatarVideo from "@/assets/chatbot-avatar.mp4";
+import chatbotAvatar from "@/assets/chatbot-avatar.png";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -57,18 +57,6 @@ const parseFollowUp = (content: string): { cleanContent: string; followUp?: Foll
   return { cleanContent: cleanedContent, showFormButton: hasFormButton };
 };
 
-// Animated avatar component with seamless video loop
-const AnimatedAvatar = ({ className = "", size = "w-full h-full" }: { className?: string; size?: string }) => (
-  <video
-    src={chatbotAvatarVideo}
-    autoPlay
-    loop
-    muted
-    playsInline
-    className={`${size} object-cover ${className}`}
-  />
-);
-
 // Animated loading skeleton component for premium feel
 const MessageSkeleton = () => (
   <motion.div
@@ -77,7 +65,7 @@ const MessageSkeleton = () => (
     className="flex gap-3"
   >
     <div className="w-9 h-9 rounded-xl overflow-hidden flex-shrink-0 ring-1 ring-white/10 shadow-lg">
-      <AnimatedAvatar />
+      <img src={chatbotAvatar} alt="" className="w-full h-full object-cover scale-125" />
     </div>
     <div className="bg-[#141416] border border-white/[0.06] px-4 py-4 rounded-2xl rounded-tl-md shadow-[0_2px_8px_rgba(0,0,0,0.3)] space-y-2.5 min-w-[220px]">
       <Skeleton className="h-4 w-[180px] bg-white/10" />
@@ -390,9 +378,17 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
             className="fixed bottom-6 right-6 z-50 w-16 h-16 rounded-full bg-primary shadow-[0_8px_32px_rgba(0,0,0,0.4)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.5)] transition-all duration-300"
             aria-label="Öppna chatt"
           >
-            {/* Animated Avatar */}
+            {/* Avatar */}
             <div className="w-full h-full rounded-full overflow-hidden">
-              <AnimatedAvatar />
+              <img 
+                src={chatbotAvatar} 
+                alt="Frilanshjälparen" 
+                className="w-full h-full object-cover scale-125"
+                width={64}
+                height={64}
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           </motion.button>
         )}
@@ -414,10 +410,23 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
           >
             {/* Header - Premium gradient */}
             <div className="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-[#0c0c0e] via-[#12110f] to-[#0c0c0e] border-b border-gold-accent/20">
-              <div className="flex items-center">
-                <p className="font-bold text-xl tracking-tight text-gold-accent animate-gold-shimmer">
-                  Frilanshjälparen
-                </p>
+              <div className="flex items-center gap-4">
+                <div className="relative w-12 h-12 flex-shrink-0 rounded-full overflow-hidden ring-2 ring-white/10 shadow-lg">
+                  <img 
+                    src={chatbotAvatar} 
+                    alt="Frilanshjälparen" 
+                    className="w-full h-full object-cover scale-125" 
+                    width={48} 
+                    height={48} 
+                    loading="eager" 
+                    decoding="async" 
+                  />
+                </div>
+                <div className="flex items-center">
+                  <p className="font-bold text-xl tracking-tight text-gold-accent animate-gold-shimmer">
+                    Frilanshjälparen
+                  </p>
+                </div>
               </div>
               <Button
                 variant="ghost"
@@ -456,7 +465,7 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                       {message.role === "user" ? (
                         <User className="w-4 h-4" />
                       ) : (
-                        <AnimatedAvatar />
+                        <img src={chatbotAvatar} alt="" className="w-full h-full object-cover scale-125" />
                       )}
                     </div>
                     <div
