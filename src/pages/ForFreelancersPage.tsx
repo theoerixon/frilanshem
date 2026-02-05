@@ -1,15 +1,11 @@
 import { useState, lazy, Suspense } from "react";
 import PageTransition from "@/components/PageTransition";
 import Header from "@/components/Header";
-import { CheckCircle, ArrowRight, AlertTriangle } from "lucide-react";
+import { CheckCircle, AlertTriangle } from "lucide-react";
 import { motion } from "framer-motion";
 import SubscriptionPlanCards from "@/components/SubscriptionPlanCards";
-import { SubscriptionPlanId } from "@/lib/subscriptionPlans";
-import { supabase } from "@/integrations/supabase/client";
-import { toast } from "sonner";
 
 const Footer = lazy(() => import("@/components/Footer"));
-const FreelancerSignupModal = lazy(() => import("@/components/FreelancerSignupModal"));
 const RequestFreelancerModal = lazy(() => import("@/components/RequestFreelancerModal"));
 
 const benefits = [
@@ -21,36 +17,7 @@ const benefits = [
 ];
 
 const ForFreelancersPage = () => {
-  const [isSignupModalOpen, setIsSignupModalOpen] = useState(false);
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
-  const [selectedPlan, setSelectedPlan] = useState<SubscriptionPlanId>("premium");
-  const [isProcessing, setIsProcessing] = useState(false);
-
-  const handleSelectPlan = async (planId: SubscriptionPlanId) => {
-    setSelectedPlan(planId);
-  };
-
-  const handleStartSubscription = async () => {
-    setIsProcessing(true);
-    try {
-      const { data, error } = await supabase.functions.invoke("create-subscription", {
-        body: { plan: selectedPlan },
-      });
-
-      if (error || data?.error) {
-        toast.error(data?.error || "Kunde inte starta prenumeration");
-        return;
-      }
-
-      if (data?.url) {
-        window.location.href = data.url;
-      }
-    } catch (err) {
-      toast.error("Något gick fel. Försök igen.");
-    } finally {
-      setIsProcessing(false);
-    }
-  };
 
   return (
     <PageTransition>
@@ -103,20 +70,7 @@ const ForFreelancersPage = () => {
                 </p>
               </div>
 
-              <SubscriptionPlanCards selectedPlan={selectedPlan} onSelectPlan={handleSelectPlan} />
-
-              <div className="text-center mt-10">
-                <motion.button
-                  onClick={() => setIsSignupModalOpen(true)}
-                  disabled={isProcessing}
-                  className="inline-flex items-center gap-2 h-14 px-8 text-base font-medium bg-white text-black rounded-full hover:bg-white/95 transition-all shadow-[0_8px_32px_rgba(255,255,255,0.2)] disabled:opacity-50"
-                  whileHover={{ scale: 1.03, y: -2 }}
-                  whileTap={{ scale: 0.98 }}
-                >
-                  {isProcessing ? "Laddar..." : "Ansök nu"}
-                  <ArrowRight className="w-5 h-5" />
-                </motion.button>
-              </div>
+              <SubscriptionPlanCards showSelectButton={false} />
             </div>
           </section>
 
@@ -188,7 +142,6 @@ const ForFreelancersPage = () => {
 
         <Suspense fallback={null}>
           <Footer />
-          <FreelancerSignupModal open={isSignupModalOpen} onOpenChange={setIsSignupModalOpen} />
           <RequestFreelancerModal open={isRequestModalOpen} onOpenChange={setIsRequestModalOpen} />
         </Suspense>
       </div>
