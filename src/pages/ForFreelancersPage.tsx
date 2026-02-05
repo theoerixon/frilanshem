@@ -64,9 +64,10 @@ const ForFreelancersPage = () => {
           <section className="section-padding">
             <div className="container-custom">
               <div className="text-center mb-12">
-                <h2 className="heading-lg">Våra prisplaner</h2>
+                <h2 className="heading-lg">Våra abonnemang</h2>
                 <p className="body-md mt-4 text-muted-foreground">
-                  Två enkla abonnemang – välj det som passar dig bäst.
+                  Vi erbjuder två abonnemang anpassade för olika behov. Bas ger dig tillgång till uppdrag i ditt län, 
+                  medan Premium ger dig full tillgång till alla uppdrag i hela Sverige samt prioriterad synlighet hos kunder.
                 </p>
               </div>
 
