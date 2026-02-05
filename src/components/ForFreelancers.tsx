@@ -80,13 +80,14 @@ const ForFreelancers = ({ onFreelancerSignup }: ForFreelancersProps) => {
 
           <motion.button 
             onClick={onFreelancerSignup}
-            className="inline-flex items-center justify-center h-12 px-6 mt-8 text-sm font-medium bg-primary-foreground text-primary rounded-full hover:opacity-90 transition-opacity hover-lift"
+            className="group relative overflow-hidden inline-flex items-center justify-center h-12 px-6 mt-8 text-sm font-medium bg-primary-foreground text-primary rounded-full hover:opacity-90 transition-opacity hover-lift"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.5, delay: 0.3 }}
           >
-            Ansök nu
+            <span className="relative z-10">Ansök nu</span>
+            <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out bg-gradient-to-r from-transparent via-black/10 to-transparent" />
           </motion.button>
         </div>
       </div>
