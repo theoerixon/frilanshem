@@ -59,15 +59,6 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
           </nav>
 
           <div className="hidden md:flex items-center gap-3">
-            {/* Customer Portal Button */}
-            <button
-              onClick={onOpenCustomerPortal}
-              className="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium border border-white/30 text-white rounded-full hover:bg-white/10 transition-all"
-            >
-              <KeyRound className="w-4 h-4" />
-              Ange din kod
-            </button>
-            
             {user && profile ? (
               <button
                 onClick={handleDashboardClick}
@@ -172,22 +163,6 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
                   </div>
                 ) : (
                   <div className="space-y-3">
-                    {/* Ange din kod */}
-                    <motion.button
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.05 }}
-                      onClick={() => {
-                        onOpenCustomerPortal?.();
-                        closeMobileMenu();
-                      }}
-                      className="w-full flex items-center justify-center gap-2 h-12 px-5 text-sm font-medium bg-card border border-border text-foreground rounded-xl hover:bg-accent transition-colors"
-                    >
-                      <KeyRound className="w-4 h-4" />
-                      Ange din kod
-                    </motion.button>
-                    
-                    
                     {/* Logga in link */}
                     <motion.div
                       initial={{ opacity: 0, x: -10 }}
