@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import { CheckCircle, AlertTriangle } from "lucide-react";
 import { motion } from "framer-motion";
 import SubscriptionPlanCards from "@/components/SubscriptionPlanCards";
+import TextFluxUnveil from "@/components/TextFluxUnveil";
 
 const Footer = lazy(() => import("@/components/Footer"));
 const RequestFreelancerModal = lazy(() => import("@/components/RequestFreelancerModal"));
@@ -47,15 +48,15 @@ const ForFreelancersPage = () => {
                 >
                   Bygg din karriär med Frilanshem
                 </motion.h1>
-                <motion.p
-                  className="text-lg md:text-xl opacity-80 mt-6 max-w-2xl mx-auto"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.2 }}
-                >
-                  Välj ett abonnemang och få tillgång till spännande uppdrag från både företag och privatpersoner som söker
-                  just din kompetens.
-                </motion.p>
+                <div className="mt-6 max-w-2xl mx-auto">
+                  <TextFluxUnveil
+                    text="Välj ett abonnemang och få tillgång till spännande uppdrag från både företag och privatpersoner som söker just din kompetens."
+                    className="text-lg md:text-xl text-foreground/80"
+                    textAlign="center"
+                    initialOpacity={0.15}
+                    fullRevealDistance={300}
+                  />
+                </div>
               </div>
             </div>
           </section>
@@ -71,9 +72,15 @@ const ForFreelancersPage = () => {
                 transition={{ duration: 0.6, ease: "easeOut" }}
               >
                 <h2 className="heading-lg">Våra abonnemang</h2>
-                <p className="body-md mt-4 text-muted-foreground">
-                  Två enkla abonnemang – välj det som passar dig bäst.
-                </p>
+                <div className="mt-4">
+                  <TextFluxUnveil
+                    text="Två enkla abonnemang – välj det som passar dig bäst."
+                    className="body-md text-muted-foreground"
+                    textAlign="center"
+                    initialOpacity={0.15}
+                    fullRevealDistance={250}
+                  />
+                </div>
               </motion.div>
 
               <SubscriptionPlanCards showSelectButton={false} />
