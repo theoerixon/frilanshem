@@ -64,7 +64,7 @@ const ForFreelancersPage = () => {
           <section className="section-padding">
             <div className="container-custom">
               <div className="text-center mb-12">
-                <h2 className="heading-lg">Välj din plan</h2>
+                <h2 className="heading-lg">Våra abonnemangsplaner</h2>
                 <p className="body-md mt-4 text-muted-foreground">
                   Två enkla abonnemang – välj det som passar dig bäst.
                 </p>
