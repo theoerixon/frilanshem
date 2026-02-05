@@ -1,5 +1,5 @@
-import { useState, useRef } from "react";
-import { User, Mail, Phone, CheckCircle2, Clock, Camera, Loader2, Pencil, Save, X } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { User, Mail, Phone, CheckCircle2, Clock, Camera, Loader2, Pencil, Save, X, Star } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -42,12 +42,37 @@ const EditableProfileCard = ({
   const [isUploading, setIsUploading] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  const [averageRating, setAverageRating] = useState<number | null>(null);
+  const [totalReviews, setTotalReviews] = useState(0);
+  const [isLoadingRating, setIsLoadingRating] = useState(true);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Editable fields
   const [fullName, setFullName] = useState(profile.full_name);
   const [phone, setPhone] = useState(profile.phone || "");
   const [bio, setBio] = useState(profile.bio || "");
+
+  // Fetch average rating
+  useEffect(() => {
+    const fetchRating = async () => {
+      try {
+        const { data, error } = await supabase.rpc('get_freelancer_rating', {
+          p_freelancer_id: profile.id
+        });
+        
+        if (!error && data && data.length > 0) {
+          setAverageRating(data[0].average_rating);
+          setTotalReviews(data[0].total_reviews || 0);
+        }
+      } catch (err) {
+        console.error("Error fetching rating:", err);
+      } finally {
+        setIsLoadingRating(false);
+      }
+    };
+
+    fetchRating();
+  }, [profile.id]);
 
   const handleAvatarClick = () => {
     fileInputRef.current?.click();
@@ -310,42 +335,47 @@ const EditableProfileCard = ({
           </div>
         )}
 
-        {/* Categories */}
+        {/* Average Rating */}
         <div className="mt-6 pt-6 border-t border-border">
-          <h3 className="text-sm font-medium text-muted-foreground mb-3">Mina kategorier</h3>
+          <h3 className="text-sm font-medium text-muted-foreground mb-3">Mitt snittbetyg</h3>
           
-          {verifiedCategories.length > 0 && (
-            <div className="flex flex-wrap gap-2 mb-3">
-              {verifiedCategories.map((cat) => (
-                <span
-                  key={cat.id}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-primary/10 text-primary border border-primary/20"
-                >
-                  <CheckCircle2 className="w-3 h-3" />
-                  {categoryLabels[cat.category] || cat.category}
-                </span>
-              ))}
+          {isLoadingRating ? (
+            <div className="flex items-center gap-2">
+              <Loader2 className="w-4 h-4 animate-spin text-muted-foreground" />
+              <span className="text-sm text-muted-foreground">Laddar betyg...</span>
             </div>
-          )}
-
-          {pendingCategories.length > 0 && (
-            <div className="flex flex-wrap gap-2">
-              {pendingCategories.map((cat) => (
-                <span
-                  key={cat.id}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-muted text-muted-foreground border border-border"
-                >
-                  <Clock className="w-3 h-3" />
-                  {categoryLabels[cat.category] || cat.category}
+          ) : totalReviews > 0 ? (
+            <div className="flex items-center gap-4">
+              <div className="flex items-center gap-2">
+                <div className="flex gap-0.5">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <Star
+                      key={star}
+                      className={`w-5 h-5 ${
+                        star <= Math.round(averageRating || 0)
+                          ? "fill-amber-400 text-amber-400"
+                          : "text-muted-foreground/20"
+                      }`}
+                    />
+                  ))}
+                </div>
+                <span className="text-xl font-bold text-foreground">
+                  {averageRating?.toFixed(1)}
                 </span>
-              ))}
+              </div>
+              <span className="text-sm text-muted-foreground">
+                baserat på {totalReviews} {totalReviews === 1 ? "recension" : "recensioner"}
+              </span>
             </div>
-          )}
-
-          {verifiedCategories.length === 0 && pendingCategories.length === 0 && (
-            <p className="text-sm text-muted-foreground">
-              Inga kategorier ännu. Kontakta admin för att lägga till.
-            </p>
+          ) : (
+            <div className="flex items-center gap-3 text-muted-foreground">
+              <div className="flex gap-0.5">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <Star key={star} className="w-4 h-4 text-muted-foreground/20" />
+                ))}
+              </div>
+              <span className="text-sm">Inga recensioner ännu</span>
+            </div>
           )}
         </div>
       </div>
