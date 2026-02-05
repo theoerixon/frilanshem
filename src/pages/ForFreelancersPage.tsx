@@ -191,9 +191,12 @@ const ForFreelancersPage = () => {
                   <Button 
                     asChild 
                     size="lg" 
-                    className="relative bg-gradient-to-r from-amber-400 via-amber-500 to-amber-400 hover:from-amber-500 hover:via-amber-600 hover:to-amber-500 text-black font-semibold px-10 py-6 text-base rounded-full shadow-[0_0_30px_rgba(245,158,11,0.4)] hover:shadow-[0_0_40px_rgba(245,158,11,0.6)] transition-all duration-300 border border-amber-300/30"
+                    className="group relative overflow-hidden bg-gradient-to-r from-amber-400 via-amber-500 to-amber-400 hover:from-amber-500 hover:via-amber-600 hover:to-amber-500 text-black font-semibold px-10 py-6 text-base rounded-full shadow-[0_0_30px_rgba(245,158,11,0.4)] hover:shadow-[0_0_40px_rgba(245,158,11,0.6)] transition-all duration-300 border border-amber-300/30"
                   >
-                    <Link to="/frilansare/logga-in?mode=signup">Skapa frilansarkonto</Link>
+                    <Link to="/frilansare/logga-in?mode=signup">
+                      <span className="relative z-10">Skapa frilansarkonto</span>
+                      <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out bg-gradient-to-r from-transparent via-white/30 to-transparent" />
+                    </Link>
                   </Button>
                 </motion.div>
               </div>
