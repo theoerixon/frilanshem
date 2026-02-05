@@ -4,9 +4,7 @@ import PageTransition from "@/components/PageTransition";
 import {
   User,
   Briefcase,
-  FolderOpen,
   LogOut,
-  Plus,
   CheckCircle2,
   Clock,
   AlertCircle,
@@ -20,11 +18,9 @@ import { useSubscription } from "@/hooks/useSubscription";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import logo from "@/assets/logo-small.png";
-import AddPortfolioModal from "@/components/dashboard/AddPortfolioModal";
 import AssignmentCard from "@/components/dashboard/AssignmentCard";
 import ProfileCard from "@/components/dashboard/ProfileCard";
 import EditableProfileCard from "@/components/dashboard/EditableProfileCard";
-import PortfolioGrid from "@/components/dashboard/PortfolioGrid";
 import SubscriptionTab from "@/components/dashboard/SubscriptionTab";
 import CommunityChat from "@/components/dashboard/CommunityChat";
 import PremiumMapDashboard from "@/components/dashboard/PremiumMapDashboard";
@@ -47,16 +43,6 @@ interface Assignment {
   city: string | null;
 }
 
-interface PortfolioItem {
-  id: string;
-  title: string;
-  description: string | null;
-  image_url: string | null;
-  project_url: string | null;
-  category: string;
-  created_at: string;
-}
-
 const CATEGORY_LABELS: Record<string, string> = {
   grafisk_designer: "Grafisk designer",
   webbutvecklare: "Webbutvecklare",
@@ -66,7 +52,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   copywriter: "Copywriter",
 };
 
-type TabType = "map" | "assignments" | "portfolio" | "profile" | "subscription" | "community";
+type TabType = "map" | "assignments" | "profile" | "subscription" | "community";
 
 const Dashboard = () => {
   const { user, profile, categories, loading, signOut, refreshProfile } = useAuth();
@@ -76,10 +62,7 @@ const Dashboard = () => {
 
   const [activeTab, setActiveTab] = useState<TabType>("map");
   const [assignments, setAssignments] = useState<Assignment[]>([]);
-  const [portfolioItems, setPortfolioItems] = useState<PortfolioItem[]>([]);
   const [loadingAssignments, setLoadingAssignments] = useState(true);
-  const [loadingPortfolio, setLoadingPortfolio] = useState(true);
-  const [isAddPortfolioOpen, setIsAddPortfolioOpen] = useState(false);
 
   useEffect(() => {
     if (!loading && !user) {
@@ -90,7 +73,6 @@ const Dashboard = () => {
   useEffect(() => {
     if (profile) {
       fetchAssignments();
-      fetchPortfolioItems();
     }
   }, [profile]);
 
@@ -107,21 +89,6 @@ const Dashboard = () => {
     setLoadingAssignments(false);
   };
 
-  const fetchPortfolioItems = async () => {
-    if (!profile) return;
-
-    setLoadingPortfolio(true);
-    const { data, error } = await supabase
-      .from("portfolio_items")
-      .select("*")
-      .eq("freelancer_id", profile.id)
-      .order("created_at", { ascending: false });
-
-    if (!error && data) {
-      setPortfolioItems(data);
-    }
-    setLoadingPortfolio(false);
-  };
 
   const handleAcceptAssignment = async (assignmentId: string) => {
     if (!profile) return;
@@ -399,17 +366,6 @@ const Dashboard = () => {
               Uppdrag
             </button>
             <button
-              onClick={() => setActiveTab("portfolio")}
-              className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg transition-all whitespace-nowrap ${
-                activeTab === "portfolio"
-                  ? "bg-white dark:bg-card text-foreground shadow-sm"
-                  : "text-muted-foreground hover:text-foreground hover:bg-white/50 dark:hover:bg-card/50"
-              }`}
-            >
-              <FolderOpen className="w-4 h-4" />
-              Portfolio
-            </button>
-            <button
               onClick={() => setActiveTab("profile")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg transition-all whitespace-nowrap ${
                 activeTab === "profile"
@@ -566,32 +522,6 @@ const Dashboard = () => {
             </SubscriptionGate>
           )}
 
-          {activeTab === "portfolio" && (
-            <div className="bg-white dark:bg-card rounded-2xl p-6 border border-primary/5">
-              <div className="flex items-center justify-between mb-6">
-                <div>
-                  <h2 className="text-lg font-semibold">Dina tidigare arbeten</h2>
-                  <p className="text-sm text-muted-foreground mt-1">
-                    Lägg till projekt för att stärka din profil
-                  </p>
-                </div>
-                <button
-                  onClick={() => setIsAddPortfolioOpen(true)}
-                  className="inline-flex items-center gap-2 h-10 px-4 bg-primary text-primary-foreground rounded-full text-sm font-medium hover:bg-primary/90 transition-all shadow-sm"
-                >
-                  <Plus className="w-4 h-4" />
-                  Lägg till
-                </button>
-              </div>
-
-              <PortfolioGrid
-                items={portfolioItems}
-                loading={loadingPortfolio}
-                categoryLabels={CATEGORY_LABELS}
-                onRefresh={fetchPortfolioItems}
-              />
-            </div>
-          )}
 
           {activeTab === "profile" && (
             <div className="bg-white dark:bg-card rounded-2xl border border-primary/5">
@@ -617,14 +547,6 @@ const Dashboard = () => {
             </div>
           )}
         </div>
-
-        <AddPortfolioModal
-          open={isAddPortfolioOpen}
-          onOpenChange={setIsAddPortfolioOpen}
-          freelancerId={profile.id}
-          categoryLabels={CATEGORY_LABELS}
-          onSuccess={fetchPortfolioItems}
-        />
       </div>
     </PageTransition>
   );
