@@ -63,12 +63,18 @@ const ForFreelancersPage = () => {
           {/* Subscription Plans Section */}
           <section className="section-padding">
             <div className="container-custom">
-              <div className="text-center mb-12">
+              <motion.div 
+                className="text-center mb-12"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.6, ease: "easeOut" }}
+              >
                 <h2 className="heading-lg">Våra abonnemang</h2>
                 <p className="body-md mt-4 text-muted-foreground">
                   Två enkla abonnemang – välj det som passar dig bäst.
                 </p>
-              </div>
+              </motion.div>
 
               <SubscriptionPlanCards showSelectButton={false} />
             </div>
@@ -119,7 +125,15 @@ const ForFreelancersPage = () => {
                   </div>
                 </div>
 
-                <h2 className="heading-lg text-center mb-8">Det här får du som frilansare</h2>
+                <motion.h2 
+                  className="heading-lg text-center mb-8"
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-100px" }}
+                  transition={{ duration: 0.6, ease: "easeOut" }}
+                >
+                  Det här får du som frilansare
+                </motion.h2>
                 <ul className="space-y-4">
                   {benefits.map((benefit, index) => (
                     <motion.li
