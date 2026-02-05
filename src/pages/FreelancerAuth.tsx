@@ -35,8 +35,15 @@ const FreelancerAuth = () => {
   const [searchParams] = useSearchParams();
   const subscriptionSuccess = searchParams.get("subscription_success") === "true";
   const subscriptionPlan = searchParams.get("plan");
+  const modeParam = searchParams.get("mode");
 
-  const [viewMode, setViewMode] = useState<ViewMode>(subscriptionSuccess ? "subscription-success" : "login");
+  const getInitialViewMode = (): ViewMode => {
+    if (subscriptionSuccess) return "subscription-success";
+    if (modeParam === "signup") return "signup";
+    return "login";
+  };
+
+  const [viewMode, setViewMode] = useState<ViewMode>(getInitialViewMode);
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
