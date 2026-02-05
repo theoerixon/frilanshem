@@ -20,7 +20,8 @@ const TypewriterText = forwardRef<HTMLElement, TypewriterTextProps>(({
   // Always use internalRef for useInView - this is the ref attached to DOM
   const isInView = useInView(internalRef, { once: true, margin: "-50px" });
 
-  const characters = text.split("");
+  // Split text into words to keep words together
+  const words = text.split(" ");
 
   const containerVariants = {
     hidden: { opacity: 1 },
@@ -59,6 +60,30 @@ const TypewriterText = forwardRef<HTMLElement, TypewriterTextProps>(({
     }
   };
 
+  // Render words with characters, keeping words together
+  const renderWords = () => {
+    return words.map((word, wordIndex) => (
+      <span 
+        key={wordIndex} 
+        style={{ 
+          display: "inline-block", 
+          whiteSpace: "nowrap",
+          marginRight: wordIndex < words.length - 1 ? "0.3em" : 0 
+        }}
+      >
+        {word.split("").map((char, charIndex) => (
+          <motion.span
+            key={`${wordIndex}-${charIndex}`}
+            variants={characterVariants}
+            className="inline-block"
+          >
+            {char}
+          </motion.span>
+        ))}
+      </span>
+    ));
+  };
+
   return (
     <Component
       ref={setRefs as React.Ref<any>}
@@ -68,18 +93,9 @@ const TypewriterText = forwardRef<HTMLElement, TypewriterTextProps>(({
         variants={containerVariants}
         initial="hidden"
         animate={isInView ? "visible" : "hidden"}
-        className="inline-block"
+        style={{ display: "inline", textAlign: "inherit" }}
       >
-        {characters.map((char, index) => (
-          <motion.span
-            key={`${char}-${index}`}
-            variants={characterVariants}
-            className="inline-block"
-            style={{ whiteSpace: char === " " ? "pre" : "normal" }}
-          >
-            {char === " " ? "\u00A0" : char}
-          </motion.span>
-        ))}
+        {renderWords()}
       </motion.span>
     </Component>
   );
