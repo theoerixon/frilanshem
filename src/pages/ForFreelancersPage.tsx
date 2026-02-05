@@ -5,6 +5,8 @@ import { CheckCircle, AlertTriangle } from "lucide-react";
 import { motion } from "framer-motion";
 import SubscriptionPlanCards from "@/components/SubscriptionPlanCards";
 import TypewriterText from "@/components/TypewriterText";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 
 const Footer = lazy(() => import("@/components/Footer"));
 const RequestFreelancerModal = lazy(() => import("@/components/RequestFreelancerModal"));
@@ -175,6 +177,21 @@ const ForFreelancersPage = () => {
                     </motion.li>
                   ))}
                 </ul>
+
+                <motion.div
+                  className="mt-12 text-center"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.3 }}
+                >
+                  <h3 className="text-2xl md:text-3xl font-bold text-white mb-6">
+                    Börja din frilansresa idag!
+                  </h3>
+                  <Button asChild size="lg" className="bg-amber-500 hover:bg-amber-600 text-black font-semibold px-8">
+                    <Link to="/frilansare/auth">Logga in</Link>
+                  </Button>
+                </motion.div>
               </div>
             </div>
           </section>
