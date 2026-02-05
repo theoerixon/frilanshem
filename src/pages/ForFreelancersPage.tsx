@@ -4,7 +4,6 @@ import Header from "@/components/Header";
 import { CheckCircle, AlertTriangle } from "lucide-react";
 import { motion } from "framer-motion";
 import SubscriptionPlanCards from "@/components/SubscriptionPlanCards";
-import TextFluxUnveil from "@/components/TextFluxUnveil";
 import TypewriterText from "@/components/TypewriterText";
 
 const Footer = lazy(() => import("@/components/Footer"));
@@ -51,12 +50,12 @@ const ForFreelancersPage = () => {
                   />
                 </div>
                 <div className="max-w-2xl mx-auto">
-                  <TextFluxUnveil
+                  <TypewriterText
                     text="Välj ett abonnemang och få tillgång till spännande uppdrag från både företag och privatpersoner som söker just din kompetens."
+                    as="p"
                     className="text-lg md:text-xl font-medium text-white/70 leading-relaxed"
-                    textAlign="center"
-                    initialOpacity={0.08}
-                    fullRevealDistance={350}
+                    delay={1.2}
+                    characterDelay={0.02}
                   />
                 </div>
               </div>
@@ -76,12 +75,11 @@ const ForFreelancersPage = () => {
                   />
                 </div>
                 <div className="max-w-lg mx-auto">
-                  <TextFluxUnveil
+                  <TypewriterText
                     text="Två enkla abonnemang – välj det som passar dig bäst."
+                    as="p"
                     className="text-base md:text-lg font-medium text-white/60 leading-relaxed"
-                    textAlign="center"
-                    initialOpacity={0.08}
-                    fullRevealDistance={200}
+                    characterDelay={0.025}
                   />
                 </div>
               </div>
