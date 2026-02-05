@@ -5,6 +5,7 @@ import { CheckCircle, AlertTriangle } from "lucide-react";
 import { motion } from "framer-motion";
 import SubscriptionPlanCards from "@/components/SubscriptionPlanCards";
 import TextFluxUnveil from "@/components/TextFluxUnveil";
+import TypewriterText from "@/components/TypewriterText";
 
 const Footer = lazy(() => import("@/components/Footer"));
 const RequestFreelancerModal = lazy(() => import("@/components/RequestFreelancerModal"));
@@ -40,14 +41,13 @@ const ForFreelancersPage = () => {
                 >
                   För frilansare
                 </motion.span>
-                <motion.h1
+                <TypewriterText
+                  text="Bygg din karriär med Frilanshem"
+                  as="h1"
                   className="text-4xl md:text-5xl lg:text-6xl font-bold mt-4"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.1 }}
-                >
-                  Bygg din karriär med Frilanshem
-                </motion.h1>
+                  delay={0.3}
+                  characterDelay={0.035}
+                />
                 <div className="mt-6 max-w-2xl mx-auto">
                   <TextFluxUnveil
                     text="Välj ett abonnemang och få tillgång till spännande uppdrag från både företag och privatpersoner som söker just din kompetens."
@@ -71,7 +71,12 @@ const ForFreelancersPage = () => {
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.6, ease: "easeOut" }}
               >
-                <h2 className="heading-lg">Våra abonnemang</h2>
+                <TypewriterText
+                  text="Våra abonnemang"
+                  as="h2"
+                  className="heading-lg"
+                  characterDelay={0.04}
+                />
                 <div className="mt-4">
                   <TextFluxUnveil
                     text="Två enkla abonnemang – välj det som passar dig bäst."
@@ -132,15 +137,14 @@ const ForFreelancersPage = () => {
                   </div>
                 </div>
 
-                <motion.h2 
-                  className="heading-lg text-center mb-8"
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-100px" }}
-                  transition={{ duration: 0.6, ease: "easeOut" }}
-                >
-                  Det här får du som frilansare
-                </motion.h2>
+                <div className="text-center mb-8">
+                  <TypewriterText
+                    text="Det här får du som frilansare"
+                    as="h2"
+                    className="heading-lg"
+                    characterDelay={0.035}
+                  />
+                </div>
                 <ul className="space-y-4">
                   {benefits.map((benefit, index) => (
                     <motion.li
