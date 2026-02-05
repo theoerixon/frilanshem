@@ -179,17 +179,21 @@ const ForFreelancersPage = () => {
                 </ul>
 
                 <motion.div
-                  className="mt-12 text-center"
+                  className="mt-16 text-center"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.3 }}
                 >
-                  <h3 className="text-2xl md:text-3xl font-bold text-white mb-6">
+                  <h3 className="text-3xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-white via-amber-100 to-white bg-clip-text text-transparent mb-8 tracking-tight">
                     Börja din frilansresa idag!
                   </h3>
-                  <Button asChild size="lg" className="bg-amber-500 hover:bg-amber-600 text-black font-semibold px-8">
-                    <Link to="/frilansare/auth">Logga in</Link>
+                  <Button 
+                    asChild 
+                    size="lg" 
+                    className="relative bg-gradient-to-r from-amber-400 via-amber-500 to-amber-400 hover:from-amber-500 hover:via-amber-600 hover:to-amber-500 text-black font-semibold px-10 py-6 text-base rounded-full shadow-[0_0_30px_rgba(245,158,11,0.4)] hover:shadow-[0_0_40px_rgba(245,158,11,0.6)] transition-all duration-300 border border-amber-300/30"
+                  >
+                    <Link to="/frilansare/auth?mode=signup">Skapa frilansarkonto</Link>
                   </Button>
                 </motion.div>
               </div>
