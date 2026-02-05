@@ -101,10 +101,10 @@ const ForFreelancersPage = () => {
               <div className="max-w-2xl mx-auto">
                 <div className="text-center mb-10">
                   <TypewriterText
-                    text="Fakturering"
+                    text="Gällande fakturering & betalning"
                     as="h2"
                     className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight"
-                    characterDelay={0.04}
+                    characterDelay={0.03}
                   />
                 </div>
 
