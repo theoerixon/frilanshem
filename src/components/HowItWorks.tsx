@@ -110,7 +110,7 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
     <section id="hur-det-fungerar" ref={sectionRef} className="section-padding bg-[#050505]/90 backdrop-blur-xl border-t border-white/5">
       <div className="container-custom">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="heading-lg mt-4">
+          <h2 className="heading-lg mt-4 whitespace-nowrap">
             <TypewriterText 
               text="Från ansökan till leverans" 
               delay={0.3}
