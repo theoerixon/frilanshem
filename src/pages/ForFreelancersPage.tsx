@@ -12,7 +12,6 @@ const RequestFreelancerModal = lazy(() => import("@/components/RequestFreelancer
 const benefits = [
   "Bli en del av ett nätverk med kvalitetsgranskade frilansare",
   "Få uppdrag som matchar din kompetens och erfarenhet",
-  "Trygg och säker betalning via plattformen",
   "Fokusera på det du är bäst på – vi sköter resten",
   "Bygg långsiktiga relationer med återkommande kunder",
 ];
@@ -169,8 +168,8 @@ const ForFreelancersPage = () => {
                       viewport={{ once: true }}
                       transition={{ duration: 0.4, delay: index * 0.08, ease: "easeOut" }}
                     >
-                      <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center flex-shrink-0">
-                        <CheckCircle className="w-4 h-4 text-white/80" />
+                      <div className="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center flex-shrink-0">
+                        <CheckCircle className="w-4 h-4 text-amber-400" />
                       </div>
                       <span className="text-base md:text-lg font-medium text-white/80">{benefit}</span>
                     </motion.li>
