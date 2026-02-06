@@ -450,28 +450,15 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.2, delay: index === messages.length - 1 ? 0.05 : 0 }}
-                    className={`flex gap-3 ${
-                      message.role === "user" ? "flex-row-reverse" : ""
+                    className={`flex ${
+                      message.role === "user" ? "justify-end" : "justify-start"
                     }`}
                   >
                     <div
-                      className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 overflow-hidden shadow-lg ${
+                      className={`max-w-[85%] px-5 py-3.5 text-[15px] leading-relaxed whitespace-pre-wrap break-words tracking-[-0.01em] ${
                         message.role === "user"
-                          ? "bg-white text-[#0a0a0f]"
-                          : "ring-1 ring-white/10"
-                      }`}
-                    >
-                    {message.role === "user" ? (
-                        <User className="w-4 h-4" />
-                      ) : (
-                        <video src={chatbotAvatarVideo} autoPlay loop muted playsInline className="w-full h-full object-cover scale-125" />
-                      )}
-                    </div>
-                    <div
-                      className={`max-w-[78%] px-4 py-3.5 text-[15px] leading-relaxed whitespace-pre-wrap break-words tracking-[-0.01em] ${
-                        message.role === "user"
-                          ? "bg-white text-[#0a0a0c] rounded-2xl rounded-tr-md shadow-[0_2px_12px_rgba(255,255,255,0.1)]"
-                          : "bg-[#141416] text-white/90 rounded-2xl rounded-tl-md border border-white/[0.06] shadow-[0_2px_8px_rgba(0,0,0,0.3)]"
+                          ? "bg-white text-[#0a0a0c] rounded-2xl rounded-tr-sm shadow-[0_2px_12px_rgba(255,255,255,0.08)]"
+                          : "bg-[#18181b] text-white/95 rounded-2xl rounded-tl-sm border border-white/[0.08] shadow-[0_4px_12px_rgba(0,0,0,0.4)]"
                       }`}
                     >
                       {message.content}
