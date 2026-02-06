@@ -111,7 +111,7 @@ const getLocationLabel = (county: string, municipality?: string, city?: string) 
 
 const STORAGE_KEY = "freelancer_request_draft";
 
-const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelancerModalProps>(({ open, onOpenChange, prefilledCategory }, ref) => {
+const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: RequestFreelancerModalProps) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submittedData, setSubmittedData] = useState<FormData | null>(null);
@@ -1293,8 +1293,6 @@ const RequestFreelancerModal = React.forwardRef<HTMLDivElement, RequestFreelance
       </DialogContent>
     </Dialog>
   );
-});
-
-RequestFreelancerModal.displayName = "RequestFreelancerModal";
+};
 
 export default RequestFreelancerModal;
