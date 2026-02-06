@@ -348,7 +348,7 @@ const FreelancerAuth = () => {
                         type="text"
                         value={formData.fullName}
                         onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                        className="w-full h-12 px-4 rounded-lg border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                        className="w-full h-12 px-4 rounded-lg border border-input bg-background text-white focus:outline-none focus:ring-2 focus:ring-ring"
                         placeholder="Ditt namn"
                       />
                       {errors.fullName && (
@@ -366,7 +366,7 @@ const FreelancerAuth = () => {
                       type="email"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full h-12 px-4 rounded-lg border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                      className="w-full h-12 px-4 rounded-lg border border-input bg-background text-white focus:outline-none focus:ring-2 focus:ring-ring"
                       placeholder="din@email.se"
                     />
                     {errors.email && (
@@ -381,13 +381,13 @@ const FreelancerAuth = () => {
                       </label>
                       <div className="relative">
                         <input
-                          id="password"
-                          type={showPassword ? "text" : "password"}
-                          value={formData.password}
-                          onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                          className="w-full h-12 px-4 pr-12 rounded-lg border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
-                          placeholder="••••••••"
-                        />
+                           id="password"
+                           type={showPassword ? "text" : "password"}
+                           value={formData.password}
+                           onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                           className="w-full h-12 px-4 pr-12 rounded-lg border border-input bg-background text-white focus:outline-none focus:ring-2 focus:ring-ring"
+                           placeholder="••••••••"
+                         />
                         <button
                           type="button"
                           onClick={() => setShowPassword(!showPassword)}
@@ -412,7 +412,7 @@ const FreelancerAuth = () => {
                         type="password"
                         value={formData.confirmPassword}
                         onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
-                        className="w-full h-12 px-4 rounded-lg border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                        className="w-full h-12 px-4 rounded-lg border border-input bg-background text-white focus:outline-none focus:ring-2 focus:ring-ring"
                         placeholder="••••••••"
                       />
                       {errors.confirmPassword && (

@@ -120,14 +120,14 @@ const AddPortfolioModal = ({
             <label htmlFor="title" className="block text-sm font-medium mb-2">
               Titel *
             </label>
-            <input
-              id="title"
-              type="text"
-              value={formData.title}
-              onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-              className="w-full h-10 px-3 rounded-lg border border-input bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring"
-              placeholder="Namn på projektet"
-            />
+              <input
+               id="title"
+               type="text"
+               value={formData.title}
+               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+               className="w-full h-10 px-3 rounded-lg border border-input bg-background text-white text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+               placeholder="Namn på projektet"
+             />
             {errors.title && (
               <p className="text-sm text-destructive mt-1">{errors.title}</p>
             )}
@@ -141,7 +141,7 @@ const AddPortfolioModal = ({
               id="category"
               value={formData.category}
               onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-              className="w-full h-10 px-3 rounded-lg border border-input bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              className="w-full h-10 px-3 rounded-lg border border-input bg-background text-white text-sm focus:outline-none focus:ring-2 focus:ring-ring"
             >
               <option value="">Välj kategori</option>
               {categories.map(([value, label]) => (
@@ -164,7 +164,7 @@ const AddPortfolioModal = ({
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
               rows={3}
-              className="w-full px-3 py-2 rounded-lg border border-input bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring resize-none"
+              className="w-full px-3 py-2 rounded-lg border border-input bg-background text-white text-sm focus:outline-none focus:ring-2 focus:ring-ring resize-none"
               placeholder="Beskriv projektet kort"
             />
             {errors.description && (
@@ -181,7 +181,7 @@ const AddPortfolioModal = ({
               type="url"
               value={formData.image_url}
               onChange={(e) => setFormData({ ...formData, image_url: e.target.value })}
-              className="w-full h-10 px-3 rounded-lg border border-input bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              className="w-full h-10 px-3 rounded-lg border border-input bg-background text-white text-sm focus:outline-none focus:ring-2 focus:ring-ring"
               placeholder="https://exempel.se/bild.jpg"
             />
             {errors.image_url && (
@@ -198,7 +198,7 @@ const AddPortfolioModal = ({
               type="url"
               value={formData.project_url}
               onChange={(e) => setFormData({ ...formData, project_url: e.target.value })}
-              className="w-full h-10 px-3 rounded-lg border border-input bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              className="w-full h-10 px-3 rounded-lg border border-input bg-background text-white text-sm focus:outline-none focus:ring-2 focus:ring-ring"
               placeholder="https://exempel.se/projekt"
             />
             {errors.project_url && (
