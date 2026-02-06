@@ -182,7 +182,7 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
                       transition={{ delay: 0.15 }}
                     >
                       <Link
-                        to="/frilansare/logga-in?tab=signup"
+                        to="/frilansare/logga-in?mode=signup"
                         onClick={closeMobileMenu}
                         className="w-full flex items-center justify-center gap-2 h-12 text-sm font-medium border border-white/20 text-white/90 rounded-xl hover:bg-white/5 hover:border-white/30 transition-all"
                       >
