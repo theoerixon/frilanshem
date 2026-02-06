@@ -162,20 +162,31 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
                     </motion.button>
                   </div>
                 ) : (
-                  <div className="space-y-3">
-                    {/* Logga in link */}
+                <div className="space-y-3">
                     <motion.div
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.15 }}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.1 }}
                     >
                       <Link
                         to="/frilansare/logga-in"
                         onClick={closeMobileMenu}
-                        className="w-full flex items-center justify-center gap-2 h-10 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                        className="w-full flex items-center justify-center gap-2 h-12 text-sm font-medium bg-white text-black rounded-xl shadow-[0_2px_12px_rgba(255,255,255,0.15)] hover:bg-white/90 transition-all"
                       >
-                        <LogIn className="w-4 h-4" />
-                        Logga in som frilansare
+                        Logga in
+                      </Link>
+                    </motion.div>
+                    <motion.div
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.15 }}
+                    >
+                      <Link
+                        to="/frilansare/logga-in?tab=signup"
+                        onClick={closeMobileMenu}
+                        className="w-full flex items-center justify-center gap-2 h-12 text-sm font-medium border border-white/20 text-white/90 rounded-xl hover:bg-white/5 hover:border-white/30 transition-all"
+                      >
+                        Skapa konto
                       </Link>
                     </motion.div>
                   </div>
