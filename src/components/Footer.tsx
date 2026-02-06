@@ -36,20 +36,19 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4">Navigation</h4>
+            <h4 className="font-semibold mb-4">Utforska</h4>
             <ul className="space-y-3 text-sm opacity-70">
-              <li><a href="#hur-det-fungerar" className="hover:opacity-100 transition-opacity">Hur det fungerar</a></li>
+              <li><a href="/#hur-det-fungerar" className="hover:opacity-100 transition-opacity">Hur det fungerar</a></li>
+              <li><a href="/#faq" className="hover:opacity-100 transition-opacity">Vanliga frågor</a></li>
               <li><Link to="/for-frilansare" className="hover:opacity-100 transition-opacity">För frilansare</Link></li>
               <li><Link to="/om-oss" className="hover:opacity-100 transition-opacity">Om oss</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4">Support</h4>
+            <h4 className="font-semibold mb-4">Juridiskt</h4>
             <ul className="space-y-3 text-sm opacity-70">
-              <li><a href="#faq" className="hover:opacity-100 transition-opacity">FAQ</a></li>
-              <li><a href="#kontakt" className="hover:opacity-100 transition-opacity">Kontakt</a></li>
-              <li><Link to="/villkor" className="hover:opacity-100 transition-opacity">Villkor</Link></li>
+              <li><Link to="/villkor" className="hover:opacity-100 transition-opacity">Användarvillkor</Link></li>
               <li><Link to="/integritetspolicy" className="hover:opacity-100 transition-opacity">Integritetspolicy</Link></li>
               <li><Link to="/cookiepolicy" className="hover:opacity-100 transition-opacity">Cookiepolicy</Link></li>
               <li><Link to="/gdpr" className="hover:opacity-100 transition-opacity">GDPR</Link></li>
@@ -59,8 +58,8 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold mb-4">Kontakt</h4>
             <ul className="space-y-3 text-sm opacity-70">
-              <li><a href="mailto:ekonomi@frilanshem.se" className="hover:opacity-100 transition-opacity">ekonomi@frilanshem.se</a></li>
               <li><a href="mailto:support@frilanshem.se" className="hover:opacity-100 transition-opacity">support@frilanshem.se</a></li>
+              <li><a href="mailto:ekonomi@frilanshem.se" className="hover:opacity-100 transition-opacity">ekonomi@frilanshem.se</a></li>
             </ul>
           </div>
         </motion.div>
