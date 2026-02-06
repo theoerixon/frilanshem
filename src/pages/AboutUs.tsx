@@ -210,7 +210,7 @@ const AboutUs = () => {
                   Oavsett om du söker en frilansare eller vill bli en del av vårt nätverk – 
                   vi finns här för att hjälpa dig.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <div className="flex justify-center">
                   <motion.button 
                     onClick={() => setIsRequestModalOpen(true)}
                     className="inline-flex items-center justify-center h-12 px-6 text-sm font-medium bg-white text-black rounded-full hover:bg-white/90 transition-all shadow-[0_4px_16px_rgba(255,255,255,0.15)]"
@@ -218,14 +218,6 @@ const AboutUs = () => {
                     whileTap={{ scale: 0.98 }}
                   >
                     Ansök om frilansare
-                  </motion.button>
-                  <motion.button 
-                    onClick={() => setIsSignupModalOpen(true)}
-                    className="inline-flex items-center justify-center h-12 px-6 text-sm font-medium border-2 border-white text-white rounded-full hover:bg-white hover:text-black transition-colors"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                  >
-                    Bli frilansare
                   </motion.button>
                 </div>
               </ScrollReveal>
