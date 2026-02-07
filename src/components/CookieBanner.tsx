@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Shield, X } from "lucide-react";
+import { Cookie, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const CookieBanner = () => {
@@ -29,15 +29,6 @@ const CookieBanner = () => {
     <AnimatePresence>
       {isVisible && (
         <>
-          {/* Subtle backdrop */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[49] bg-black/30 backdrop-blur-[2px]"
-            onClick={acceptNecessary}
-          />
 
           <motion.div
             initial={{ y: 40, opacity: 0, scale: 0.97 }}
@@ -62,7 +53,7 @@ const CookieBanner = () => {
                 <div className="flex items-start gap-3.5 mb-4">
                   <div className="flex-shrink-0 mt-0.5">
                     <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-white/10 to-white/[0.03] border border-white/10 flex items-center justify-center">
-                      <Shield className="h-4 w-4 text-white/70" />
+                      <Cookie className="h-4 w-4 text-white/70" />
                     </div>
                   </div>
                   <div className="flex-1 pr-4">
