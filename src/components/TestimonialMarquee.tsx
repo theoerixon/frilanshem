@@ -520,12 +520,6 @@ const TestimonialMarquee = () => {
       {isMobile ? (
         /* Mobile: Swipeable carousel */
         <div className="relative px-4">
-          {/* Swipe hint on first load */}
-          <div className="flex items-center justify-center gap-2 mb-4 text-muted-foreground text-xs">
-            <ChevronLeft className="w-4 h-4" />
-            <span>Svep för fler</span>
-            <ChevronRight className="w-4 h-4" />
-          </div>
 
           <div 
             className="relative h-[280px] overflow-hidden touch-none"
