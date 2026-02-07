@@ -180,8 +180,8 @@ const FAQ = memo(() => {
                 characterDelay={0.05}
               />
             </h2>
-            <div className="mt-12 md:mt-16 max-w-3xl mx-auto text-center">
-              <p className="text-xl md:text-2xl lg:text-3xl text-white leading-relaxed font-medium tracking-tight">
+            <div className="mt-12 md:mt-20 max-w-3xl mx-auto text-center">
+              <p className="text-2xl md:text-3xl lg:text-4xl text-white leading-relaxed font-medium tracking-tight">
                 Hittar du inte svaret du söker? Kontakta vår kundservice eller prata med{" "}
                 <span className="text-gold-accent font-semibold animate-gold-shimmer">
                   Frilanshjälparen

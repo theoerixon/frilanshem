@@ -37,7 +37,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
   return (
     <section 
       ref={sectionRef} 
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      className="relative min-h-[110vh] flex items-center justify-center overflow-hidden"
       aria-label="Hjälte-sektion"
     >
       {/* Content with Parallax */}
@@ -46,16 +46,16 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
         style={{ y: contentY, opacity: contentOpacity }}
       >
         <div className="max-w-5xl mx-auto text-center flex flex-col items-center justify-center">
-          <h1 className="heading-hero text-white px-4 leading-tight">
+          <h1 className="heading-hero text-white px-4 leading-[1.05]">
             <span className="text-white/90">Vi hjälper dig att hitta din </span>
             <span className="inline-block relative min-w-[260px] md:min-w-[420px]">
               <AnimatePresence mode="wait">
                 <motion.span
                   key={currentIndex}
-                  initial={{ opacity: 0, transform: "translateY(20px)", filter: "blur(8px)" }}
+                  initial={{ opacity: 0, transform: "translateY(30px)", filter: "blur(10px)" }}
                   animate={{ opacity: 1, transform: "translateY(0px)", filter: "blur(0px)" }}
-                  exit={{ opacity: 0, transform: "translateY(-20px)", filter: "blur(8px)" }}
-                  transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
+                  exit={{ opacity: 0, transform: "translateY(-30px)", filter: "blur(10px)" }}
+                  transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
                   className="inline-block text-white drop-shadow-[0_2px_10px_rgba(255,255,255,0.2)]"
                 >
                   {freelancerCategories[currentIndex]}
@@ -65,14 +65,14 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
           </h1>
           
           <motion.div 
-            className="flex justify-center mt-8 md:mt-10 will-change-transform"
+            className="flex justify-center mt-12 md:mt-16 will-change-transform"
             initial={{ opacity: 0, transform: "translateY(30px)" }}
             animate={{ opacity: 1, transform: "translateY(0px)" }}
-            transition={{ duration: 0.6, ease: "easeOut", delay: 0.3 }}
+            transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1], delay: 0.4 }}
           >
             <motion.button 
               onClick={onRequestFreelancer}
-              className="group relative overflow-hidden inline-flex items-center justify-center h-14 px-8 text-base font-medium bg-white text-black rounded-full transition-all shadow-[0_8px_32px_rgba(255,255,255,0.15)]"
+              className="group relative overflow-hidden inline-flex items-center justify-center h-14 px-10 text-base font-medium bg-white text-black rounded-full transition-all shadow-[0_8px_32px_rgba(255,255,255,0.15)]"
               whileHover={{ scale: 1.03, y: -2 }}
               whileTap={{ scale: 0.98 }}
               transition={{ type: "spring", stiffness: 400, damping: 17 }}

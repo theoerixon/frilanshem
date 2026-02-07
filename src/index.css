@@ -95,7 +95,7 @@
 
 @layer utilities {
   .section-padding {
-    @apply py-20 md:py-32;
+    @apply py-28 md:py-40 lg:py-48;
   }
 
   .container-custom {
@@ -103,28 +103,28 @@
   }
 
   .heading-xl {
-    @apply text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight;
+    @apply text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tighter leading-[1.05];
     font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
   }
 
   .heading-hero {
     font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
-    @apply text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight;
+    @apply text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-semibold tracking-tighter leading-[1.05];
     text-shadow: 0 2px 40px rgba(0, 0, 0, 0.3);
-    letter-spacing: -0.025em;
+    letter-spacing: -0.035em;
   }
 
   .heading-lg {
-    @apply text-3xl md:text-4xl font-bold tracking-tight;
+    @apply text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tighter leading-[1.1];
     font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
   }
 
   .heading-md {
-    @apply text-2xl md:text-3xl font-bold tracking-tight;
+    @apply text-3xl md:text-4xl font-semibold tracking-tight;
     font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
   }
 
   .body-lg {
