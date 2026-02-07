@@ -494,9 +494,9 @@ const TestimonialMarquee = () => {
   }
 
   return (
-    <section className="py-16 bg-[#050505]/90 backdrop-blur-xl border-t border-white/5 overflow-hidden">
-      <div className="container-custom mb-10">
-        <div className="text-center max-w-2xl mx-auto">
+    <section className="section-padding bg-[#050505]/90 backdrop-blur-xl border-t border-white/5 overflow-hidden">
+      <div className="container-custom mb-16 md:mb-20">
+        <div className="text-center max-w-4xl mx-auto">
           <h2 className="heading-lg mt-4">
             <TypewriterText 
               text="Vad våra kunder säger" 
@@ -504,10 +504,10 @@ const TestimonialMarquee = () => {
               characterDelay={0.04}
             />
           </h2>
-          <div className="mt-12 md:mt-16 max-w-2xl mx-auto text-center">
+          <div className="mt-12 md:mt-20 max-w-3xl mx-auto text-center">
             <TextFluxUnveil 
               text="Läs verkliga omdömen från kunder om våra frilansare"
-              className="text-xl md:text-2xl lg:text-3xl text-white leading-relaxed font-medium tracking-tight"
+              className="text-2xl md:text-3xl lg:text-4xl text-white leading-relaxed font-medium tracking-tight"
               fullRevealDistance={400}
               initialOpacity={0.03}
               fadeDuration={0.5}
