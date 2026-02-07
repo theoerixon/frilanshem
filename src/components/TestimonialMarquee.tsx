@@ -589,10 +589,6 @@ const TestimonialMarquee = () => {
             ))}
           </div>
 
-          {/* Counter */}
-          <p className="text-center text-xs text-muted-foreground mt-3">
-            {currentIndex + 1} / {testimonials.length}
-          </p>
         </div>
       ) : (
         /* Desktop: Auto-scrolling marquee */
