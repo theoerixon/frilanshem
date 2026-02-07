@@ -494,8 +494,8 @@ const TestimonialMarquee = () => {
   }
 
   return (
-    <section className="py-16 bg-[#050505]/90 backdrop-blur-xl border-t border-white/5 overflow-hidden">
-      <div className="container-custom mb-16">
+    <section className="py-24 md:py-32 bg-[#050505]/90 backdrop-blur-xl border-t border-white/5 overflow-hidden">
+      <div className="container-custom mb-20 md:mb-24">
         <div className="text-center max-w-2xl mx-auto">
           <h2 className="heading-lg mt-4">
             <TypewriterText 
