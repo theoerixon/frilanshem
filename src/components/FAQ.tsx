@@ -175,7 +175,7 @@ const FAQ = memo(() => {
           <div className="text-center mb-12">
             <h2 className="heading-lg mt-4">
               <TypewriterText 
-                text="Vanliga frågor" 
+                text="Vanliga frågor & svar" 
                 delay={0.2}
                 characterDelay={0.05}
               />
