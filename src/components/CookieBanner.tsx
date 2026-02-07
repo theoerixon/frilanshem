@@ -58,7 +58,7 @@ const CookieBanner = () => {
                   </div>
                   <div className="flex-1 pr-4">
                     <h3 className="text-sm font-semibold text-white tracking-tight mb-1">
-                      Din integritet
+                      Vi använder cookies
                     </h3>
                     <p className="text-[13px] leading-relaxed text-white/50">
                       Vi använder cookies för att förbättra din upplevelse.{" "}
