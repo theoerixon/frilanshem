@@ -33,10 +33,10 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
             <motion.a 
               href="mailto:ekonomi@frilanshem.se"
               className="group bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 rounded-2xl p-8 transition-all text-center"
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: -40 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
+              transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
               whileHover={{ 
                 y: -8, 
                 scale: 1.02,
@@ -62,10 +62,10 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
             <motion.a 
               href="mailto:support@frilanshem.se"
               className="group bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 rounded-2xl p-8 transition-all text-center"
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: 40 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.8, delay: 0.15, ease: [0.25, 0.1, 0.25, 1] }}
+              transition={{ duration: 0.6, delay: 0.1, ease: [0.25, 0.1, 0.25, 1] }}
               whileHover={{ 
                 y: -8, 
                 scale: 1.02,
