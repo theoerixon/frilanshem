@@ -504,7 +504,7 @@ const TestimonialMarquee = () => {
               characterDelay={0.04}
             />
           </h2>
-          <div className="mt-12 md:mt-16 max-w-2xl mx-auto text-center">
+          <div className="mt-6 md:mt-8 max-w-2xl mx-auto text-center">
             <TextFluxUnveil 
               text="Läs verkliga omdömen från kunder om våra frilansare"
               className="text-xl md:text-2xl lg:text-3xl text-white leading-relaxed font-medium tracking-tight"
