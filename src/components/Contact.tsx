@@ -29,7 +29,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
             </h2>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-3 gap-6">
             <motion.a 
               href="mailto:ekonomi@frilanshem.se"
               className="group bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 rounded-2xl p-8 transition-all text-center"
@@ -85,6 +85,35 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
               </p>
               <span className="text-foreground font-medium">
                 support@frilanshem.se
+              </span>
+            </motion.a>
+
+            <motion.a 
+              href="mailto:partnerskap@frilanshem.se"
+              className="group bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 rounded-2xl p-8 transition-all text-center"
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.6, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
+              whileHover={{ 
+                y: -8, 
+                scale: 1.02,
+                boxShadow: "0 20px 40px -15px rgba(0,0,0,0.15)"
+              }}
+            >
+              <motion.div
+                initial={{ scale: 1 }}
+                whileHover={{ scale: 1.1, rotate: [0, -10, 10, 0] }}
+                transition={{ duration: 0.4 }}
+              >
+                <Mail className="w-8 h-8 mb-4 text-muted-foreground group-hover:text-foreground transition-colors mx-auto" strokeWidth={1.5} />
+              </motion.div>
+              <h3 className="text-xl font-semibold mb-2">Partnerskap</h3>
+              <p className="text-muted-foreground mb-4">
+                Intresserad av att samarbeta? Hör av dig!
+              </p>
+              <span className="text-foreground font-medium">
+                partnerskap@frilanshem.se
               </span>
             </motion.a>
           </div>
