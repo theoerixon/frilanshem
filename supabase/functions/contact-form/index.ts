@@ -51,27 +51,63 @@ serve(async (req) => {
     if (resendKey && adminEmail) {
       const resend = new Resend(resendKey);
       
+      // HTML-escape user inputs for email safety
+      const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      const safeName = esc(name);
+      const safeEmail = esc(email);
+      const safeSubject = esc(subject);
+      const safeMessage = esc(message).replace(/\n/g, "<br>");
+
       try {
-        await resend.emails.send({
-          from: "Frilanshem <noreply@frilanshem.se>",
-          to: [adminEmail],
-          subject: `Nytt kontaktformulär: ${subject}`,
-          html: `
-            <h2>Nytt meddelande från kontaktformuläret</h2>
-            <p><strong>Namn:</strong> ${name}</p>
-            <p><strong>E-post:</strong> ${email}</p>
-            <p><strong>Ämne:</strong> ${subject}</p>
-            <p><strong>Meddelande:</strong></p>
-            <p>${message.replace(/\n/g, "<br>")}</p>
-          `,
-        });
-        console.log("Admin notification email sent successfully");
+        // Send admin notification and customer confirmation in parallel
+        await Promise.all([
+          resend.emails.send({
+            from: "Frilanshem <noreply@frilanshem.se>",
+            to: [adminEmail],
+            subject: `Nytt kontaktformulär: ${subject}`,
+            html: `
+              <h2>Nytt meddelande från kontaktformuläret</h2>
+              <p><strong>Namn:</strong> ${safeName}</p>
+              <p><strong>E-post:</strong> ${safeEmail}</p>
+              <p><strong>Ämne:</strong> ${safeSubject}</p>
+              <p><strong>Meddelande:</strong></p>
+              <p>${safeMessage}</p>
+            `,
+          }),
+          resend.emails.send({
+            from: "Frilanshem <noreply@frilanshem.se>",
+            to: [email],
+            subject: "Vi har tagit emot ditt meddelande – Frilanshem",
+            html: `
+              <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 560px; margin: 0 auto; padding: 32px 24px;">
+                <h1 style="font-size: 22px; color: #111; margin-bottom: 16px;">Tack för ditt meddelande, ${safeName}!</h1>
+                <p style="color: #444; line-height: 1.6; margin-bottom: 16px;">
+                  Vi har tagit emot ditt ärende och återkommer så snart vi kan, vanligtvis inom 24 timmar under vardagar.
+                </p>
+                <div style="background: #f7f7f7; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
+                  <p style="margin: 0 0 8px; color: #666; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Ditt ärende</p>
+                  <p style="margin: 0 0 4px; color: #111; font-weight: 600;">${safeSubject}</p>
+                  <p style="margin: 0; color: #555; font-size: 14px; line-height: 1.5;">${safeMessage}</p>
+                </div>
+                <p style="color: #888; font-size: 13px; line-height: 1.5;">
+                  Om du har ytterligare frågor kan du svara direkt på detta mail eller kontakta oss på 
+                  <a href="mailto:support@frilanshem.se" style="color: #111;">support@frilanshem.se</a>.
+                </p>
+                <hr style="border: none; border-top: 1px solid #eee; margin: 24px 0;" />
+                <p style="color: #aaa; font-size: 12px;">
+                  Frilanshem – Din plattform för frilansare
+                </p>
+              </div>
+            `,
+          }),
+        ]);
+        console.log("Admin and confirmation emails sent successfully");
       } catch (emailError) {
-        console.error("Failed to send notification email:", emailError);
+        console.error("Failed to send email(s):", emailError);
         // Don't fail the request if email fails - the submission is saved
       }
     } else {
-      console.log("Resend or admin email not configured, skipping notification");
+      console.log("Resend or admin email not configured, skipping emails");
     }
 
     return new Response(
