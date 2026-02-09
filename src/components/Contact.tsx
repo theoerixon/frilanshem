@@ -203,39 +203,24 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
               </Form>
             </motion.div>
 
-            {/* Email Cards */}
+            {/* Kundservice info */}
             <motion.div
-              className="lg:col-span-2 flex flex-col gap-4"
+              className="lg:col-span-2 flex items-center justify-center"
               initial={{ opacity: 0, x: 40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: 0.1, ease: [0.25, 0.1, 0.25, 1] }}
             >
-              {subjects.filter(s => s.value !== "Övrigt").map((s, i) => (
-                <motion.a
-                  key={s.value}
-                  href={`mailto:${s.email}`}
-                  className="group bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 rounded-2xl p-6 transition-all text-center flex-1"
-                  whileHover={{ y: -4, scale: 1.01 }}
-                >
-                  <Mail className="w-6 h-6 mb-3 text-muted-foreground group-hover:text-foreground transition-colors mx-auto" strokeWidth={1.5} />
-                  <h3 className="text-lg font-semibold mb-1">{s.value}</h3>
-                  <span className="text-sm text-muted-foreground group-hover:text-foreground/80 transition-colors">
-                    {s.email}
-                  </span>
-                </motion.a>
-              ))}
-
-              <div className="p-5 bg-white/5 border border-white/10 rounded-2xl text-center">
+              <div className="p-8 bg-white/5 border border-white/10 rounded-2xl text-center w-full">
                 <motion.div
                   animate={{ y: [0, -3, 0] }}
                   transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
                 >
-                  <MessageCircle className="w-5 h-5 mx-auto mb-2 text-muted-foreground" strokeWidth={1.5} />
+                  <MessageCircle className="w-8 h-8 mx-auto mb-3 text-muted-foreground" strokeWidth={1.5} />
                 </motion.div>
-                <p className="font-medium text-sm mb-1">Kundservice</p>
-                <p className="text-xs text-muted-foreground">
-                  Måndag–fredag, 09:00–17:00
+                <p className="font-semibold text-lg mb-1">Kundservice</p>
+                <p className="text-sm text-muted-foreground">
+                  Måndag–fredag, 07:00–16:00
                 </p>
               </div>
             </motion.div>
