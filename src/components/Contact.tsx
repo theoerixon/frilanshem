@@ -21,6 +21,7 @@ interface ContactProps {
 const contactSchema = z.object({
   name: z.string().trim().min(1, "Namn krävs").max(100, "Max 100 tecken"),
   email: z.string().trim().email("Ogiltig e-postadress").max(255, "Max 255 tecken"),
+  phone: z.string().trim().max(20, "Max 20 tecken").optional().or(z.literal("")),
   subject: z.string().min(1, "Välj ett ämne"),
   message: z.string().trim().min(1, "Meddelande krävs").max(2000, "Max 2000 tecken"),
 });
@@ -35,6 +36,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
     defaultValues: {
       name: "",
       email: "",
+      phone: "",
       subject: "",
       message: "",
     },
@@ -130,6 +132,25 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
                       )}
                     />
                   </div>
+
+                  <FormField
+                    control={form.control}
+                    name="phone"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-foreground/80">Telefonnummer (valfritt)</FormLabel>
+                        <FormControl>
+                          <Input
+                            type="tel"
+                            placeholder="07X-XXX XX XX"
+                            className="bg-white/5 border-white/10 focus:border-white/30 text-foreground placeholder:text-muted-foreground/50"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
 
                   <FormField
                     control={form.control}
