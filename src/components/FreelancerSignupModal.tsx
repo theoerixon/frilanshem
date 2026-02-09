@@ -68,7 +68,7 @@ const mobileSteps = [
   { id: 13, title: "Bekräftelse", fields: [] },
 ];
 
-const FreelancerSignupModal = ({ open, onOpenChange }: FreelancerSignupModalProps) => {
+const FreelancerSignupModal = React.forwardRef<HTMLDivElement, FreelancerSignupModalProps>(({ open, onOpenChange }, _ref) => {
   const [files, setFiles] = useState<File[]>([]);
   const [certificationFiles, setCertificationFiles] = useState<File[]>([]);
   const [links, setLinks] = useState<string[]>([""]);
@@ -1184,6 +1184,8 @@ const FreelancerSignupModal = ({ open, onOpenChange }: FreelancerSignupModalProp
       </DialogContent>
     </Dialog>
   );
-};
+});
+
+FreelancerSignupModal.displayName = "FreelancerSignupModal";
 
 export default FreelancerSignupModal;
