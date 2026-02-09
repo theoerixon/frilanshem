@@ -7,6 +7,7 @@ import AnimatedBackdrop from "@/components/AnimatedBackdrop";
 // Lazy load below-the-fold components
 const HowItWorks = lazy(() => import("@/components/HowItWorks"));
 
+const TrustpilotSection = lazy(() => import("@/components/TrustpilotSection"));
 const FAQ = lazy(() => import("@/components/FAQ"));
 const Contact = lazy(() => import("@/components/Contact"));
 const Footer = lazy(() => import("@/components/Footer"));
@@ -46,6 +47,7 @@ const Index = () => {
           
           <Suspense fallback={null}>
             <HowItWorks onRequestFreelancer={handleOpenRequestModal} />
+            <TrustpilotSection />
             
             <FAQ />
             <Contact 
