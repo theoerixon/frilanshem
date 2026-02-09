@@ -839,14 +839,6 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
           <div className="flex flex-col h-full">
             {/* Progress bar */}
             <div className="px-6 pt-4">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-medium text-muted-foreground">
-                  {Math.round(((currentStep + 1) / mobileSteps.length) * 100)}% klart
-                </span>
-                <span className="text-xs text-muted-foreground">
-                  {currentStep + 1}/{mobileSteps.length}
-                </span>
-              </div>
               <div className="bg-muted h-2 rounded-full overflow-hidden">
                 <motion.div 
                   className="bg-primary h-full rounded-full"
