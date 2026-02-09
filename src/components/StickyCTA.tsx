@@ -43,7 +43,7 @@ const StickyCTA = ({ onRequestFreelancer }: StickyCTAProps) => {
             whileTap={{ scale: 0.98 }}
             transition={{ type: "spring", stiffness: 400, damping: 17 }}
           >
-            <span className="relative z-10 font-semibold tracking-tight">Ansök om frilansare</span>
+            <span className="relative z-10 font-semibold tracking-tight">Ansök gratis</span>
             <ArrowRight className="relative z-10 w-4 h-4" />
             <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out bg-gradient-to-r from-transparent via-black/10 to-transparent" />
           </motion.button>

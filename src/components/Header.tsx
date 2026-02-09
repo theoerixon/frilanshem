@@ -88,7 +88,7 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
               whileTap={{ scale: 0.98 }}
               transition={{ type: "spring", stiffness: 400, damping: 17 }}
             >
-              Ansök om frilansare
+              Ansök gratis
             </motion.button>
           </div>
 
