@@ -1,5 +1,5 @@
 import { CheckCircle, ChevronDown } from "lucide-react";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import TypewriterText from "./TypewriterText";
 import TextFluxUnveil from "./TextFluxUnveil";
@@ -68,19 +68,6 @@ const iconAnimations = {
   tap: { scale: 0.95 },
 };
 
-const containerVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (index: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      delay: index * 0.15,
-      duration: 0.5,
-      ease: [0.25, 0.1, 0.25, 1] as const,
-    },
-  }),
-};
-
 interface HowItWorksProps {
   onRequestFreelancer?: () => void;
 }
@@ -137,44 +124,21 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
           </div>
         </div>
 
-        {/* Desktop Grid Layout */}
-        <div className="hidden lg:block relative mt-12">
-          <div className="grid grid-cols-4 gap-8">
-            {steps.map((step, index) => (
-              <StepCard
-                key={step.title}
-                step={step}
-                index={index}
-                isActive={index < activeStep}
-                isCurrent={index === activeStep - 1}
-                isExpanded={expandedStep === index}
-                isHovered={hoveredStep === index}
-                onToggle={() => toggleStep(index)}
-                onHoverStart={() => setHoveredStep(index)}
-                onHoverEnd={() => setHoveredStep(null)}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* Mobile Vertical Layout */}
-        <div className="lg:hidden relative mt-12">
-          <div className="flex flex-col gap-8">
-            {steps.map((step, index) => (
-              <StepCard
-                key={step.title}
-                step={step}
-                index={index}
-                isActive={index < activeStep}
-                isCurrent={index === activeStep - 1}
-                isExpanded={expandedStep === index}
-                isHovered={hoveredStep === index}
-                onToggle={() => toggleStep(index)}
-                onHoverStart={() => setHoveredStep(index)}
-                onHoverEnd={() => setHoveredStep(null)}
-              />
-            ))}
-          </div>
+        <div className="mt-12 grid grid-cols-1 lg:grid-cols-4 gap-8">
+          {steps.map((step, index) => (
+            <StepCard
+              key={step.title}
+              step={step}
+              index={index}
+              isActive={index < activeStep}
+              isCurrent={index === activeStep - 1}
+              isExpanded={expandedStep === index}
+              isHovered={hoveredStep === index}
+              onToggle={() => toggleStep(index)}
+              onHoverStart={() => setHoveredStep(index)}
+              onHoverEnd={() => setHoveredStep(null)}
+            />
+          ))}
         </div>
       </div>
     </section>
@@ -192,6 +156,48 @@ interface StepCardProps {
   onHoverStart: () => void;
   onHoverEnd: () => void;
 }
+
+const LazyVideo = ({ src }: { src: string }) => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const video = videoRef.current;
+        if (!video) return;
+        if (entry.isIntersecting) {
+          video.src = src;
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+          video.removeAttribute("src");
+          video.load();
+        }
+      },
+      { rootMargin: "200px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [src]);
+
+  return (
+    <div ref={containerRef} className="w-full h-full">
+      <video
+        ref={videoRef}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="none"
+        className="w-full h-full rounded-full object-cover"
+      />
+    </div>
+  );
+};
 
 const StepCard = ({ step, index, isActive, isCurrent, isExpanded, isHovered, onToggle, onHoverStart, onHoverEnd }: StepCardProps) => {
   const IconComponent = step.icon as React.ComponentType<any> | null;
@@ -258,14 +264,7 @@ const StepCard = ({ step, index, isActive, isCurrent, isExpanded, isHovered, onT
               <IconComponent className="w-6 h-6 md:w-7 md:h-7 text-white" strokeWidth={1.5} />
             </motion.div>
           ) : step.video ? (
-            <video
-              src={step.video}
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="w-full h-full rounded-full object-cover"
-            />
+            <LazyVideo src={step.video} />
           ) : null}
           
           {/* Pulse ring animation */}
