@@ -31,7 +31,6 @@ const subjects = [
   { value: "Faktura & Betalning", email: "ekonomi@frilanshem.se" },
   { value: "Support", email: "support@frilanshem.se" },
   { value: "Partnerskap", email: "partnerskap@frilanshem.se" },
-  { value: "Övrigt", email: "support@frilanshem.se" },
 ];
 
 const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
