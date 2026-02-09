@@ -1,5 +1,6 @@
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
+import { ArrowUp } from "lucide-react";
 import TextFluxUnveil from "./TextFluxUnveil";
 
 interface HeroProps {
@@ -81,6 +82,16 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
               <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out bg-gradient-to-r from-transparent via-black/10 to-transparent" />
             </motion.button>
           </motion.div>
+
+          <motion.p
+            className="flex items-center gap-1.5 mt-4 text-sm text-white/50"
+            initial={{ opacity: 0, transform: "translateY(20px)" }}
+            animate={{ opacity: 1, transform: "translateY(0px)" }}
+            transition={{ duration: 0.5, ease: "easeOut", delay: 0.6 }}
+          >
+            <ArrowUp className="w-3.5 h-3.5 animate-bounce" />
+            Helt gratis – inga dolda kostnader
+          </motion.p>
         </div>
       </motion.div>
     </section>
