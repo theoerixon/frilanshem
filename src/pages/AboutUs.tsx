@@ -217,7 +217,7 @@ const AboutUs = () => {
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                   >
-                    Ansök om frilansare
+                    Ansök gratis
                   </motion.button>
                 </div>
               </ScrollReveal>
