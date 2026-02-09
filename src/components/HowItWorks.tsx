@@ -6,6 +6,7 @@ import TextFluxUnveil from "./TextFluxUnveil";
 import step1Video from "@/assets/step1-icon.mp4";
 import step2Video from "@/assets/step2-icon.mov";
 import step3Video from "@/assets/step3-icon.mov";
+import step4Video from "@/assets/step4-icon.mov";
 
 const steps = [
   {
@@ -47,7 +48,8 @@ const steps = [
     ],
   },
   {
-    icon: CheckCircle,
+    icon: null,
+    video: step4Video,
     title: "Leverans",
     description: "Frilansaren levererar enligt överenskommen tidplan. Du granskar och godkänner resultatet. Fakturering sker först efter slutfört och godkänt uppdrag – aldrig förskott.",
     details: [
