@@ -81,17 +81,6 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
               <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out bg-gradient-to-r from-transparent via-black/10 to-transparent" />
             </motion.button>
           </motion.div>
-
-          <motion.p
-            className="flex items-center gap-2 mt-5 text-xs tracking-wide uppercase text-white/40 font-medium"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
-          >
-            <span className="w-4 h-px bg-white/30" />
-            Helt gratis att ansöka
-            <span className="w-4 h-px bg-white/30" />
-          </motion.p>
         </div>
       </motion.div>
     </section>
