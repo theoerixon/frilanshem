@@ -838,11 +838,23 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
         <DialogContent className="w-full h-[100dvh] max-w-full max-h-full p-0 bg-background rounded-none left-0 top-0 translate-x-0 translate-y-0 overflow-hidden">
           <div className="flex flex-col h-full">
             {/* Progress bar */}
-            <div className="bg-muted h-1.5 mx-6 mt-4 rounded-full">
-              <div 
-                className="bg-primary h-1.5 transition-all duration-300 rounded-full"
-                style={{ width: `${((currentStep + 1) / mobileSteps.length) * 100}%` }}
-              />
+            <div className="px-6 pt-4">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-xs font-medium text-muted-foreground">
+                  {Math.round(((currentStep + 1) / mobileSteps.length) * 100)}% klart
+                </span>
+                <span className="text-xs text-muted-foreground">
+                  {currentStep + 1}/{mobileSteps.length}
+                </span>
+              </div>
+              <div className="bg-muted h-2 rounded-full overflow-hidden">
+                <motion.div 
+                  className="bg-primary h-full rounded-full"
+                  initial={false}
+                  animate={{ width: `${((currentStep + 1) / mobileSteps.length) * 100}%` }}
+                  transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                />
+              </div>
             </div>
 
             {/* Header - more compact */}
