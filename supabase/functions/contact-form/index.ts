@@ -46,7 +46,7 @@ serve(async (req) => {
 
     // Send notification email to admin
     const resendKey = Deno.env.get("RESEND_API_KEY");
-    const adminEmail = Deno.env.get("ADMIN_EMAIL");
+    const adminEmail = "support@frilanshem.se";
 
     if (resendKey && adminEmail) {
       const resend = new Resend(resendKey);
