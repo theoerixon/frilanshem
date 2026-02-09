@@ -1,155 +1,48 @@
 
 
-# Plan: Interaktiv Karta-Dashboard för Frilansare
+# Trustpilot-sektion med rullande omdomen
 
-## Sammanfattning
-Omdesigna frilansarens dashboard med en interaktiv karta över Sverige som visar tillgängliga uppdrag. Kartan kommer visa bubblor med antal uppdrag per region och vara synkroniserad med uppdragslistan.
+## Vad vi bygger
+En ny sektion pa startsidan som visar era Trustpilot-omdomen i en snygg, automatiskt rullande karusell -- liknande den tidigare testimonial-sektionen men nu med Trustpilot-branding och data fran ert riktiga Trustpilot-konto.
 
-## Hur det kommer fungera
+## Tillvagagangssatt
 
-### Användarupplevelse
-1. **Kartvy**: En snygg SVG-karta över Sverige visas på vänster sida
-2. **Bubblor på kartan**: Varje län som har uppdrag visar en bubbla med antal
-3. **Klickbar navigering**: 
-   - Klicka på ett län (t.ex. Västra Götaland) → Visa kommuner
-   - Klicka på en kommun (t.ex. Göteborg) → Visa alla uppdrag i det området
-4. **Synkroniserad lista**: Höger sida visar uppdrag filtrerade efter valt område
-5. **Breadcrumb-navigation**: "Sverige → Västra Götaland → Göteborg" för enkel tillbaka-navigering
+Trustpilot erbjuder **TrustBox-widgets** som ar det officiella sattet att visa omdomen pa din hemsida. Det finns tva alternativ:
 
-### Layout (Desktop)
-```text
-┌─────────────────────────────────────────────────────────────┐
-│  Header: Frilanshem                                         │
-├───────────────────────────────┬─────────────────────────────┤
-│                               │                             │
-│      🗺️ KARTA ÖVER SVERIGE    │   📋 UPPDRAGSLISTA          │
-│                               │                             │
-│    ┌─────┐                    │   ┌──────────────────────┐  │
-│    │  3  │ ← Bubbla           │   │ Uppdrag 1           │  │
-│    └─────┘   (Västra Götaland)│   │ Göteborg • Design   │  │
-│                               │   └──────────────────────┘  │
-│         ┌──┐                  │   ┌──────────────────────┐  │
-│         │1 │ ← Stockholm      │   │ Uppdrag 2           │  │
-│         └──┘                  │   │ Mölndal • Webb      │  │
-│                               │   └──────────────────────┘  │
-│                               │                             │
-├───────────────────────────────┴─────────────────────────────┤
-│  Breadcrumb: Sverige > Västra Götaland                      │
-└─────────────────────────────────────────────────────────────┘
-```
+### Alternativ A: Officiell TrustBox-widget (rekommenderat)
+- Anvander Trustpilots egna widget-script som laddas in pa sidan
+- Automatisk synkronisering av omdomen -- alltid uppdaterat
+- SEO-vanligt och forljer Trustpilots riktlinjer
+- Kraver ert **Business Unit ID** fran Trustpilot Business-kontot
 
----
+### Alternativ B: Custom-bygge med Trustpilot API
+- Hamtar omdomen via Trustpilots API och visar dem i en egen design
+- Mer kontroll over utseendet
+- Kraver API-nyckel fran Trustpilot
 
-## Tekniska Detaljer
+**Vi gar med Alternativ A** da det ar enklast, sakrast och alltid uppdaterat.
 
-### 1. Databasändringar
-Lägga till geografiska fält i `assignments` och `freelancer_requests`:
+## Teknisk plan
 
-```sql
--- Ny kolumn för län, kommun och stad
-ALTER TABLE assignments 
-ADD COLUMN county TEXT,           -- Län (t.ex. "vastra_gotaland")
-ADD COLUMN municipality TEXT,     -- Kommun (t.ex. "goteborg")  
-ADD COLUMN city TEXT;             -- Stad (t.ex. "Göteborg")
+### Steg 1: Skapa TrustpilotWidget-komponent
+Ny fil: `src/components/TrustpilotSection.tsx`
+- Laddar Trustpilots TrustBox-script (`https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js`)
+- Renderar en TrustBox-widget med rullande omdomen (t.ex. "Carousel" eller "Slider" typen)
+- Trustpilot-logotyp och stjarnbetyg visas automatiskt
+- Matchar sidans morkra tema med dark-mode konfiguration
+- Responsiv for bade desktop och mobil
 
-ALTER TABLE freelancer_requests
-ADD COLUMN county TEXT,
-ADD COLUMN municipality TEXT,
-ADD COLUMN city TEXT;
-```
+### Steg 2: Integrera pa startsidan
+- Lazy-loada den nya komponenten i `src/pages/Index.tsx`
+- Placera den mellan HowItWorks och FAQ (samma plats som den gamla testimonial-sektionen)
 
-**Sveriges 21 län** kommer vara fördefinierade med ID och namn.
+### Steg 3: Konfiguration
+- Ni behover ange ert **Trustpilot Business Unit ID** (hittas i ert Trustpilot Business-konto under "Integrations" eller "Get your TrustBox")
+- Detta ID ar publikt och kan lagras direkt i koden
 
-### 2. Nya Komponenter
-
-#### `SwedenMap.tsx`
-- SVG-baserad interaktiv karta
-- Visar alla 21 svenska län som klickbara områden
-- Bubblor med antal uppdrag per län
-- Hover-effekter och animationer
-- Zoom-funktion för att visa kommuner
-
-#### `MapDashboard.tsx`
-- Huvudcontainer med tvåkolumnslayout
-- Hanterar state för valt län/kommun/stad
-- Synkroniserar filtrering mellan karta och lista
-
-#### `LocationBreadcrumb.tsx`
-- Visar aktuell navigeringsväg
-- Klickbar för att gå tillbaka
-
-#### `FilteredAssignmentList.tsx`
-- Listar uppdrag baserat på kartval
-- Visar antal träffar
-- Smooth scroll och animationer
-
-### 3. Geodata
-Skapa en statisk datafil med Sveriges geografiska struktur:
-
-```typescript
-// src/data/swedenGeoData.ts
-export const SWEDISH_COUNTIES = {
-  stockholm: {
-    name: "Stockholms län",
-    municipalities: {
-      stockholm: { name: "Stockholm", cities: ["Stockholm", "Kista", "Bromma"] },
-      solna: { name: "Solna", cities: ["Solna", "Hagalund"] },
-      // ...
-    }
-  },
-  vastra_gotaland: {
-    name: "Västra Götalands län",
-    municipalities: {
-      goteborg: { name: "Göteborg", cities: ["Göteborg", "Angered", "Majorna"] },
-      molndal: { name: "Mölndal", cities: ["Mölndal"] },
-      // ...
-    }
-  },
-  // ... alla 21 län
-};
-```
-
-### 4. Uppdatera Ansökningsformuläret
-Lägga till platsval i `RequestFreelancerModal.tsx`:
-- Nytt steg: "Var befinner du dig?"
-- Dropdown: Välj län → kommun → stad
-- Spara till databasen
-
-### 5. Befintliga Flikar Bevaras
-De andra flikarna (Portfolio, Profil, Abonnemang, Gemenskap) behålls men flyttas till en sidopanel eller meny.
-
----
-
-## Implementation (Steg-för-steg)
-
-### Fas 1: Databasmigrering
-1. Skapa migrering för nya kolumner i `assignments` och `freelancer_requests`
-2. Uppdatera `assignments_public` view
-
-### Fas 2: Geodata
-1. Skapa `src/data/swedenGeoData.ts` med alla län, kommuner och städer
-2. Skapa SVG-kartdata för Sverige
-
-### Fas 3: Kartkomponent
-1. Bygga `SwedenMap.tsx` med interaktiv SVG
-2. Implementera bubblor med antal uppdrag
-3. Lägg till klick-hantering och zoom
-
-### Fas 4: Dashboard-omdesign
-1. Skapa `MapDashboard.tsx` med tvåkolumnslayout
-2. Implementera synkroniserad filtrering
-3. Lägg till breadcrumb-navigation
-4. Behåll tillgång till övriga flikar via meny
-
-### Fas 5: Formuläruppdatering
-1. Lägg till platsval i ansökningsformuläret
-2. Validera och spara platsinformation
-
----
-
-## Fördelar
-- **Visuellt**: Snyggt och minimalistiskt med kartfokus
-- **Användarvänligt**: Enkelt att se var uppdrag finns
-- **Effektivt**: Snabb filtrering per geografiskt område
-- **Skalbart**: Lätt att lägga till fler filter i framtiden
+## Vad ni behover gora
+1. Logga in pa ert Trustpilot Business-konto
+2. Ga till **Integrations > TrustBox widgets**
+3. Kopiera ert **Business Unit ID** (ser ut som `4bf29a5e0000640005019860`)
+4. Dela det med mig sa bygger jag in det
 
