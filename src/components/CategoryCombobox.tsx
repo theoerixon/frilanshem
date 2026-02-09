@@ -94,8 +94,12 @@ const CategoryCombobox = ({
         </Button>
       </PopoverTrigger>
       <PopoverContent 
-        className={cn("w-[var(--radix-popover-trigger-width)] p-0 bg-popover", className)}
+        className={cn("w-[var(--radix-popover-trigger-width)] p-0 bg-popover z-[60]", className)}
         align="start"
+        side="bottom"
+        sideOffset={4}
+        avoidCollisions={true}
+        collisionPadding={16}
       >
         <div className="flex items-center border-b px-3 py-2">
           <Search className="mr-2 h-4 w-4 shrink-0 opacity-50" />
@@ -107,7 +111,7 @@ const CategoryCombobox = ({
             className="h-9 border-0 bg-transparent p-0 shadow-none focus-visible:ring-0 placeholder:text-muted-foreground"
           />
         </div>
-        <ScrollArea className="h-[350px]">
+        <ScrollArea className="max-h-[min(350px,50dvh)]">
           {totalResults === 0 ? (
             <div className="py-6 text-center text-sm text-muted-foreground">
               Ingen kategori hittades

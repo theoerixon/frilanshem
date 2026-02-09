@@ -862,7 +862,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
 
             {/* Form content - with premium swipe support */}
             <Form {...form}>
-              <form className="flex flex-col flex-1 px-6 overflow-hidden">
+              <form className="flex flex-col flex-1 px-6 min-h-0">
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.div
                     key={currentStep}
@@ -896,10 +896,10 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                       scale: 0.98,
                       cursor: "grabbing"
                     }}
-                    className="touch-pan-y will-change-transform flex-1"
+                    className="touch-pan-y will-change-transform flex-1 min-h-0 overflow-y-auto"
                   >
                     {step.isSummary ? (
-                      <div className="flex-1 overflow-y-auto pb-2">
+                      <div className="pb-4">
                         {renderSummary()}
                       </div>
                     ) : (
@@ -915,7 +915,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                 </AnimatePresence>
 
                 {/* Navigation - fixed at bottom */}
-                <div className="pb-8 pt-4 space-y-2 mt-auto">
+                <div className="pb-8 pt-4 space-y-2 flex-shrink-0">
                   <div className="flex gap-3">
                     {currentStep > 0 && (
                       <button
