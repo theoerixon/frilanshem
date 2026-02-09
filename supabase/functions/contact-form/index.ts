@@ -14,14 +14,14 @@ serve(async (req) => {
   }
 
   try {
-    const { name, email, subject, message } = await req.json();
+    const { name, email, phone, subject, message } = await req.json();
 
     // Validate inputs
     if (!name || !email || !subject || !message) {
       throw new Error("Alla fält är obligatoriska");
     }
 
-    if (name.length > 100 || email.length > 255 || subject.length > 200 || message.length > 2000) {
+    if (name.length > 100 || email.length > 255 || subject.length > 200 || message.length > 2000 || (phone && phone.length > 20)) {
       throw new Error("Ett eller flera fält överskrider maxlängden");
     }
 
@@ -37,7 +37,7 @@ serve(async (req) => {
 
     const { error: dbError } = await supabase
       .from("contact_submissions")
-      .insert({ name, email, subject, message });
+      .insert({ name, email, phone: phone || null, subject, message });
 
     if (dbError) {
       console.error("Database error:", dbError);
@@ -55,6 +55,7 @@ serve(async (req) => {
       const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
       const safeName = esc(name);
       const safeEmail = esc(email);
+      const safePhone = phone ? esc(phone) : null;
       const safeSubject = esc(subject);
       const safeMessage = esc(message).replace(/\n/g, "<br>");
 
@@ -69,6 +70,7 @@ serve(async (req) => {
               <h2>Nytt meddelande från kontaktformuläret</h2>
               <p><strong>Namn:</strong> ${safeName}</p>
               <p><strong>E-post:</strong> ${safeEmail}</p>
+              ${safePhone ? `<p><strong>Telefon:</strong> ${safePhone}</p>` : ''}
               <p><strong>Ämne:</strong> ${safeSubject}</p>
               <p><strong>Meddelande:</strong></p>
               <p>${safeMessage}</p>
