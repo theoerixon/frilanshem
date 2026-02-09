@@ -1,12 +1,13 @@
-import { FileText, Users, Briefcase, CheckCircle, ChevronDown } from "lucide-react";
+import { Users, Briefcase, CheckCircle, ChevronDown } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import TypewriterText from "./TypewriterText";
 import TextFluxUnveil from "./TextFluxUnveil";
+import step1Video from "@/assets/step1-icon.mp4";
 
 const steps = [
   {
-    icon: FileText,
+    icon: null,
     title: "Ansökan",
     description: "Beskriv ditt projekt via ett enkelt formulär – vad behöver du, när ska det utföras och vilken budget har du? Uppdraget blir synligt för frilansare och du notifieras när någon accepterar.",
     details: [
@@ -186,7 +187,7 @@ interface StepCardProps {
 }
 
 const StepCard = ({ step, index, isActive, isCurrent, isExpanded, isHovered, onToggle, onHoverStart, onHoverEnd }: StepCardProps) => {
-  const IconComponent = step.icon;
+  const IconComponent = step.icon as React.ComponentType<any> | null;
 
   return (
     <div className="relative group">
@@ -239,15 +240,26 @@ const StepCard = ({ step, index, isActive, isCurrent, isExpanded, isHovered, onT
                 : '0 0 20px rgba(255, 255, 255, 0.1)'
           }}
         >
-          <motion.div
-            initial="initial"
-            animate={isHovered ? "hover" : "initial"}
-            whileTap="tap"
-            variants={iconAnimations}
-            transition={{ duration: 0.5 }}
-          >
-            <IconComponent className="w-6 h-6 md:w-7 md:h-7 text-white" strokeWidth={1.5} />
-          </motion.div>
+          {IconComponent ? (
+            <motion.div
+              initial="initial"
+              animate={isHovered ? "hover" : "initial"}
+              whileTap="tap"
+              variants={iconAnimations}
+              transition={{ duration: 0.5 }}
+            >
+              <IconComponent className="w-6 h-6 md:w-7 md:h-7 text-white" strokeWidth={1.5} />
+            </motion.div>
+          ) : (
+            <video
+              src={step1Video}
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="w-full h-full rounded-full object-cover"
+            />
+          )}
           
           {/* Pulse ring animation */}
           <AnimatePresence>
