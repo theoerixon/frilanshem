@@ -1,4 +1,4 @@
-import { Mail, MessageCircle, Send, Loader2 } from "lucide-react";
+import { Mail, MessageCircle, Send, Loader2, Wrench, CreditCard, UserCog, FileText, CalendarOff, Handshake, HelpCircle } from "lucide-react";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { z } from "zod";
@@ -165,13 +165,13 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
                             </SelectTrigger>
                           </FormControl>
                           <SelectContent>
-                            <SelectItem value="Teknisk support">Teknisk support</SelectItem>
-                            <SelectItem value="Betalning & faktura">Betalning & faktura</SelectItem>
-                            <SelectItem value="Konto & inloggning">Konto & inloggning</SelectItem>
-                            <SelectItem value="Avtal & uppdrag">Avtal & uppdrag</SelectItem>
-                            <SelectItem value="Abonnemang & uppsägning">Abonnemang & uppsägning</SelectItem>
-                            <SelectItem value="Samarbeten & partnerskap">Samarbeten & partnerskap</SelectItem>
-                            <SelectItem value="Övrigt / Allmän fråga">Övrigt / Allmän fråga</SelectItem>
+                            <SelectItem value="Teknisk support"><span className="inline-flex items-center gap-2"><Wrench className="w-4 h-4 text-muted-foreground" />Teknisk support</span></SelectItem>
+                            <SelectItem value="Betalning & faktura"><span className="inline-flex items-center gap-2"><CreditCard className="w-4 h-4 text-muted-foreground" />Betalning & faktura</span></SelectItem>
+                            <SelectItem value="Konto & inloggning"><span className="inline-flex items-center gap-2"><UserCog className="w-4 h-4 text-muted-foreground" />Konto & inloggning</span></SelectItem>
+                            <SelectItem value="Avtal & uppdrag"><span className="inline-flex items-center gap-2"><FileText className="w-4 h-4 text-muted-foreground" />Avtal & uppdrag</span></SelectItem>
+                            <SelectItem value="Abonnemang & uppsägning"><span className="inline-flex items-center gap-2"><CalendarOff className="w-4 h-4 text-muted-foreground" />Abonnemang & uppsägning</span></SelectItem>
+                            <SelectItem value="Samarbeten & partnerskap"><span className="inline-flex items-center gap-2"><Handshake className="w-4 h-4 text-muted-foreground" />Samarbeten & partnerskap</span></SelectItem>
+                            <SelectItem value="Övrigt / Allmän fråga"><span className="inline-flex items-center gap-2"><HelpCircle className="w-4 h-4 text-muted-foreground" />Övrigt / Allmän fråga</span></SelectItem>
                           </SelectContent>
                         </Select>
                         <FormMessage />
