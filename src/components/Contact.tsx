@@ -11,7 +11,6 @@ import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 import { Button } from "./ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "./ui/form";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 
 interface ContactProps {
   onRequestFreelancer: () => void;
@@ -21,17 +20,10 @@ interface ContactProps {
 const contactSchema = z.object({
   name: z.string().trim().min(1, "Namn krävs").max(100, "Max 100 tecken"),
   email: z.string().trim().email("Ogiltig e-postadress").max(255, "Max 255 tecken"),
-  subject: z.string().min(1, "Välj ett ämne"),
   message: z.string().trim().min(1, "Meddelande krävs").max(2000, "Max 2000 tecken"),
 });
 
 type ContactFormValues = z.infer<typeof contactSchema>;
-
-const subjects = [
-  { value: "Faktura & Betalning", email: "ekonomi@frilanshem.se" },
-  { value: "Support", email: "support@frilanshem.se" },
-  { value: "Partnerskap", email: "partnerskap@frilanshem.se" },
-];
 
 const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -41,7 +33,6 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
     defaultValues: {
       name: "",
       email: "",
-      subject: "",
       message: "",
     },
   });
@@ -50,7 +41,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
     setIsSubmitting(true);
     try {
       const { data, error } = await supabase.functions.invoke("contact-form", {
-        body: values,
+        body: { ...values, subject: "Support" },
       });
 
       if (error) throw error;
@@ -137,30 +128,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
                     />
                   </div>
 
-                  <FormField
-                    control={form.control}
-                    name="subject"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-foreground/80">Ämne</FormLabel>
-                        <Select onValueChange={field.onChange} value={field.value}>
-                          <FormControl>
-                            <SelectTrigger className="bg-white/5 border-white/10 focus:border-white/30 text-foreground">
-                              <SelectValue placeholder="Välj ämne" />
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent>
-                            {subjects.map((s) => (
-                              <SelectItem key={s.value} value={s.value}>
-                                {s.value}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+
 
                   <FormField
                     control={form.control}
