@@ -4,10 +4,12 @@ import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import TypewriterText from "./TypewriterText";
 import TextFluxUnveil from "./TextFluxUnveil";
 import step1Video from "@/assets/step1-icon.mp4";
+import step2Video from "@/assets/step2-icon.mov";
 
 const steps = [
   {
     icon: null,
+    video: step1Video,
     title: "Ansökan",
     description: "Beskriv ditt projekt via ett enkelt formulär – vad behöver du, när ska det utföras och vilken budget har du? Uppdraget blir synligt för frilansare och du notifieras när någon accepterar.",
     details: [
@@ -18,7 +20,8 @@ const steps = [
     ],
   },
   {
-    icon: Users,
+    icon: null,
+    video: step2Video,
     title: "Matchning",
     description: "Efter att frilansaren accepterat kan ni föra dialog via chatt eller telefon. Du godkänner eller nekar frilansaren – om båda godkänner uppstår ett bindande avtal.",
     details: [
@@ -250,16 +253,16 @@ const StepCard = ({ step, index, isActive, isCurrent, isExpanded, isHovered, onT
             >
               <IconComponent className="w-6 h-6 md:w-7 md:h-7 text-white" strokeWidth={1.5} />
             </motion.div>
-          ) : (
+          ) : step.video ? (
             <video
-              src={step1Video}
+              src={step.video}
               autoPlay
               loop
               muted
               playsInline
               className="w-full h-full rounded-full object-cover"
             />
-          )}
+          ) : null}
           
           {/* Pulse ring animation */}
           <AnimatePresence>
