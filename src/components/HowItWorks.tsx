@@ -1,10 +1,11 @@
-import { Users, Briefcase, CheckCircle, ChevronDown } from "lucide-react";
+import { CheckCircle, ChevronDown } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import TypewriterText from "./TypewriterText";
 import TextFluxUnveil from "./TextFluxUnveil";
 import step1Video from "@/assets/step1-icon.mp4";
 import step2Video from "@/assets/step2-icon.mov";
+import step3Video from "@/assets/step3-icon.mov";
 
 const steps = [
   {
@@ -33,7 +34,8 @@ const steps = [
     ],
   },
   {
-    icon: Briefcase,
+    icon: null,
+    video: step3Video,
     title: "Utförande",
     description: "Samarbeta nära via chatt, möten eller telefon. Du har full kontroll över uppdragets status. Problem? Kontakta Frilanshems kundservice så hjälper vi omgående.",
     details: [
