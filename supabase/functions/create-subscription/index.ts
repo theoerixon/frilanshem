@@ -12,6 +12,10 @@ const PLANS = {
     price_id: "price_1Suiu1GTPyPoFjJBjlox4Dam",
     product_id: "prod_TsTrtu0z6HcHjg",
   },
+  pro: {
+    price_id: "price_1SzQLWGTPyPoFjJBTpxbpXJM",
+    product_id: "prod_TxL1jTOt0YOLo6",
+  },
   premium: {
     price_id: "price_1SuiuAGTPyPoFjJBXKEZ1f3G",
     product_id: "prod_TsTrfo3exPZuxi",
