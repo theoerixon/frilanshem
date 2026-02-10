@@ -50,15 +50,14 @@ const ForFreelancersPage = () => {
                     characterDelay={0.03}
                   />
                 </div>
-                <div className="max-w-3xl mx-auto">
-                  <TypewriterText
-                    text="Välj ett abonnemang och få tillgång till spännande uppdrag från både företag och privatpersoner som söker just din kompetens."
-                    as="p"
-                    className="text-lg md:text-xl font-medium text-white leading-relaxed"
-                    delay={1.2}
-                    characterDelay={0.02}
-                  />
-                </div>
+                <motion.p
+                  className="text-lg md:text-xl font-medium text-white leading-relaxed max-w-3xl mx-auto"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 1.2 }}
+                >
+                  Välj ett abonnemang och få tillgång till spännande uppdrag från både företag och privatpersoner som söker just din kompetens.
+                </motion.p>
               </div>
             </div>
           </section>
@@ -75,14 +74,15 @@ const ForFreelancersPage = () => {
                     characterDelay={0.04}
                   />
                 </div>
-                <div className="max-w-xl mx-auto">
-                  <TypewriterText
-                    text="Två enkla abonnemang – välj det som passar dig bäst."
-                    as="p"
-                    className="text-base md:text-lg font-medium text-white leading-relaxed"
-                    characterDelay={0.025}
-                  />
-                </div>
+                <motion.p
+                  className="text-base md:text-lg font-medium text-white leading-relaxed max-w-xl mx-auto"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5 }}
+                >
+                  Två enkla abonnemang – välj det som passar dig bäst.
+                </motion.p>
               </div>
 
               <motion.div
@@ -128,26 +128,8 @@ const ForFreelancersPage = () => {
                       </p>
                       <p className="text-sm text-amber-100/60 leading-relaxed">
                         <strong className="text-amber-100/80">Saknar du företag eller F-skatt?</strong> Vi rekommenderar att du
-                        använder en faktureringspartner:
+                        använder en faktureringspartner.
                       </p>
-                      <div className="mt-3 flex flex-wrap gap-4">
-                        <a
-                          href="https://frilansfinans.se"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-sm text-amber-400 hover:text-amber-300 transition-colors underline underline-offset-2"
-                        >
-                          Frilans Finans
-                        </a>
-                        <a
-                          href="https://coolcompany.com"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-sm text-amber-400 hover:text-amber-300 transition-colors underline underline-offset-2"
-                        >
-                          Cool Company
-                        </a>
-                      </div>
                     </div>
                   </div>
                 </motion.div>
