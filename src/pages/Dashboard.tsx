@@ -250,9 +250,7 @@ const Dashboard = () => {
               Välkommen, {profile.full_name.split(" ")[0]}!
             </h1>
             <p className="text-sm md:text-base text-muted-foreground">
-              {!subscribed
-                ? "Aktivera ditt abonnemang för att börja ta emot uppdrag."
-                : profile.is_verified
+              {profile.is_verified
                 ? "Du är verifierad och kan ta emot uppdrag."
                 : "Din profil väntar på verifiering."}
             </p>
