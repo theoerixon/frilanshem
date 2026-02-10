@@ -232,7 +232,7 @@ const handler = async (req: Request): Promise<Response> => {
         Authorization: `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: "Frilanshem <onboarding@resend.dev>",
+        from: "Frilanshem <noreply@frilanshem.se>",
         to: [data.email],
         subject: `✓ Din förfrågan har tagits emot${uniqueCode ? ` - Kod: ${uniqueCode}` : ""}`,
         html: emailHtml,

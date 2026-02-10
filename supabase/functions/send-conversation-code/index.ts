@@ -303,7 +303,7 @@ const handler = async (req: Request): Promise<Response> => {
     `;
 
     const { error: emailError } = await resend.emails.send({
-      from: "Frilanshem <onboarding@resend.dev>",
+      from: "Frilanshem <noreply@frilanshem.se>",
       to: [customerEmail],
       subject: `Din frilansare har accepterat - Kod: ${conversationCode}`,
       html: htmlBody,

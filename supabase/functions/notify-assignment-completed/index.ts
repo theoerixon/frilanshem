@@ -149,7 +149,7 @@ const handler = async (req: Request): Promise<Response> => {
         Authorization: `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: "Frilanshem <onboarding@resend.dev>",
+        from: "Frilanshem <noreply@frilanshem.se>",
         to: [data.customerEmail],
         subject: `✓ Ditt uppdrag "${safeTitle}" är slutfört – Lämna ett omdöme`,
         html: emailHtml,

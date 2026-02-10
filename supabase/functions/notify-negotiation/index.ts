@@ -395,7 +395,7 @@ const handler = async (req: Request): Promise<Response> => {
         Authorization: `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: "Frilanshem <noreply@frilanshem.lovable.app>",
+        from: "Frilanshem <noreply@frilanshem.se>",
         to: [data.recipientEmail],
         subject,
         html,
