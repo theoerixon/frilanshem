@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import PageTransition from "@/components/PageTransition";
 import {
   User,
@@ -26,6 +26,7 @@ import EditableProfileCard from "@/components/dashboard/EditableProfileCard";
 import SubscriptionTab from "@/components/dashboard/SubscriptionTab";
 import CommunityChat from "@/components/dashboard/CommunityChat";
 import PremiumMapDashboard from "@/components/dashboard/PremiumMapDashboard";
+import NotificationPreferences from "@/components/dashboard/NotificationPreferences";
 
 import MobileBottomNav from "@/components/dashboard/MobileBottomNav";
 
@@ -61,6 +62,7 @@ const Dashboard = () => {
   const { user, profile, categories, loading, signOut, refreshProfile } = useAuth();
   const { subscribed, plan, canAcceptAssignments, monthlyUsage, monthlyLimit, refresh: refreshSubscription } = useSubscription();
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { toast } = useToast();
   const isMobile = useIsMobile();
 
@@ -73,6 +75,21 @@ const Dashboard = () => {
       navigate("/frilansare/logga-in");
     }
   }, [user, loading, navigate]);
+
+  // Handle subscription success redirect from Stripe
+  useEffect(() => {
+    if (searchParams.get("subscription_success") === "true") {
+      refreshSubscription();
+      toast({
+        title: "Abonnemang aktiverat! 🎉",
+        description: "Ditt abonnemang är nu aktivt. Du kan börja ta emot uppdrag.",
+      });
+      searchParams.delete("subscription_success");
+      searchParams.delete("plan");
+      setSearchParams(searchParams, { replace: true });
+      setActiveTab("map");
+    }
+  }, [searchParams]);
 
   useEffect(() => {
     if (profile) {
@@ -471,24 +488,38 @@ const Dashboard = () => {
 
           {/* Mobile: show EditableProfileCard in profile tab */}
           {activeTab === "profile" && isMobile && (
-            <EditableProfileCard
-              profile={profile}
-              verifiedCategories={verifiedCategories}
-              pendingCategories={pendingCategories}
-              categoryLabels={CATEGORY_LABELS}
-              onProfileUpdate={refreshProfile}
-            />
-          )}
-
-          {activeTab === "profile" && !isMobile && (
-            <div className="bg-white dark:bg-card rounded-2xl border border-primary/5">
-              <ProfileCard
+            <div className="space-y-6">
+              <EditableProfileCard
                 profile={profile}
                 verifiedCategories={verifiedCategories}
                 pendingCategories={pendingCategories}
                 categoryLabels={CATEGORY_LABELS}
                 onProfileUpdate={refreshProfile}
               />
+              {subscribed && (
+                <div className="bg-white dark:bg-card rounded-2xl p-6 border border-primary/5">
+                  <NotificationPreferences />
+                </div>
+              )}
+            </div>
+          )}
+
+          {activeTab === "profile" && !isMobile && (
+            <div className="space-y-6">
+              <div className="bg-white dark:bg-card rounded-2xl border border-primary/5">
+                <ProfileCard
+                  profile={profile}
+                  verifiedCategories={verifiedCategories}
+                  pendingCategories={pendingCategories}
+                  categoryLabels={CATEGORY_LABELS}
+                  onProfileUpdate={refreshProfile}
+                />
+              </div>
+              {subscribed && (
+                <div className="bg-white dark:bg-card rounded-2xl p-6 border border-primary/5">
+                  <NotificationPreferences />
+                </div>
+              )}
             </div>
           )}
 
