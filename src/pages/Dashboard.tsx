@@ -25,7 +25,7 @@ import EditableProfileCard from "@/components/dashboard/EditableProfileCard";
 import SubscriptionTab from "@/components/dashboard/SubscriptionTab";
 import CommunityChat from "@/components/dashboard/CommunityChat";
 import PremiumMapDashboard from "@/components/dashboard/PremiumMapDashboard";
-import SubscriptionGate from "@/components/dashboard/SubscriptionGate";
+
 import MobileBottomNav from "@/components/dashboard/MobileBottomNav";
 
 interface Assignment {
@@ -447,7 +447,6 @@ const Dashboard = () => {
 
           {/* Tab content with subscription gate */}
           {activeTab === "map" && (
-            <SubscriptionGate>
               <PremiumMapDashboard
                 assignments={pendingAssignments}
                 loading={loadingAssignments}
@@ -456,11 +455,9 @@ const Dashboard = () => {
                 onDecline={handleDeclineAssignment}
                 canAccept={!hasIncompleteAssignment && subscribed && canAcceptAssignments}
               />
-            </SubscriptionGate>
           )}
 
           {activeTab === "assignments" && (
-            <SubscriptionGate>
               <div className="space-y-6">
                 {loadingAssignments ? (
                   <div className="flex items-center justify-center py-12">
@@ -562,7 +559,6 @@ const Dashboard = () => {
                   </>
                 )}
               </div>
-            </SubscriptionGate>
           )}
 
           {/* Mobile: show EditableProfileCard in profile tab */}
