@@ -1,48 +1,99 @@
 
 
-# Trustpilot-sektion med rullande omdomen
+# Plan: Abonnemangsflode i Dashboard + SMS/Mail-notifikationer + Uppdragsnotiser
 
-## Vad vi bygger
-En ny sektion pa startsidan som visar era Trustpilot-omdomen i en snygg, automatiskt rullande karusell -- liknande den tidigare testimonial-sektionen men nu med Trustpilot-branding och data fran ert riktiga Trustpilot-konto.
+Detta ar en stor implementation med tre huvuddelar. Har ar den fullstandiga planen.
 
-## Tillvagagangssatt
+---
 
-Trustpilot erbjuder **TrustBox-widgets** som ar det officiella sattet att visa omdomen pa din hemsida. Det finns tva alternativ:
+## Del 1: Fix "Plan"-fliken -- Visa abonnemangsval direkt i dashboard
 
-### Alternativ A: Officiell TrustBox-widget (rekommenderat)
-- Anvander Trustpilots egna widget-script som laddas in pa sidan
-- Automatisk synkronisering av omdomen -- alltid uppdaterat
-- SEO-vanligt och forljer Trustpilots riktlinjer
-- Kraver ert **Business Unit ID** fran Trustpilot Business-kontot
+### Problem
+Nar man klickar "Plan" i mobila navigeringen skickas man till `/for-frilansare`. Istallet ska abonnemangsvalet ske direkt i dashboarden.
 
-### Alternativ B: Custom-bygge med Trustpilot API
-- Hamtar omdomen via Trustpilots API och visar dem i en egen design
-- Mer kontroll over utseendet
-- Kraver API-nyckel fran Trustpilot
+### Losning
+Uppdatera `SubscriptionTab.tsx` sa att nar man inte har ett abonnemang visas de tva plankorten (Bas/Premium) direkt i fliken, med en knapp som skapar en Stripe Checkout-session via `create-subscription` edge function. Stripe skickar tillbaka anvandaren till dashboarden efter betalning.
 
-**Vi gar med Alternativ A** da det ar enklast, sakrast och alltid uppdaterat.
+### Andringar:
+- **`src/components/dashboard/SubscriptionTab.tsx`**: Ersatt "Valj abonnemang"-knappen (som lankar till `/for-frilansare`) med inline-plankort liknande `SubscriptionGate.tsx` / `PlanSelectionStep.tsx`. Nar man valjer en plan anropas `create-subscription` och anvandaren omdirigeras till Stripe Checkout. `success_url` pekar pa `/dashboard?subscription_success=true`.
+- **`src/pages/Dashboard.tsx`**: Lasa `subscription_success` query-param och trigga `refreshSubscription()` + visa success-toast. Rensa URL:en efterat.
 
-## Teknisk plan
+### Atkomstlogik (redan delvis implementerad)
+- Utan abonnemang: Profil, Arkiv och Abonnemang-fliken ar atkomliga. "Sok uppdrag" och "Mina uppdrag" visas men man kan inte acceptera (redan implementerat via `canAccept`-prop). Uppdragslistan doljs/blurras for oanvandare utan abonnemang.
+- Med abonnemang: Full atkomst till allt.
 
-### Steg 1: Skapa TrustpilotWidget-komponent
-Ny fil: `src/components/TrustpilotSection.tsx`
-- Laddar Trustpilots TrustBox-script (`https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js`)
-- Renderar en TrustBox-widget med rullande omdomen (t.ex. "Carousel" eller "Slider" typen)
-- Trustpilot-logotyp och stjarnbetyg visas automatiskt
-- Matchar sidans morkra tema med dark-mode konfiguration
-- Responsiv for bade desktop och mobil
+Uppdatera `Dashboard.tsx` sa att "Sok uppdrag"-fliken visar ett gate/overlagring nar man inte har abonnemang, som uppmanar att valja plan.
 
-### Steg 2: Integrera pa startsidan
-- Lazy-loada den nya komponenten i `src/pages/Index.tsx`
-- Placera den mellan HowItWorks och FAQ (samma plats som den gamla testimonial-sektionen)
+---
 
-### Steg 3: Konfiguration
-- Ni behover ange ert **Trustpilot Business Unit ID** (hittas i ert Trustpilot Business-konto under "Integrations" eller "Get your TrustBox")
-- Detta ID ar publikt och kan lagras direkt i koden
+## Del 2: SMS och mail till kund nar frilansare accepterat uppdrag
 
-## Vad ni behover gora
-1. Logga in pa ert Trustpilot Business-konto
-2. Ga till **Integrations > TrustBox widgets**
-3. Kopiera ert **Business Unit ID** (ser ut som `4bf29a5e0000640005019860`)
-4. Dela det med mig sa bygger jag in det
+### Nuvarande flode
+Nar en frilansare accepterar ett uppdrag anropas redan `send-conversation-code` som skickar e-post till kunden med frilansarens kontaktuppgifter och en konversationskod.
+
+### Utvidgning: Lagg till SMS
+- **Ny edge function `notify-customer-sms`** eller utoka `send-conversation-code` med SMS-funktionalitet via en SMS-leverantor.
+- **SMS-leverantor**: Twilio ar vanligast. Kravs att anvandaren kopplar Twilio med `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` och `TWILIO_PHONE_NUMBER` som secrets.
+- **Alternativ**: Anv 46elks (svenskt alternativ) som ar enklare for svenska nummer.
+
+### SMS vid slutfort uppdrag
+- Utoka `notify-assignment-completed` edge function att aven skicka SMS till kunden med en lank for att lamna recension.
+- Kravs att uppdraget har ett kundtelefonnummer (`contact_phone` i assignments-tabellen).
+
+---
+
+## Del 3: Notifikationer for nya uppdrag inom valt omrade
+
+### Databasandring
+- **Ny tabell `freelancer_notification_preferences`**:
+  - `id` (uuid, PK)
+  - `freelancer_id` (uuid, FK -> freelancer_profiles)
+  - `county` (text, nullable)
+  - `municipality` (text, nullable) 
+  - `city` (text, nullable)
+  - `category` (freelancer_category, nullable)
+  - `notify_email` (boolean, default true)
+  - `notify_sms` (boolean, default false)
+  - `created_at`, `updated_at`
+  - RLS: Frilansare kan bara lasa/uppdatera sina egna preferenser
+
+### Frontend
+- **Ny komponent `NotificationPreferences`** i dashboarden (under Profil-fliken eller som egen sektion):
+  - Valja lan/kommun/ort att beva  ka
+  - Valja notifieringskanal (e-post och/eller SMS)
+  - Spara preferenser till databasen
+
+### Backend
+- **Ny edge function `notify-new-assignment`**: Anropas nar ett nytt uppdrag skapas. Kollar alla frilansares preferenser, matchar mot uppdragets plats, och skickar e-post/SMS.
+- **Trigger/anrop**: Nar admin skapar ett uppdrag, anropa denna funktion.
+
+---
+
+## Teknisk sammanfattning
+
+### Nya filer:
+1. `supabase/functions/notify-customer-sms/index.ts` -- SMS till kund
+2. `src/components/dashboard/NotificationPreferences.tsx` -- UI for bevakningsinstellningar
+3. `supabase/functions/notify-new-assignment/index.ts` -- Notifiera frilansare om nya uppdrag
+
+### Andrade filer:
+1. `src/components/dashboard/SubscriptionTab.tsx` -- Inline plankort istallet for redirect
+2. `src/pages/Dashboard.tsx` -- Hantera subscription_success, gate for sok-fliken
+3. `supabase/functions/send-conversation-code/index.ts` -- Lagg till SMS-utskick
+4. `supabase/functions/notify-assignment-completed/index.ts` -- Lagg till SMS-utskick
+
+### Nya databastabeller:
+1. `freelancer_notification_preferences` -- Bevakningsinstellningar
+
+### Nya secrets som behovs:
+- `TWILIO_ACCOUNT_SID` (eller motsvarande SMS-leverantor)
+- `TWILIO_AUTH_TOKEN`
+- `TWILIO_PHONE_NUMBER`
+
+### Fraga till dig
+Innan jag implementerar SMS-delen behover jag veta vilken SMS-leverantor du vill anvanda. De vanligaste alternativen:
+- **Twilio** -- Stort internationellt, pålitligt, men kräver ett konto och API-nycklar
+- **46elks** -- Svenskt alternativ, enkel API, bra for svenska nummer
+
+Vill du att jag gar vidare med Twilio, 46elks, eller vill du skippa SMS-delen for nu och bara implementera abonnemangsflödet och e-postnotifikationer?
 
