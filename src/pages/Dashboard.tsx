@@ -17,6 +17,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useSubscription } from "@/hooks/useSubscription";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { useIsMobile } from "@/hooks/use-mobile";
 import logo from "@/assets/logo-small.png";
 import AssignmentCard from "@/components/dashboard/AssignmentCard";
 import ProfileCard from "@/components/dashboard/ProfileCard";
@@ -25,6 +26,7 @@ import SubscriptionTab from "@/components/dashboard/SubscriptionTab";
 import CommunityChat from "@/components/dashboard/CommunityChat";
 import PremiumMapDashboard from "@/components/dashboard/PremiumMapDashboard";
 import SubscriptionGate from "@/components/dashboard/SubscriptionGate";
+import MobileBottomNav from "@/components/dashboard/MobileBottomNav";
 
 interface Assignment {
   id: string;
@@ -59,8 +61,9 @@ const Dashboard = () => {
   const { subscribed, plan, canAcceptAssignments, monthlyUsage, monthlyLimit, refresh: refreshSubscription } = useSubscription();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const isMobile = useIsMobile();
 
-  const [activeTab, setActiveTab] = useState<TabType>("map");
+  const [activeTab, setActiveTab] = useState<TabType>("assignments");
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [loadingAssignments, setLoadingAssignments] = useState(true);
 
@@ -240,80 +243,120 @@ const Dashboard = () => {
           </div>
         </header>
 
-        <div className="container-custom py-8">
-          {/* Welcome section with premium styling */}
-          <div className="mb-8">
-            <h1 className="heading-lg mb-2 text-foreground">
-              Välkommen tillbaka, {profile.full_name.split(" ")[0]}!
+        <div className="container-custom py-4 md:py-8">
+          {/* Welcome section - compact on mobile */}
+          <div className="mb-4 md:mb-8">
+            <h1 className="text-xl md:text-3xl font-bold mb-1 md:mb-2 text-foreground">
+              Välkommen, {profile.full_name.split(" ")[0]}!
             </h1>
-            <p className="text-muted-foreground">
+            <p className="text-sm md:text-base text-muted-foreground">
               {!subscribed
                 ? "Aktivera ditt abonnemang för att börja ta emot uppdrag."
                 : profile.is_verified
-                ? "Du är verifierad och kan ta emot uppdrag inom dina kategorier."
+                ? "Du är verifierad och kan ta emot uppdrag."
                 : "Din profil väntar på verifiering."}
             </p>
           </div>
 
-          {/* Profile Edit Section - replaces stats cards */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-            <div className="lg:col-span-2">
-              <EditableProfileCard
-                profile={profile}
-                verifiedCategories={verifiedCategories}
-                pendingCategories={pendingCategories}
-                categoryLabels={CATEGORY_LABELS}
-                onProfileUpdate={refreshProfile}
-              />
+          {/* Quick stats - horizontal scroll on mobile, hidden when not on relevant tabs */}
+          {isMobile ? (
+            <div className="flex gap-3 mb-4 overflow-x-auto pb-1 -mx-4 px-4 scrollbar-none">
+              <div className="flex-shrink-0 bg-white dark:bg-card rounded-xl px-4 py-2.5 border border-primary/5 flex items-center gap-2.5">
+                <div className="w-7 h-7 rounded-lg bg-blue-50 dark:bg-blue-950/30 flex items-center justify-center">
+                  <Clock className="w-3.5 h-3.5 text-blue-500" />
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground">Nya</p>
+                  <p className="font-semibold text-sm">{pendingAssignments.length}</p>
+                </div>
+              </div>
+              <div className="flex-shrink-0 bg-white dark:bg-card rounded-xl px-4 py-2.5 border border-primary/5 flex items-center gap-2.5">
+                <div className="w-7 h-7 rounded-lg bg-amber-50 dark:bg-amber-950/30 flex items-center justify-center">
+                  <Briefcase className="w-3.5 h-3.5 text-amber-500" />
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground">Pågående</p>
+                  <p className="font-semibold text-sm">{acceptedAssignments.length}</p>
+                </div>
+              </div>
+              <div className="flex-shrink-0 bg-white dark:bg-card rounded-xl px-4 py-2.5 border border-primary/5 flex items-center gap-2.5">
+                <div className="w-7 h-7 rounded-lg bg-green-50 dark:bg-green-950/30 flex items-center justify-center">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground">Klara</p>
+                  <p className="font-semibold text-sm">{completedAssignments.length}</p>
+                </div>
+              </div>
+              <div className="flex-shrink-0 bg-white dark:bg-card rounded-xl px-4 py-2.5 border border-primary/5 flex items-center gap-2.5">
+                <div className="w-7 h-7 rounded-lg bg-violet-50 dark:bg-violet-950/30 flex items-center justify-center">
+                  <CreditCard className="w-3.5 h-3.5 text-violet-500" />
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground">Månad</p>
+                  <p className="font-semibold text-sm">{monthlyUsage}{monthlyLimit > 0 ? `/${monthlyLimit}` : ""}</p>
+                </div>
+              </div>
             </div>
-            
-            {/* Quick stats sidebar */}
-            <div className="space-y-4">
-              <div className="bg-white dark:bg-card rounded-2xl p-5 border border-primary/5 shadow-sm">
-                <h3 className="text-sm font-medium text-muted-foreground mb-4">Statistik</h3>
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/30 flex items-center justify-center">
-                        <Clock className="w-4 h-4 text-blue-500" />
+          ) : (
+            /* Desktop: Profile card + stats sidebar */
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+              <div className="lg:col-span-2">
+                <EditableProfileCard
+                  profile={profile}
+                  verifiedCategories={verifiedCategories}
+                  pendingCategories={pendingCategories}
+                  categoryLabels={CATEGORY_LABELS}
+                  onProfileUpdate={refreshProfile}
+                />
+              </div>
+              <div className="space-y-4">
+                <div className="bg-white dark:bg-card rounded-2xl p-5 border border-primary/5 shadow-sm">
+                  <h3 className="text-sm font-medium text-muted-foreground mb-4">Statistik</h3>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/30 flex items-center justify-center">
+                          <Clock className="w-4 h-4 text-blue-500" />
+                        </div>
+                        <span className="text-sm text-muted-foreground">Nya uppdrag</span>
                       </div>
-                      <span className="text-sm text-muted-foreground">Nya uppdrag</span>
+                      <span className="font-semibold text-foreground">{pendingAssignments.length}</span>
                     </div>
-                    <span className="font-semibold text-foreground">{pendingAssignments.length}</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/30 flex items-center justify-center">
-                        <Briefcase className="w-4 h-4 text-amber-500" />
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <div className="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/30 flex items-center justify-center">
+                          <Briefcase className="w-4 h-4 text-amber-500" />
+                        </div>
+                        <span className="text-sm text-muted-foreground">Pågående</span>
                       </div>
-                      <span className="text-sm text-muted-foreground">Pågående</span>
+                      <span className="font-semibold text-foreground">{acceptedAssignments.length}</span>
                     </div>
-                    <span className="font-semibold text-foreground">{acceptedAssignments.length}</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-lg bg-green-50 dark:bg-green-950/30 flex items-center justify-center">
-                        <CheckCircle2 className="w-4 h-4 text-green-500" />
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <div className="w-8 h-8 rounded-lg bg-green-50 dark:bg-green-950/30 flex items-center justify-center">
+                          <CheckCircle2 className="w-4 h-4 text-green-500" />
+                        </div>
+                        <span className="text-sm text-muted-foreground">Slutförda</span>
                       </div>
-                      <span className="text-sm text-muted-foreground">Slutförda</span>
+                      <span className="font-semibold text-foreground">{completedAssignments.length}</span>
                     </div>
-                    <span className="font-semibold text-foreground">{completedAssignments.length}</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-lg bg-violet-50 dark:bg-violet-950/30 flex items-center justify-center">
-                        <CreditCard className="w-4 h-4 text-violet-500" />
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <div className="w-8 h-8 rounded-lg bg-violet-50 dark:bg-violet-950/30 flex items-center justify-center">
+                          <CreditCard className="w-4 h-4 text-violet-500" />
+                        </div>
+                        <span className="text-sm text-muted-foreground">Denna månad</span>
                       </div>
-                      <span className="text-sm text-muted-foreground">Denna månad</span>
+                      <span className="font-semibold text-foreground">
+                        {monthlyUsage}{monthlyLimit > 0 ? <span className="text-muted-foreground text-sm">/{monthlyLimit}</span> : ""}
+                      </span>
                     </div>
-                    <span className="font-semibold text-foreground">
-                      {monthlyUsage}{monthlyLimit > 0 ? <span className="text-muted-foreground text-sm">/{monthlyLimit}</span> : ""}
-                    </span>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
+          )}
 
           {/* Warnings - only show if subscribed */}
           {subscribed && hasIncompleteAssignment && (
@@ -341,8 +384,8 @@ const Dashboard = () => {
             </div>
           )}
 
-          {/* Premium Tabs */}
-          <div className="flex gap-1 mb-6 p-1 bg-slate-100 dark:bg-slate-900 rounded-xl overflow-x-auto">
+          {/* Desktop Tabs - hidden on mobile */}
+          <div className="hidden md:flex gap-1 mb-6 p-1 bg-slate-100 dark:bg-slate-900 rounded-xl overflow-x-auto">
             <button
               onClick={() => setActiveTab("map")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg transition-all whitespace-nowrap ${
@@ -522,8 +565,18 @@ const Dashboard = () => {
             </SubscriptionGate>
           )}
 
+          {/* Mobile: show EditableProfileCard in profile tab */}
+          {activeTab === "profile" && isMobile && (
+            <EditableProfileCard
+              profile={profile}
+              verifiedCategories={verifiedCategories}
+              pendingCategories={pendingCategories}
+              categoryLabels={CATEGORY_LABELS}
+              onProfileUpdate={refreshProfile}
+            />
+          )}
 
-          {activeTab === "profile" && (
+          {activeTab === "profile" && !isMobile && (
             <div className="bg-white dark:bg-card rounded-2xl border border-primary/5">
               <ProfileCard
                 profile={profile}
@@ -546,7 +599,17 @@ const Dashboard = () => {
               <CommunityChat />
             </div>
           )}
+          {/* Bottom padding for mobile nav */}
+          <div className="h-20 md:hidden" />
         </div>
+
+        {/* Mobile Bottom Navigation */}
+        <MobileBottomNav
+          activeTab={activeTab}
+          onTabChange={setActiveTab}
+          showCommunity={plan === "premium"}
+          pendingCount={pendingAssignments.length}
+        />
       </div>
     </PageTransition>
   );
