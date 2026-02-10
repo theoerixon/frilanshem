@@ -38,7 +38,7 @@ const steps = [
     icon: null,
     video: step3Video,
     title: "Utförande",
-    description: "Samarbeta nära via chatt, möten eller telefon. Du har full kontroll över uppdragets status. Problem? Kontakta Frilanshems kundservice så hjälper vi omgående.",
+    description: "Samarbeta nära via chatt, möten eller telefon. Du har full kontroll över uppdragets status. Problem? Kontakta Frilanshems kundservice så hjälper vi er omgående.",
     details: [
       "Nära samarbete via plattformens chatt, möten eller telefon",
       "Du har full insyn och kontroll över uppdragets status",
