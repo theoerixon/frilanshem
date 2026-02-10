@@ -10,7 +10,6 @@ export const SUBSCRIPTION_PLANS = {
     features: [
       "Tillgång till uppdrag-dashboard",
       "Max 3 godkända uppdrag per månad",
-      "Direktkommunikation med kunder",
       "Faktureringshjälp",
     ],
   },
@@ -23,9 +22,7 @@ export const SUBSCRIPTION_PLANS = {
     monthlyLimit: -1, // Unlimited
     features: [
       "Obegränsat antal uppdrag per månad",
-      "Tillgång till gemenskapschatten",
       "Prioriterad support",
-      "Direktkommunikation med kunder",
       "Faktureringshjälp",
     ],
   },
