@@ -63,28 +63,8 @@ const ForFreelancersPage = () => {
           </section>
 
           {/* Subscription Plans Section */}
-          <section className="py-16 md:py-24 bg-[#050505]/[0.97]">
+          <section className="py-10 md:py-16 bg-[#050505]/[0.97]">
             <div className="container-custom px-5 md:px-8">
-              <div className="text-center mb-10 md:mb-16">
-                <div className="mb-3 md:mb-4">
-                  <TypewriterText
-                    text="Våra abonnemang"
-                    as="h2"
-                    className="text-2xl md:text-4xl lg:text-5xl font-bold tracking-tight"
-                    characterDelay={0.04}
-                  />
-                </div>
-                <motion.p
-                  className="text-sm md:text-lg font-medium text-white leading-relaxed max-w-xl mx-auto"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5 }}
-                >
-                  Två enkla abonnemang – välj det som passar dig bäst.
-                </motion.p>
-              </div>
-
               <motion.div
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
