@@ -94,7 +94,7 @@ export default function SubscriptionGate({ children }: SubscriptionGateProps) {
 
           {/* Plan cards */}
           <div className="grid md:grid-cols-2 gap-6 max-w-2xl mx-auto">
-            {/* Bas Plan */}
+            {/* Standard Plan */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
@@ -106,7 +106,7 @@ export default function SubscriptionGate({ children }: SubscriptionGateProps) {
                   <CreditCard className="w-5 h-5 text-primary" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-lg">Bas</h3>
+                  <h3 className="font-semibold text-lg">Standard</h3>
                   <p className="text-sm text-muted-foreground">Kom igång</p>
                 </div>
               </div>
@@ -131,7 +131,7 @@ export default function SubscriptionGate({ children }: SubscriptionGateProps) {
                 variant="outline"
                 className="w-full"
               >
-                {isProcessing ? "Laddar..." : "Välj Bas"}
+                {isProcessing ? "Laddar..." : "Välj Standard"}
               </Button>
             </motion.div>
 

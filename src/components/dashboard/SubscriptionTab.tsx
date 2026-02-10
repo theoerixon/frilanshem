@@ -223,7 +223,7 @@ const SubscriptionTab = () => {
             </div>
           </div>
 
-          {/* Usage warning for Bas plan */}
+          {/* Usage warning for Standard plan */}
           {plan === "bas" && monthlyUsage >= 3 && (
             <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4 mb-6 flex items-start gap-3">
               <AlertCircle className="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" />

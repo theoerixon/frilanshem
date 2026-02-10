@@ -265,7 +265,7 @@ const FreelancerAuth = () => {
       case "forgot-password": return "Ange din e-postadress så skickar vi en återställningslänk.";
       case "reset-sent": return `Vi har skickat en återställningslänk till ${formData.email}. Kontrollera din inkorg.`;
       case "plan-selection": return "Välj den plan som passar dig bäst för att slutföra din registrering.";
-      case "subscription-success": return `Din ${subscriptionPlan === "premium" ? "Premium" : "Bas"}-prenumeration är nu aktiv. Du omdirigeras till din dashboard...`;
+      case "subscription-success": return `Din ${subscriptionPlan === "premium" ? "Premium" : "Standard"}-prenumeration är nu aktiv. Du omdirigeras till din dashboard...`;
     }
   };
 
