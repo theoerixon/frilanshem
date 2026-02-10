@@ -1369,7 +1369,7 @@ export type Database = {
         | "confirmed"
         | "failed"
         | "cancelled"
-      subscription_plan: "bas" | "premium"
+      subscription_plan: "bas" | "pro" | "premium"
       webhook_event_type:
         | "checkout.session.completed"
         | "payment_intent.succeeded"
@@ -1531,7 +1531,7 @@ export const Constants = {
         "failed",
         "cancelled",
       ],
-      subscription_plan: ["bas", "premium"],
+      subscription_plan: ["bas", "pro", "premium"],
       webhook_event_type: [
         "checkout.session.completed",
         "payment_intent.succeeded",

@@ -9,6 +9,7 @@ const corsHeaders = {
 
 const PRODUCTS = {
   "prod_TsTrtu0z6HcHjg": "bas",
+  "prod_TxL1jTOt0YOLo6": "pro",
   "prod_TsTrfo3exPZuxi": "premium",
 };
 
@@ -101,7 +102,7 @@ serve(async (req) => {
           .from("freelancer_subscriptions")
           .upsert({
             freelancer_id: profile.id,
-            plan: plan as "bas" | "premium",
+            plan: plan as "bas" | "pro" | "premium",
             stripe_customer_id: customerId,
             stripe_subscription_id: stripeSubscriptionId,
             status: "active",
@@ -120,8 +121,8 @@ serve(async (req) => {
           .maybeSingle();
 
         const monthlyUsage = usage?.accepted_count || 0;
-        const monthlyLimit = plan === "bas" ? 3 : -1; // -1 = unlimited
-        const canAcceptAssignments = plan === "premium" || monthlyUsage < 3;
+        const monthlyLimit = plan === "bas" ? 3 : plan === "pro" ? 5 : -1; // -1 = unlimited
+        const canAcceptAssignments = plan === "premium" || (plan === "pro" ? monthlyUsage < 5 : monthlyUsage < 3);
 
         return new Response(JSON.stringify({
           subscribed: true,

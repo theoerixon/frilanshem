@@ -13,6 +13,20 @@ export const SUBSCRIPTION_PLANS = {
       "Faktureringshjälp",
     ],
   },
+  pro: {
+    id: "pro",
+    name: "Pro",
+    price: 149,
+    priceId: "price_1SzQLWGTPyPoFjJBTpxbpXJM",
+    productId: "prod_TxL1jTOt0YOLo6",
+    monthlyLimit: 5,
+    features: [
+      "Tillgång till uppdrag-dashboard",
+      "Max 5 godkända uppdrag per månad",
+      "Faktureringshjälp",
+      "Prioriterad support",
+    ],
+  },
   premium: {
     id: "premium",
     name: "Premium",
@@ -24,6 +38,7 @@ export const SUBSCRIPTION_PLANS = {
       "Obegränsat antal uppdrag per månad",
       "Prioriterad support",
       "Faktureringshjälp",
+      "Dedikerad kontaktperson",
     ],
   },
 } as const;

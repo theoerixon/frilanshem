@@ -4,7 +4,7 @@ import { useAuth } from "./useAuth";
 
 interface SubscriptionStatus {
   subscribed: boolean;
-  plan: "bas" | "premium" | null;
+  plan: "bas" | "pro" | "premium" | null;
   subscriptionEnd: string | null;
   canAcceptAssignments: boolean;
   monthlyUsage: number;
