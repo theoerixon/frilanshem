@@ -160,27 +160,31 @@ interface StepCardProps {
 const LazyVideo = ({ src }: { src: string }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const hasLoaded = useRef(false);
 
   useEffect(() => {
     const el = containerRef.current;
-    if (!el) return;
+    const video = videoRef.current;
+    if (!el || !video) return;
+
+    // Set src immediately so the browser can start fetching
+    video.src = src;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        const video = videoRef.current;
-        if (!video) return;
+        if (!videoRef.current) return;
         if (entry.isIntersecting) {
-          video.src = src;
-          video.play().catch(() => {});
-        } else {
-          video.pause();
-          video.removeAttribute("src");
-          video.load();
+          videoRef.current.play().catch(() => {});
+        } else if (hasLoaded.current) {
+          videoRef.current.pause();
         }
       },
-      { rootMargin: "200px" }
+      { rootMargin: "400px" }
     );
     observer.observe(el);
+
+    video.addEventListener("loadeddata", () => { hasLoaded.current = true; }, { once: true });
+
     return () => observer.disconnect();
   }, [src]);
 
@@ -192,7 +196,7 @@ const LazyVideo = ({ src }: { src: string }) => {
         loop
         muted
         playsInline
-        preload="none"
+        preload="auto"
         className="w-full h-full rounded-full object-cover"
       />
     </div>
