@@ -27,6 +27,7 @@ import SubscriptionTab from "@/components/dashboard/SubscriptionTab";
 import CommunityChat from "@/components/dashboard/CommunityChat";
 import PremiumMapDashboard from "@/components/dashboard/PremiumMapDashboard";
 import NotificationPreferences from "@/components/dashboard/NotificationPreferences";
+import SubscriptionGate from "@/components/dashboard/SubscriptionGate";
 
 import MobileBottomNav from "@/components/dashboard/MobileBottomNav";
 
@@ -392,6 +393,7 @@ const Dashboard = () => {
 
           {/* Tab content with subscription gate */}
           {activeTab === "map" && (
+            <SubscriptionGate>
               <PremiumMapDashboard
                 assignments={pendingAssignments}
                 loading={loadingAssignments}
@@ -401,6 +403,7 @@ const Dashboard = () => {
                 hasIncompleteAssignment={hasIncompleteAssignment}
                 isSubscribed={subscribed}
               />
+            </SubscriptionGate>
           )}
 
           {activeTab === "assignments" && (
