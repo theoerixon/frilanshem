@@ -14,29 +14,26 @@ const AnimatedBackdrop = () => {
       <div className="absolute inset-0 bg-[#050505]" />
 
       {/* Fallback background while image loads */}
-      <div 
-        className={`absolute inset-0 bg-[#050505] transition-opacity duration-1000 ${
-          isLoaded ? "opacity-0 pointer-events-none" : "opacity-100"
-        }`}
-      />
+      {!isLoaded && (
+        <div className="absolute inset-0 bg-[#050505]" />
+      )}
 
-      {/* Image Layer with subtle zoom animation */}
+      {/* Image Layer */}
       <img
         src={partnershipBackdrop}
         alt=""
         onLoad={() => setIsLoaded(true)}
-        className={`absolute inset-0 w-full h-full transition-all duration-[1500ms] ease-out ${
-          isLoaded ? "opacity-60 scale-100" : "opacity-0 scale-[1.02]"
+        className={`absolute inset-0 w-full h-full transition-opacity duration-[1500ms] ease-out ${
+          isLoaded ? "opacity-60" : "opacity-0"
         }`}
         style={{ 
           objectFit: "cover",
           objectPosition: "center 45%",
-          willChange: "transform, opacity",
           transform: "translateZ(0)",
         }}
       />
 
-      {/* Primary Gradient Mesh - Darker edges, clear center */}
+      {/* Primary Gradient Mesh */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
@@ -46,12 +43,10 @@ const AnimatedBackdrop = () => {
             radial-gradient(ellipse 70% 130% at 0% 50%, rgba(5, 5, 5, 0.6) 0%, transparent 45%),
             radial-gradient(ellipse 70% 130% at 100% 50%, rgba(5, 5, 5, 0.6) 0%, transparent 45%)
           `,
-          willChange: "transform",
-          transform: "translateZ(0)",
         }}
       />
 
-      {/* Corner Mesh - Deep shadows */}
+      {/* Corner Mesh */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
@@ -61,34 +56,28 @@ const AnimatedBackdrop = () => {
             radial-gradient(ellipse 80% 80% at 0% 100%, rgba(5, 5, 5, 0.6) 0%, transparent 45%),
             radial-gradient(ellipse 80% 80% at 100% 100%, rgba(5, 5, 5, 0.6) 0%, transparent 45%)
           `,
-          willChange: "transform",
-          transform: "translateZ(0)",
         }}
       />
 
-      {/* Center spotlight - Subtle visibility for handshake */}
+      {/* Center spotlight */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background: `
             radial-gradient(ellipse 80% 70% at 50% 50%, transparent 0%, rgba(5, 5, 5, 0.10) 50%, rgba(5, 5, 5, 0.30) 100%)
           `,
-          willChange: "transform",
-          transform: "translateZ(0)",
         }}
       />
 
-      {/* Premium Vignette Effect - Soft frame */}
+      {/* Vignette */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           boxShadow: "inset 0 0 200px 80px rgba(5, 5, 5, 0.50)",
-          willChange: "transform",
-          transform: "translateZ(0)",
         }}
       />
 
-      {/* Subtle noise texture overlay for depth */}
+      {/* Noise texture */}
       <div
         className="absolute inset-0 pointer-events-none opacity-[0.03]"
         style={{

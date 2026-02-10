@@ -1,5 +1,4 @@
-import { useEffect, useState, useRef, useMemo, startTransition, forwardRef } from "react";
-import { useScroll, useInView } from "framer-motion";
+import { useEffect, useRef, useMemo, forwardRef, useCallback } from "react";
 
 interface TextFluxUnveilProps {
   text: string;
@@ -25,137 +24,99 @@ const TextFluxUnveil = forwardRef<HTMLDivElement, TextFluxUnveilProps>(function 
   as = "p",
 }, ref) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(containerRef, { margin: "-10% 0px -10% 0px" });
-  const { scrollY } = useScroll();
-  const [elementTop, setElementTop] = useState(0);
-  const [windowHeight, setWindowHeight] = useState(0);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const wordRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const rafId = useRef<number>(0);
+  const lastProgress = useRef(-1);
 
-  // Calculate element position and window height
-  useEffect(() => {
-    if (!containerRef.current) return;
-
-    const updatePosition = () => {
-      const rect = containerRef.current?.getBoundingClientRect();
-      if (rect) {
-        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-        startTransition(() => {
-          setElementTop(rect.top + scrollTop);
-          setWindowHeight(window.innerHeight);
-        });
-      }
-    };
-
-    updatePosition();
-    window.addEventListener("resize", updatePosition);
-    return () => window.removeEventListener("resize", updatePosition);
-  }, []);
-
-  // Update scroll progress based on scroll position
-  useEffect(() => {
-    const unsubscribe = scrollY.on("change", (latest) => {
-      const triggerPoint = elementTop - windowHeight * 0.95;
-      const progress = Math.max(0, Math.min(1, (latest - triggerPoint) / fullRevealDistance));
-      startTransition(() => setScrollProgress(progress));
-    });
-
-    return unsubscribe;
-  }, [scrollY, elementTop, windowHeight, fullRevealDistance]);
-
-  // Split text into words
-  const words = useMemo(() => {
-    return text.split(" ").filter((word) => word.length > 0);
-  }, [text]);
-
+  const words = useMemo(() => text.split(" ").filter((w) => w.length > 0), [text]);
   const wordsToAnimate = words.length - (startFromWord - 1);
 
-  const renderWords = () => {
-    return words.map((word, index) => {
-      const wordIndex = index + 1;
-      const shouldAnimate = wordIndex >= startFromWord;
+  // Direct DOM update — no React state, no re-renders
+  const updateOpacities = useCallback(() => {
+    const container = containerRef.current;
+    if (!container) return;
 
-      if (!shouldAnimate) {
-        return (
-          <span
-            key={index}
-            style={{
-              display: "inline-block",
-              marginRight: "0.3em",
-              opacity: 1,
-            }}
-          >
-            {word}
-          </span>
-        );
+    const rect = container.getBoundingClientRect();
+    const triggerPoint = rect.top + window.scrollY - window.innerHeight * 0.95;
+    const scrollY = window.scrollY;
+    const progress = Math.max(0, Math.min(1, (scrollY - triggerPoint) / fullRevealDistance));
+
+    // Skip if progress hasn't changed meaningfully
+    if (Math.abs(progress - lastProgress.current) < 0.005) return;
+    lastProgress.current = progress;
+
+    for (let i = 0; i < words.length; i++) {
+      const el = wordRefs.current[i];
+      if (!el) continue;
+
+      const wordIndex = i + 1;
+      if (wordIndex < startFromWord) continue;
+
+      const ai = i - (startFromWord - 1);
+      const revealStart = ai / wordsToAnimate;
+      const revealEnd = (ai + 1) / wordsToAnimate;
+
+      let opacity: number;
+      if (progress >= revealEnd) {
+        opacity = 1;
+      } else if (progress > revealStart) {
+        const wp = (progress - revealStart) / (revealEnd - revealStart);
+        opacity = initialOpacity + (1 - initialOpacity) * wp;
+      } else {
+        opacity = initialOpacity;
       }
 
-      // Calculate when this word should reveal based on scroll progress
-      const wordRevealStart = (index - (startFromWord - 1)) / wordsToAnimate;
-      const wordRevealEnd = (index - (startFromWord - 1) + 1) / wordsToAnimate;
+      el.style.opacity = String(opacity);
+    }
+  }, [fullRevealDistance, initialOpacity, startFromWord, words.length, wordsToAnimate]);
 
-      // Calculate smooth opacity transition
-      let wordOpacity = initialOpacity;
-      if (scrollProgress >= wordRevealEnd) {
-        wordOpacity = 1;
-      } else if (scrollProgress > wordRevealStart) {
-        const wordProgress = (scrollProgress - wordRevealStart) / (wordRevealEnd - wordRevealStart);
-        wordOpacity = initialOpacity + (1 - initialOpacity) * wordProgress;
-      }
+  useEffect(() => {
+    const onScroll = () => {
+      cancelAnimationFrame(rafId.current);
+      rafId.current = requestAnimationFrame(updateOpacities);
+    };
 
+    // Initial update
+    requestAnimationFrame(updateOpacities);
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(rafId.current);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [updateOpacities]);
+
+  const renderWords = () =>
+    words.map((word, index) => {
+      const shouldAnimate = index + 1 >= startFromWord;
       return (
         <span
           key={index}
+          ref={(el) => { wordRefs.current[index] = el; }}
           style={{
             display: "inline-block",
-            marginRight: "0.3em",
-            opacity: wordOpacity,
+            marginRight: index < words.length - 1 ? "0.3em" : 0,
+            opacity: shouldAnimate ? initialOpacity : 1,
             transition: `opacity ${fadeDuration}s ${fadeEasing}`,
+            willChange: "opacity",
           }}
         >
           {word}
         </span>
       );
     });
-  };
 
-  const innerStyle = {
-    textAlign,
-    maxWidth: "100%",
-    margin: 0,
-  };
-
-  const renderInnerElement = () => {
-    switch (as) {
-      case "h1":
-        return <h1 className={className} style={innerStyle}>{renderWords()}</h1>;
-      case "h2":
-        return <h2 className={className} style={innerStyle}>{renderWords()}</h2>;
-      case "h3":
-        return <h3 className={className} style={innerStyle}>{renderWords()}</h3>;
-      case "h4":
-        return <h4 className={className} style={innerStyle}>{renderWords()}</h4>;
-      case "h5":
-        return <h5 className={className} style={innerStyle}>{renderWords()}</h5>;
-      case "h6":
-        return <h6 className={className} style={innerStyle}>{renderWords()}</h6>;
-      case "span":
-        return <span className={className} style={innerStyle}>{renderWords()}</span>;
-      case "p":
-      default:
-        return <p className={className} style={innerStyle}>{renderWords()}</p>;
-    }
-  };
+  const innerStyle = { textAlign, maxWidth: "100%", margin: 0 } as const;
+  const Tag = as;
 
   return (
     <div
       ref={(node) => {
-        // Handle both refs
         (containerRef as React.MutableRefObject<HTMLDivElement | null>).current = node;
-        if (typeof ref === 'function') {
-          ref(node);
-        } else if (ref) {
-          ref.current = node;
-        }
+        if (typeof ref === "function") ref(node);
+        else if (ref) ref.current = node;
       }}
       style={{
         width: "100%",
@@ -164,7 +125,9 @@ const TextFluxUnveil = forwardRef<HTMLDivElement, TextFluxUnveilProps>(function 
         justifyContent: textAlign === "center" ? "center" : textAlign === "right" ? "flex-end" : "flex-start",
       }}
     >
-      {renderInnerElement()}
+      <Tag className={className} style={innerStyle}>
+        {renderWords()}
+      </Tag>
     </div>
   );
 });

@@ -30,7 +30,7 @@ const ForFreelancersPage = () => {
 
         <main>
           {/* Hero Section */}
-          <section className="pt-36 pb-24 bg-[#050505]/90 backdrop-blur-xl text-foreground border-b border-white/5">
+          <section className="pt-36 pb-24 bg-[#050505]/[0.97] text-foreground border-b border-white/5">
             <div className="container-custom">
               <div className="max-w-4xl mx-auto text-center">
                 <motion.span
@@ -64,7 +64,7 @@ const ForFreelancersPage = () => {
           </section>
 
           {/* Subscription Plans Section */}
-          <section className="py-24 bg-[#050505]/90 backdrop-blur-xl">
+          <section className="py-24 bg-[#050505]/[0.97]">
             <div className="container-custom">
               <div className="text-center mb-16">
                 <div className="mb-4">
