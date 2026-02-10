@@ -258,103 +258,16 @@ const Dashboard = () => {
             </p>
           </div>
 
-          {/* Quick stats - horizontal scroll on mobile, hidden when not on relevant tabs */}
-          {isMobile ? (
-            <div className="flex gap-3 mb-4 overflow-x-auto pb-1 -mx-4 px-4 scrollbar-none">
-              <div className="flex-shrink-0 bg-white dark:bg-card rounded-xl px-4 py-2.5 border border-primary/5 flex items-center gap-2.5">
-                <div className="w-7 h-7 rounded-lg bg-blue-50 dark:bg-blue-950/30 flex items-center justify-center">
-                  <Clock className="w-3.5 h-3.5 text-blue-500" />
-                </div>
-                <div>
-                  <p className="text-xs text-muted-foreground">Nya</p>
-                  <p className="font-semibold text-sm">{pendingAssignments.length}</p>
-                </div>
-              </div>
-              <div className="flex-shrink-0 bg-white dark:bg-card rounded-xl px-4 py-2.5 border border-primary/5 flex items-center gap-2.5">
-                <div className="w-7 h-7 rounded-lg bg-amber-50 dark:bg-amber-950/30 flex items-center justify-center">
-                  <Briefcase className="w-3.5 h-3.5 text-amber-500" />
-                </div>
-                <div>
-                  <p className="text-xs text-muted-foreground">Pågående</p>
-                  <p className="font-semibold text-sm">{acceptedAssignments.length}</p>
-                </div>
-              </div>
-              <div className="flex-shrink-0 bg-white dark:bg-card rounded-xl px-4 py-2.5 border border-primary/5 flex items-center gap-2.5">
-                <div className="w-7 h-7 rounded-lg bg-green-50 dark:bg-green-950/30 flex items-center justify-center">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
-                </div>
-                <div>
-                  <p className="text-xs text-muted-foreground">Klara</p>
-                  <p className="font-semibold text-sm">{completedAssignments.length}</p>
-                </div>
-              </div>
-              <div className="flex-shrink-0 bg-white dark:bg-card rounded-xl px-4 py-2.5 border border-primary/5 flex items-center gap-2.5">
-                <div className="w-7 h-7 rounded-lg bg-violet-50 dark:bg-violet-950/30 flex items-center justify-center">
-                  <CreditCard className="w-3.5 h-3.5 text-violet-500" />
-                </div>
-                <div>
-                  <p className="text-xs text-muted-foreground">Månad</p>
-                  <p className="font-semibold text-sm">{monthlyUsage}{monthlyLimit > 0 ? `/${monthlyLimit}` : ""}</p>
-                </div>
-              </div>
-            </div>
-          ) : (
-            /* Desktop: Profile card + stats sidebar */
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-              <div className="lg:col-span-2">
-                <EditableProfileCard
-                  profile={profile}
-                  verifiedCategories={verifiedCategories}
-                  pendingCategories={pendingCategories}
-                  categoryLabels={CATEGORY_LABELS}
-                  onProfileUpdate={refreshProfile}
-                />
-              </div>
-              <div className="space-y-4">
-                <div className="bg-white dark:bg-card rounded-2xl p-5 border border-primary/5 shadow-sm">
-                  <h3 className="text-sm font-medium text-muted-foreground mb-4">Statistik</h3>
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/30 flex items-center justify-center">
-                          <Clock className="w-4 h-4 text-blue-500" />
-                        </div>
-                        <span className="text-sm text-muted-foreground">Nya uppdrag</span>
-                      </div>
-                      <span className="font-semibold text-foreground">{pendingAssignments.length}</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/30 flex items-center justify-center">
-                          <Briefcase className="w-4 h-4 text-amber-500" />
-                        </div>
-                        <span className="text-sm text-muted-foreground">Pågående</span>
-                      </div>
-                      <span className="font-semibold text-foreground">{acceptedAssignments.length}</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-lg bg-green-50 dark:bg-green-950/30 flex items-center justify-center">
-                          <CheckCircle2 className="w-4 h-4 text-green-500" />
-                        </div>
-                        <span className="text-sm text-muted-foreground">Slutförda</span>
-                      </div>
-                      <span className="font-semibold text-foreground">{completedAssignments.length}</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-lg bg-violet-50 dark:bg-violet-950/30 flex items-center justify-center">
-                          <CreditCard className="w-4 h-4 text-violet-500" />
-                        </div>
-                        <span className="text-sm text-muted-foreground">Denna månad</span>
-                      </div>
-                      <span className="font-semibold text-foreground">
-                        {monthlyUsage}{monthlyLimit > 0 ? <span className="text-muted-foreground text-sm">/{monthlyLimit}</span> : ""}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+          {/* Desktop: Profile card */}
+          {!isMobile && (
+            <div className="mb-8">
+              <EditableProfileCard
+                profile={profile}
+                verifiedCategories={verifiedCategories}
+                pendingCategories={pendingCategories}
+                categoryLabels={CATEGORY_LABELS}
+                onProfileUpdate={refreshProfile}
+              />
             </div>
           )}
 
