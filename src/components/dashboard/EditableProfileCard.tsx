@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { User, Mail, Phone, CheckCircle2, Clock, Camera, Loader2, Pencil, Save, X, Star } from "lucide-react";
+import { User, Mail, Phone, CheckCircle2, Clock, Camera, Loader2, Pencil, Save, X, Star, Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -128,6 +128,33 @@ const EditableProfileCard = ({
     }
   };
 
+  const handleRemoveAvatar = async () => {
+    if (!profile.avatar_url) return;
+    setIsUploading(true);
+    try {
+      // Remove from storage
+      const pathMatch = profile.avatar_url.match(/avatars\/(.+?)(\?|$)/);
+      if (pathMatch) {
+        await supabase.storage.from("avatars").remove([pathMatch[1]]);
+      }
+
+      const { error } = await supabase
+        .from("freelancer_profiles")
+        .update({ avatar_url: null })
+        .eq("id", profile.id);
+
+      if (error) throw error;
+
+      toast.success("Profilbild borttagen!");
+      onProfileUpdate?.();
+    } catch (error) {
+      console.error("Error removing avatar:", error);
+      toast.error("Kunde inte ta bort bilden");
+    } finally {
+      setIsUploading(false);
+    }
+  };
+
   const handleSaveProfile = async () => {
     if (!fullName.trim()) {
       toast.error("Namn är obligatoriskt");
@@ -186,8 +213,9 @@ const EditableProfileCard = ({
             ) : (
               <User className="w-10 h-10 text-muted-foreground" />
             )}
-            <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <Camera className="w-6 h-6 text-white" />
+            <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-1">
+              <Camera className="w-5 h-5 text-white" />
+              <span className="text-white text-[10px] font-medium">Byt bild</span>
             </div>
             <input
               ref={fileInputRef}
@@ -197,6 +225,15 @@ const EditableProfileCard = ({
               onChange={handleFileChange}
             />
           </div>
+          {profile.avatar_url && !isUploading && (
+            <button
+              onClick={handleRemoveAvatar}
+              className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-destructive text-destructive-foreground flex items-center justify-center shadow-md hover:bg-destructive/90 transition-colors"
+              title="Ta bort profilbild"
+            >
+              <Trash2 className="w-3 h-3" />
+            </button>
+          )}
         </div>
         
         {/* Edit button */}
