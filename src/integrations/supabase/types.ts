@@ -372,6 +372,53 @@ export type Database = {
           },
         ]
       }
+      freelancer_notification_preferences: {
+        Row: {
+          category: Database["public"]["Enums"]["freelancer_category"] | null
+          city: string | null
+          county: string | null
+          created_at: string
+          freelancer_id: string
+          id: string
+          municipality: string | null
+          notify_email: boolean
+          notify_sms: boolean
+          updated_at: string
+        }
+        Insert: {
+          category?: Database["public"]["Enums"]["freelancer_category"] | null
+          city?: string | null
+          county?: string | null
+          created_at?: string
+          freelancer_id: string
+          id?: string
+          municipality?: string | null
+          notify_email?: boolean
+          notify_sms?: boolean
+          updated_at?: string
+        }
+        Update: {
+          category?: Database["public"]["Enums"]["freelancer_category"] | null
+          city?: string | null
+          county?: string | null
+          created_at?: string
+          freelancer_id?: string
+          id?: string
+          municipality?: string | null
+          notify_email?: boolean
+          notify_sms?: boolean
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "freelancer_notification_preferences_freelancer_id_fkey"
+            columns: ["freelancer_id"]
+            isOneToOne: false
+            referencedRelation: "freelancer_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       freelancer_profiles: {
         Row: {
           avatar_url: string | null
