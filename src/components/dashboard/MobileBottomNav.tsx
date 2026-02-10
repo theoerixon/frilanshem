@@ -1,4 +1,4 @@
-import { Briefcase, User, CreditCard, MessageSquare, Map } from "lucide-react";
+import { Briefcase, User, CreditCard, MessageSquare, Filter } from "lucide-react";
 import { motion } from "framer-motion";
 
 type TabType = "map" | "assignments" | "profile" | "subscription" | "community";
@@ -12,7 +12,7 @@ interface MobileBottomNavProps {
 
 const MobileBottomNav = ({ activeTab, onTabChange, showCommunity, pendingCount }: MobileBottomNavProps) => {
   const tabs: { id: TabType; label: string; icon: React.ElementType; premium?: boolean }[] = [
-    { id: "map", label: "Karta", icon: Map },
+    { id: "map", label: "Sök", icon: Filter },
     { id: "assignments", label: "Uppdrag", icon: Briefcase },
     { id: "profile", label: "Profil", icon: User },
     { id: "subscription", label: "Abonnemang", icon: CreditCard },

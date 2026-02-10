@@ -10,7 +10,7 @@ import {
   AlertCircle,
   CreditCard,
   MessageSquare,
-  Map,
+  Filter,
   Sparkles,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
@@ -307,8 +307,8 @@ const Dashboard = () => {
                   : "text-muted-foreground hover:text-foreground hover:bg-white/50 dark:hover:bg-card/50"
               }`}
             >
-              <Map className="w-4 h-4" />
-              Karta
+              <Filter className="w-4 h-4" />
+              Sök uppdrag
             </button>
             <button
               onClick={() => setActiveTab("assignments")}

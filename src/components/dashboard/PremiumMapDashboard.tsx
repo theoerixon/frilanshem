@@ -1,11 +1,9 @@
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
-import SwedenMapPremium from "./SwedenMapPremium";
-import LocationBreadcrumb from "./LocationBreadcrumb";
 import FilteredAssignmentList from "./FilteredAssignmentList";
-import { getMunicipalitiesArray, getCitiesArray, getCountyName } from "@/data/swedenGeoData";
+import { getCountiesArray, getMunicipalitiesArray, getCitiesArray, getCountyName } from "@/data/swedenGeoData";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { MapPin, Filter } from "lucide-react";
+import { Filter, X } from "lucide-react";
 
 interface Assignment {
   id: string;
@@ -43,23 +41,8 @@ export default function PremiumMapDashboard({
   const [selectedMunicipality, setSelectedMunicipality] = useState<string | null>(null);
   const [selectedCity, setSelectedCity] = useState<string | null>(null);
 
-  // Calculate assignment counts per county
-  const assignmentCounts = useMemo(() => {
-    const counts = new Map<string, number>();
-    
-    assignments.forEach((assignment) => {
-      if (assignment.county) {
-        counts.set(assignment.county, (counts.get(assignment.county) || 0) + 1);
-      }
-    });
-    
-    return Array.from(counts.entries()).map(([countyId, count]) => ({
-      countyId,
-      count
-    }));
-  }, [assignments]);
+  const counties = useMemo(() => getCountiesArray(), []);
 
-  // Filter assignments based on selected location
   const filteredAssignments = useMemo(() => {
     return assignments.filter((assignment) => {
       if (selectedCity && assignment.city !== selectedCity) return false;
@@ -69,23 +52,15 @@ export default function PremiumMapDashboard({
     });
   }, [assignments, selectedCounty, selectedMunicipality, selectedCity]);
 
-  // Get available municipalities for selected county
   const availableMunicipalities = useMemo(() => {
     if (!selectedCounty) return [];
     return getMunicipalitiesArray(selectedCounty);
   }, [selectedCounty]);
 
-  // Get available cities for selected municipality
   const availableCities = useMemo(() => {
     if (!selectedCounty || !selectedMunicipality) return [];
     return getCitiesArray(selectedCounty, selectedMunicipality);
   }, [selectedCounty, selectedMunicipality]);
-
-  const handleCountyClick = (countyId: string) => {
-    setSelectedCounty(countyId);
-    setSelectedMunicipality(null);
-    setSelectedCity(null);
-  };
 
   const handleReset = () => {
     setSelectedCounty(null);
@@ -93,135 +68,123 @@ export default function PremiumMapDashboard({
     setSelectedCity(null);
   };
 
-  const handleBreadcrumbNavigate = (level: "root" | "county" | "municipality") => {
-    if (level === "root") {
-      handleReset();
-    } else if (level === "county") {
-      setSelectedMunicipality(null);
-      setSelectedCity(null);
-    } else if (level === "municipality") {
-      setSelectedCity(null);
-    }
-  };
+  const hasActiveFilter = selectedCounty || selectedMunicipality || selectedCity;
 
   return (
-    <div className="space-y-6">
-      {/* Breadcrumb navigation */}
-      <motion.div 
+    <div className="space-y-5">
+      {/* Filter bar */}
+      <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-gradient-to-r from-slate-50 to-blue-50/50 dark:from-slate-900/50 dark:to-blue-950/30 border border-primary/10 rounded-2xl p-5 shadow-sm"
+        className="bg-white dark:bg-card border border-primary/10 rounded-2xl p-5 shadow-sm"
       >
-        <div className="flex items-center gap-3 mb-3">
-          <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
-            <MapPin className="w-4 h-4 text-primary" />
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
+              <Filter className="w-4 h-4 text-primary" />
+            </div>
+            <h3 className="font-semibold text-sm text-foreground">Filtrera uppdrag</h3>
           </div>
-          <h3 className="font-semibold text-sm text-foreground">Platsfilter</h3>
+          {hasActiveFilter && (
+            <button
+              onClick={handleReset}
+              className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors px-3 py-1.5 rounded-full bg-muted/50 hover:bg-muted"
+            >
+              <X className="w-3.5 h-3.5" />
+              Rensa filter
+            </button>
+          )}
         </div>
-        <LocationBreadcrumb
-          county={selectedCounty}
-          municipality={selectedMunicipality}
-          city={selectedCity}
-          onNavigate={handleBreadcrumbNavigate}
-        />
+
+        <div className="flex flex-col sm:flex-row gap-3">
+          {/* County */}
+          <Select
+            value={selectedCounty || ""}
+            onValueChange={(value) => {
+              setSelectedCounty(value || null);
+              setSelectedMunicipality(null);
+              setSelectedCity(null);
+            }}
+          >
+            <SelectTrigger className="w-full sm:flex-1 bg-background">
+              <SelectValue placeholder="Välj län" />
+            </SelectTrigger>
+            <SelectContent className="bg-popover z-50">
+              {counties.map((county) => (
+                <SelectItem key={county.id} value={county.id}>
+                  {county.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+
+          {/* Municipality */}
+          {selectedCounty && availableMunicipalities.length > 0 && (
+            <Select
+              value={selectedMunicipality || ""}
+              onValueChange={(value) => {
+                setSelectedMunicipality(value || null);
+                setSelectedCity(null);
+              }}
+            >
+              <SelectTrigger className="w-full sm:flex-1 bg-background">
+                <SelectValue placeholder="Välj kommun" />
+              </SelectTrigger>
+              <SelectContent className="bg-popover z-50">
+                {availableMunicipalities.map((m) => (
+                  <SelectItem key={m.id} value={m.id}>
+                    {m.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          )}
+
+          {/* City */}
+          {selectedMunicipality && availableCities.length > 0 && (
+            <Select
+              value={selectedCity || ""}
+              onValueChange={(value) => setSelectedCity(value || null)}
+            >
+              <SelectTrigger className="w-full sm:flex-1 bg-background">
+                <SelectValue placeholder="Välj stad" />
+              </SelectTrigger>
+              <SelectContent className="bg-popover z-50">
+                {availableCities.map((city) => (
+                  <SelectItem key={city} value={city}>
+                    {city}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          )}
+        </div>
       </motion.div>
 
-      {/* Two-column layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Map column */}
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          className="bg-white dark:bg-card border border-primary/10 rounded-2xl p-6 shadow-sm"
-        >
-          <div className="flex items-center gap-3 mb-4">
-            <h2 className="text-lg font-semibold text-foreground">Uppdrag i Sverige</h2>
-          </div>
-          
-          <SwedenMapPremium
-            assignmentCounts={assignmentCounts}
-            selectedCounty={selectedCounty}
-            onCountyClick={handleCountyClick}
-            onReset={handleReset}
-          />
-          
-          {/* Sub-filters when county is selected */}
-          {selectedCounty && (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="mt-6 space-y-4 p-4 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-primary/5"
-            >
-              <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground mb-2">
-                <Filter className="w-4 h-4" />
-                Filtrera inom {getCountyName(selectedCounty)}
-              </div>
-              
-              <Select
-                value={selectedMunicipality || ""}
-                onValueChange={(value) => {
-                  setSelectedMunicipality(value || null);
-                  setSelectedCity(null);
-                }}
-              >
-                <SelectTrigger className="w-full bg-white dark:bg-card">
-                  <SelectValue placeholder="Välj kommun (valfritt)" />
-                </SelectTrigger>
-                <SelectContent>
-                  {availableMunicipalities.map((municipality) => (
-                    <SelectItem key={municipality.id} value={municipality.id}>
-                      {municipality.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+      {/* Assignment list - full width */}
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="bg-white dark:bg-card border border-primary/10 rounded-2xl p-5 shadow-sm"
+      >
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-lg font-semibold text-foreground">Tillgängliga uppdrag</h2>
+          <span className="text-sm text-muted-foreground bg-primary/5 px-3 py-1 rounded-full">
+            {filteredAssignments.length} st
+          </span>
+        </div>
 
-              {selectedMunicipality && availableCities.length > 0 && (
-                <Select
-                  value={selectedCity || ""}
-                  onValueChange={(value) => setSelectedCity(value || null)}
-                >
-                  <SelectTrigger className="w-full bg-white dark:bg-card">
-                    <SelectValue placeholder="Välj stad (valfritt)" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {availableCities.map((city) => (
-                      <SelectItem key={city} value={city}>
-                        {city}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              )}
-            </motion.div>
-          )}
-        </motion.div>
-
-        {/* Assignments list column */}
-        <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          className="bg-white dark:bg-card border border-primary/10 rounded-2xl p-6 shadow-sm max-h-[750px] overflow-y-auto"
-        >
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-foreground">Tillgängliga uppdrag</h2>
-            <span className="text-sm text-muted-foreground bg-primary/5 px-3 py-1 rounded-full">
-              {filteredAssignments.length} st
-            </span>
-          </div>
-          
-          <FilteredAssignmentList
-            assignments={filteredAssignments}
-            loading={loading}
-            categoryLabels={categoryLabels}
-            selectedCounty={selectedCounty}
-            selectedMunicipality={selectedMunicipality}
-            onAccept={onAccept}
-            onDecline={onDecline}
-            canAccept={canAccept}
-          />
-        </motion.div>
-      </div>
+        <FilteredAssignmentList
+          assignments={filteredAssignments}
+          loading={loading}
+          categoryLabels={categoryLabels}
+          selectedCounty={selectedCounty}
+          selectedMunicipality={selectedMunicipality}
+          onAccept={onAccept}
+          onDecline={onDecline}
+          canAccept={canAccept}
+        />
+      </motion.div>
     </div>
   );
 }
