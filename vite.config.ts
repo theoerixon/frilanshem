@@ -4,7 +4,7 @@ import path from "path";
 import { componentTagger } from "lovable-tagger";
 import { VitePWA } from "vite-plugin-pwa";
 
-// https://vitejs.dev/config/ - cache invalidation
+// https://vitejs.dev/config/ - cache invalidation v2
 export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
