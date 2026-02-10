@@ -59,7 +59,8 @@ const Footer = () => {
             <h4 className="font-semibold mb-4">Kontakt</h4>
             <ul className="space-y-3 text-sm opacity-70">
               <li><a href="mailto:support@frilanshem.se" className="hover:opacity-100 transition-opacity">support@frilanshem.se</a></li>
-              <li><a href="mailto:ekonomi@frilanshem.se" className="hover:opacity-100 transition-opacity">ekonomi@frilanshem.se</a></li>
+              <li><a href="mailto:theokjellstrom@frilanshem.se" className="hover:opacity-100 transition-opacity">theokjellstrom@frilanshem.se</a></li>
+              <li><a href="mailto:jonasenglund@frilanshem.se" className="hover:opacity-100 transition-opacity">jonasenglund@frilanshem.se</a></li>
             </ul>
           </div>
         </motion.div>
