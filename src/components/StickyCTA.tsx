@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
@@ -8,23 +8,34 @@ interface StickyCTAProps {
 
 const StickyCTA = ({ onRequestFreelancer }: StickyCTAProps) => {
   const [isVisible, setIsVisible] = useState(false);
+  const rafId = useRef(0);
+  const lastVisible = useRef(false);
+
+  const checkVisibility = useCallback(() => {
+    const heroHeight = 600;
+    const footerOffset = document.body.scrollHeight - window.innerHeight - 300;
+    const scrollY = window.scrollY;
+    const visible = scrollY > heroHeight && scrollY <= footerOffset;
+
+    if (visible !== lastVisible.current) {
+      lastVisible.current = visible;
+      setIsVisible(visible);
+    }
+  }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
-      // Show after scrolling past hero (approximately 600px)
-      const heroHeight = 600;
-      const footerOffset = document.body.scrollHeight - window.innerHeight - 300;
-      const scrollY = window.scrollY;
-      
-      // Hide when near footer
-      const nearFooter = scrollY > footerOffset;
-      
-      setIsVisible(scrollY > heroHeight && !nearFooter);
+    const onScroll = () => {
+      cancelAnimationFrame(rafId.current);
+      rafId.current = requestAnimationFrame(checkVisibility);
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    checkVisibility();
+    return () => {
+      cancelAnimationFrame(rafId.current);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [checkVisibility]);
 
   return (
     <AnimatePresence>

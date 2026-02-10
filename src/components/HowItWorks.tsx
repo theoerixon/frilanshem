@@ -102,7 +102,7 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
   };
 
   return (
-    <section id="hur-det-fungerar" ref={sectionRef} className="section-padding bg-[#050505]/90 backdrop-blur-xl border-t border-white/5">
+    <section id="hur-det-fungerar" ref={sectionRef} className="section-padding bg-[#050505]/[0.97] border-t border-white/5">
       <div className="container-custom">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <h2 className="heading-lg mt-4 whitespace-nowrap">
@@ -319,7 +319,7 @@ const StepCard = ({ step, index, isActive, isCurrent, isExpanded, isHovered, onT
             transition={{ duration: 0.3 }}
             className="overflow-hidden"
           >
-            <div className="mt-4 bg-[#0a0a0a] backdrop-blur-sm rounded-xl p-5 md:p-6 border border-white/10">
+            <div className="mt-4 bg-[#0a0a0a] rounded-xl p-5 md:p-6 border border-white/10">
               <ul className="space-y-3">
                 {step.details.map((detail, detailIndex) => (
                   <motion.li

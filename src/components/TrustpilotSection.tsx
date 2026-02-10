@@ -23,7 +23,7 @@ const TrustpilotSection = () => {
 
   if (TRUSTPILOT_BUSINESS_UNIT_ID === "ANGE_ERT_BUSINESS_UNIT_ID") {
     return (
-      <section className="section-padding bg-[#050505]/90 backdrop-blur-xl border-t border-white/5">
+      <section className="section-padding bg-[#050505]/[0.97] border-t border-white/5">
         <div className="container-custom text-center">
           <h2 className="heading-lg mb-4">Våra kunders omdömen</h2>
           <p className="text-muted-foreground">
@@ -35,7 +35,7 @@ const TrustpilotSection = () => {
   }
 
   return (
-    <section className="section-padding bg-[#050505]/90 backdrop-blur-xl border-t border-white/5">
+    <section className="section-padding bg-[#050505]/[0.97] border-t border-white/5">
       <div className="container-custom">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <h2 className="heading-lg">Våra kunders omdömen</h2>

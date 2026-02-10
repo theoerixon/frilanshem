@@ -62,7 +62,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
   };
 
   return (
-    <section id="kontakt" className="section-padding bg-[#050505]/90 backdrop-blur-xl border-t border-white/5">
+    <section id="kontakt" className="section-padding bg-[#050505]/[0.97] border-t border-white/5">
       <div className="container-custom">
         <div className="max-w-5xl mx-auto">
           <motion.div 
