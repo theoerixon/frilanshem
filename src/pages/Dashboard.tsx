@@ -12,6 +12,7 @@ import {
   MessageSquare,
   Filter,
   Sparkles,
+  Archive,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useSubscription } from "@/hooks/useSubscription";
@@ -54,7 +55,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   copywriter: "Copywriter",
 };
 
-type TabType = "map" | "assignments" | "profile" | "subscription" | "community";
+type TabType = "map" | "assignments" | "archive" | "profile" | "subscription" | "community";
 
 const Dashboard = () => {
   const { user, profile, categories, loading, signOut, refreshProfile } = useAuth();
@@ -317,7 +318,23 @@ const Dashboard = () => {
               }`}
             >
               <Briefcase className="w-4 h-4" />
-              Uppdrag
+              Mina uppdrag
+              {acceptedAssignments.length > 0 && (
+                <span className="ml-1 w-5 h-5 bg-primary/15 text-primary text-xs font-bold rounded-full flex items-center justify-center">
+                  {acceptedAssignments.length}
+                </span>
+              )}
+            </button>
+            <button
+              onClick={() => setActiveTab("archive")}
+              className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg transition-all whitespace-nowrap ${
+                activeTab === "archive"
+                  ? "bg-white dark:bg-card text-foreground shadow-sm"
+                  : "text-muted-foreground hover:text-foreground hover:bg-white/50 dark:hover:bg-card/50"
+              }`}
+            >
+              <Archive className="w-4 h-4" />
+              Arkiv
             </button>
             <button
               onClick={() => setActiveTab("profile")}
@@ -362,9 +379,10 @@ const Dashboard = () => {
                 assignments={pendingAssignments}
                 loading={loadingAssignments}
                 categoryLabels={CATEGORY_LABELS}
-                onAccept={hasIncompleteAssignment ? undefined : handleAcceptAssignment}
-                onDecline={handleDeclineAssignment}
+                onAccept={handleAcceptAssignment}
                 canAccept={!hasIncompleteAssignment && subscribed && canAcceptAssignments}
+                hasIncompleteAssignment={hasIncompleteAssignment}
+                isSubscribed={subscribed}
               />
           )}
 
@@ -374,100 +392,79 @@ const Dashboard = () => {
                   <div className="flex items-center justify-center py-12">
                     <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
                   </div>
-                ) : pendingAssignments.length === 0 && acceptedAssignments.length === 0 && completedAssignments.length === 0 ? (
+                ) : acceptedAssignments.length === 0 ? (
                   <div className="text-center py-12 bg-white dark:bg-card rounded-2xl border border-primary/5">
                     <Briefcase className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-                    <h3 className="text-lg font-medium mb-2">Inga uppdrag ännu</h3>
-                    <p className="text-muted-foreground">
-                      {verifiedCategories.length === 0
-                        ? "Du behöver vara verifierad för att se uppdrag inom dina kategorier."
-                        : "Det finns inga tillgängliga uppdrag inom dina verifierade kategorier just nu."}
+                    <h3 className="text-lg font-medium mb-2">Inga aktiva uppdrag</h3>
+                    <p className="text-muted-foreground text-sm">
+                      Sök efter uppdrag och ta dig an ett för att komma igång.
                     </p>
                   </div>
                 ) : (
-                  <>
-                    {acceptedAssignments.length > 0 && (
-                      <div className="bg-white dark:bg-card rounded-2xl p-6 border border-primary/5">
-                        <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
-                          <Briefcase className="w-5 h-5 text-amber-500" />
-                          Pågående uppdrag
-                        </h2>
-                        <div className="space-y-4">
-                          {acceptedAssignments.map((assignment) => (
-                            <AssignmentCard
-                              key={assignment.id}
-                              assignment={assignment}
-                              categoryLabels={CATEGORY_LABELS}
-                              isAccepted
-                              freelancerId={profile.id}
-                              freelancerName={profile.full_name}
-                              freelancerAvatar={profile.avatar_url || undefined}
-                              freelancerBio={profile.bio || undefined}
-                              freelancerEmail={profile.email}
-                              freelancerPhone={profile.phone || undefined}
-                              onComplete={fetchAssignments}
-                            />
-                          ))}
-                        </div>
-                      </div>
-                    )}
+                  <div className="bg-white dark:bg-card rounded-2xl p-6 border border-primary/5">
+                    <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
+                      <Briefcase className="w-5 h-5 text-primary" />
+                      Pågående uppdrag
+                    </h2>
+                    <div className="space-y-4">
+                      {acceptedAssignments.map((assignment) => (
+                        <AssignmentCard
+                          key={assignment.id}
+                          assignment={assignment}
+                          categoryLabels={CATEGORY_LABELS}
+                          isAccepted
+                          freelancerId={profile.id}
+                          freelancerName={profile.full_name}
+                          freelancerAvatar={profile.avatar_url || undefined}
+                          freelancerBio={profile.bio || undefined}
+                          freelancerEmail={profile.email}
+                          freelancerPhone={profile.phone || undefined}
+                          onComplete={fetchAssignments}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+          )}
 
-                    {pendingAssignments.length > 0 && (
-                      <div className="bg-white dark:bg-card rounded-2xl p-6 border border-primary/5">
-                        <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
-                          <Clock className="w-5 h-5 text-blue-500" />
-                          Nya uppdrag
-                          {hasIncompleteAssignment && (
-                            <span className="text-xs font-normal text-muted-foreground ml-2">
-                              (Slutför pågående först)
-                            </span>
-                          )}
-                        </h2>
-                        <div className="space-y-4">
-                          {pendingAssignments.map((assignment) => (
-                            <AssignmentCard
-                              key={assignment.id}
-                              assignment={assignment}
-                              categoryLabels={CATEGORY_LABELS}
-                              onAccept={hasIncompleteAssignment ? undefined : () => handleAcceptAssignment(assignment.id)}
-                              onDecline={() => handleDeclineAssignment(assignment.id)}
-                              freelancerId={profile.id}
-                              freelancerName={profile.full_name}
-                              freelancerAvatar={profile.avatar_url || undefined}
-                              freelancerBio={profile.bio || undefined}
-                              freelancerEmail={profile.email}
-                              freelancerPhone={profile.phone || undefined}
-                            />
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {completedAssignments.length > 0 && (
-                      <div className="bg-white dark:bg-card rounded-2xl p-6 border border-primary/5">
-                        <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
-                          <CheckCircle2 className="w-5 h-5 text-green-500" />
-                          Slutförda uppdrag
-                        </h2>
-                        <div className="space-y-4">
-                          {completedAssignments.map((assignment) => (
-                            <AssignmentCard
-                              key={assignment.id}
-                              assignment={assignment}
-                              categoryLabels={CATEGORY_LABELS}
-                              isAccepted
-                              freelancerId={profile.id}
-                              freelancerName={profile.full_name}
-                              freelancerAvatar={profile.avatar_url || undefined}
-                              freelancerBio={profile.bio || undefined}
-                              freelancerEmail={profile.email}
-                              freelancerPhone={profile.phone || undefined}
-                            />
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </>
+          {activeTab === "archive" && (
+              <div className="space-y-6">
+                {loadingAssignments ? (
+                  <div className="flex items-center justify-center py-12">
+                    <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+                  </div>
+                ) : completedAssignments.length === 0 ? (
+                  <div className="text-center py-12 bg-white dark:bg-card rounded-2xl border border-primary/5">
+                    <Archive className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
+                    <h3 className="text-lg font-medium mb-2">Inga avklarade uppdrag</h3>
+                    <p className="text-muted-foreground text-sm">
+                      Uppdrag du slutfört hamnar här.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="bg-white dark:bg-card rounded-2xl p-6 border border-primary/5">
+                    <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
+                      <CheckCircle2 className="w-5 h-5 text-green-500" />
+                      Avklarade uppdrag
+                    </h2>
+                    <div className="space-y-4">
+                      {completedAssignments.map((assignment) => (
+                        <AssignmentCard
+                          key={assignment.id}
+                          assignment={assignment}
+                          categoryLabels={CATEGORY_LABELS}
+                          isAccepted
+                          freelancerId={profile.id}
+                          freelancerName={profile.full_name}
+                          freelancerAvatar={profile.avatar_url || undefined}
+                          freelancerBio={profile.bio || undefined}
+                          freelancerEmail={profile.email}
+                          freelancerPhone={profile.phone || undefined}
+                        />
+                      ))}
+                    </div>
+                  </div>
                 )}
               </div>
           )}

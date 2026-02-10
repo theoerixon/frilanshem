@@ -23,9 +23,7 @@ interface FilteredAssignmentListProps {
   categoryLabels: Record<string, string>;
   selectedCounty: string | null;
   selectedMunicipality: string | null;
-  onAccept?: (id: string) => void;
-  onDecline?: (id: string) => void;
-  canAccept: boolean;
+  onSelect?: (assignment: Assignment) => void;
 }
 
 export default function FilteredAssignmentList({
@@ -34,9 +32,7 @@ export default function FilteredAssignmentList({
   categoryLabels,
   selectedCounty,
   selectedMunicipality,
-  onAccept,
-  onDecline,
-  canAccept
+  onSelect,
 }: FilteredAssignmentListProps) {
   if (loading) {
     return (
@@ -79,11 +75,12 @@ export default function FilteredAssignmentList({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ delay: index * 0.05 }}
-            className="bg-card border border-border rounded-xl p-5 hover:border-primary/30 transition-colors"
+            onClick={() => onSelect?.(assignment)}
+            className="bg-card border border-border rounded-xl p-5 hover:border-primary/30 hover:shadow-md transition-all cursor-pointer group"
           >
             <div className="flex items-start justify-between gap-4 mb-3">
               <div>
-                <h3 className="font-semibold text-foreground mb-1">{assignment.title}</h3>
+                <h3 className="font-semibold text-foreground mb-1 group-hover:text-primary transition-colors">{assignment.title}</h3>
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Building2 className="w-3.5 h-3.5" />
                   <span>{assignment.company_name}</span>
@@ -98,7 +95,7 @@ export default function FilteredAssignmentList({
               {assignment.description}
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground mb-4">
+            <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
               {(assignment.county || assignment.city) && (
                 <div className="flex items-center gap-1">
                   <MapPin className="w-3.5 h-3.5" />
@@ -124,24 +121,6 @@ export default function FilteredAssignmentList({
                 <span className="text-primary font-medium">{assignment.budget_range}</span>
               )}
             </div>
-
-            {onAccept && onDecline && (
-              <div className="flex gap-2">
-                <button
-                  onClick={() => onAccept(assignment.id)}
-                  disabled={!canAccept}
-                  className="flex-1 h-9 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  Acceptera
-                </button>
-                <button
-                  onClick={() => onDecline(assignment.id)}
-                  className="flex-1 h-9 bg-muted text-muted-foreground rounded-lg text-sm font-medium hover:bg-muted/80 transition-colors"
-                >
-                  Neka
-                </button>
-              </div>
-            )}
           </motion.div>
         ))}
       </AnimatePresence>

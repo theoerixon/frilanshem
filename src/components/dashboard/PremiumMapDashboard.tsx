@@ -1,7 +1,8 @@
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import FilteredAssignmentList from "./FilteredAssignmentList";
-import { getCountiesArray, getMunicipalitiesArray, getCitiesArray, getCountyName } from "@/data/swedenGeoData";
+import AssignmentDetailModal from "./AssignmentDetailModal";
+import { getCountiesArray, getMunicipalitiesArray, getCitiesArray } from "@/data/swedenGeoData";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Filter, X } from "lucide-react";
 
@@ -25,8 +26,9 @@ interface PremiumMapDashboardProps {
   loading: boolean;
   categoryLabels: Record<string, string>;
   onAccept?: (id: string) => void;
-  onDecline?: (id: string) => void;
   canAccept: boolean;
+  hasIncompleteAssignment: boolean;
+  isSubscribed: boolean;
 }
 
 export default function PremiumMapDashboard({
@@ -34,12 +36,14 @@ export default function PremiumMapDashboard({
   loading,
   categoryLabels,
   onAccept,
-  onDecline,
-  canAccept
+  canAccept,
+  hasIncompleteAssignment,
+  isSubscribed,
 }: PremiumMapDashboardProps) {
   const [selectedCounty, setSelectedCounty] = useState<string | null>(null);
   const [selectedMunicipality, setSelectedMunicipality] = useState<string | null>(null);
   const [selectedCity, setSelectedCity] = useState<string | null>(null);
+  const [selectedAssignment, setSelectedAssignment] = useState<Assignment | null>(null);
 
   const counties = useMemo(() => getCountiesArray(), []);
 
@@ -97,7 +101,6 @@ export default function PremiumMapDashboard({
         </div>
 
         <div className="flex flex-col sm:flex-row gap-3">
-          {/* County */}
           <Select
             value={selectedCounty || ""}
             onValueChange={(value) => {
@@ -111,14 +114,11 @@ export default function PremiumMapDashboard({
             </SelectTrigger>
             <SelectContent className="bg-popover z-50">
               {counties.map((county) => (
-                <SelectItem key={county.id} value={county.id}>
-                  {county.name}
-                </SelectItem>
+                <SelectItem key={county.id} value={county.id}>{county.name}</SelectItem>
               ))}
             </SelectContent>
           </Select>
 
-          {/* Municipality */}
           {selectedCounty && availableMunicipalities.length > 0 && (
             <Select
               value={selectedMunicipality || ""}
@@ -132,15 +132,12 @@ export default function PremiumMapDashboard({
               </SelectTrigger>
               <SelectContent className="bg-popover z-50">
                 {availableMunicipalities.map((m) => (
-                  <SelectItem key={m.id} value={m.id}>
-                    {m.name}
-                  </SelectItem>
+                  <SelectItem key={m.id} value={m.id}>{m.name}</SelectItem>
                 ))}
               </SelectContent>
             </Select>
           )}
 
-          {/* City */}
           {selectedMunicipality && availableCities.length > 0 && (
             <Select
               value={selectedCity || ""}
@@ -151,9 +148,7 @@ export default function PremiumMapDashboard({
               </SelectTrigger>
               <SelectContent className="bg-popover z-50">
                 {availableCities.map((city) => (
-                  <SelectItem key={city} value={city}>
-                    {city}
-                  </SelectItem>
+                  <SelectItem key={city} value={city}>{city}</SelectItem>
                 ))}
               </SelectContent>
             </Select>
@@ -161,7 +156,7 @@ export default function PremiumMapDashboard({
         </div>
       </motion.div>
 
-      {/* Assignment list - full width */}
+      {/* Assignment list */}
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -180,11 +175,21 @@ export default function PremiumMapDashboard({
           categoryLabels={categoryLabels}
           selectedCounty={selectedCounty}
           selectedMunicipality={selectedMunicipality}
-          onAccept={onAccept}
-          onDecline={onDecline}
-          canAccept={canAccept}
+          onSelect={setSelectedAssignment}
         />
       </motion.div>
+
+      {/* Detail modal */}
+      <AssignmentDetailModal
+        assignment={selectedAssignment}
+        open={!!selectedAssignment}
+        onOpenChange={(open) => { if (!open) setSelectedAssignment(null); }}
+        categoryLabels={categoryLabels}
+        onAccept={onAccept}
+        canAccept={canAccept}
+        hasIncompleteAssignment={hasIncompleteAssignment}
+        isSubscribed={isSubscribed}
+      />
     </div>
   );
 }
