@@ -2,6 +2,28 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { Resend } from "https://esm.sh/resend@2.0.0";
 
+const ELKS_API_USERNAME = Deno.env.get("ELKS_API_USERNAME");
+const ELKS_API_PASSWORD = Deno.env.get("ELKS_API_PASSWORD");
+const ELKS_SENDER = Deno.env.get("ELKS_SENDER") || "Frilanshem";
+
+async function sendSms(to: string, message: string) {
+  if (!ELKS_API_USERNAME || !ELKS_API_PASSWORD) return;
+  try {
+    const res = await fetch("https://api.46elks.com/a1/sms", {
+      method: "POST",
+      headers: {
+        Authorization: "Basic " + btoa(`${ELKS_API_USERNAME}:${ELKS_API_PASSWORD}`),
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: new URLSearchParams({ from: ELKS_SENDER, to, message }),
+    });
+    if (!res.ok) console.error("46elks SMS error:", await res.text());
+    else console.log("SMS sent to", to);
+  } catch (e) {
+    console.error("SMS send error:", e);
+  }
+}
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -290,6 +312,18 @@ const handler = async (req: Request): Promise<Response> => {
     if (emailError) {
       console.error("Email send error:", emailError);
       // Don't fail the whole operation if email fails
+    }
+
+    // Send SMS to customer if phone number available
+    const { data: assignmentFullData } = await serviceSupabase
+      .from("assignments")
+      .select("contact_phone")
+      .eq("id", assignmentId)
+      .single();
+
+    if (assignmentFullData?.contact_phone) {
+      const smsMessage = `Hej ${customerName}! Din frilansare ${freelancerName} har accepterat ditt uppdrag "${assignmentTitle.slice(0, 60)}". Kontakta dem: ${freelancerEmail || ""}${freelancerPhone ? " / " + freelancerPhone : ""}. Kod: ${conversationCode}`;
+      await sendSms(assignmentFullData.contact_phone, smsMessage);
     }
 
     return new Response(

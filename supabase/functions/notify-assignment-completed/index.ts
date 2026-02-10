@@ -2,6 +2,27 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
+const ELKS_API_USERNAME = Deno.env.get("ELKS_API_USERNAME");
+const ELKS_API_PASSWORD = Deno.env.get("ELKS_API_PASSWORD");
+const ELKS_SENDER = Deno.env.get("ELKS_SENDER") || "Frilanshem";
+
+async function sendSms(to: string, message: string) {
+  if (!ELKS_API_USERNAME || !ELKS_API_PASSWORD) return;
+  try {
+    const res = await fetch("https://api.46elks.com/a1/sms", {
+      method: "POST",
+      headers: {
+        Authorization: "Basic " + btoa(`${ELKS_API_USERNAME}:${ELKS_API_PASSWORD}`),
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: new URLSearchParams({ from: ELKS_SENDER, to, message }),
+    });
+    if (!res.ok) console.error("46elks SMS error:", await res.text());
+    else console.log("SMS sent to", to);
+  } catch (e) {
+    console.error("SMS send error:", e);
+  }
+}
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -13,6 +34,7 @@ interface CompletionNotification {
   assignmentId: string;
   customerName: string;
   customerEmail: string;
+  customerPhone?: string;
   freelancerName: string;
   assignmentTitle: string;
   conversationCode: string;
@@ -142,6 +164,12 @@ const handler = async (req: Request): Promise<Response> => {
 
     const emailResponse = await res.json();
     console.log("Completion notification email sent successfully:", emailResponse);
+
+    // Send SMS to customer if phone available
+    if (data.customerPhone) {
+      const smsMsg = `Hej ${data.customerName}! Ditt uppdrag "${data.assignmentTitle.slice(0, 60)}" är nu slutfört. Lämna ett omdöme: https://frilanshem.lovable.app/?chat=${data.conversationCode}`;
+      await sendSms(data.customerPhone, smsMsg);
+    }
 
     return new Response(JSON.stringify({ success: true, data: emailResponse }), {
       status: 200,

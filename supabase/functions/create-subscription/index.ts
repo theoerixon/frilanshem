@@ -78,8 +78,8 @@ serve(async (req) => {
         },
       ],
       mode: "subscription",
-      success_url: `${origin}/freelancer-auth?subscription_success=true&plan=${plan}`,
-      cancel_url: `${origin}/for-frilansare?subscription_cancelled=true`,
+      success_url: `${origin}/dashboard?subscription_success=true&plan=${plan}`,
+      cancel_url: `${origin}/dashboard?subscription_cancelled=true`,
       metadata: {
         plan,
         freelancer_email: userEmail,
