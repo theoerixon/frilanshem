@@ -93,7 +93,7 @@ const PlanSelectionStep = ({ userEmail, userName }: PlanSelectionStepProps) => {
                   <Zap className="w-5 h-5 text-white" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-zinc-200">Bas</h3>
+                  <h3 className="text-lg font-bold text-zinc-200">Standard</h3>
                   <p className="text-sm text-zinc-400">Max 3 uppdrag/månad</p>
                 </div>
               </div>

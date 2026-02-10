@@ -42,7 +42,7 @@ const SubscriptionPlanCards = ({
                 <div className="w-10 h-10 rounded-full bg-gradient-to-br from-zinc-400 to-zinc-600 flex items-center justify-center">
                   <Zap className="w-5 h-5 text-white" />
                 </div>
-                <h3 className="text-2xl font-bold text-zinc-200">Bas</h3>
+                <h3 className="text-2xl font-bold text-zinc-200">Standard</h3>
               </div>
               {currentPlan === "bas" && (
                 <span className="text-xs font-medium bg-zinc-700 text-zinc-300 px-3 py-1 rounded-full">
@@ -79,7 +79,7 @@ const SubscriptionPlanCards = ({
                     : "bg-zinc-700 text-white hover:bg-zinc-600"
                 )}
               >
-                {currentPlan === "bas" ? "Aktiv" : selectedPlan === "bas" ? "Vald" : "Välj Bas"}
+                {currentPlan === "bas" ? "Aktiv" : selectedPlan === "bas" ? "Vald" : "Välj Standard"}
               </button>
             )}
           </div>

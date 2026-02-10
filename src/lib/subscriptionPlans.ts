@@ -2,7 +2,7 @@
 export const SUBSCRIPTION_PLANS = {
   bas: {
     id: "bas",
-    name: "Bas",
+    name: "Standard",
     price: 99,
     priceId: "price_1Suiu1GTPyPoFjJBjlox4Dam",
     productId: "prod_TsTrtu0z6HcHjg",

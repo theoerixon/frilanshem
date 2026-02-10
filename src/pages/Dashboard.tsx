@@ -244,7 +244,7 @@ const Dashboard = () => {
                     : "bg-primary/5 text-primary border border-primary/10"
                 }`}>
                   {plan === "premium" && <Sparkles className="w-3 h-3" />}
-                  {plan === "premium" ? "Premium" : "Bas"}
+                  {plan === "premium" ? "Premium" : "Standard"}
                 </div>
               )}
               
