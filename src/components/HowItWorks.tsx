@@ -36,7 +36,7 @@ const steps = [
     icon: null,
     video: step4Video,
     title: "Leverans",
-    description: "Frilansaren levererar enligt överenskommen tidplan. Du granskar och godkänner resultatet. Fakturering sker först efter slutfört och godkänt uppdrag – aldrig förskott.",
+    description: "Leverans sker enligt avtalad tidsplan. Ni kvalitetssäkrar och godkänner resultatet. Fakturering och utbetalning aktiveras uteslutande efter ert godkännande – ingen förskottsbetalning förekommer. Trygghet och transparens i varje steg.",
   },
 ];
 
