@@ -24,7 +24,7 @@ const steps = [
     icon: null,
     video: step2Video,
     title: "Matchning",
-    description: "Efter att frilansaren accepterat kan ni föra dialog via chatt eller telefon. Du godkänner eller nekar frilansaren – om båda godkänner uppstår ett bindande avtal.",
+    description: "Efter frilansarens acceptans möjliggörs professionell dialog via chatt eller telefon. Ni godkänner eller avböjer – vid ömsesidig bekräftelse etableras ett bindande uppdragsavtal med omedelbar verkan.",
   },
   {
     icon: null,
