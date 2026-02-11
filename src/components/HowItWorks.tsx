@@ -1,5 +1,4 @@
-import { CheckCircle, ChevronDown } from "lucide-react";
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import TypewriterText from "./TypewriterText";
 import TextFluxUnveil from "./TextFluxUnveil";
@@ -20,51 +19,24 @@ const steps = [
       "Tillgänglig budget",
     ],
     descriptionAfter: "Ditt uppdrag publiceras direkt och blir tillgängligt för relevanta konsulter och frilansare. Du notifieras i realtid när någon accepterar ditt uppdrag.",
-    details: [
-      "Fyll i vårt enkla formulär med information om ditt projekt",
-      "Beskriv vad uppdraget gäller, önskad tidsram och budget",
-      "Uppdraget publiceras och blir synligt för kvalificerade frilansare",
-      "Du får notifikation via e-post när en frilansare accepterar uppdraget"
-    ],
   },
   {
     icon: null,
     video: step2Video,
     title: "Matchning",
     description: "Efter att frilansaren accepterat kan ni föra dialog via chatt eller telefon. Du godkänner eller nekar frilansaren – om båda godkänner uppstår ett bindande avtal.",
-    details: [
-      "Frilansaren accepterar ditt uppdrag och ni startar en dialog",
-      "Kommunicera via chatt eller telefon för att diskutera detaljer",
-      "Du kan godkänna eller neka frilansaren efter dialogen",
-      "Om du nekar återställs uppdraget – frilansaren kan inte återta det",
-      "När båda parter godkänner uppstår ett bindande avtal"
-    ],
   },
   {
     icon: null,
     video: step3Video,
     title: "Utförande",
     description: "Samarbeta nära via chatt, möten eller telefon. Du har full kontroll över uppdragets status. Problem? Kontakta Frilanshems kundservice så hjälper vi er omgående.",
-    details: [
-      "Nära samarbete via plattformens chatt, möten eller telefon",
-      "Du har full insyn och kontroll över uppdragets status",
-      "Frilansaren ger regelbundna uppdateringar om framsteg",
-      "Vid problem eller om frilansaren inte återkopplar – kontakta kundservice",
-      "Vi finns tillgängliga för att hjälpa och medla vid behov"
-    ],
   },
   {
     icon: null,
     video: step4Video,
     title: "Leverans",
     description: "Frilansaren levererar enligt överenskommen tidplan. Du granskar och godkänner resultatet. Fakturering sker först efter slutfört och godkänt uppdrag – aldrig förskott.",
-    details: [
-      "Frilansaren levererar enligt överenskommen tidplan",
-      "Du granskar och godkänner resultatet",
-      "Fakturering får endast ske efter slutfört och godkänt uppdrag",
-      "Du ska aldrig betala i förskott – kontakta kundservice om det begärs",
-      "Vid avvikelser efter betalning – kontakta vår kundservice"
-    ],
   },
 ];
 
@@ -79,7 +51,7 @@ interface HowItWorksProps {
 }
 
 const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
-  const [expandedStep, setExpandedStep] = useState<number | null>(null);
+  
   const [hoveredStep, setHoveredStep] = useState<number | null>(null);
   const [activeStep, setActiveStep] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
@@ -103,9 +75,6 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
     return () => unsubscribe();
   }, [smoothProgress]);
 
-  const toggleStep = (index: number) => {
-    setExpandedStep(expandedStep === index ? null : index);
-  };
 
   return (
     <section id="hur-det-fungerar" ref={sectionRef} className="section-padding bg-[#050505]/[0.97] border-t border-white/5">
@@ -138,9 +107,7 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
               index={index}
               isActive={index < activeStep}
               isCurrent={index === activeStep - 1}
-              isExpanded={expandedStep === index}
               isHovered={hoveredStep === index}
-              onToggle={() => toggleStep(index)}
               onHoverStart={() => setHoveredStep(index)}
               onHoverEnd={() => setHoveredStep(null)}
             />
@@ -156,9 +123,7 @@ interface StepCardProps {
   index: number;
   isActive: boolean;
   isCurrent: boolean;
-  isExpanded: boolean;
   isHovered: boolean;
-  onToggle: () => void;
   onHoverStart: () => void;
   onHoverEnd: () => void;
 }
@@ -209,7 +174,7 @@ const LazyVideo = ({ src }: { src: string }) => {
   );
 };
 
-const StepCard = ({ step, index, isActive, isCurrent, isExpanded, isHovered, onToggle, onHoverStart, onHoverEnd }: StepCardProps) => {
+const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, onHoverEnd }: StepCardProps) => {
   const IconComponent = step.icon as React.ComponentType<any> | null;
 
   return (
@@ -222,7 +187,7 @@ const StepCard = ({ step, index, isActive, isCurrent, isExpanded, isHovered, onT
               ? "border-white/20" 
               : "border-white/10"
         }`}
-        onClick={onToggle}
+        
         onHoverStart={onHoverStart}
         onHoverEnd={onHoverEnd}
         initial={{ opacity: 0, y: 20 }}
@@ -336,47 +301,7 @@ const StepCard = ({ step, index, isActive, isCurrent, isExpanded, isHovered, onT
           <div className="mb-4" />
         )}
 
-        <div className="flex items-center justify-center text-primary text-sm font-medium">
-          <span>{isExpanded ? "Dölj detaljer" : "Visa detaljer"}</span>
-          <motion.div
-            animate={{ rotate: isExpanded ? 180 : 0 }}
-            transition={{ duration: 0.2 }}
-          >
-            <ChevronDown className="w-4 h-4 ml-1" />
-          </motion.div>
-        </div>
       </motion.div>
-
-      <AnimatePresence>
-        {isExpanded && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="overflow-hidden"
-          >
-            <div className="mt-4 bg-[#0a0a0a] rounded-xl p-5 md:p-6 border border-white/10">
-              <ul className="space-y-3">
-                {step.details.map((detail, detailIndex) => (
-                  <motion.li
-                    key={detailIndex}
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: detailIndex * 0.1 }}
-                    className="flex items-start gap-3 text-sm text-muted-foreground"
-                  >
-                    <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <CheckCircle className="w-3.5 h-3.5 text-white" />
-                    </div>
-                    <span>{detail}</span>
-                  </motion.li>
-                ))}
-              </ul>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 };
