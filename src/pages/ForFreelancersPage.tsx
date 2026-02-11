@@ -1,4 +1,4 @@
-import { useState, lazy, Suspense } from "react";
+import { useState } from "react";
 import PageTransition from "@/components/PageTransition";
 import Header from "@/components/Header";
 import { CheckCircle, AlertTriangle } from "lucide-react";
@@ -7,9 +7,8 @@ import SubscriptionPlanCards from "@/components/SubscriptionPlanCards";
 import TypewriterText from "@/components/TypewriterText";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-
-const Footer = lazy(() => import("@/components/Footer"));
-const RequestFreelancerModal = lazy(() => import("@/components/RequestFreelancerModal"));
+import Footer from "@/components/Footer";
+import RequestFreelancerModal from "@/components/RequestFreelancerModal";
 
 const benefits = [
   "Bli en del av ett nätverk med kvalitetsgranskade frilansare",
@@ -166,10 +165,8 @@ const ForFreelancersPage = () => {
           </section>
         </main>
 
-        <Suspense fallback={null}>
-          <Footer />
-          <RequestFreelancerModal open={isRequestModalOpen} onOpenChange={setIsRequestModalOpen} />
-        </Suspense>
+        <Footer />
+        <RequestFreelancerModal open={isRequestModalOpen} onOpenChange={setIsRequestModalOpen} />
       </div>
     </PageTransition>
   );
