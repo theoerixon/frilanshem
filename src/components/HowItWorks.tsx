@@ -36,7 +36,8 @@ const steps = [
     icon: null,
     video: step4Video,
     title: "Leverans",
-    description: "Leverans sker enligt avtalad tidsplan. Ni kvalitetssäkrar och godkänner resultatet. Fakturering och utbetalning aktiveras uteslutande efter ert godkännande – ingen förskottsbetalning förekommer. Trygghet och transparens i varje steg.",
+    description: "Leverans sker enligt avtalad tidsplan. Ni kvalitetssäkrar och godkänner resultatet. Fakturering och utbetalning aktiveras uteslutande efter ert godkännande – ingen förskottsbetalning förekommer.",
+    descriptionAfter: "Trygghet och transparens i varje steg.",
   },
 ];
 
