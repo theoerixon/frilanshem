@@ -3,19 +3,16 @@ import PageTransition from "@/components/PageTransition";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import AnimatedBackdrop from "@/components/AnimatedBackdrop";
+import Footer from "@/components/Footer";
+import RequestFreelancerModal from "@/components/RequestFreelancerModal";
+import FreelancerSignupModal from "@/components/FreelancerSignupModal";
 
 // Lazy load below-the-fold components
 const HowItWorks = lazy(() => import("@/components/HowItWorks"));
-
-
 const FAQ = lazy(() => import("@/components/FAQ"));
 const Contact = lazy(() => import("@/components/Contact"));
-const Footer = lazy(() => import("@/components/Footer"));
-
 const StickyCTA = lazy(() => import("@/components/StickyCTA"));
 const ChatWidget = lazy(() => import("@/components/ChatWidget"));
-const RequestFreelancerModal = lazy(() => import("@/components/RequestFreelancerModal"));
-const FreelancerSignupModal = lazy(() => import("@/components/FreelancerSignupModal"));
 const CustomerPortal = lazy(() => import("@/components/CustomerPortal"));
 
 const Index = () => {
@@ -57,27 +54,25 @@ const Index = () => {
           </Suspense>
         </main>
         
-        <Suspense fallback={null}>
-          <Footer />
-          
-          <StickyCTA onRequestFreelancer={handleOpenRequestModal} />
-          <ChatWidget onOpenRequestForm={handleOpenRequestModal} />
-        </Suspense>
+        <Footer />
         
         <Suspense fallback={null}>
-          <RequestFreelancerModal 
-            open={isRequestModalOpen} 
-            onOpenChange={setIsRequestModalOpen}
-          />
-          <FreelancerSignupModal 
-            open={isSignupModalOpen} 
-            onOpenChange={setIsSignupModalOpen} 
-          />
+          <StickyCTA onRequestFreelancer={handleOpenRequestModal} />
+          <ChatWidget onOpenRequestForm={handleOpenRequestModal} />
           <CustomerPortal
             open={isCustomerPortalOpen}
             onOpenChange={setIsCustomerPortalOpen}
           />
         </Suspense>
+        
+        <RequestFreelancerModal 
+          open={isRequestModalOpen} 
+          onOpenChange={setIsRequestModalOpen}
+        />
+        <FreelancerSignupModal 
+          open={isSignupModalOpen} 
+          onOpenChange={setIsSignupModalOpen} 
+        />
       </div>
     </PageTransition>
   );
