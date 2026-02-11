@@ -13,7 +13,13 @@ const steps = [
     icon: null,
     video: step1Video,
     title: "Ansökan",
-    description: "Fyll i vårt enkla projektformulär där du tydligt anger:\n• Uppdragets innehåll och omfattning\n• Önskad tidsplan och leveransdatum\n• Tillgänglig budget\nDitt uppdrag publiceras direkt och blir tillgängligt för relevanta konsulter och frilansare. Du notifieras i realtid när någon accepterar ditt uppdrag.",
+    description: "Fyll i vårt enkla projektformulär där du tydligt anger:",
+    bullets: [
+      "Uppdragets innehåll och omfattning",
+      "Önskad tidsplan och leveransdatum",
+      "Tillgänglig budget",
+    ],
+    descriptionAfter: "Ditt uppdrag publiceras direkt och blir tillgängligt för relevanta konsulter och frilansare. Du notifieras i realtid när någon accepterar ditt uppdrag.",
     details: [
       "Fyll i vårt enkla formulär med information om ditt projekt",
       "Beskriv vad uppdraget gäller, önskad tidsram och budget",
@@ -146,7 +152,7 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
 };
 
 interface StepCardProps {
-  step: typeof steps[0];
+  step: (typeof steps)[0];
   index: number;
   isActive: boolean;
   isCurrent: boolean;
@@ -297,11 +303,38 @@ const StepCard = ({ step, index, isActive, isCurrent, isExpanded, isHovered, onT
           {step.title}
         </h3>
         
-        <p className={`text-sm leading-relaxed mb-4 transition-colors duration-300 ${
+        <p className={`text-sm leading-relaxed mb-2 transition-colors duration-300 ${
           isActive || isCurrent ? "text-white/70" : "text-muted-foreground"
         }`}>
           {step.description}
         </p>
+
+        {step.bullets && step.bullets.length > 0 && (
+          <ul className="space-y-2 mb-3">
+            {step.bullets.map((bullet, i) => (
+              <li key={i} className={`flex items-center gap-2.5 text-sm transition-colors duration-300 ${
+                isActive || isCurrent ? "text-white/80" : "text-muted-foreground"
+              }`}>
+                <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
+                  isActive || isCurrent ? "bg-white/60" : "bg-white/30"
+                }`} />
+                <span className="tracking-tight">{bullet}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {step.descriptionAfter && (
+          <p className={`text-sm leading-relaxed mb-4 transition-colors duration-300 ${
+            isActive || isCurrent ? "text-white/70" : "text-muted-foreground"
+          }`}>
+            {step.descriptionAfter}
+          </p>
+        )}
+
+        {!step.bullets && (
+          <div className="mb-4" />
+        )}
 
         <div className="flex items-center justify-center text-primary text-sm font-medium">
           <span>{isExpanded ? "Dölj detaljer" : "Visa detaljer"}</span>
