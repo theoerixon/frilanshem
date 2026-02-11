@@ -1,13 +1,12 @@
-import { useState, lazy, Suspense } from "react";
+import { useState } from "react";
 import PageTransition from "@/components/PageTransition";
 import Header from "@/components/Header";
 import ScrollReveal from "@/components/ScrollReveal";
 import { motion } from "framer-motion";
 import { CheckCircle, Shield, Zap, Heart } from "lucide-react";
-
-const Footer = lazy(() => import("@/components/Footer"));
-const FreelancerSignupModal = lazy(() => import("@/components/FreelancerSignupModal"));
-const RequestFreelancerModal = lazy(() => import("@/components/RequestFreelancerModal"));
+import Footer from "@/components/Footer";
+import FreelancerSignupModal from "@/components/FreelancerSignupModal";
+import RequestFreelancerModal from "@/components/RequestFreelancerModal";
 
 const coreValues = [
   {
@@ -226,17 +225,15 @@ const AboutUs = () => {
         </section>
       </main>
 
-      <Suspense fallback={null}>
-        <Footer />
-        <FreelancerSignupModal 
-          open={isSignupModalOpen} 
-          onOpenChange={setIsSignupModalOpen} 
-        />
-        <RequestFreelancerModal 
-          open={isRequestModalOpen} 
-          onOpenChange={setIsRequestModalOpen} 
-        />
-      </Suspense>
+      <Footer />
+      <FreelancerSignupModal 
+        open={isSignupModalOpen} 
+        onOpenChange={setIsSignupModalOpen} 
+      />
+      <RequestFreelancerModal 
+        open={isRequestModalOpen} 
+        onOpenChange={setIsRequestModalOpen} 
+      />
     </div>
     </PageTransition>
   );
