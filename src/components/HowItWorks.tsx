@@ -13,7 +13,7 @@ const steps = [
     icon: null,
     video: step1Video,
     title: "Ansökan",
-    description: "Beskriv ditt projekt via ett enkelt formulär – vad behöver du, när ska det utföras och vilken budget har du? Uppdraget blir synligt för frilansare och du notifieras när någon accepterar.",
+    description: "Fyll i vårt enkla projektformulär där du tydligt anger:\n• Uppdragets innehåll och omfattning\n• Önskad tidsplan och leveransdatum\n• Tillgänglig budget\nDitt uppdrag publiceras direkt och blir tillgängligt för relevanta konsulter och frilansare. Du notifieras i realtid när någon accepterar ditt uppdrag.",
     details: [
       "Fyll i vårt enkla formulär med information om ditt projekt",
       "Beskriv vad uppdraget gäller, önskad tidsram och budget",
