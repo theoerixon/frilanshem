@@ -30,7 +30,7 @@ const steps = [
     icon: null,
     video: step3Video,
     title: "Utförande",
-    description: "Video- eller telefonmöten – alltid med er i centrum. Full kontroll över uppdragets alla faser ligger i era händer. Vid minsta behov av stöd når ni Frilanshems prioriterade support inom kortast möjliga tid – vi finns där för att ni ska kunna fokusera på resultatet.",
+    description: "Samarbeta sömlöst via chatt, video- eller telefonmöten – alltid med er i centrum. Full kontroll över uppdragets alla faser ligger i era händer. Vid minsta behov av stöd når ni Frilanshems prioriterade support inom kortast möjliga tid – vi finns där för att ni ska kunna fokusera på resultatet.",
   },
   {
     icon: null,
