@@ -92,6 +92,7 @@ const getEmailContent = (data: NegotiationNotification): { subject: string; html
             <div style="max-width: 600px; margin: 0 auto; padding: 40px 20px;">
               <div style="background: white; border-radius: 12px; padding: 32px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
                 <div style="text-align: center; margin-bottom: 24px;">
+                  <img src="https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/brand%2Flogo.png" alt="Frilanshem" style="height: 36px; margin-bottom: 16px;" />
                   <h1 style="color: #1a1a1a; font-size: 24px; margin: 0;">Nytt prisförslag</h1>
                 </div>
                 
@@ -151,6 +152,7 @@ const getEmailContent = (data: NegotiationNotification): { subject: string; html
             <div style="max-width: 600px; margin: 0 auto; padding: 40px 20px;">
               <div style="background: white; border-radius: 12px; padding: 32px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
                 <div style="text-align: center; margin-bottom: 24px;">
+                  <img src="https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/brand%2Flogo.png" alt="Frilanshem" style="height: 36px; margin-bottom: 16px;" />
                   <h1 style="color: #1a1a1a; font-size: 24px; margin: 0;">Nytt motbud</h1>
                 </div>
                 
@@ -204,6 +206,7 @@ const getEmailContent = (data: NegotiationNotification): { subject: string; html
             <div style="max-width: 600px; margin: 0 auto; padding: 40px 20px;">
               <div style="background: white; border-radius: 12px; padding: 32px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
                 <div style="text-align: center; margin-bottom: 24px;">
+                  <img src="https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/brand%2Flogo.png" alt="Frilanshem" style="height: 36px; margin-bottom: 16px;" />
                   <h1 style="color: #16a34a; font-size: 24px; margin: 0;">✓ Pris accepterat</h1>
                 </div>
                 
@@ -257,6 +260,7 @@ const getEmailContent = (data: NegotiationNotification): { subject: string; html
             <div style="max-width: 600px; margin: 0 auto; padding: 40px 20px;">
               <div style="background: white; border-radius: 12px; padding: 32px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
                 <div style="text-align: center; margin-bottom: 24px;">
+                  <img src="https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/brand%2Flogo.png" alt="Frilanshem" style="height: 36px; margin-bottom: 16px;" />
                   <h1 style="color: #16a34a; font-size: 24px; margin: 0;">🎉 Avtal signerat!</h1>
                 </div>
                 

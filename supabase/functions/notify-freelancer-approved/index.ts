@@ -166,6 +166,7 @@ const handler = async (req: Request): Promise<Response> => {
       <body>
         <div class="container">
           <div class="header">
+            <img src="https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/brand%2Flogo.png" alt="Frilanshem" style="height: 36px; margin-bottom: 16px;" />
             <h1>🎉 Grattis, ${escapeHtml(safeName)}!</h1>
             <p>Ditt konto har blivit godkänt</p>
           </div>
