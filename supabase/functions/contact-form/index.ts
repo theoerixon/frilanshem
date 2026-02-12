@@ -50,6 +50,7 @@ serve(async (req) => {
 
     if (resendKey && adminEmail) {
       const resend = new Resend(resendKey);
+      const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/brand%2Flogo.png";
       
       // HTML-escape user inputs for email safety
       const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -67,13 +68,18 @@ serve(async (req) => {
             to: [adminEmail],
             subject: `Nytt kontaktformulär: ${subject}`,
             html: `
-              <h2>Nytt meddelande från kontaktformuläret</h2>
-              <p><strong>Namn:</strong> ${safeName}</p>
-              <p><strong>E-post:</strong> ${safeEmail}</p>
-              ${safePhone ? `<p><strong>Telefon:</strong> ${safePhone}</p>` : ''}
-              <p><strong>Ämne:</strong> ${safeSubject}</p>
-              <p><strong>Meddelande:</strong></p>
-              <p>${safeMessage}</p>
+              <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 560px; margin: 0 auto; padding: 32px 24px;">
+                <img src="${logoUrl}" alt="Frilanshem" style="height: 40px; margin-bottom: 24px;" />
+                <h2 style="font-size: 20px; color: #111; margin-bottom: 16px;">Nytt meddelande från kontaktformuläret</h2>
+                <p><strong>Namn:</strong> ${safeName}</p>
+                <p><strong>E-post:</strong> ${safeEmail}</p>
+                ${safePhone ? `<p><strong>Telefon:</strong> ${safePhone}</p>` : ''}
+                <p><strong>Ämne:</strong> ${safeSubject}</p>
+                <p><strong>Meddelande:</strong></p>
+                <p>${safeMessage}</p>
+                <hr style="border: none; border-top: 1px solid #eee; margin: 24px 0;" />
+                <p style="color: #aaa; font-size: 12px;">Frilanshem – Din plattform för frilansare</p>
+              </div>
             `,
           }),
           resend.emails.send({
@@ -82,6 +88,7 @@ serve(async (req) => {
             subject: "Vi har tagit emot ditt meddelande – Frilanshem",
             html: `
               <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 560px; margin: 0 auto; padding: 32px 24px;">
+                <img src="${logoUrl}" alt="Frilanshem" style="height: 40px; margin-bottom: 24px;" />
                 <h1 style="font-size: 22px; color: #111; margin-bottom: 16px;">Tack för ditt meddelande, ${safeName}!</h1>
                 <p style="color: #444; line-height: 1.6; margin-bottom: 16px;">
                   Vi har tagit emot ditt ärende och återkommer så snart vi kan, vanligtvis inom 24 timmar under vardagar.
