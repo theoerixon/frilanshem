@@ -165,6 +165,7 @@ const handler = async (req: Request): Promise<Response> => {
       </head>
       <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f5f5f5;">
         <div style="background: linear-gradient(135deg, #d4a418 0%, #f0c850 100%); padding: 40px 30px; border-radius: 12px 12px 0 0; text-align: center;">
+          <img src="https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/brand%2Flogo.png" alt="Frilanshem" style="height: 36px; margin-bottom: 16px;" />
           <h1 style="color: #000; margin: 0; font-size: 28px;">✓ Tack för din förfrågan!</h1>
           <p style="color: rgba(0,0,0,0.7); margin: 10px 0 0; font-size: 16px;">Vi har tagit emot ditt uppdrag</p>
         </div>

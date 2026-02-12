@@ -126,6 +126,7 @@ serve(async (req) => {
               subject: `Nytt uppdrag: ${safeTitle}`,
               html: `
                 <div style="font-family: -apple-system, sans-serif; max-width: 500px; margin: 0 auto; padding: 20px;">
+                  <img src="https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/brand%2Flogo.png" alt="Frilanshem" style="height: 36px; margin-bottom: 16px;" />
                   <h2 style="color: #1e293b;">🔔 Nytt uppdrag tillgängligt!</h2>
                   <p>Hej ${escapeHtml(profile.full_name)},</p>
                   <p>Ett nytt uppdrag som matchar din bevakning har publicerats:</p>
