@@ -1,31 +1,35 @@
 
 
-# Uppdatera avsändaradress i alla Edge Functions
+# Ny Resend-konfiguration for Frilanshem
 
-## Bakgrund
-Nio edge functions skickar e-post med felaktiga avsändaradresser (`onboarding@resend.dev` eller `noreply@frilanshem.lovable.app`). Dessa ska alla uppdateras till `Frilanshem <noreply@frilanshem.se>` for att matcha er verifierade domän.
+## Vad som behover goras
 
-## Vad som behöver göras
+### Steg 1: Uppdatera RESEND_API_KEY
+Byta ut den nuvarande API-nyckeln mot din nya fran ditt nya Resend-konto. Du kommer att bli ombedd att klistra in nyckeln sakerhet via Lovable.
 
-Uppdatera `from`-fältet i följande 9 edge functions:
+### Steg 2: Verifiera domanen i Resend
+I ditt nya Resend-konto maste du verifiera domanen `frilanshem.se` genom att lagga till DNS-poster (SPF, DKIM, DMARC). Detta ar nodvandigt for att e-post fran `noreply@frilanshem.se` ska levereras korrekt.
 
-| # | Funktion | Nuvarande adress | Ny adress |
-|---|----------|-----------------|-----------|
-| 1 | `notify-assignment-completed` | `onboarding@resend.dev` | `noreply@frilanshem.se` |
-| 2 | `notify-freelancer-approved` | `onboarding@resend.dev` | `noreply@frilanshem.se` |
-| 3 | `notify-new-assignment` | `onboarding@resend.dev` | `noreply@frilanshem.se` |
-| 4 | `notify-admin-new-signup` | `onboarding@resend.dev` | `noreply@frilanshem.se` |
-| 5 | `notify-customer-confirmation` | `onboarding@resend.dev` | `noreply@frilanshem.se` |
-| 6 | `notify-admin-new-request` | `onboarding@resend.dev` | `noreply@frilanshem.se` |
-| 7 | `notify-freelancer-decision` | `onboarding@resend.dev` | `noreply@frilanshem.se` |
-| 8 | `send-conversation-code` | `onboarding@resend.dev` | `noreply@frilanshem.se` |
-| 9 | `notify-negotiation` | `noreply@frilanshem.lovable.app` | `noreply@frilanshem.se` |
-
-## Viktigt: DNS-verifiering i Resend
-
-For att mailen ska levereras korrekt måste domänen `frilanshem.se` vara verifierad i Resend med rätt DNS-poster (SPF, DKIM, DMARC). Kontrollera detta i Resend-dashboarden under https://resend.com/domains.
+### Steg 3: Testa kontaktformularet
+Nar nyckeln ar uppdaterad och domanen verifierad skickar vi ett testmeddelande via kontaktformularet for att bekrafta att:
+- Meddelandet sparas i databasen
+- Adminnotifiering nar `support@frilanshem.se`
+- Bekraftelsemail nar avsandaren
 
 ## Tekniska detaljer
 
-Ändringen är enkel -- i varje funktion byts strängen i `from`-fältet. Ingen logik eller struktur ändras. Alla 9 funktioner deployas automatiskt efter uppdateringen.
+Alla 11 edge functions som anvander Resend laser `RESEND_API_KEY` fran environment-variabler. Genom att byta ut nyckeln paverkas alla funktioner automatiskt -- ingen koddandring behovs.
+
+**Funktioner som paverkas:**
+1. `contact-form` -- kontaktformularet
+2. `notify-admin-new-signup`
+3. `notify-admin-new-request`
+4. `notify-freelancer-approved`
+5. `notify-freelancer-decision`
+6. `notify-customer-confirmation`
+7. `notify-assignment-completed`
+8. `notify-new-assignment`
+9. `notify-negotiation`
+10. `send-conversation-code`
+11. `subscription-webhook`
 
