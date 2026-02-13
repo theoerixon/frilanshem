@@ -10,6 +10,7 @@ const corsHeaders = {
 
 const PRODUCTS = {
   "prod_TsTrtu0z6HcHjg": "bas",
+  "prod_TxL1jTOt0YOLo6": "pro",
   "prod_TsTrfo3exPZuxi": "premium",
 };
 
@@ -89,7 +90,7 @@ serve(async (req) => {
         if (profile) {
           await supabase.from("freelancer_subscriptions").upsert({
             freelancer_id: profile.id,
-            plan: plan as "bas" | "premium",
+            plan: plan as "bas" | "pro" | "premium",
             stripe_customer_id: customerId,
             stripe_subscription_id: subscription.id,
             status: subscription.status === "active" ? "active" : "inactive",
@@ -113,7 +114,7 @@ serve(async (req) => {
                     Tack för att du valt att bli en del av Frilanshem. Du har nu tillgång till vår plattform och kan börja ta emot uppdrag.
                   </p>
                   <p style="font-size: 16px; line-height: 1.6; color: #a0a0a0;">
-                    <strong style="color: #ffffff;">Din plan:</strong> ${plan === "premium" ? "Premium" : "Bas"}
+                    <strong style="color: #ffffff;">Din plan:</strong> ${plan === "premium" ? "Premium" : plan === "pro" ? "Pro" : "Standard"}
                   </p>
                   <p style="font-size: 16px; line-height: 1.6; color: #a0a0a0;">
                     Vi ser fram emot att hjälpa dig att växa och hitta spännande uppdrag. Om du har några frågor, tveka inte att kontakta oss.
