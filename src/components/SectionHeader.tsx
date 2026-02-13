@@ -1,8 +1,9 @@
+import { ReactNode } from "react";
 import TypewriterText from "./TypewriterText";
 
 interface SectionHeaderProps {
   title: string;
-  subtitle: string;
+  subtitle: ReactNode;
   className?: string;
 }
 
