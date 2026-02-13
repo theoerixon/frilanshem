@@ -80,18 +80,18 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
   return (
     <section id="hur-det-fungerar" ref={sectionRef} className="section-padding bg-[#050505]/[0.97] border-t border-white/5">
       <div className="container-custom">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="heading-lg mt-4 whitespace-nowrap">
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <h2 className="heading-lg whitespace-nowrap">
             <TypewriterText 
               text="Från ansökan till leverans" 
               delay={0.3}
               characterDelay={0.04}
             />
           </h2>
-          <div className="mt-12 md:mt-16 max-w-3xl mx-auto text-center">
+          <div className="mt-6 max-w-2xl mx-auto">
             <TextFluxUnveil 
               text="En enkel och trygg process där du alltid har kontroll. Avtal sker direkt mellan dig och frilansaren."
-              className="text-xl md:text-2xl lg:text-3xl text-white leading-relaxed font-medium tracking-tight"
+              className="text-lg md:text-xl text-muted-foreground leading-relaxed font-medium tracking-tight"
               fullRevealDistance={400}
               initialOpacity={0.03}
               fadeDuration={0.5}
