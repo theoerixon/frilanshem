@@ -96,9 +96,9 @@ serve(async (req) => {
                     <table width="560" cellpadding="0" cellspacing="0" style="max-width: 560px; width: 100%;">
                       
                       <!-- Header -->
-                      <tr><td style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); border-radius: 16px 16px 0 0; padding: 40px 32px; text-align: center;">
-                        <img src="${logoUrl}" alt="Frilanshem" style="height: 44px; margin-bottom: 12px;" />
-                        <p style="color: rgba(255,255,255,0.7); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; margin: 0;">Din väg till rätt frilansare</p>
+                      <tr><td style="background: #000000; border-radius: 16px 16px 0 0; padding: 40px 32px; text-align: center;">
+                        <img src="${logoUrl}" alt="Frilanshem" style="height: 48px; margin-bottom: 16px;" />
+                        <p style="color: #ffffff; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; margin: 0; font-weight: 600;">Din väg till rätt frilansare</p>
                       </td></tr>
                       
                       <!-- Body -->
@@ -109,25 +109,25 @@ serve(async (req) => {
                         </p>
                         
                         <!-- Ärende-kort -->
-                        <div style="background: #fafafa; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 28px;">
-                          <p style="margin: 0 0 4px; color: #9ca3af; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Ditt ärende</p>
-                          <p style="margin: 0 0 12px; color: #111827; font-size: 17px; font-weight: 600;">${safeSubject}</p>
-                          <div style="border-top: 1px solid #e5e7eb; padding-top: 12px;">
-                            <p style="margin: 0; color: #4b5563; font-size: 14px; line-height: 1.6;">${safeMessage}</p>
+                        <div style="background: #f5f5f5; border: 1px solid #e0e0e0; border-radius: 12px; padding: 24px; margin-bottom: 28px;">
+                          <p style="margin: 0 0 4px; color: #666666; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Ditt ärende</p>
+                          <p style="margin: 0 0 12px; color: #000000; font-size: 17px; font-weight: 600;">${safeSubject}</p>
+                          <div style="border-top: 1px solid #e0e0e0; padding-top: 12px;">
+                            <p style="margin: 0; color: #333333; font-size: 14px; line-height: 1.6;">${safeMessage}</p>
                           </div>
                         </div>
                         
                         <!-- CTA -->
-                        <p style="color: #6b7280; font-size: 14px; line-height: 1.6; margin: 0;">
+                        <p style="color: #555555; font-size: 14px; line-height: 1.6; margin: 0;">
                           Har du kompletterande information? Svara gärna direkt på detta mail eller kontakta oss på
-                          <a href="mailto:support@frilanshem.se" style="color: #0f3460; font-weight: 600; text-decoration: none;">support@frilanshem.se</a>.
+                          <a href="mailto:support@frilanshem.se" style="color: #000000; font-weight: 600; text-decoration: none;">support@frilanshem.se</a>.
                         </p>
                       </td></tr>
                       
                       <!-- Footer -->
-                      <tr><td style="background: #f9fafb; border-top: 1px solid #e5e7eb; border-radius: 0 0 16px 16px; padding: 24px 32px; text-align: center;">
-                        <p style="margin: 0 0 4px; color: #111827; font-size: 14px; font-weight: 600;">Frilanshem</p>
-                        <p style="margin: 0; color: #9ca3af; font-size: 12px;">Din väg till rätt frilansare</p>
+                      <tr><td style="background: #000000; border-radius: 0 0 16px 16px; padding: 24px 32px; text-align: center;">
+                        <p style="margin: 0 0 4px; color: #ffffff; font-size: 14px; font-weight: 600;">Frilanshem</p>
+                        <p style="margin: 0; color: #cccccc; font-size: 12px; letter-spacing: 1px; text-transform: uppercase;">Din väg till rätt frilansare</p>
                       </td></tr>
                       
                     </table>
