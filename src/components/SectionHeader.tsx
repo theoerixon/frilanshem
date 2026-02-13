@@ -1,5 +1,4 @@
 import TypewriterText from "./TypewriterText";
-import TextFluxUnveil from "./TextFluxUnveil";
 
 interface SectionHeaderProps {
   title: string;
@@ -17,16 +16,9 @@ const SectionHeader = ({ title, subtitle, className = "" }: SectionHeaderProps) 
           characterDelay={0.04}
         />
       </h2>
-      <div className="mt-6 max-w-2xl mx-auto">
-        <TextFluxUnveil 
-          text={subtitle}
-          className="text-lg md:text-xl text-white leading-relaxed font-medium tracking-tight"
-          fullRevealDistance={400}
-          initialOpacity={0.03}
-          fadeDuration={0.5}
-          as="p"
-        />
-      </div>
+      <p className="mt-6 max-w-2xl mx-auto text-lg md:text-xl text-white leading-relaxed font-medium tracking-tight">
+        {subtitle}
+      </p>
     </div>
   );
 };

@@ -1,6 +1,6 @@
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
-import TextFluxUnveil from "./TextFluxUnveil";
+
 
 interface HeroProps {
   onRequestFreelancer: () => void;
