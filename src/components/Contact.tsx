@@ -221,7 +221,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
                   <MessageCircle className="w-8 h-8 mx-auto mb-3 text-muted-foreground" strokeWidth={1.5} />
                 </motion.div>
                 <p className="font-semibold text-lg mb-1">Kundservice</p>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-white">
                   Måndag–fredag, 07:00–16:00
                 </p>
               </div>
