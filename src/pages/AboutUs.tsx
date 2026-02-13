@@ -48,7 +48,7 @@ const AboutUs = () => {
           <div className="container-custom">
             <div className="max-w-4xl mx-auto text-center">
               <motion.span
-                className="text-sm font-medium text-muted-foreground uppercase tracking-wider"
+                className="text-sm font-medium text-white/70 uppercase tracking-wider"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
@@ -64,7 +64,7 @@ const AboutUs = () => {
                 Frilanshem
               </motion.h1>
               <motion.p 
-                className="text-lg md:text-xl text-muted-foreground mt-6 leading-relaxed"
+                className="text-lg md:text-xl text-white mt-6 leading-relaxed"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.2 }}
@@ -80,7 +80,7 @@ const AboutUs = () => {
           <div className="container-custom">
             <div className="max-w-4xl mx-auto">
               <ScrollReveal variant="fadeUp">
-                <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
+                <p className="text-lg md:text-xl text-white leading-relaxed">
                   Bakom plattformen står ett litet, passionerat team av entreprenörer, designers och tech-entusiaster som själva har jobbat som frilansare i många år. Vi vet precis hur frustrerande det kan vara att lägga timmar på att söka rätt kompetens – eller att som frilansare hamna i oseriösa uppdrag med osäkra betalningar. Därför byggde vi Frilanshem: en plats där kvalitet alltid går före kvantitet.
                 </p>
               </ScrollReveal>
@@ -96,12 +96,12 @@ const AboutUs = () => {
                 <ScrollReveal variant="fadeLeft" delay={0.1}>
                   <div className="space-y-6">
                     <h2 className="text-2xl md:text-3xl font-bold">För uppdragsgivare</h2>
-                    <p className="text-muted-foreground leading-relaxed">
+                     <p className="text-white leading-relaxed">
                       Du får tillgång till en handplockad grupp av verifierade proffs inom grafisk design, UX/UI, webbutveckling, copywriting och mycket mer. Inga timslånga sökningar på Upwork eller LinkedIn.
                     </p>
                     <div className="bg-secondary/50 rounded-2xl p-6 space-y-3">
                       <p className="font-medium">Så här enkelt är det:</p>
-                      <ol className="space-y-2 text-muted-foreground">
+                      <ol className="space-y-2 text-white">
                         <li className="flex items-start gap-3">
                           <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-medium">1</span>
                           <span>Du beskriver ditt projekt</span>
@@ -116,7 +116,7 @@ const AboutUs = () => {
                         </li>
                       </ol>
                     </div>
-                    <p className="text-muted-foreground leading-relaxed">
+                     <p className="text-white leading-relaxed">
                       Enkelt, transparent och med fokus på resultat som överträffar förväntningarna.
                     </p>
                   </div>
@@ -125,10 +125,10 @@ const AboutUs = () => {
                 <ScrollReveal variant="fadeRight" delay={0.2}>
                   <div className="space-y-6">
                     <h2 className="text-2xl md:text-3xl font-bold">För frilansare</h2>
-                    <p className="text-muted-foreground leading-relaxed">
+                     <p className="text-white leading-relaxed">
                       Här slipper du tävla i race-to-the-bottom med hundratals bud på varje gig. Istället får du seriösa, välbetalda uppdrag från företag och privatpersoner som värderar kvalitet och långsiktiga relationer.
                     </p>
-                    <p className="text-muted-foreground leading-relaxed">
+                    <p className="text-white leading-relaxed">
                       Vi granskar varje frilansare noga – portfolio, referenser, tidigare arbete – så att du hamnar i sammanhang där dina skills verkligen efterfrågas.
                     </p>
                     <div className="bg-primary text-primary-foreground rounded-2xl p-6">
@@ -151,7 +151,7 @@ const AboutUs = () => {
                 <h2 className="text-2xl md:text-3xl font-bold text-center mb-4">
                   Våra kärnvärden
                 </h2>
-                <p className="text-muted-foreground text-center mb-12">
+                <p className="text-white text-center mb-12">
                   är desamma idag som när vi startade
                 </p>
               </ScrollReveal>
@@ -169,7 +169,7 @@ const AboutUs = () => {
                       </div>
                       <div>
                         <h3 className="font-semibold text-lg">{value.title}</h3>
-                        <p className="text-muted-foreground text-sm mt-1">{value.description}</p>
+                        <p className="text-white text-sm mt-1">{value.description}</p>
                       </div>
                     </motion.div>
                   </ScrollReveal>
@@ -184,7 +184,7 @@ const AboutUs = () => {
           <div className="container-custom">
             <div className="max-w-3xl mx-auto text-center">
               <ScrollReveal variant="blur">
-                <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-8">
+                <p className="text-lg md:text-xl text-white leading-relaxed mb-8">
                   Oavsett om du är ett växande bolag som behöver en vass UX-designer imorgon, en startup som vill ha en snygg hemsida utan att spräcka budgeten, eller en erfaren frilansare som är trött på plattformar som känns som auktionssajter – du är hemma hos oss.
                 </p>
               </ScrollReveal>

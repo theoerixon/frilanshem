@@ -20,7 +20,7 @@ const SectionHeader = ({ title, subtitle, className = "" }: SectionHeaderProps) 
       <div className="mt-6 max-w-2xl mx-auto">
         <TextFluxUnveil 
           text={subtitle}
-          className="text-lg md:text-xl text-muted-foreground leading-relaxed font-medium tracking-tight"
+          className="text-lg md:text-xl text-white leading-relaxed font-medium tracking-tight"
           fullRevealDistance={400}
           initialOpacity={0.03}
           fadeDuration={0.5}
