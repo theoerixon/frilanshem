@@ -85,28 +85,56 @@ serve(async (req) => {
           resend.emails.send({
             from: "Frilanshem <noreply@frilanshem.se>",
             to: [email],
-            subject: "Vi har tagit emot ditt meddelande – Frilanshem",
+            subject: "Vi har tagit emot ditt ärende – Frilanshem",
             html: `
-              <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 560px; margin: 0 auto; padding: 32px 24px;">
-                <img src="${logoUrl}" alt="Frilanshem" style="height: 40px; margin-bottom: 24px;" />
-                <h1 style="font-size: 22px; color: #111; margin-bottom: 16px;">Tack för ditt meddelande, ${safeName}!</h1>
-                <p style="color: #444; line-height: 1.6; margin-bottom: 16px;">
-                  Vi har tagit emot ditt ärende och återkommer så snart vi kan, vanligtvis inom 24 timmar under vardagar.
-                </p>
-                <div style="background: #f7f7f7; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
-                  <p style="margin: 0 0 8px; color: #666; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Ditt ärende</p>
-                  <p style="margin: 0 0 4px; color: #111; font-weight: 600;">${safeSubject}</p>
-                  <p style="margin: 0; color: #555; font-size: 14px; line-height: 1.5;">${safeMessage}</p>
-                </div>
-                <p style="color: #888; font-size: 13px; line-height: 1.5;">
-                  Om du har ytterligare frågor kan du svara direkt på detta mail eller kontakta oss på 
-                  <a href="mailto:support@frilanshem.se" style="color: #111;">support@frilanshem.se</a>.
-                </p>
-                <hr style="border: none; border-top: 1px solid #eee; margin: 24px 0;" />
-                <p style="color: #aaa; font-size: 12px;">
-                  Frilanshem – Din plattform för frilansare
-                </p>
-              </div>
+              <!DOCTYPE html>
+              <html>
+              <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
+              <body style="margin: 0; padding: 0; background-color: #f4f4f5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+                <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #f4f4f5; padding: 40px 16px;">
+                  <tr><td align="center">
+                    <table width="560" cellpadding="0" cellspacing="0" style="max-width: 560px; width: 100%;">
+                      
+                      <!-- Header -->
+                      <tr><td style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); border-radius: 16px 16px 0 0; padding: 40px 32px; text-align: center;">
+                        <img src="${logoUrl}" alt="Frilanshem" style="height: 44px; margin-bottom: 12px;" />
+                        <p style="color: rgba(255,255,255,0.7); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; margin: 0;">Din väg till rätt frilansare</p>
+                      </td></tr>
+                      
+                      <!-- Body -->
+                      <tr><td style="background: #ffffff; padding: 40px 32px;">
+                        <h1 style="font-size: 24px; color: #111827; margin: 0 0 8px; font-weight: 700;">Tack, ${safeName}!</h1>
+                        <p style="color: #6b7280; font-size: 15px; line-height: 1.7; margin: 0 0 28px;">
+                          Vi har mottagit ditt meddelande och vårt team arbetar med att hantera ditt ärende. Du kan förvänta dig ett svar inom <strong style="color: #111827;">24 timmar</strong> under vardagar.
+                        </p>
+                        
+                        <!-- Ärende-kort -->
+                        <div style="background: #fafafa; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 28px;">
+                          <p style="margin: 0 0 4px; color: #9ca3af; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Ditt ärende</p>
+                          <p style="margin: 0 0 12px; color: #111827; font-size: 17px; font-weight: 600;">${safeSubject}</p>
+                          <div style="border-top: 1px solid #e5e7eb; padding-top: 12px;">
+                            <p style="margin: 0; color: #4b5563; font-size: 14px; line-height: 1.6;">${safeMessage}</p>
+                          </div>
+                        </div>
+                        
+                        <!-- CTA -->
+                        <p style="color: #6b7280; font-size: 14px; line-height: 1.6; margin: 0;">
+                          Har du kompletterande information? Svara gärna direkt på detta mail eller kontakta oss på
+                          <a href="mailto:support@frilanshem.se" style="color: #0f3460; font-weight: 600; text-decoration: none;">support@frilanshem.se</a>.
+                        </p>
+                      </td></tr>
+                      
+                      <!-- Footer -->
+                      <tr><td style="background: #f9fafb; border-top: 1px solid #e5e7eb; border-radius: 0 0 16px 16px; padding: 24px 32px; text-align: center;">
+                        <p style="margin: 0 0 4px; color: #111827; font-size: 14px; font-weight: 600;">Frilanshem</p>
+                        <p style="margin: 0; color: #9ca3af; font-size: 12px;">Din väg till rätt frilansare</p>
+                      </td></tr>
+                      
+                    </table>
+                  </td></tr>
+                </table>
+              </body>
+              </html>
             `,
           }),
         ]);
