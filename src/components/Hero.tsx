@@ -13,9 +13,6 @@ const freelancerCategories = [
   "webbutvecklare",
   "bröllopsfixare",
   "grafisk designer",
-];
-
-const secondaryCategories = [
   "hundvakt",
   "städare",
   "violinist",
@@ -26,7 +23,6 @@ const secondaryCategories = [
 const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
   const sectionRef = useRef<HTMLElement>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [secondaryIndex, setSecondaryIndex] = useState(0);
   
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -43,12 +39,6 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
     return () => clearInterval(interval);
   }, []);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setSecondaryIndex((prev) => (prev + 1) % secondaryCategories.length);
-    }, 3200);
-    return () => clearInterval(interval);
-  }, []);
 
   return (
     <section 
@@ -79,22 +69,6 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
               </AnimatePresence>
             </span>
           </h1>
-          <div className="mt-2 flex justify-center">
-            <span className="inline-block relative min-w-[200px] md:min-w-[320px]">
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={secondaryIndex}
-                  initial={{ opacity: 0, transform: "translateY(16px)", filter: "blur(6px)" }}
-                  animate={{ opacity: 1, transform: "translateY(0px)", filter: "blur(0px)" }}
-                  exit={{ opacity: 0, transform: "translateY(-16px)", filter: "blur(6px)" }}
-                  transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
-                  className="inline-block text-2xl md:text-4xl lg:text-5xl font-bold text-white/70 drop-shadow-[0_2px_10px_rgba(255,255,255,0.1)]"
-                >
-                  {secondaryCategories[secondaryIndex]}
-                </motion.span>
-              </AnimatePresence>
-            </span>
-          </div>
           
           <motion.div 
             className="flex justify-center mt-8 md:mt-10 will-change-transform"
