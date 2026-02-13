@@ -97,8 +97,9 @@ serve(async (req) => {
                       
                       <!-- Header -->
                       <tr><td style="background: #000000; border-radius: 16px 16px 0 0; padding: 40px 32px; text-align: center;">
-                        <img src="${logoUrl}" alt="Frilanshem" style="height: 48px; margin-bottom: 16px;" />
-                        <p style="color: #ffffff; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; margin: 0; font-weight: 600;">Din väg till rätt frilansare</p>
+                        <img src="${logoUrl}" alt="Frilanshem" style="height: 48px; margin-bottom: 12px;" />
+                        <p style="color: #ffffff; font-size: 16px; font-weight: 700; margin: 0 0 8px;">Frilanshem</p>
+                        <p style="color: #ffffff; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; margin: 0; font-weight: 500;">Din väg till rätt frilansare</p>
                       </td></tr>
                       
                       <!-- Body -->
