@@ -3,31 +3,31 @@ import PageTransition from "@/components/PageTransition";
 import Header from "@/components/Header";
 import ScrollReveal from "@/components/ScrollReveal";
 import { motion } from "framer-motion";
-import { CheckCircle, Shield, Zap, Heart } from "lucide-react";
+import { Handshake, Search, Shield, Star } from "lucide-react";
 import Footer from "@/components/Footer";
 import FreelancerSignupModal from "@/components/FreelancerSignupModal";
 import RequestFreelancerModal from "@/components/RequestFreelancerModal";
 
 const coreValues = [
   {
-    icon: CheckCircle,
-    title: "Kvalitet före kvantitet",
-    description: "bara de bästa får plats"
+    icon: Handshake,
+    title: "Vinnare på båda sidor",
+    description: "Varje uppdrag ska vara en vinst för både kund och frilansare – rättvis ersättning, nöjda parter"
+  },
+  {
+    icon: Search,
+    title: "Slipp leta",
+    description: "Vi matchar dig med rätt kompetens direkt – du väljer, vi sköter resten"
   },
   {
     icon: Shield,
-    title: "Trygghet i fokus",
-    description: "säkra betalningar, tydliga avtal, inga obehagliga överraskningar"
+    title: "Trygghet i varje steg",
+    description: "Tydliga avtal, säkra betalningar och full transparens genom hela processen"
   },
   {
-    icon: Zap,
-    title: "Snabbhet utan stress",
-    description: "från första kontakt till start inom dagar, inte veckor"
-  },
-  {
-    icon: Heart,
-    title: "Äkta relationer",
-    description: "vi bygger broar mellan människor, inte bara transaktioner"
+    icon: Star,
+    title: "Kvalitet utan kompromiss",
+    description: "Bara verifierade proffs som levererar resultat i toppklass"
   }
 ];
 
@@ -69,7 +69,7 @@ const AboutUs = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.2 }}
               >
-                Vi är Frilanshem – Sveriges smidigaste och mest pålitliga mötesplats där kvalitetsgranskade frilansare och ambitiösa uppdragsgivare hittar varandra snabbt, tryggt och effektivt.
+                Vi skapade Frilanshem med ett enda mål: att du aldrig ska behöva lägga tid på att leta efter rätt frilansare igen. Vi matchar dig med verifierade proffs – snabbt, tryggt och med fokus på att alla parter går ut som vinnare.
               </motion.p>
             </div>
           </div>
@@ -81,14 +81,14 @@ const AboutUs = () => {
             <div className="max-w-4xl mx-auto">
               <ScrollReveal variant="fadeUp">
                 <p className="text-lg md:text-xl text-white leading-relaxed">
-                  Bakom plattformen står ett litet, passionerat team av entreprenörer, designers och tech-entusiaster som själva har jobbat som frilansare i många år. Vi vet precis hur frustrerande det kan vara att lägga timmar på att söka rätt kompetens – eller att som frilansare hamna i oseriösa uppdrag med osäkra betalningar. Därför byggde vi Frilanshem: en plats där kvalitet alltid går före kvantitet.
+                  Vi grundade Frilanshem för att vi själva upplevde hur tidskrävande och osäkert det var att hitta rätt kompetens. Oändliga sökningar, oseriösa anbud och oklara villkor – det var vardag. Därför byggde vi en plattform där matchningen sker åt dig och där varje uppdrag är utformat så att både kunden och frilansaren går ut som vinnare. Det är hela vår vision: en rättvis frilansmarknad där kvalitet och trygghet alltid kommer först.
                 </p>
               </ScrollReveal>
             </div>
           </div>
         </section>
 
-        {/* For Companies Section */}
+        {/* For Companies / Freelancers Section */}
         <section className="section-padding">
           <div className="container-custom">
             <div className="max-w-4xl mx-auto">
@@ -97,27 +97,27 @@ const AboutUs = () => {
                   <div className="space-y-6">
                     <h2 className="text-2xl md:text-3xl font-bold">För uppdragsgivare</h2>
                      <p className="text-white leading-relaxed">
-                      Du får tillgång till en handplockad grupp av verifierade proffs inom grafisk design, UX/UI, webbutveckling, copywriting och mycket mer. Inga timslånga sökningar på Upwork eller LinkedIn.
+                      Slipp timmar av sökande och jämförande. Berätta vad du behöver – vi matchar dig direkt med handplockade, verifierade frilansare som passar just ditt projekt.
                     </p>
                     <div className="bg-secondary/50 rounded-2xl p-6 space-y-3">
-                      <p className="font-medium">Så här enkelt är det:</p>
+                      <p className="font-medium">Så enkelt fungerar det:</p>
                       <ol className="space-y-2 text-white">
                         <li className="flex items-start gap-3">
                           <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-medium">1</span>
-                          <span>Du beskriver ditt projekt</span>
+                          <span>Du beskriver ditt projekt – vi lyssnar</span>
                         </li>
                         <li className="flex items-start gap-3">
                           <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-medium">2</span>
-                          <span>Vi matchar dig med 2–5 perfekta kandidater</span>
+                          <span>Vi matchar dig med de bästa kandidaterna</span>
                         </li>
                         <li className="flex items-start gap-3">
                           <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-medium">3</span>
-                          <span>Du väljer → projektet levereras</span>
+                          <span>Du väljer – projektet levereras tryggt och smidigt</span>
                         </li>
                       </ol>
                     </div>
                      <p className="text-white leading-relaxed">
-                      Enkelt, transparent och med fokus på resultat som överträffar förväntningarna.
+                      Du behöver aldrig leta igen. Vi ser till att du får rätt kompetens, varje gång.
                     </p>
                   </div>
                 </ScrollReveal>
@@ -126,14 +126,14 @@ const AboutUs = () => {
                   <div className="space-y-6">
                     <h2 className="text-2xl md:text-3xl font-bold">För frilansare</h2>
                      <p className="text-white leading-relaxed">
-                      Här slipper du tävla i race-to-the-bottom med hundratals bud på varje gig. Istället får du seriösa, välbetalda uppdrag från företag och privatpersoner som värderar kvalitet och långsiktiga relationer.
+                      Hos oss får du seriösa, välbetalda uppdrag där din kompetens verkligen värderas. Inga budkrig, inga osäkra villkor – bara rätt matchning med kunder som förstår värdet av kvalitet.
                     </p>
                     <p className="text-white leading-relaxed">
-                      Vi granskar varje frilansare noga – portfolio, referenser, tidigare arbete – så att du hamnar i sammanhang där dina skills verkligen efterfrågas.
+                      Vi vill att du ska gå ut som vinnare efter varje uppdrag – med rättvis ersättning, tydliga avtal och nöjda kunder som kommer tillbaka.
                     </p>
                     <div className="bg-primary text-primary-foreground rounded-2xl p-6">
                       <p className="font-medium">
-                        Bättre matchning = högre timtaxor och nöjdare kunder.
+                        Rätt matchning = bättre uppdrag, rättvis betalning och långsiktiga relationer.
                       </p>
                     </div>
                   </div>
@@ -149,10 +149,10 @@ const AboutUs = () => {
             <div className="max-w-4xl mx-auto">
               <ScrollReveal variant="fadeUp">
                 <h2 className="text-2xl md:text-3xl font-bold text-center mb-4">
-                  Våra kärnvärden
+                  Det vi står för
                 </h2>
                 <p className="text-white text-center mb-12">
-                  är desamma idag som när vi startade
+                  Fyra principer som genomsyrar allt vi gör
                 </p>
               </ScrollReveal>
               
@@ -185,12 +185,12 @@ const AboutUs = () => {
             <div className="max-w-3xl mx-auto text-center">
               <ScrollReveal variant="blur">
                 <p className="text-lg md:text-xl text-white leading-relaxed mb-8">
-                  Oavsett om du är ett växande bolag som behöver en vass UX-designer imorgon, en startup som vill ha en snygg hemsida utan att spräcka budgeten, eller en erfaren frilansare som är trött på plattformar som känns som auktionssajter – du är hemma hos oss.
+                  Frilanshem finns för att göra frilansmarknaden rättvis för alla. Oavsett om du är ett företag som behöver rätt kompetens imorgon eller en frilansare som vill ha uppdrag där dina skills värderas – vi ser till att båda parter alltid går ut som vinnare.
                 </p>
               </ScrollReveal>
               <ScrollReveal variant="fadeUp" delay={0.2}>
                 <p className="text-2xl md:text-3xl font-bold">
-                  Välkommen till Frilanshem.
+                  Välkommen hem.
                 </p>
               </ScrollReveal>
             </div>
