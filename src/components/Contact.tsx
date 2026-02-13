@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import TypewriterText from "./TypewriterText";
+import SectionHeader from "./SectionHeader";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
@@ -65,24 +65,10 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
     <section id="kontakt" className="section-padding bg-[#050505]/[0.97] border-t border-white/5">
       <div className="container-custom">
         <div className="max-w-5xl mx-auto">
-          <motion.div 
-            className="text-center mb-12"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.5 }}
-          >
-            <h2 className="heading-lg mt-4">
-              <TypewriterText 
-                text="Hur kan vi hjälpa dig?" 
-                delay={0.3}
-                characterDelay={0.04}
-              />
-            </h2>
-            <p className="text-muted-foreground mt-4 max-w-xl mx-auto">
-              Fyll i formuläret nedan eller kontakta oss direkt via e-post.
-            </p>
-          </motion.div>
+          <SectionHeader
+            title="Hur kan vi hjälpa dig?"
+            subtitle="Fyll i formuläret nedan eller kontakta oss direkt via e-post."
+          />
 
           <div className="grid lg:grid-cols-5 gap-8">
             {/* Contact Form */}

@@ -7,6 +7,7 @@ import {
 import { memo, useEffect, useState, useRef } from "react";
 import TypewriterText from "./TypewriterText";
 import TextFluxUnveil from "./TextFluxUnveil";
+import SectionHeader from "./SectionHeader";
 
 interface FAQItem {
   question: string;
@@ -172,24 +173,10 @@ const FAQ = memo(() => {
     <section id="faq" className="section-padding bg-[#050505]/[0.97] border-t border-white/5">
       <div className="container-custom">
         <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="heading-lg mt-4">
-              <TypewriterText 
-                text="Vanliga frågor & svar" 
-                delay={0.2}
-                characterDelay={0.05}
-              />
-            </h2>
-            <div className="mt-12 md:mt-16 max-w-3xl mx-auto text-center">
-              <p className="text-xl md:text-2xl lg:text-3xl text-white leading-relaxed font-medium tracking-tight">
-                Hittar du inte svaret du söker? Kontakta vår kundservice eller prata med{" "}
-                <span className="text-gold-accent font-semibold">
-                  Frilanshjälparen
-                </span>{" "}
-                nere i hörnet!
-              </p>
-            </div>
-          </div>
+          <SectionHeader
+            title="Vanliga frågor & svar"
+            subtitle="Hittar du inte svaret du söker? Kontakta vår kundservice eller prata med Frilanshjälparen nere i hörnet!"
+          />
 
           {/* Category tabs */}
           <FadeInOnView delay={250}>
