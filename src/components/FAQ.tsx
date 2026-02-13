@@ -6,7 +6,7 @@ import {
 } from "@/components/ui/accordion";
 import { memo, useEffect, useState, useRef } from "react";
 import TypewriterText from "./TypewriterText";
-import TextFluxUnveil from "./TextFluxUnveil";
+
 import SectionHeader from "./SectionHeader";
 
 interface FAQItem {

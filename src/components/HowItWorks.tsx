@@ -1,7 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import TypewriterText from "./TypewriterText";
-import TextFluxUnveil from "./TextFluxUnveil";
 import step1Video from "@/assets/step1-icon.mp4";
 import step2Video from "@/assets/step2-icon.mov";
 import step3Video from "@/assets/step3-icon.mov";
@@ -88,16 +87,9 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
               characterDelay={0.04}
             />
           </h2>
-          <div className="mt-6 max-w-2xl mx-auto">
-            <TextFluxUnveil 
-              text="En enkel och trygg process där du alltid har kontroll. Avtal sker direkt mellan dig och frilansaren."
-              className="text-lg md:text-xl text-muted-foreground leading-relaxed font-medium tracking-tight"
-              fullRevealDistance={400}
-              initialOpacity={0.03}
-              fadeDuration={0.5}
-              as="p"
-            />
-          </div>
+          <p className="mt-6 max-w-2xl mx-auto text-lg md:text-xl text-white leading-relaxed font-medium tracking-tight">
+            En enkel och trygg process där du alltid har kontroll. Avtal sker direkt mellan dig och frilansaren.
+          </p>
         </div>
 
         <div className="mt-12 grid grid-cols-1 lg:grid-cols-4 gap-8">
