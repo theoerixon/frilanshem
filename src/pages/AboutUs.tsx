@@ -205,7 +205,7 @@ const AboutUs = () => {
                 <h2 className="text-3xl md:text-4xl font-bold mb-6">
                   Redo att komma igång?
                 </h2>
-                <p className="text-lg opacity-80 mb-8">
+                <p className="text-lg text-white mb-8">
                   Oavsett om du söker en frilansare eller vill bli en del av vårt nätverk – 
                   vi finns här för att hjälpa dig.
                 </p>

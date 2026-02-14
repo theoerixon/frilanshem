@@ -148,11 +148,6 @@ const PrivacyPolicy = () => {
               </p>
               <ul className="space-y-1 text-muted-foreground body-text">
                 <li>
-                  <a href="mailto:ekonomi@frilanshem.se" className="text-primary hover:underline">
-                    ekonomi@frilanshem.se
-                  </a>
-                </li>
-                <li>
                   <a href="mailto:support@frilanshem.se" className="text-primary hover:underline">
                     support@frilanshem.se
                   </a>
