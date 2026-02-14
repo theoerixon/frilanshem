@@ -82,7 +82,7 @@ serve(async (req) => {
         },
       ],
       mode: "subscription",
-      success_url: `${origin}/dashboard?subscription_success=true&plan=${plan}`,
+      success_url: `${origin}/prenumeration/tack?plan=${plan}`,
       cancel_url: `${origin}/dashboard?subscription_cancelled=true`,
       metadata: {
         plan,

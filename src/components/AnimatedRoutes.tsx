@@ -13,6 +13,7 @@ const FreelancerAuth = lazy(() => import("@/pages/FreelancerAuth"));
 const Dashboard = lazy(() => import("@/pages/Dashboard"));
 const ForFreelancersPage = lazy(() => import("@/pages/ForFreelancersPage"));
 const AboutUs = lazy(() => import("@/pages/AboutUs"));
+const SubscriptionSuccess = lazy(() => import("@/pages/SubscriptionSuccess"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 
 // Minimal loading fallback
@@ -41,6 +42,7 @@ export default function AnimatedRoutes() {
           <Route path="/om-oss" element={<AboutUs />} />
           <Route path="/frilansare/logga-in" element={<FreelancerAuth />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/prenumeration/tack" element={<SubscriptionSuccess />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
