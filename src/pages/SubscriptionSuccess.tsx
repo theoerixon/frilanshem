@@ -63,7 +63,7 @@ const SubscriptionSuccess = () => {
                   ? `Du har nu en aktiv ${displayPlan.name}-prenumeration. Välkommen!`
                   : "Din prenumeration är nu aktiv. Välkommen!"}
               </p>
-              <Button onClick={() => navigate("/dashboard")} className="gap-2">
+              <Button onClick={() => navigate("/dashboard?from_success=true")} className="gap-2">
                 Gå till Dashboard
                 <ArrowRight className="w-4 h-4" />
               </Button>
