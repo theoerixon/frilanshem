@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Cookie, Shield, X } from "lucide-react";
+import { Cookie, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const CookieBanner = () => {
@@ -60,10 +60,6 @@ const CookieBanner = () => {
                   <h3 className="text-[15px] font-semibold text-white tracking-tight leading-none">
                     Cookies & integritet
                   </h3>
-                  <div className="flex items-center gap-1 mt-1">
-                    <Shield className="h-3 w-3 text-emerald-400/60" />
-                    <span className="text-[11px] text-emerald-400/60 font-medium">GDPR-kompatibel</span>
-                  </div>
                 </div>
               </div>
 
