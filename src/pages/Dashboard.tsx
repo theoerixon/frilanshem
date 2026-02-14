@@ -77,15 +77,17 @@ const Dashboard = () => {
     }
   }, [user, loading, navigate]);
 
-  // Handle subscription success redirect from Stripe
+  // Handle subscription success redirect
   useEffect(() => {
-    if (searchParams.get("subscription_success") === "true") {
+    const fromSuccess = searchParams.get("subscription_success") === "true" || searchParams.get("from_success") === "true";
+    if (fromSuccess) {
       refreshSubscription();
       toast({
-        title: "Abonnemang aktiverat! 🎉",
+        title: "Prenumeration aktiverad! 🎉",
         description: "Ditt abonnemang är nu aktivt. Du kan börja ta emot uppdrag.",
       });
       searchParams.delete("subscription_success");
+      searchParams.delete("from_success");
       searchParams.delete("plan");
       setSearchParams(searchParams, { replace: true });
       setActiveTab("map");
