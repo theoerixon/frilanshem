@@ -1,47 +1,61 @@
 
-# Uppdatera Om oss-sidan med ny text och tonalitet
 
-## Syfte
-Skriva om hela Om oss-sidan med nytt innehall som betonar:
-1. Frilanshem skapades for att kunder ska slippa leta efter frilansare
-2. Bada parter (kund och frilansare) ska ga ut som vinnare efter varje uppdrag
-3. Matcha tonaliteten fran "Fran ansokan till leverans"-sektionen pa startsidan (professionell, premium, trygghetsbetonad)
+# Forenkla "Ansok gratis"-formularet
 
-## Innehallsandringar per sektion
+## Problem idag
+Formularet har **12 steg** pa mobilen -- ett falt per steg. Det ar for manga klick for kunden. Dessutom kan vissa falt tas bort eller kombineras for att gora processen snabbare.
 
-### Hero-sektion
-- **Rubrik**: Behall "Frilanshem"
-- **Underrubrik**: Ny text som fokuserar pa att vi skapade Frilanshem for att gora det enklare -- kunder ska aldrig behova leta efter frilansare igen
-- Tagline "Om oss" behalles
+## Forandringar
 
-### Story-sektion (Varfor vi finns)
-- Ny text som beratter att vi grundade Frilanshem for att vi sjalva upplevde hur tidskravande och osaker processen var
-- Fokus pa visionen: att bada parter ska ga ut som vinnare efter varje uppdrag
+### 1. Minska antalet steg fran 12 till 6
 
-### For uppdragsgivare / For frilansare
-- **Uppdragsgivare**: Omformulera sa det framgar att de aldrig behover leta -- vi matchar dem direkt. Behall steg-listan men anpassa texten
-- **Frilansare**: Betona att de far seriosa uppdrag dar deras kompetens varderas, och att de gar ut som vinnare med ratt ersattning och tydliga villkor
+Nuvarande 12 steg kombineras till 6 steg:
 
-### Karnvarden
-- Uppdatera vardena for att spegla det nya budskapet:
-  - **Vinnare pa bada sidor** -- varje uppdrag ska vara en vinst for bade kund och frilansare
-  - **Slipp leta** -- vi matchar, du valjer
-  - **Trygghet i varje steg** -- tydliga avtal, sakra betalningar
-  - **Kvalitet utan kompromiss** -- bara verifierade proffs
+| Steg | Innehall | Andring |
+|------|----------|---------|
+| 1 | Namn + E-post + Telefon | Tre kontaktfalt pa en sida |
+| 2 | Kategori + Uppdragstitel | Kombinerat -- vad behover du? |
+| 3 | Beskrivning | Eget steg (storrt textfalt) |
+| 4 | Budget + Tidsram | **Klickbara kort** istallet for dropdowns |
+| 5 | Lan (bara lan, kommun/stad valfritt) | Forenklat |
+| 6 | Sammanfattning | Granska och skicka |
 
-### Avslutningssektion
-- Ny text som binder ihop budskapet: att Frilanshem finns for att gora frilansmarknaden rattvise for alla
+### 2. Ta bort falt fran forsta formularet
 
-### CTA-sektion
-- Behalles i stort sett som den ar, med eventuell mindre textjustering
+- **Personnummer** -- tas bort fran formularet. Det kan samlas in senare i processen nar det verkligen behovs, inte nar kunden bara vill gora en forfragan.
+- **Foretagsnamn** -- tas bort fran forsta formularet (valfritt falt som saktar ner).
+- Validerings-schemat (zod) uppdateras sa dessa falt ar helt valfria/borttagna.
+
+### 3. Budget och tidsram som klickbara kort
+
+Istallet for dropdown-menyer far kunden **tappbara kort** med tydliga alternativ. Varje kort visar beloppet/tidsramen och markeras med en check nar det ar valt. Detta ar snabbare och tydligare an att oppna en dropdown.
+
+### 4. Plats -- bara lan
+
+Forenklas till enbart ett val av lan. Kommun och stad gors helt valfria och dolda bakom en "Lagg till mer detaljer"-lank for de som vill specificera.
+
+### 5. Desktop-formularet
+
+Desktop-versionen uppdateras ocksa for att matcha -- personnummer och foretag tas bort, layout behalls som en langre form.
+
+---
 
 ## Tekniska detaljer
 
-### Filer som andras
-- `src/pages/AboutUs.tsx` -- all textinnehall uppdateras, komponentstruktur och animationer behalles
+### Fil som andras
+- `src/components/RequestFreelancerModal.tsx`
 
-### Vad som INTE andras
-- Sidans layout och struktur (sektioner, grid, animationer)
-- ScrollReveal-animationer och motion-effekter
-- Header, Footer, modaler
-- Styling och klasser
+### Specifika andringar
+
+**Zod-schema**: Ta bort `personnummer` (obligatoriskt) och `company` fran schemat. Behall `county` som obligatoriskt, `municipality` och `city` som valfria.
+
+**mobileSteps-array**: Reduceras fran 12 till 6 poster med flera falt per steg.
+
+**renderMobileField**: Uppdateras for att rendera flera falt per steg. Budget/tidsram far en ny "tappable card"-komponent (inline) med styling som matchar det svart-vita premium-temat.
+
+**renderSummary**: Uppdateras for att exkludera personnummer och foretagsnamn.
+
+**Desktop-formularet**: Tar bort personnummer- och foretags-falten, behalller den befintliga layouten i ovrigt.
+
+**Databasinladdning**: `personnummer` och `company` skickas som `null` vid insert (kolumnerna behaljs i databasen for framtida anvandning).
+
