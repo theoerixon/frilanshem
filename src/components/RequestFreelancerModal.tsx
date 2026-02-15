@@ -546,6 +546,9 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                     triggerClassName="h-14 text-lg"
                   />
                 </FormControl>
+                <p className="text-xs text-muted-foreground mt-2">
+                  Välj den kategori som bäst beskriver uppdraget. T.ex. "Webbutvecklare" för hemsidor, "Grafisk designer" för logotyper, eller "Copywriter" för texter.
+                </p>
                 <FormMessage />
               </FormItem>
             )}
@@ -773,8 +776,8 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
     );
 
     const renderSummary = () => (
-      <div className="flex-1 overflow-y-auto">
-        <div className="space-y-4">
+      <div>
+        <div className="space-y-4 pb-4">
           <div className="bg-muted/50 rounded-lg p-4">
             <h4 className="text-sm font-medium text-muted-foreground mb-2">Kontaktuppgifter</h4>
             <div className="space-y-1">
@@ -862,57 +865,59 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
 
             {/* Form content - with premium swipe support */}
             <Form {...form}>
-              <form className="flex flex-col flex-1 px-6 min-h-0">
-                <AnimatePresence mode="popLayout" initial={false}>
-                  <motion.div
-                    key={currentStep}
-                    drag="x"
-                    dragConstraints={{ left: 0, right: 0 }}
-                    dragElastic={0.15}
-                    dragTransition={{ bounceStiffness: 300, bounceDamping: 30 }}
-                    onDragEnd={handleSwipe}
-                    initial={{ 
-                      opacity: 0, 
-                      x: swipeDirection === 'left' ? 100 : swipeDirection === 'right' ? -100 : 50,
-                      scale: 0.95
-                    }}
-                    animate={{ 
-                      opacity: 1, 
-                      x: 0,
-                      scale: 1
-                    }}
-                    exit={{ 
-                      opacity: 0, 
-                      x: swipeDirection === 'left' ? -100 : 100,
-                      scale: 0.95
-                    }}
-                    transition={{ 
-                      type: "spring",
-                      stiffness: 350,
-                      damping: 30,
-                      mass: 0.8
-                    }}
-                    whileDrag={{ 
-                      scale: 0.98,
-                      cursor: "grabbing"
-                    }}
-                    className="touch-pan-y will-change-transform flex-1 min-h-0 overflow-y-auto"
-                  >
-                    {step.isSummary ? (
-                      <div className="pb-4">
-                        {renderSummary()}
-                      </div>
-                    ) : (
-                      <div className="py-6 max-w-sm mx-auto w-full">
-                        {step.fields.map(fieldName => (
-                          <div key={fieldName}>
-                            {renderMobileField(fieldName)}
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </motion.div>
-                </AnimatePresence>
+              <form className="flex flex-col flex-1 px-6 min-h-0 overflow-hidden">
+                <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
+                  <AnimatePresence mode="popLayout" initial={false}>
+                    <motion.div
+                      key={currentStep}
+                      drag={step.isSummary || step.fields.includes("location") ? false : "x"}
+                      dragConstraints={{ left: 0, right: 0 }}
+                      dragElastic={0.15}
+                      dragTransition={{ bounceStiffness: 300, bounceDamping: 30 }}
+                      onDragEnd={handleSwipe}
+                      initial={{ 
+                        opacity: 0, 
+                        x: swipeDirection === 'left' ? 100 : swipeDirection === 'right' ? -100 : 50,
+                        scale: 0.95
+                      }}
+                      animate={{ 
+                        opacity: 1, 
+                        x: 0,
+                        scale: 1
+                      }}
+                      exit={{ 
+                        opacity: 0, 
+                        x: swipeDirection === 'left' ? -100 : 100,
+                        scale: 0.95
+                      }}
+                      transition={{ 
+                        type: "spring",
+                        stiffness: 350,
+                        damping: 30,
+                        mass: 0.8
+                      }}
+                      whileDrag={{ 
+                        scale: 0.98,
+                        cursor: "grabbing"
+                      }}
+                      className="touch-pan-y will-change-transform"
+                    >
+                      {step.isSummary ? (
+                        <div className="pb-4">
+                          {renderSummary()}
+                        </div>
+                      ) : (
+                        <div className="py-4 max-w-sm mx-auto w-full">
+                          {step.fields.map(fieldName => (
+                            <div key={fieldName}>
+                              {renderMobileField(fieldName)}
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
 
                 {/* Navigation - fixed at bottom */}
                 <div className="pb-8 pt-4 space-y-2 flex-shrink-0">
