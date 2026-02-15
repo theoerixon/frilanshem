@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ChevronLeft, ChevronRight, CheckCircle2, Mail, Clock, MapPin } from "lucide-react";
+import { ChevronLeft, ChevronRight, CheckCircle2, Mail, Clock, MapPin, Check } from "lucide-react";
 import { motion, AnimatePresence, PanInfo } from "framer-motion";
 import {
   Dialog,
@@ -45,8 +45,6 @@ const formSchema = z.object({
   name: z.string().trim().min(2, "Ange ditt namn").max(100, "Max 100 tecken"),
   email: z.string().trim().email("Ange en giltig e-postadress").max(255, "Max 255 tecken"),
   phone: z.string().trim().min(6, "Ange ditt telefonnummer").max(20, "Max 20 tecken"),
-  personnummer: z.string().trim().min(10, "Ange ett giltigt personnummer").max(13, "Max 13 tecken").regex(/^(\d{6,8}[-+]?\d{4}|\d{10,12})$/, "Ange ett giltigt personnummer (ÅÅÅÅMMDD-XXXX eller ÅÅMMDD-XXXX)"),
-  company: z.string().trim().max(100, "Max 100 tecken").optional(),
   category: z.string().min(1, "Välj en kategori"),
   title: z.string().trim().min(5, "Ange en titel för uppdraget").max(100, "Max 100 tecken"),
   description: z.string().trim().min(20, "Beskriv uppdraget mer utförligt (minst 20 tecken)").max(2000, "Max 2000 tecken"),
@@ -67,10 +65,10 @@ interface RequestFreelancerModalProps {
 
 const budgets = [
   { value: "5000", label: "Under 5 000 kr" },
-  { value: "15000", label: "5 000 - 15 000 kr" },
-  { value: "30000", label: "15 000 - 30 000 kr" },
-  { value: "50000", label: "30 000 - 50 000 kr" },
-  { value: "100000", label: "50 000 - 100 000 kr" },
+  { value: "15000", label: "5 000 – 15 000 kr" },
+  { value: "30000", label: "15 000 – 30 000 kr" },
+  { value: "50000", label: "30 000 – 50 000 kr" },
+  { value: "100000", label: "50 000 – 100 000 kr" },
   { value: "100000+", label: "Över 100 000 kr" },
 ];
 
@@ -82,20 +80,14 @@ const timelines = [
   { value: "flexible", label: "Flexibelt" },
 ];
 
-// Mobile step configuration
+// Mobile step configuration — 6 steps
 const mobileSteps = [
-  { fields: ["name"], title: "Vad heter du?", subtitle: "Ange ditt namn", isSummary: false },
-  { fields: ["email"], title: "Din e-postadress", subtitle: "Vi kontaktar dig här", isSummary: false },
-  { fields: ["phone"], title: "Ditt telefonnummer", subtitle: "För snabb kontakt", isSummary: false },
-  { fields: ["personnummer"], title: "Ditt personnummer", subtitle: "Krävs för verifiering", isSummary: false },
-  { fields: ["company"], title: "Företagsnamn", subtitle: "Valfritt", isSummary: false },
-  { fields: ["category"], title: "Vilken kategori?", subtitle: "Välj typ av uppdrag", isSummary: false },
-  { fields: ["title"], title: "Uppdragstitel", subtitle: "Beskriv uppdraget kort", isSummary: false },
-  { fields: ["description"], title: "Beskrivning", subtitle: "Berätta mer om uppdraget", isSummary: false },
-  { fields: ["budget"], title: "Din budget", subtitle: "Välj budgetintervall", isSummary: false },
-  { fields: ["timeline"], title: "Tidsram", subtitle: "När behöver du hjälp?", isSummary: false },
-  { fields: ["location"], title: "Var befinner du dig?", subtitle: "Välj plats för uppdraget", isSummary: false },
-  { fields: [], title: "Granska dina svar", subtitle: "Kontrollera att allt stämmer", isSummary: true },
+  { fields: ["name", "email", "phone"], title: "Kontaktuppgifter", subtitle: "Hur når vi dig?", isSummary: false },
+  { fields: ["category", "title"], title: "Vad behöver du?", subtitle: "Välj typ av uppdrag och ge det en titel", isSummary: false },
+  { fields: ["description"], title: "Beskriv uppdraget", subtitle: "Ju mer detaljer, desto bättre matchning", isSummary: false },
+  { fields: ["budget", "timeline"], title: "Budget & tidsram", subtitle: "Välj det som passar dig bäst", isSummary: false },
+  { fields: ["location"], title: "Var befinner du dig?", subtitle: "Välj län för uppdraget", isSummary: false },
+  { fields: [], title: "Granska & skicka", subtitle: "Kontrollera att allt stämmer", isSummary: true },
 ];
 
 // Helper functions for displaying values
@@ -111,12 +103,47 @@ const getLocationLabel = (county: string, municipality?: string, city?: string) 
 
 const STORAGE_KEY = "freelancer_request_draft";
 
+// Tappable card component for budget/timeline
+const TappableCard = ({ 
+  options, 
+  value, 
+  onChange 
+}: { 
+  options: { value: string; label: string }[]; 
+  value: string; 
+  onChange: (val: string) => void;
+}) => (
+  <div className="grid grid-cols-2 gap-2">
+    {options.map((opt) => {
+      const selected = value === opt.value;
+      return (
+        <button
+          key={opt.value}
+          type="button"
+          onClick={() => onChange(opt.value)}
+          className={`relative flex items-center justify-center rounded-xl border-2 px-3 py-3 text-sm font-medium transition-all duration-150 ${
+            selected
+              ? "border-primary bg-primary/10 text-foreground"
+              : "border-border bg-muted/30 text-muted-foreground hover:border-muted-foreground/50"
+          }`}
+        >
+          {selected && (
+            <Check className="absolute top-2 right-2 w-4 h-4 text-primary" />
+          )}
+          {opt.label}
+        </button>
+      );
+    })}
+  </div>
+);
+
 const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: RequestFreelancerModalProps) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submittedData, setSubmittedData] = useState<FormData | null>(null);
   const [currentStep, setCurrentStep] = useState(0);
   const [hasDraft, setHasDraft] = useState(false);
+  const [showLocationDetails, setShowLocationDetails] = useState(false);
   const { toast } = useToast();
   const isMobile = useIsMobile();
 
@@ -159,8 +186,6 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
       name: "",
       email: "",
       phone: "",
-      personnummer: "",
-      company: "",
       category: "",
       title: "",
       description: "",
@@ -198,7 +223,9 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
               }
             });
             if (typeof parsed.step === "number") {
-              setCurrentStep(parsed.step);
+              // Map old step indices to new ones if draft was from old format
+              const newStep = Math.min(parsed.step, mobileSteps.length - 1);
+              setCurrentStep(newStep);
             }
           }
         } catch (e) {
@@ -249,8 +276,8 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
           name: data.name,
           email: data.email,
           phone: data.phone,
-          personnummer: data.personnummer,
-          company: data.company || null,
+          personnummer: "0000000000", // Placeholder – collected later in process
+          company: null,
           category: data.category,
           title: data.title,
           description: data.description,
@@ -282,7 +309,6 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
         name: data.name,
         email: data.email,
         phone: data.phone,
-        company: data.company || undefined,
         category: data.category,
         title: data.title,
         description: data.description,
@@ -290,18 +316,12 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
         timeline: data.timeline,
       };
 
-      // Send admin notification
       supabase.functions.invoke('notify-admin-new-request', {
         body: notificationPayload,
       }).then(({ error: notifyError }) => {
-        if (notifyError) {
-          console.error("Failed to send admin notification:", notifyError);
-        } else {
-          console.log("Admin notification sent successfully");
-        }
+        if (notifyError) console.error("Failed to send admin notification:", notifyError);
       });
 
-      // Send customer confirmation email with request ID for code generation
       supabase.functions.invoke('notify-customer-confirmation', {
         body: {
           name: data.name,
@@ -314,11 +334,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
           requestId: insertedData.id,
         },
       }).then(({ error: confirmError }) => {
-        if (confirmError) {
-          console.error("Failed to send customer confirmation:", confirmError);
-        } else {
-          console.log("Customer confirmation sent successfully");
-        }
+        if (confirmError) console.error("Failed to send customer confirmation:", confirmError);
       });
       
       setSubmittedData(data);
@@ -336,7 +352,6 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
   };
 
   const handleClose = () => {
-    // Don't clear draft on close - user might want to continue later
     setCurrentStep(0);
     setIsSubmitted(false);
     setSubmittedData(null);
@@ -396,8 +411,15 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
   );
 
   const validateCurrentStep = async () => {
-    const currentFields = mobileSteps[currentStep].fields as (keyof FormData)[];
-    const result = await form.trigger(currentFields);
+    const step = mobileSteps[currentStep];
+    if (step.isSummary) return true;
+    
+    // Map "location" to actual field names
+    const fieldNames: (keyof FormData)[] = step.fields.flatMap(f => 
+      f === "location" ? ["county" as keyof FormData] : [f as keyof FormData]
+    );
+    
+    const result = await form.trigger(fieldNames);
     return result;
   };
 
@@ -421,16 +443,13 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
     }
   };
 
-  // Swipe direction tracking for animations
   const [swipeDirection, setSwipeDirection] = useState<'left' | 'right' | null>(null);
 
-  // Premium swipe handler with velocity-based detection
   const handleSwipe = async (event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-    const swipeThreshold = 40; // Lower threshold for more responsive feel
-    const velocityThreshold = 300; // Velocity-based detection for quick swipes
+    const swipeThreshold = 40;
+    const velocityThreshold = 300;
     const isLastStep = currentStep === mobileSteps.length - 1;
     
-    // Use velocity for quick swipes, offset for slow drags
     const isSwipeLeft = info.offset.x < -swipeThreshold || info.velocity.x < -velocityThreshold;
     const isSwipeRight = info.offset.x > swipeThreshold || info.velocity.x > velocityThreshold;
     
@@ -446,13 +465,25 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
     }
   };
 
-  // Reset swipe direction after animation
   useEffect(() => {
     if (swipeDirection) {
       const timer = setTimeout(() => setSwipeDirection(null), 400);
       return () => clearTimeout(timer);
     }
   }, [swipeDirection, currentStep]);
+
+  // Render multiple fields for a step
+  const renderMobileStepContent = (fields: string[]) => {
+    return (
+      <div className="space-y-5">
+        {fields.map(fieldName => (
+          <div key={fieldName}>
+            {renderMobileField(fieldName)}
+          </div>
+        ))}
+      </div>
+    );
+  };
 
   const renderMobileField = (fieldName: string) => {
     switch (fieldName) {
@@ -463,8 +494,9 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
             name="name"
             render={({ field }) => (
               <FormItem>
+                <FormLabel className="text-muted-foreground text-xs uppercase tracking-wider">Namn</FormLabel>
                 <FormControl>
-                  <Input placeholder="Ditt namn" className="h-14 text-lg" {...field} />
+                  <Input placeholder="Ditt namn" className="h-12 text-base" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -478,8 +510,9 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
             name="email"
             render={({ field }) => (
               <FormItem>
+                <FormLabel className="text-muted-foreground text-xs uppercase tracking-wider">E-post</FormLabel>
                 <FormControl>
-                  <Input type="email" placeholder="din@email.se" className="h-14 text-lg" {...field} />
+                  <Input type="email" placeholder="din@email.se" className="h-12 text-base" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -493,38 +526,9 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
             name="phone"
             render={({ field }) => (
               <FormItem>
+                <FormLabel className="text-muted-foreground text-xs uppercase tracking-wider">Telefon</FormLabel>
                 <FormControl>
-                  <Input type="tel" placeholder="070-123 45 67" className="h-14 text-lg" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        );
-      case "personnummer":
-        return (
-          <FormField
-            control={form.control}
-            name="personnummer"
-            render={({ field }) => (
-              <FormItem>
-                <FormControl>
-                  <Input placeholder="ÅÅÅÅMMDD-XXXX" className="h-14 text-lg" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        );
-      case "company":
-        return (
-          <FormField
-            control={form.control}
-            name="company"
-            render={({ field }) => (
-              <FormItem>
-                <FormControl>
-                  <Input placeholder="Företagsnamn (valfritt)" className="h-14 text-lg" {...field} />
+                  <Input type="tel" placeholder="070-123 45 67" className="h-12 text-base" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -538,16 +542,17 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
             name="category"
             render={({ field }) => (
               <FormItem>
+                <FormLabel className="text-muted-foreground text-xs uppercase tracking-wider">Kategori</FormLabel>
                 <FormControl>
                   <CategoryCombobox
                     value={field.value}
                     onValueChange={field.onChange}
                     placeholder="Sök eller välj kategori..."
-                    triggerClassName="h-14 text-lg"
+                    triggerClassName="h-12 text-base"
                   />
                 </FormControl>
-                <p className="text-xs text-muted-foreground mt-2">
-                  Välj den kategori som bäst beskriver uppdraget. T.ex. "Webbutvecklare" för hemsidor, "Grafisk designer" för logotyper, eller "Copywriter" för texter.
+                <p className="text-xs text-muted-foreground mt-1.5">
+                  T.ex. "Webbutvecklare" för hemsidor, "Grafisk designer" för logotyper, "Copywriter" för texter.
                 </p>
                 <FormMessage />
               </FormItem>
@@ -561,8 +566,9 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
             name="title"
             render={({ field }) => (
               <FormItem>
+                <FormLabel className="text-muted-foreground text-xs uppercase tracking-wider">Uppdragstitel</FormLabel>
                 <FormControl>
-                  <Input placeholder="T.ex. 'Ny webbplats för restaurang'" className="h-14 text-lg" {...field} />
+                  <Input placeholder="T.ex. 'Ny webbplats för restaurang'" className="h-12 text-base" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -578,8 +584,8 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
               <FormItem>
                 <FormControl>
                   <Textarea 
-                    placeholder="Beskriv vad du behöver hjälp med..."
-                    className="min-h-[150px] text-lg resize-none"
+                    placeholder="Beskriv vad du behöver hjälp med, vilka funktioner som är viktiga och eventuella önskemål..."
+                    className="min-h-[160px] text-base resize-none"
                     {...field} 
                   />
                 </FormControl>
@@ -595,20 +601,8 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
             name="budget"
             render={({ field }) => (
               <FormItem>
-                <Select onValueChange={field.onChange} value={field.value}>
-                  <FormControl>
-                    <SelectTrigger className="h-14 text-lg">
-                      <SelectValue placeholder="Välj budget" />
-                    </SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
-                    {budgets.map((b) => (
-                      <SelectItem key={b.value} value={b.value}>
-                        {b.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <FormLabel className="text-muted-foreground text-xs uppercase tracking-wider">Budget</FormLabel>
+                <TappableCard options={budgets} value={field.value} onChange={field.onChange} />
                 <FormMessage />
               </FormItem>
             )}
@@ -621,20 +615,8 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
             name="timeline"
             render={({ field }) => (
               <FormItem>
-                <Select onValueChange={field.onChange} value={field.value}>
-                  <FormControl>
-                    <SelectTrigger className="h-14 text-lg">
-                      <SelectValue placeholder="Välj tidsram" />
-                    </SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
-                    {timelines.map((t) => (
-                      <SelectItem key={t.value} value={t.value}>
-                        {t.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <FormLabel className="text-muted-foreground text-xs uppercase tracking-wider mt-2">Tidsram</FormLabel>
+                <TappableCard options={timelines} value={field.value} onChange={field.onChange} />
                 <FormMessage />
               </FormItem>
             )}
@@ -648,7 +630,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
               name="county"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-muted-foreground">Län *</FormLabel>
+                  <FormLabel className="text-muted-foreground text-xs uppercase tracking-wider">Län</FormLabel>
                   <Select 
                     onValueChange={(value) => {
                       field.onChange(value);
@@ -658,7 +640,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                     value={field.value}
                   >
                     <FormControl>
-                      <SelectTrigger className="h-14 text-lg">
+                      <SelectTrigger className="h-12 text-base">
                         <SelectValue placeholder="Välj län" />
                       </SelectTrigger>
                     </FormControl>
@@ -675,64 +657,76 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
               )}
             />
             
-            {watchedCounty && (
-              <FormField
-                control={form.control}
-                name="municipality"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-muted-foreground">Kommun (valfritt)</FormLabel>
-                    <Select 
-                      onValueChange={(value) => {
-                        field.onChange(value);
-                        form.setValue("city", "");
-                      }} 
-                      value={field.value}
-                    >
-                      <FormControl>
-                        <SelectTrigger className="h-14 text-lg">
-                          <SelectValue placeholder="Välj kommun" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent className="max-h-[300px]">
-                        {getMunicipalitiesArray(watchedCounty).map((m) => (
-                          <SelectItem key={m.id} value={m.id}>
-                            {m.name}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+            {watchedCounty && !showLocationDetails && (
+              <button
+                type="button"
+                onClick={() => setShowLocationDetails(true)}
+                className="text-sm text-primary hover:underline"
+              >
+                + Lägg till kommun och stad
+              </button>
             )}
-            
-            {watchedCounty && watchedMunicipality && (
-              <FormField
-                control={form.control}
-                name="city"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-muted-foreground">Stad (valfritt)</FormLabel>
-                    <Select onValueChange={field.onChange} value={field.value}>
-                      <FormControl>
-                        <SelectTrigger className="h-14 text-lg">
-                          <SelectValue placeholder="Välj stad" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent className="max-h-[300px]">
-                        {getCitiesArray(watchedCounty, watchedMunicipality).map((city) => (
-                          <SelectItem key={city} value={city}>
-                            {city}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
+
+            {watchedCounty && showLocationDetails && (
+              <>
+                <FormField
+                  control={form.control}
+                  name="municipality"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-muted-foreground text-xs uppercase tracking-wider">Kommun (valfritt)</FormLabel>
+                      <Select 
+                        onValueChange={(value) => {
+                          field.onChange(value);
+                          form.setValue("city", "");
+                        }} 
+                        value={field.value}
+                      >
+                        <FormControl>
+                          <SelectTrigger className="h-12 text-base">
+                            <SelectValue placeholder="Välj kommun" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent className="max-h-[300px]">
+                          {getMunicipalitiesArray(watchedCounty).map((m) => (
+                            <SelectItem key={m.id} value={m.id}>
+                              {m.name}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                
+                {watchedMunicipality && (
+                  <FormField
+                    control={form.control}
+                    name="city"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-muted-foreground text-xs uppercase tracking-wider">Stad (valfritt)</FormLabel>
+                        <Select onValueChange={field.onChange} value={field.value}>
+                          <FormControl>
+                            <SelectTrigger className="h-12 text-base">
+                              <SelectValue placeholder="Välj stad" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent className="max-h-[300px]">
+                            {getCitiesArray(watchedCounty, watchedMunicipality).map((city) => (
+                              <SelectItem key={city} value={city}>
+                                {city}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
                 )}
-              />
+              </>
             )}
           </div>
         );
@@ -741,7 +735,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
     }
   };
 
-  // Mobile version - step by step
+  // Mobile version - step by step (6 steps)
   if (isMobile) {
     const step = mobileSteps[currentStep];
     const isLastStep = currentStep === mobileSteps.length - 1;
@@ -751,10 +745,10 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
       <button
         type="button"
         onClick={() => setCurrentStep(stepIndex)}
-        className="w-full flex justify-between items-center py-1 px-2 -mx-2 rounded hover:bg-background/60 transition-colors group text-left"
+        className="w-full flex justify-between items-center py-1.5 px-2 -mx-2 rounded hover:bg-background/60 transition-colors group text-left"
       >
-        <span className="text-muted-foreground">{label}:</span>
-        <span className="font-medium flex items-center gap-2">
+        <span className="text-muted-foreground text-sm">{label}</span>
+        <span className="font-medium text-sm flex items-center gap-2">
           {value}
           <span className="text-primary opacity-0 group-hover:opacity-100 transition-opacity text-xs">Ändra</span>
         </span>
@@ -765,61 +759,55 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
       <button
         type="button"
         onClick={() => setCurrentStep(stepIndex)}
-        className="w-full text-left py-1 px-2 -mx-2 rounded hover:bg-background/60 transition-colors group"
+        className="w-full text-left py-1.5 px-2 -mx-2 rounded hover:bg-background/60 transition-colors group"
       >
         <div className="flex justify-between items-center">
-          <span className="text-muted-foreground">{label}:</span>
+          <span className="text-muted-foreground text-sm">{label}</span>
           <span className="text-primary opacity-0 group-hover:opacity-100 transition-opacity text-xs">Ändra</span>
         </div>
-        <p className="font-medium mt-1 text-sm">{value}</p>
+        <p className="font-medium mt-1 text-sm line-clamp-2">{value}</p>
       </button>
     );
 
     const renderSummary = () => (
-      <div>
-        <div className="space-y-4 pb-4">
-          <div className="bg-muted/50 rounded-lg p-4">
-            <h4 className="text-sm font-medium text-muted-foreground mb-2">Kontaktuppgifter</h4>
-            <div className="space-y-1">
-              <SummaryRow label="Namn" value={formValues.name} stepIndex={0} />
-              <SummaryRow label="E-post" value={formValues.email} stepIndex={1} />
-              <SummaryRow label="Telefon" value={formValues.phone} stepIndex={2} />
-              <SummaryRow label="Personnummer" value={formValues.personnummer} stepIndex={3} />
-              {formValues.company && (
-                <SummaryRow label="Företag" value={formValues.company} stepIndex={4} />
-              )}
-            </div>
+      <div className="space-y-3 pb-4">
+        <div className="bg-muted/50 rounded-lg p-3">
+          <h4 className="text-xs font-medium text-muted-foreground mb-2 uppercase tracking-wider">Kontaktuppgifter</h4>
+          <div className="space-y-0.5">
+            <SummaryRow label="Namn" value={formValues.name} stepIndex={0} />
+            <SummaryRow label="E-post" value={formValues.email} stepIndex={0} />
+            <SummaryRow label="Telefon" value={formValues.phone} stepIndex={0} />
           </div>
+        </div>
 
-          <div className="bg-muted/50 rounded-lg p-4">
-            <h4 className="text-sm font-medium text-muted-foreground mb-2">Uppdragsdetaljer</h4>
-            <div className="space-y-1">
-              <SummaryRow label="Kategori" value={getCategoryLabel(formValues.category)} stepIndex={5} />
-              <SummaryRow label="Titel" value={formValues.title} stepIndex={6} />
-              <SummaryRowDescription label="Beskrivning" value={formValues.description} stepIndex={7} />
-            </div>
+        <div className="bg-muted/50 rounded-lg p-3">
+          <h4 className="text-xs font-medium text-muted-foreground mb-2 uppercase tracking-wider">Uppdrag</h4>
+          <div className="space-y-0.5">
+            <SummaryRow label="Kategori" value={getCategoryLabel(formValues.category)} stepIndex={1} />
+            <SummaryRow label="Titel" value={formValues.title} stepIndex={1} />
+            <SummaryRowDescription label="Beskrivning" value={formValues.description} stepIndex={2} />
           </div>
+        </div>
 
-          <div className="bg-muted/50 rounded-lg p-4">
-            <h4 className="text-sm font-medium text-muted-foreground mb-2">Budget & Tidsram</h4>
-            <div className="space-y-1">
-              <SummaryRow label="Budget" value={getBudgetLabel(formValues.budget)} stepIndex={8} />
-              <SummaryRow label="Tidsram" value={getTimelineLabel(formValues.timeline)} stepIndex={9} />
-            </div>
+        <div className="bg-muted/50 rounded-lg p-3">
+          <h4 className="text-xs font-medium text-muted-foreground mb-2 uppercase tracking-wider">Budget & Tidsram</h4>
+          <div className="space-y-0.5">
+            <SummaryRow label="Budget" value={getBudgetLabel(formValues.budget)} stepIndex={3} />
+            <SummaryRow label="Tidsram" value={getTimelineLabel(formValues.timeline)} stepIndex={3} />
           </div>
+        </div>
 
-          <div className="bg-muted/50 rounded-lg p-4">
-            <h4 className="text-sm font-medium text-muted-foreground mb-2 flex items-center gap-2">
-              <MapPin className="w-4 h-4" />
-              Plats
-            </h4>
-            <div className="space-y-1">
-              <SummaryRow 
-                label="Plats" 
-                value={getLocationLabel(formValues.county, formValues.municipality, formValues.city)} 
-                stepIndex={10} 
-              />
-            </div>
+        <div className="bg-muted/50 rounded-lg p-3">
+          <h4 className="text-xs font-medium text-muted-foreground mb-2 uppercase tracking-wider flex items-center gap-1.5">
+            <MapPin className="w-3.5 h-3.5" />
+            Plats
+          </h4>
+          <div className="space-y-0.5">
+            <SummaryRow 
+              label="Plats" 
+              value={getLocationLabel(formValues.county, formValues.municipality, formValues.city)} 
+              stepIndex={4} 
+            />
           </div>
         </div>
       </div>
@@ -842,7 +830,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
           <div className="flex flex-col h-full">
             {/* Progress bar */}
             <div className="px-6 pt-4">
-              <div className="bg-muted h-2 rounded-full overflow-hidden">
+              <div className="bg-muted h-1.5 rounded-full overflow-hidden">
                 <motion.div 
                   className="bg-primary h-full rounded-full"
                   initial={false}
@@ -852,18 +840,18 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
               </div>
             </div>
 
-            {/* Header - more compact */}
-            <DialogHeader className="px-6 pt-4 pb-2 text-center relative">
-              <p className="text-xs text-muted-foreground mb-1">
+            {/* Header */}
+            <DialogHeader className="px-6 pt-3 pb-1 text-center relative">
+              <p className="text-xs text-muted-foreground mb-0.5">
                 Steg {currentStep + 1} av {mobileSteps.length}
               </p>
               <DialogTitle className="text-xl font-semibold">{step.title}</DialogTitle>
-              <DialogDescription className="text-muted-foreground text-sm mt-1">
+              <DialogDescription className="text-muted-foreground text-sm mt-0.5">
                 {step.subtitle}
               </DialogDescription>
             </DialogHeader>
 
-            {/* Form content - with premium swipe support */}
+            {/* Form content */}
             <Form {...form}>
               <form className="flex flex-col flex-1 px-6 min-h-0 overflow-hidden">
                 <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
@@ -880,47 +868,31 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                         x: swipeDirection === 'left' ? 100 : swipeDirection === 'right' ? -100 : 50,
                         scale: 0.95
                       }}
-                      animate={{ 
-                        opacity: 1, 
-                        x: 0,
-                        scale: 1
-                      }}
+                      animate={{ opacity: 1, x: 0, scale: 1 }}
                       exit={{ 
                         opacity: 0, 
                         x: swipeDirection === 'left' ? -100 : 100,
                         scale: 0.95
                       }}
-                      transition={{ 
-                        type: "spring",
-                        stiffness: 350,
-                        damping: 30,
-                        mass: 0.8
-                      }}
-                      whileDrag={{ 
-                        scale: 0.98,
-                        cursor: "grabbing"
-                      }}
+                      transition={{ type: "spring", stiffness: 350, damping: 30, mass: 0.8 }}
+                      whileDrag={{ scale: 0.98, cursor: "grabbing" }}
                       className="touch-pan-y will-change-transform"
                     >
                       {step.isSummary ? (
-                        <div className="pb-4">
+                        <div className="pt-2 pb-4">
                           {renderSummary()}
                         </div>
                       ) : (
                         <div className="py-4 max-w-sm mx-auto w-full">
-                          {step.fields.map(fieldName => (
-                            <div key={fieldName}>
-                              {renderMobileField(fieldName)}
-                            </div>
-                          ))}
+                          {renderMobileStepContent(step.fields)}
                         </div>
                       )}
                     </motion.div>
                   </AnimatePresence>
                 </div>
 
-                {/* Navigation - fixed at bottom */}
-                <div className="pb-8 pt-4 space-y-2 flex-shrink-0">
+                {/* Navigation */}
+                <div className="pb-8 pt-3 space-y-2 flex-shrink-0">
                   <div className="flex gap-3">
                     {currentStep > 0 && (
                       <button
@@ -979,6 +951,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
     );
   }
 
+  // Desktop version — no personnummer/company
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto bg-background">
@@ -1014,36 +987,6 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
 
                 <FormField
                   control={form.control}
-                  name="company"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Företag</FormLabel>
-                      <FormControl>
-                        <Input placeholder="Företagsnamn (valfritt)" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
-
-              <div className="grid sm:grid-cols-2 gap-4">
-                <FormField
-                  control={form.control}
-                  name="email"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>E-post *</FormLabel>
-                      <FormControl>
-                        <Input type="email" placeholder="din@email.se" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
                   name="phone"
                   render={({ field }) => (
                     <FormItem>
@@ -1059,12 +1002,12 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
 
               <FormField
                 control={form.control}
-                name="personnummer"
+                name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Personnummer *</FormLabel>
+                    <FormLabel>E-post *</FormLabel>
                     <FormControl>
-                      <Input placeholder="ÅÅÅÅMMDD-XXXX" {...field} />
+                      <Input type="email" placeholder="din@email.se" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
