@@ -115,7 +115,7 @@ const TappableCard = ({
   value: string; 
   onChange: (val: string) => void;
 }) => (
-  <div className="grid grid-cols-2 gap-2">
+  <div className="grid grid-cols-2 gap-2.5">
     {options.map((opt) => {
       const selected = value === opt.value;
       return (
@@ -123,14 +123,14 @@ const TappableCard = ({
           key={opt.value}
           type="button"
           onClick={() => onChange(opt.value)}
-          className={`relative flex items-center justify-center rounded-xl border-2 px-3 py-3 text-sm font-medium transition-all duration-150 ${
+          className={`relative flex items-center justify-center rounded-xl border px-3 py-3.5 text-sm font-medium transition-all duration-200 ${
             selected
-              ? "border-primary bg-primary/10 text-foreground"
-              : "border-border bg-muted/30 text-muted-foreground hover:border-muted-foreground/50"
+              ? "border-primary bg-primary/15 text-foreground ring-1 ring-primary/30 shadow-sm shadow-primary/10"
+              : "border-border/60 bg-muted/20 text-muted-foreground active:scale-[0.97]"
           }`}
         >
           {selected && (
-            <Check className="absolute top-2 right-2 w-4 h-4 text-primary" />
+            <Check className="absolute top-2.5 right-2.5 w-3.5 h-3.5 text-primary" />
           )}
           {opt.label}
         </button>
@@ -532,10 +532,10 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                                 key={groupName}
                                 type="button"
                                 onClick={() => setSelectedGroup(groupName)}
-                                className={`flex items-center gap-2.5 rounded-xl border-2 px-3 py-3 text-left text-sm font-medium transition-all duration-150 ${
+                                className={`flex items-center gap-2.5 rounded-xl border px-3 py-3.5 text-left text-sm font-medium transition-all duration-200 active:scale-[0.97] ${
                                   isActive
-                                    ? "border-primary bg-primary/10 text-foreground"
-                                    : "border-border bg-muted/30 text-muted-foreground hover:border-muted-foreground/50"
+                                    ? "border-primary bg-primary/15 text-foreground ring-1 ring-primary/30"
+                                    : "border-border/60 bg-muted/20 text-muted-foreground"
                                 }`}
                               >
                                 {Icon && <Icon className="w-4 h-4 flex-shrink-0" />}
@@ -567,10 +567,10 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                                       field.onChange(cat.value);
                                       setSelectedGroup(null);
                                     }}
-                                    className={`relative flex w-full items-center rounded-xl border-2 px-4 py-3 text-sm font-medium transition-all duration-150 ${
+                                    className={`relative flex w-full items-center rounded-xl border px-4 py-3.5 text-sm font-medium transition-all duration-200 active:scale-[0.98] ${
                                       selected
-                                        ? "border-primary bg-primary/10 text-foreground"
-                                        : "border-border bg-muted/30 text-muted-foreground hover:border-muted-foreground/50"
+                                        ? "border-primary bg-primary/15 text-foreground ring-1 ring-primary/30"
+                                        : "border-border/60 bg-muted/20 text-muted-foreground"
                                     }`}
                                   >
                                     {selected && <Check className="absolute right-3 w-4 h-4 text-primary" />}
@@ -787,12 +787,12 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
       <button
         type="button"
         onClick={() => setCurrentStep(stepIndex)}
-        className="w-full flex justify-between items-center py-1.5 px-2 -mx-2 rounded hover:bg-background/60 transition-colors group text-left"
+        className="w-full flex justify-between items-center py-2 px-2 -mx-2 rounded-lg active:bg-background/60 transition-colors text-left"
       >
         <span className="text-muted-foreground text-sm">{label}</span>
-        <span className="font-medium text-sm flex items-center gap-2">
+        <span className="font-medium text-sm flex items-center gap-1.5">
           {value}
-          <span className="text-primary opacity-0 group-hover:opacity-100 transition-opacity text-xs">Ändra</span>
+          <ChevronRight className="w-3.5 h-3.5 text-muted-foreground/50" />
         </span>
       </button>
     );
@@ -801,11 +801,11 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
       <button
         type="button"
         onClick={() => setCurrentStep(stepIndex)}
-        className="w-full text-left py-1.5 px-2 -mx-2 rounded hover:bg-background/60 transition-colors group"
+        className="w-full text-left py-2 px-2 -mx-2 rounded-lg active:bg-background/60 transition-colors"
       >
         <div className="flex justify-between items-center">
           <span className="text-muted-foreground text-sm">{label}</span>
-          <span className="text-primary opacity-0 group-hover:opacity-100 transition-opacity text-xs">Ändra</span>
+          <ChevronRight className="w-3.5 h-3.5 text-muted-foreground/50" />
         </div>
         <p className="font-medium mt-1 text-sm line-clamp-2">{value}</p>
       </button>
@@ -920,7 +920,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                 </div>
 
                 {/* Navigation */}
-                <div className="px-6 pb-[env(safe-area-inset-bottom,8px)] pt-3 space-y-2 flex-shrink-0" style={{ paddingBottom: 'max(env(safe-area-inset-bottom, 0px), 2rem)' }}>
+                <div className="px-6 pb-[env(safe-area-inset-bottom,8px)] pt-3 space-y-2 flex-shrink-0 border-t border-border/30" style={{ paddingBottom: 'max(env(safe-area-inset-bottom, 0px), 2rem)' }}>
                   <div className="flex gap-3">
                     {currentStep > 0 && (
                       <button
