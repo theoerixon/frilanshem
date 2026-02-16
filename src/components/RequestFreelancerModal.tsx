@@ -2,10 +2,10 @@ import React, { useState, useEffect } from "react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ChevronLeft, ChevronRight, CheckCircle2, Mail, Clock, MapPin, Check, ArrowLeft } from "lucide-react";
+import { ChevronLeft, ChevronRight, CheckCircle2, Mail, Clock, MapPin, Check } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { groupOrder, groupIcons, freelancerCategories } from "@/data/freelancerCategories";
-import type { LucideIcon } from "lucide-react";
+import { getServiceCategoryLabel, getServiceMainCategoryLabel } from "@/data/serviceCategories";
+import ServiceCategoryPicker from "@/components/ServiceCategoryPicker";
 import {
   Dialog,
   DialogContent,
@@ -33,8 +33,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { supabase } from "@/integrations/supabase/client";
-import { getCategoryLabel } from "@/data/freelancerCategories";
-import CategoryCombobox from "@/components/CategoryCombobox";
+
 import { 
   getCountiesArray, 
   getMunicipalitiesArray, 
@@ -445,8 +444,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
     }
   };
 
-  // Category group browsing state
-  const [selectedGroup, setSelectedGroup] = useState<string | null>(null);
+  // (removed: selectedGroup state - now handled by ServiceCategoryPicker)
 
   // Render multiple fields for a step
   const renderMobileStepContent = (fields: string[]) => {
@@ -518,83 +516,11 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
             name="category"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-muted-foreground text-xs uppercase tracking-wider">Kategori</FormLabel>
                 <FormControl>
-                  {isMobile ? (
-                    <div>
-                      {!selectedGroup ? (
-                        <div className="grid grid-cols-2 gap-2">
-                          {groupOrder.map((groupName) => {
-                            const Icon = groupIcons[groupName];
-                            const isActive = freelancerCategories.some(c => c.group === groupName && c.value === field.value);
-                            return (
-                              <button
-                                key={groupName}
-                                type="button"
-                                onClick={() => setSelectedGroup(groupName)}
-                                className={`flex items-center gap-2.5 rounded-xl border px-3 py-3.5 text-left text-sm font-medium transition-all duration-200 active:scale-[0.97] ${
-                                  isActive
-                                    ? "border-primary bg-primary/15 text-foreground ring-1 ring-primary/30"
-                                    : "border-border/60 bg-muted/20 text-muted-foreground"
-                                }`}
-                              >
-                                {Icon && <Icon className="w-4 h-4 flex-shrink-0" />}
-                                <span className="truncate">{groupName}</span>
-                              </button>
-                            );
-                          })}
-                        </div>
-                      ) : (
-                        <div>
-                          <button
-                            type="button"
-                            onClick={() => setSelectedGroup(null)}
-                            className="flex items-center gap-1.5 text-sm text-primary mb-3 hover:underline"
-                          >
-                            <ArrowLeft className="w-4 h-4" />
-                            Alla kategorier
-                          </button>
-                          <div className="space-y-1">
-                            {freelancerCategories
-                              .filter(c => c.group === selectedGroup)
-                              .map((cat) => {
-                                const selected = field.value === cat.value;
-                                return (
-                                  <button
-                                    key={cat.value}
-                                    type="button"
-                                    onClick={() => {
-                                      field.onChange(cat.value);
-                                      setSelectedGroup(null);
-                                    }}
-                                    className={`relative flex w-full items-center rounded-xl border px-4 py-3.5 text-sm font-medium transition-all duration-200 active:scale-[0.98] ${
-                                      selected
-                                        ? "border-primary bg-primary/15 text-foreground ring-1 ring-primary/30"
-                                        : "border-border/60 bg-muted/20 text-muted-foreground"
-                                    }`}
-                                  >
-                                    {selected && <Check className="absolute right-3 w-4 h-4 text-primary" />}
-                                    {cat.label}
-                                  </button>
-                                );
-                              })}
-                          </div>
-                        </div>
-                      )}
-                      {field.value && !selectedGroup && (
-                        <p className="mt-2 text-sm text-foreground font-medium">
-                          Vald: {getCategoryLabel(field.value)}
-                        </p>
-                      )}
-                    </div>
-                  ) : (
-                    <CategoryCombobox
-                      value={field.value}
-                      onValueChange={field.onChange}
-                      placeholder="Sök eller välj kategori..."
-                      triggerClassName="h-12 text-base"
-                    />
-                  )}
+                  <ServiceCategoryPicker
+                    value={field.value}
+                    onValueChange={field.onChange}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -825,7 +751,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
         <div className="bg-muted/50 rounded-lg p-3">
           <h4 className="text-xs font-medium text-muted-foreground mb-2 uppercase tracking-wider">Uppdrag</h4>
           <div className="space-y-0.5">
-            <SummaryRow label="Kategori" value={getCategoryLabel(formValues.category)} stepIndex={1} />
+            <SummaryRow label="Kategori" value={getServiceCategoryLabel(formValues.category)} stepIndex={1} />
             <SummaryRow label="Titel" value={formValues.title} stepIndex={1} />
             <SummaryRowDescription label="Beskrivning" value={formValues.description} stepIndex={2} />
           </div>
@@ -1056,10 +982,9 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                   <FormItem>
                     <FormLabel>Kategori *</FormLabel>
                     <FormControl>
-                      <CategoryCombobox
+                      <ServiceCategoryPicker
                         value={field.value}
                         onValueChange={field.onChange}
-                        placeholder="Sök eller välj kategori..."
                       />
                     </FormControl>
                     <FormMessage />
