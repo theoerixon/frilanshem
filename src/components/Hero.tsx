@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 
 
@@ -23,14 +23,6 @@ const freelancerCategories = [
 const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
   const sectionRef = useRef<HTMLElement>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
-  
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"]
-  });
-  
-  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -47,9 +39,8 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
       aria-label="Hjälte-sektion"
     >
       {/* Content with Parallax */}
-      <motion.div 
-        className="relative z-10 container-custom px-8 md:px-12 will-change-transform"
-        style={{ y: contentY, opacity: contentOpacity }}
+      <div 
+        className="relative z-10 container-custom px-8 md:px-12"
       >
         <div className="max-w-5xl mx-auto text-center flex flex-col items-center justify-center">
           <h1 className="heading-hero text-white px-4 leading-tight">
@@ -88,7 +79,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
             </motion.button>
           </motion.div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 };
