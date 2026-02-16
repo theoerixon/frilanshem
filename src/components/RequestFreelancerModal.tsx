@@ -2,8 +2,10 @@ import React, { useState, useEffect } from "react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ChevronLeft, ChevronRight, CheckCircle2, Mail, Clock, MapPin, Check } from "lucide-react";
-import { motion, AnimatePresence, PanInfo } from "framer-motion";
+import { ChevronLeft, ChevronRight, CheckCircle2, Mail, Clock, MapPin, Check, ArrowLeft } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { groupOrder, groupIcons, freelancerCategories } from "@/data/freelancerCategories";
+import type { LucideIcon } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -443,34 +445,8 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
     }
   };
 
-  const [swipeDirection, setSwipeDirection] = useState<'left' | 'right' | null>(null);
-
-  const handleSwipe = async (event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-    const swipeThreshold = 40;
-    const velocityThreshold = 300;
-    const isLastStep = currentStep === mobileSteps.length - 1;
-    
-    const isSwipeLeft = info.offset.x < -swipeThreshold || info.velocity.x < -velocityThreshold;
-    const isSwipeRight = info.offset.x > swipeThreshold || info.velocity.x > velocityThreshold;
-    
-    if (isSwipeLeft && !isLastStep) {
-      setSwipeDirection('left');
-      const isValid = await validateCurrentStep();
-      if (isValid) {
-        setCurrentStep(prev => prev + 1);
-      }
-    } else if (isSwipeRight && currentStep > 0) {
-      setSwipeDirection('right');
-      setCurrentStep(prev => prev - 1);
-    }
-  };
-
-  useEffect(() => {
-    if (swipeDirection) {
-      const timer = setTimeout(() => setSwipeDirection(null), 400);
-      return () => clearTimeout(timer);
-    }
-  }, [swipeDirection, currentStep]);
+  // Category group browsing state
+  const [selectedGroup, setSelectedGroup] = useState<string | null>(null);
 
   // Render multiple fields for a step
   const renderMobileStepContent = (fields: string[]) => {
@@ -544,16 +520,82 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
               <FormItem>
                 <FormLabel className="text-muted-foreground text-xs uppercase tracking-wider">Kategori</FormLabel>
                 <FormControl>
-                  <CategoryCombobox
-                    value={field.value}
-                    onValueChange={field.onChange}
-                    placeholder="Sök eller välj kategori..."
-                    triggerClassName="h-12 text-base"
-                  />
+                  {isMobile ? (
+                    <div>
+                      {!selectedGroup ? (
+                        <div className="grid grid-cols-2 gap-2">
+                          {groupOrder.map((groupName) => {
+                            const Icon = groupIcons[groupName];
+                            const isActive = freelancerCategories.some(c => c.group === groupName && c.value === field.value);
+                            return (
+                              <button
+                                key={groupName}
+                                type="button"
+                                onClick={() => setSelectedGroup(groupName)}
+                                className={`flex items-center gap-2.5 rounded-xl border-2 px-3 py-3 text-left text-sm font-medium transition-all duration-150 ${
+                                  isActive
+                                    ? "border-primary bg-primary/10 text-foreground"
+                                    : "border-border bg-muted/30 text-muted-foreground hover:border-muted-foreground/50"
+                                }`}
+                              >
+                                {Icon && <Icon className="w-4 h-4 flex-shrink-0" />}
+                                <span className="truncate">{groupName}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      ) : (
+                        <div>
+                          <button
+                            type="button"
+                            onClick={() => setSelectedGroup(null)}
+                            className="flex items-center gap-1.5 text-sm text-primary mb-3 hover:underline"
+                          >
+                            <ArrowLeft className="w-4 h-4" />
+                            Alla kategorier
+                          </button>
+                          <div className="space-y-1">
+                            {freelancerCategories
+                              .filter(c => c.group === selectedGroup)
+                              .map((cat) => {
+                                const selected = field.value === cat.value;
+                                return (
+                                  <button
+                                    key={cat.value}
+                                    type="button"
+                                    onClick={() => {
+                                      field.onChange(cat.value);
+                                      setSelectedGroup(null);
+                                    }}
+                                    className={`relative flex w-full items-center rounded-xl border-2 px-4 py-3 text-sm font-medium transition-all duration-150 ${
+                                      selected
+                                        ? "border-primary bg-primary/10 text-foreground"
+                                        : "border-border bg-muted/30 text-muted-foreground hover:border-muted-foreground/50"
+                                    }`}
+                                  >
+                                    {selected && <Check className="absolute right-3 w-4 h-4 text-primary" />}
+                                    {cat.label}
+                                  </button>
+                                );
+                              })}
+                          </div>
+                        </div>
+                      )}
+                      {field.value && !selectedGroup && (
+                        <p className="mt-2 text-sm text-foreground font-medium">
+                          Vald: {getCategoryLabel(field.value)}
+                        </p>
+                      )}
+                    </div>
+                  ) : (
+                    <CategoryCombobox
+                      value={field.value}
+                      onValueChange={field.onChange}
+                      placeholder="Sök eller välj kategori..."
+                      triggerClassName="h-12 text-base"
+                    />
+                  )}
                 </FormControl>
-                <p className="text-xs text-muted-foreground mt-1.5">
-                  T.ex. "Webbutvecklare" för hemsidor, "Grafisk designer" för logotyper, "Copywriter" för texter.
-                </p>
                 <FormMessage />
               </FormItem>
             )}
@@ -853,30 +895,16 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
 
             {/* Form content */}
             <Form {...form}>
-              <form className="flex flex-col flex-1 px-6 min-h-0 overflow-hidden">
-                <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
+              <form className="flex flex-col flex-1 min-h-0">
+                <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-6">
                   <AnimatePresence mode="popLayout" initial={false}>
                     <motion.div
                       key={currentStep}
-                      drag={step.isSummary || step.fields.includes("location") ? false : "x"}
-                      dragConstraints={{ left: 0, right: 0 }}
-                      dragElastic={0.15}
-                      dragTransition={{ bounceStiffness: 300, bounceDamping: 30 }}
-                      onDragEnd={handleSwipe}
-                      initial={{ 
-                        opacity: 0, 
-                        x: swipeDirection === 'left' ? 100 : swipeDirection === 'right' ? -100 : 50,
-                        scale: 0.95
-                      }}
-                      animate={{ opacity: 1, x: 0, scale: 1 }}
-                      exit={{ 
-                        opacity: 0, 
-                        x: swipeDirection === 'left' ? -100 : 100,
-                        scale: 0.95
-                      }}
+                      initial={{ opacity: 0, x: 50 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -50 }}
                       transition={{ type: "spring", stiffness: 350, damping: 30, mass: 0.8 }}
-                      whileDrag={{ scale: 0.98, cursor: "grabbing" }}
-                      className="touch-pan-y will-change-transform"
+                      className="will-change-transform"
                     >
                       {step.isSummary ? (
                         <div className="pt-2 pb-4">
@@ -892,7 +920,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                 </div>
 
                 {/* Navigation */}
-                <div className="pb-8 pt-3 space-y-2 flex-shrink-0">
+                <div className="px-6 pb-[env(safe-area-inset-bottom,8px)] pt-3 space-y-2 flex-shrink-0" style={{ paddingBottom: 'max(env(safe-area-inset-bottom, 0px), 2rem)' }}>
                   <div className="flex gap-3">
                     {currentStep > 0 && (
                       <button
