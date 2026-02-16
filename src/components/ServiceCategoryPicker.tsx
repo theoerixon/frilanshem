@@ -216,6 +216,7 @@ const ServiceCategoryPicker = ({ value, onValueChange, className }: ServiceCateg
                             )}>
                               {isSelected && <Check className="w-3 h-3 text-primary-foreground" />}
                             </div>
+                            {sub.emoji && <span className="text-base leading-none">{sub.emoji}</span>}
                             {sub.label}
                           </button>
                         );
