@@ -474,7 +474,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
               <FormItem>
                 <FormLabel className="text-muted-foreground text-xs uppercase tracking-wider">Namn</FormLabel>
                 <FormControl>
-                  <Input placeholder="Ditt namn" className="h-12 text-base" {...field} />
+                  <Input placeholder="Ditt namn" className="h-12 text-base" autoFocus {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -490,7 +490,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
               <FormItem>
                 <FormLabel className="text-muted-foreground text-xs uppercase tracking-wider">E-post</FormLabel>
                 <FormControl>
-                  <Input type="email" placeholder="din@email.se" className="h-12 text-base" {...field} />
+                  <Input type="email" placeholder="din@email.se" className="h-12 text-base" autoFocus {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -506,7 +506,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
               <FormItem>
                 <FormLabel className="text-muted-foreground text-xs uppercase tracking-wider">Telefon</FormLabel>
                 <FormControl>
-                  <Input type="tel" placeholder="070-123 45 67" className="h-12 text-base" {...field} />
+                  <Input type="tel" placeholder="070-123 45 67" className="h-12 text-base" autoFocus {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -540,7 +540,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
               <FormItem>
                 <FormLabel className="text-muted-foreground text-xs uppercase tracking-wider">Uppdragstitel</FormLabel>
                 <FormControl>
-                  <Input placeholder="T.ex. 'Ny webbplats för restaurang'" className="h-12 text-base" {...field} />
+                  <Input placeholder="T.ex. 'Ny webbplats för restaurang'" className="h-12 text-base" autoFocus {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -558,6 +558,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                   <Textarea 
                     placeholder="Beskriv vad du behöver hjälp med, vilka funktioner som är viktiga och eventuella önskemål..."
                     className="min-h-[160px] text-base resize-none"
+                    autoFocus
                     {...field} 
                   />
                 </FormControl>
