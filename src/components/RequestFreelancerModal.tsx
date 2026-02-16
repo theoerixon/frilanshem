@@ -428,15 +428,23 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
     return result;
   };
 
+  const triggerHaptic = (style: 'light' | 'medium' = 'light') => {
+    if (navigator.vibrate) {
+      navigator.vibrate(style === 'light' ? 10 : 20);
+    }
+  };
+
   const handleNext = async () => {
     const isValid = await validateCurrentStep();
     if (isValid && currentStep < mobileSteps.length - 1) {
+      triggerHaptic('medium');
       setCurrentStep(prev => prev + 1);
     }
   };
 
   const handlePrev = () => {
     if (currentStep > 0) {
+      triggerHaptic('light');
       setCurrentStep(prev => prev - 1);
     }
   };
