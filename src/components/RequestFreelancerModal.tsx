@@ -81,12 +81,16 @@ const timelines = [
   { value: "flexible", label: "Flexibelt" },
 ];
 
-// Mobile step configuration — 6 steps
+// Mobile step configuration — one field per step for premium feel
 const mobileSteps = [
-  { fields: ["name", "email", "phone"], title: "Kontaktuppgifter", subtitle: "Hur når vi dig?", isSummary: false },
-  { fields: ["category", "title"], title: "Vad behöver du?", subtitle: "Välj typ av uppdrag och ge det en titel", isSummary: false },
+  { fields: ["name"], title: "Vad heter du?", subtitle: "Ditt för- och efternamn", isSummary: false },
+  { fields: ["email"], title: "Din e-post", subtitle: "Vi skickar bekräftelse hit", isSummary: false },
+  { fields: ["phone"], title: "Ditt telefonnummer", subtitle: "Så vi kan nå dig snabbt", isSummary: false },
+  { fields: ["category"], title: "Vad behöver du hjälp med?", subtitle: "Välj en kategori", isSummary: false },
+  { fields: ["title"], title: "Ge uppdraget en titel", subtitle: "Kort och beskrivande", isSummary: false },
   { fields: ["description"], title: "Beskriv uppdraget", subtitle: "Ju mer detaljer, desto bättre matchning", isSummary: false },
-  { fields: ["budget", "timeline"], title: "Budget & tidsram", subtitle: "Välj det som passar dig bäst", isSummary: false },
+  { fields: ["budget"], title: "Vad är din budget?", subtitle: "Välj det som passar bäst", isSummary: false },
+  { fields: ["timeline"], title: "När behöver du det klart?", subtitle: "Välj en tidsram", isSummary: false },
   { fields: ["location"], title: "Var befinner du dig?", subtitle: "Välj län för uppdraget", isSummary: false },
   { fields: [], title: "Granska & skicka", subtitle: "Kontrollera att allt stämmer", isSummary: true },
 ];
@@ -743,25 +747,25 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
           <h4 className="text-xs font-medium text-muted-foreground mb-2 uppercase tracking-wider">Kontaktuppgifter</h4>
           <div className="space-y-0.5">
             <SummaryRow label="Namn" value={formValues.name} stepIndex={0} />
-            <SummaryRow label="E-post" value={formValues.email} stepIndex={0} />
-            <SummaryRow label="Telefon" value={formValues.phone} stepIndex={0} />
+            <SummaryRow label="E-post" value={formValues.email} stepIndex={1} />
+            <SummaryRow label="Telefon" value={formValues.phone} stepIndex={2} />
           </div>
         </div>
 
         <div className="bg-muted/50 rounded-lg p-3">
           <h4 className="text-xs font-medium text-muted-foreground mb-2 uppercase tracking-wider">Uppdrag</h4>
           <div className="space-y-0.5">
-            <SummaryRow label="Kategori" value={getServiceCategoryLabel(formValues.category)} stepIndex={1} />
-            <SummaryRow label="Titel" value={formValues.title} stepIndex={1} />
-            <SummaryRowDescription label="Beskrivning" value={formValues.description} stepIndex={2} />
+            <SummaryRow label="Kategori" value={getServiceCategoryLabel(formValues.category)} stepIndex={3} />
+            <SummaryRow label="Titel" value={formValues.title} stepIndex={4} />
+            <SummaryRowDescription label="Beskrivning" value={formValues.description} stepIndex={5} />
           </div>
         </div>
 
         <div className="bg-muted/50 rounded-lg p-3">
           <h4 className="text-xs font-medium text-muted-foreground mb-2 uppercase tracking-wider">Budget & Tidsram</h4>
           <div className="space-y-0.5">
-            <SummaryRow label="Budget" value={getBudgetLabel(formValues.budget)} stepIndex={3} />
-            <SummaryRow label="Tidsram" value={getTimelineLabel(formValues.timeline)} stepIndex={3} />
+            <SummaryRow label="Budget" value={getBudgetLabel(formValues.budget)} stepIndex={6} />
+            <SummaryRow label="Tidsram" value={getTimelineLabel(formValues.timeline)} stepIndex={7} />
           </div>
         </div>
 
@@ -774,7 +778,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
             <SummaryRow 
               label="Plats" 
               value={getLocationLabel(formValues.county, formValues.municipality, formValues.city)} 
-              stepIndex={4} 
+              stepIndex={8} 
             />
           </div>
         </div>
@@ -810,9 +814,6 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
 
             {/* Header */}
             <DialogHeader className="px-6 pt-3 pb-1 text-center relative">
-              <p className="text-xs text-muted-foreground mb-0.5">
-                Steg {currentStep + 1} av {mobileSteps.length}
-              </p>
               <DialogTitle className="text-xl font-semibold">{step.title}</DialogTitle>
               <DialogDescription className="text-muted-foreground text-sm mt-0.5">
                 {step.subtitle}
