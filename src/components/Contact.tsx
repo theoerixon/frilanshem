@@ -67,7 +67,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
         <div className="max-w-5xl mx-auto">
           <SectionHeader
             title="Hur kan vi hjälpa dig?"
-            subtitle="Fyll i formuläret nedan eller kontakta oss direkt via e-post."
+            subtitle="Beskriv vad du behöver hjälp med så matchar vi dig med rätt frilansare."
           />
 
           <div className="grid lg:grid-cols-5 gap-8">
