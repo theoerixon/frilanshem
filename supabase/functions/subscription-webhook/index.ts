@@ -14,10 +14,40 @@ const PRODUCTS = {
   "prod_TsTrfo3exPZuxi": "premium",
 };
 
+const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/brand%2Flogo.png";
+
 const logStep = (step: string, details?: unknown) => {
   const detailsStr = details ? ` - ${JSON.stringify(details)}` : '';
   console.log(`[SUBSCRIPTION-WEBHOOK] ${step}${detailsStr}`);
 };
+
+const darkEmailWrapper = (title: string, subtitle: string, bodyContent: string) => `
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
+<body style="margin: 0; padding: 0; background-color: #000000; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #000000; padding: 40px 16px;">
+    <tr><td align="center">
+      <table width="560" cellpadding="0" cellspacing="0" style="max-width: 560px; width: 100%;">
+        <tr><td style="background: #000000; border-radius: 16px 16px 0 0; padding: 40px 32px; text-align: center; border-bottom: 1px solid #222;">
+          <img src="${logoUrl}" alt="Frilanshem" style="height: 48px; margin-bottom: 12px;" />
+          <p style="color: #ffffff; font-size: 16px; font-weight: 700; margin: 0 0 8px;">Frilanshem</p>
+          <p style="color: #999999; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; margin: 0; font-weight: 500;">Din väg till rätt frilansare</p>
+        </td></tr>
+        <tr><td style="background: #0a0a0a; padding: 40px 32px;">
+          <h1 style="font-size: 24px; color: #ffffff; margin: 0 0 8px; font-weight: 700;">${title}</h1>
+          <p style="color: #a0a0a0; font-size: 15px; line-height: 1.7; margin: 0 0 28px;">${subtitle}</p>
+          ${bodyContent}
+        </td></tr>
+        <tr><td style="background: #000000; border-radius: 0 0 16px 16px; padding: 24px 32px; text-align: center; border-top: 1px solid #222;">
+          <p style="margin: 0 0 4px; color: #ffffff; font-size: 14px; font-weight: 600;">Frilanshem</p>
+          <p style="margin: 0; color: #666666; font-size: 12px; letter-spacing: 1px; text-transform: uppercase;">Din väg till rätt frilansare</p>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>`;
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -103,36 +133,25 @@ serve(async (req) => {
 
           // Send welcome email for new subscriptions
           if (event.type === "customer.subscription.created") {
+            const planLabel = plan === "premium" ? "Premium" : plan === "pro" ? "Pro" : "Standard";
             await resend.emails.send({
               from: "Frilanshem <noreply@frilanshem.se>",
               to: [email],
-              subject: "Välkommen till Frilanshem! 🎉",
-              html: `
-                <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; background: #0a0a0c; color: #ffffff; padding: 40px;">
-                  <h1 style="font-size: 28px; margin-bottom: 20px;">Välkommen till Frilanshem!</h1>
-                  <p style="font-size: 16px; line-height: 1.6; color: #a0a0a0;">
-                    Tack för att du valt att bli en del av Frilanshem. Du har nu tillgång till vår plattform och kan börja ta emot uppdrag.
-                  </p>
-                  <p style="font-size: 16px; line-height: 1.6; color: #a0a0a0;">
-                    <strong style="color: #ffffff;">Din plan:</strong> ${plan === "premium" ? "Premium" : plan === "pro" ? "Pro" : "Standard"}
-                  </p>
-                  <p style="font-size: 16px; line-height: 1.6; color: #a0a0a0;">
-                    Vi ser fram emot att hjälpa dig att växa och hitta spännande uppdrag. Om du har några frågor, tveka inte att kontakta oss.
-                  </p>
-                  <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #333;">
-                    <p style="font-size: 14px; color: #666;">
-                      Följ oss på sociala medier för tips och uppdateringar!
-                    </p>
-                    <p style="font-size: 14px; color: #666;">
-                      Med vänliga hälsningar,<br/>
-                      <strong style="color: #a0a0a0;">Teamet på Frilanshem</strong>
-                    </p>
-                    <p style="font-size: 12px; color: #444; margin-top: 20px;">
-                      Kontakt: info@frilanshem.se
-                    </p>
-                  </div>
+              subject: "Välkommen till Frilanshem!",
+              html: darkEmailWrapper(
+                "Välkommen till Frilanshem!",
+                "Tack för att du valt att bli en del av Frilanshem. Du har nu tillgång till vår plattform och kan börja ta emot uppdrag.",
+                `
+                <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 24px; margin-bottom: 28px;">
+                  <p style="margin: 0 0 4px; color: #888888; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Din plan</p>
+                  <p style="margin: 0; color: #ffffff; font-size: 20px; font-weight: 700;">${planLabel}</p>
                 </div>
-              `,
+                <p style="color: #a0a0a0; font-size: 15px; line-height: 1.7; margin: 0 0 16px;">
+                  Vi ser fram emot att hjälpa dig växa och hitta spännande uppdrag. Om du har några frågor, tveka inte att kontakta oss på
+                  <a href="mailto:support@frilanshem.se" style="color: #ffffff; font-weight: 600; text-decoration: none;">support@frilanshem.se</a>.
+                </p>
+                `
+              ),
             });
             logStep("Welcome email sent", { email });
           }
@@ -179,18 +198,16 @@ serve(async (req) => {
             from: "Frilanshem <noreply@frilanshem.se>",
             to: [email],
             subject: "Betalning misslyckades - Frilanshem",
-            html: `
-              <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; background: #0a0a0c; color: #ffffff; padding: 40px;">
-                <h1 style="font-size: 28px; margin-bottom: 20px;">Betalning misslyckades</h1>
-                <p style="font-size: 16px; line-height: 1.6; color: #a0a0a0;">
-                  Vi kunde tyvärr inte genomföra betalningen för ditt Frilanshem-abonnemang. 
-                  Vänligen uppdatera din betalningsmetod för att fortsätta använda tjänsten.
-                </p>
-                <p style="font-size: 14px; color: #666; margin-top: 20px;">
-                  Kontakt: info@frilanshem.se
-                </p>
-              </div>
-            `,
+            html: darkEmailWrapper(
+              "Betalning misslyckades",
+              "Vi kunde tyvärr inte genomföra betalningen för ditt Frilanshem-abonnemang.",
+              `
+              <p style="color: #a0a0a0; font-size: 15px; line-height: 1.7; margin: 0 0 16px;">
+                Vänligen uppdatera din betalningsmetod för att fortsätta använda tjänsten. Kontakta oss på
+                <a href="mailto:support@frilanshem.se" style="color: #ffffff; font-weight: 600; text-decoration: none;">support@frilanshem.se</a> om du behöver hjälp.
+              </p>
+              `
+            ),
           });
           logStep("Payment failed email sent", { email });
         }
