@@ -597,7 +597,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                 {isLastStep ? (
                   <>
                     <button type="button" onClick={handleMobileSubmit} disabled={isSubmitting}
-                      className="w-full h-13 bg-primary text-primary-foreground font-semibold rounded-full hover:opacity-90 transition-opacity disabled:opacity-50 text-[15px]"
+                      className="w-full h-14 bg-primary text-primary-foreground font-semibold rounded-full hover:opacity-90 transition-opacity disabled:opacity-50 text-base"
                     >
                       {isSubmitting ? "Skickar..." : "Skicka förfrågan"}
                     </button>
@@ -607,7 +607,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                   </>
                 ) : (
                   <button type="button" onClick={handleNext}
-                    className="w-full h-13 bg-primary text-primary-foreground font-semibold rounded-full hover:opacity-90 transition-opacity flex items-center justify-center gap-2 text-[15px]"
+                    className="w-full h-14 bg-primary text-primary-foreground font-semibold rounded-full hover:opacity-90 transition-opacity flex items-center justify-center gap-2 text-base"
                   >
                     Nästa
                     <ChevronRight className="w-4 h-4" />
