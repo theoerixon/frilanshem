@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useRef, useCallback } from "react";
-import { Search, Check, ChevronDown, X, PenLine } from "lucide-react";
+import { Search, Check, ChevronDown, X, PenLine, SearchX } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { serviceCategories, getServiceCategoryLabel, getServiceMainCategoryLabel } from "@/data/serviceCategories";
 import type { ServiceCategory } from "@/data/serviceCategories";
@@ -125,15 +125,37 @@ const ServiceCategoryPicker = ({ value, onValueChange, className }: ServiceCateg
           placeholder="Sök tjänst..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="pl-9 h-11 text-sm rounded-xl border-border/60 bg-muted/20"
+          className="pl-9 pr-9 h-11 text-sm rounded-xl border-border/60 bg-muted/20"
         />
+        {search && (
+          <button
+            type="button"
+            onClick={() => setSearch("")}
+            className="absolute right-3 top-1/2 -translate-y-1/2 p-0.5 rounded-full hover:bg-muted transition-colors"
+          >
+            <X className="w-3.5 h-3.5 text-muted-foreground" />
+          </button>
+        )}
       </div>
+
+      {/* Search indicator */}
+      {search.trim() && filteredCategories.length > 0 && (
+        <div className="flex items-center gap-2 px-1">
+          <span className="text-xs text-muted-foreground">
+            {filteredCategories.reduce((sum, c) => sum + c.subcategories.length, 0)} träffar i {filteredCategories.length} {filteredCategories.length === 1 ? "kategori" : "kategorier"}
+          </span>
+        </div>
+      )}
 
       {/* Categories list */}
       <div className="space-y-2">
           {filteredCategories.length === 0 && !showAnnat && (
-            <div className="text-center py-8 text-sm text-muted-foreground">
-              <p>Ingen kategori hittades</p>
+            <div className="flex flex-col items-center justify-center py-10 text-center">
+              <div className="w-12 h-12 rounded-full bg-muted/30 flex items-center justify-center mb-3">
+                <SearchX className="w-5 h-5 text-muted-foreground/60" />
+              </div>
+              <p className="text-sm font-medium text-foreground/70 mb-1">Ingen träff för "{search}"</p>
+              <p className="text-xs text-muted-foreground mb-3">Prova ett annat sökord eller skriv in en egen kategori</p>
               <button
                 type="button"
                 onClick={() => {
@@ -141,9 +163,10 @@ const ServiceCategoryPicker = ({ value, onValueChange, className }: ServiceCateg
                   setAnnatText(search);
                   setSearch("");
                 }}
-                className="text-primary hover:underline mt-2 text-sm"
+                className="inline-flex items-center gap-1.5 text-primary hover:underline text-sm font-medium"
               >
-                Skriv in egen kategori →
+                <PenLine className="w-3.5 h-3.5" />
+                Skriv in egen kategori
               </button>
             </div>
           )}
