@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, forwardRef } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import TypewriterText from "./TypewriterText";
 import step1Video from "@/assets/step1-icon.mp4";
@@ -121,7 +121,7 @@ interface StepCardProps {
   onHoverEnd: () => void;
 }
 
-const LazyVideo = ({ src }: { src: string }) => {
+const LazyVideo = forwardRef<HTMLDivElement, { src: string }>(({ src }, ref) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const hasLoaded = useRef(false);
@@ -131,7 +131,6 @@ const LazyVideo = ({ src }: { src: string }) => {
     const video = videoRef.current;
     if (!el || !video) return;
 
-    // Set src immediately so the browser can start fetching
     video.src = src;
 
     const observer = new IntersectionObserver(
@@ -165,8 +164,8 @@ const LazyVideo = ({ src }: { src: string }) => {
       />
     </div>
   );
-};
-
+});
+LazyVideo.displayName = "LazyVideo";
 const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, onHoverEnd }: StepCardProps) => {
   const IconComponent = step.icon as React.ComponentType<any> | null;
 
