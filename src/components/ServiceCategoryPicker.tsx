@@ -191,17 +191,16 @@ const ServiceCategoryPicker = ({ value, onValueChange, className }: ServiceCateg
         </div>
       ) : (
         /* Main view: grid or subcategory list */
-        <div className="relative overflow-hidden">
-          <AnimatePresence mode="popLayout" initial={false} custom={direction}>
+        <div className="relative">
+          <AnimatePresence mode="wait" initial={false}>
             {!activeGroup ? (
               /* Category grid */
               <motion.div
                 key="grid"
-                custom={direction}
-                initial={{ opacity: 0, x: direction * 40 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: direction * -40 }}
-                transition={{ type: "spring", stiffness: 400, damping: 35, mass: 0.8 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.15 }}
               >
                 <div className="grid grid-cols-3 gap-2">
                   {serviceCategories.map((cat) => {
@@ -276,11 +275,10 @@ const ServiceCategoryPicker = ({ value, onValueChange, className }: ServiceCateg
               /* Subcategory list */
               <motion.div
                 key={`sub-${activeGroup}`}
-                custom={direction}
-                initial={{ opacity: 0, x: direction * 40 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: direction * -40 }}
-                transition={{ type: "spring", stiffness: 400, damping: 35, mass: 0.8 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.15 }}
               >
                 {/* Back header */}
                 <button

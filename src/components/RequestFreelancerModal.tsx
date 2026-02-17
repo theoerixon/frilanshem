@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -137,6 +137,11 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
   const [currentStep, setCurrentStep] = useState(0);
   const [showLocationDetails, setShowLocationDetails] = useState(false);
   const [direction, setDirection] = useState(1);
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ top: 0 });
+  }, [currentStep]);
   const { toast } = useToast();
   const isMobile = useIsMobile();
 
@@ -562,15 +567,14 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
             {/* Scrollable content */}
             <Form {...form}>
               <form className="flex flex-col flex-1 min-h-0">
-                <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain relative">
-                  <AnimatePresence mode="popLayout" initial={false} custom={direction}>
+                <div ref={scrollRef} className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
+                  <AnimatePresence mode="wait" initial={false}>
                     <motion.div
                       key={currentStep}
-                      custom={direction}
-                      initial={{ opacity: 0, x: direction * 60 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: direction * -60 }}
-                      transition={{ type: "spring", stiffness: 400, damping: 35, mass: 0.8 }}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.15 }}
                       className="px-6 pb-4"
                     >
                       {step.isSummary ? (
