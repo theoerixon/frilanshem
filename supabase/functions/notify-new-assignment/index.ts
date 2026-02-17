@@ -6,6 +6,8 @@ const ELKS_API_USERNAME = Deno.env.get("ELKS_API_USERNAME");
 const ELKS_API_PASSWORD = Deno.env.get("ELKS_API_PASSWORD");
 const ELKS_SENDER = Deno.env.get("ELKS_SENDER") || "Frilanshem";
 
+const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/brand%2Flogo.png";
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
@@ -42,17 +44,10 @@ async function sendSms(to: string, message: string) {
         Authorization: "Basic " + btoa(`${ELKS_API_USERNAME}:${ELKS_API_PASSWORD}`),
         "Content-Type": "application/x-www-form-urlencoded",
       },
-      body: new URLSearchParams({
-        from: ELKS_SENDER,
-        to,
-        message,
-      }),
+      body: new URLSearchParams({ from: ELKS_SENDER, to, message }),
     });
-    if (!res.ok) {
-      console.error("46elks SMS error:", await res.text());
-    } else {
-      console.log("SMS sent to", to);
-    }
+    if (!res.ok) console.error("46elks SMS error:", await res.text());
+    else console.log("SMS sent to", to);
   } catch (e) {
     console.error("SMS send error:", e);
   }
@@ -72,12 +67,10 @@ serve(async (req) => {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
     );
 
-    // Find matching freelancer preferences
     let query = supabase
       .from("freelancer_notification_preferences")
       .select("*, freelancer_profiles!inner(email, phone, full_name)")
 
-    // We fetch all and filter in code for flexibility
     const { data: prefs, error } = await query;
 
     if (error) {
@@ -92,7 +85,6 @@ serve(async (req) => {
       });
     }
 
-    // Filter matching preferences
     const matching = prefs.filter((p: any) => {
       if (p.county && data.county && p.county !== data.county) return false;
       if (p.municipality && data.municipality && p.municipality !== data.municipality) return false;
@@ -111,7 +103,6 @@ serve(async (req) => {
       const profile = (pref as any).freelancer_profiles;
       if (!profile) continue;
 
-      // Send email
       if (pref.notify_email && RESEND_API_KEY && profile.email) {
         try {
           await fetch("https://api.resend.com/emails", {
@@ -125,18 +116,42 @@ serve(async (req) => {
               to: [profile.email],
               subject: `Nytt uppdrag: ${safeTitle}`,
               html: `
-                <div style="font-family: -apple-system, sans-serif; max-width: 500px; margin: 0 auto; padding: 20px;">
-                  <img src="https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/brand%2Flogo.png" alt="Frilanshem" style="height: 36px; margin-bottom: 16px;" />
-                  <h2 style="color: #1e293b;">🔔 Nytt uppdrag tillgängligt!</h2>
-                  <p>Hej ${escapeHtml(profile.full_name)},</p>
-                  <p>Ett nytt uppdrag som matchar din bevakning har publicerats:</p>
-                  <div style="background: #f8fafc; border-radius: 12px; padding: 16px; margin: 16px 0; border: 1px solid #e2e8f0;">
-                    <p style="font-weight: 600; margin: 0 0 4px;">${safeTitle}</p>
-                    ${location ? `<p style="color: #64748b; font-size: 14px; margin: 0;">📍 ${escapeHtml(location)}</p>` : ""}
-                  </div>
-                  <a href="https://frilanshem.lovable.app/dashboard" style="display: inline-block; background: #2563eb; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600;">Se uppdraget</a>
-                  <p style="color: #94a3b8; font-size: 12px; margin-top: 20px;">Du får detta mejl p.g.a. din uppdragsbevakning på Frilanshem.</p>
-                </div>
+                <!DOCTYPE html>
+                <html>
+                <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
+                <body style="margin: 0; padding: 0; background-color: #000000; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+                  <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #000000; padding: 40px 16px;">
+                    <tr><td align="center">
+                      <table width="560" cellpadding="0" cellspacing="0" style="max-width: 560px; width: 100%;">
+                        <tr><td style="background: #000000; border-radius: 16px 16px 0 0; padding: 40px 32px; text-align: center; border-bottom: 1px solid #222;">
+                          <img src="${logoUrl}" alt="Frilanshem" style="height: 48px; margin-bottom: 12px;" />
+                          <p style="color: #ffffff; font-size: 16px; font-weight: 700; margin: 0 0 8px;">Frilanshem</p>
+                          <p style="color: #999999; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; margin: 0; font-weight: 500;">Din väg till rätt frilansare</p>
+                        </td></tr>
+                        <tr><td style="background: #0a0a0a; padding: 40px 32px;">
+                          <h1 style="font-size: 24px; color: #ffffff; margin: 0 0 8px; font-weight: 700;">Nytt uppdrag tillgängligt!</h1>
+                          <p style="color: #a0a0a0; font-size: 15px; line-height: 1.7; margin: 0 0 28px;">
+                            Hej ${escapeHtml(profile.full_name)}, ett nytt uppdrag som matchar din bevakning har publicerats.
+                          </p>
+                          <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 24px; margin-bottom: 28px;">
+                            <p style="margin: 0 0 4px; color: #888888; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Uppdrag</p>
+                            <p style="margin: 0 0 12px; color: #ffffff; font-size: 17px; font-weight: 600;">${safeTitle}</p>
+                            ${location ? `<p style="margin: 0; color: #a0a0a0; font-size: 14px;">📍 ${escapeHtml(location)}</p>` : ""}
+                          </div>
+                          <div style="text-align: center;">
+                            <a href="https://frilanshem.lovable.app/dashboard" style="display: inline-block; background: #ffffff; color: #000000; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px;">Se uppdraget →</a>
+                          </div>
+                        </td></tr>
+                        <tr><td style="background: #000000; border-radius: 0 0 16px 16px; padding: 24px 32px; text-align: center; border-top: 1px solid #222;">
+                          <p style="margin: 0 0 4px; color: #ffffff; font-size: 14px; font-weight: 600;">Frilanshem</p>
+                          <p style="margin: 0; color: #666666; font-size: 12px; letter-spacing: 1px; text-transform: uppercase;">Din väg till rätt frilansare</p>
+                          <p style="color: #444444; font-size: 11px; margin: 12px 0 0;">Du får detta mejl p.g.a. din uppdragsbevakning.</p>
+                        </td></tr>
+                      </table>
+                    </td></tr>
+                  </table>
+                </body>
+                </html>
               `,
             }),
           });
@@ -146,7 +161,6 @@ serve(async (req) => {
         }
       }
 
-      // Send SMS
       if (pref.notify_sms && profile.phone) {
         const smsMsg = `Nytt uppdrag på Frilanshem: "${data.title.slice(0, 80)}"${location ? ` i ${location}` : ""}. Se mer: https://frilanshem.lovable.app/dashboard`;
         await sendSms(profile.phone, smsMsg);
