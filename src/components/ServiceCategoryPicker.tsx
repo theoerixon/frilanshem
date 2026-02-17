@@ -178,10 +178,10 @@ const ServiceCategoryPicker = ({ value, onValueChange, className }: ServiceCateg
                       : "bg-card border border-border/40 hover:border-border active:scale-[0.98]"
                   )}
                 >
-                  {sub.emoji && <span className="text-lg leading-none">{sub.emoji}</span>}
-                  <div className="flex-1 min-w-0">
-                    <span className="block truncate">{sub.label}</span>
-                    <span className="text-xs text-muted-foreground">{sub.parentLabel}</span>
+{sub.emoji && <span className="text-lg leading-none emoji-mono">{sub.emoji}</span>}
+                   <div className="flex-1 min-w-0">
+                     <span className="block truncate">{sub.label}</span>
+                     <span className="text-xs text-muted-foreground">{sub.parentLabel}</span>
                   </div>
                   {isSelected && <Check className="w-4 h-4 text-primary flex-shrink-0" />}
                 </button>
@@ -317,8 +317,8 @@ const ServiceCategoryPicker = ({ value, onValueChange, className }: ServiceCateg
                             : "bg-card border border-border/30 hover:border-border/60 active:scale-[0.98]"
                         )}
                       >
-                        {sub.emoji && <span className="text-lg leading-none">{sub.emoji}</span>}
-                        <span className="flex-1">{sub.label}</span>
+{sub.emoji && <span className="text-lg leading-none emoji-mono">{sub.emoji}</span>}
+                         <span className="flex-1">{sub.label}</span>
                         {isSelected ? (
                           <div className="w-5 h-5 rounded-full bg-primary flex items-center justify-center flex-shrink-0">
                             <Check className="w-3 h-3 text-primary-foreground" />

@@ -264,6 +264,12 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
+/* Monochrome emoji - premium white look */
+.emoji-mono {
+  filter: grayscale(1) brightness(100);
+  opacity: 0.85;
+}
+
 /* Hide scrollbar */
 .scrollbar-none {
   -ms-overflow-style: none;
