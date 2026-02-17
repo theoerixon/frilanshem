@@ -156,23 +156,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
   const watchedCounty = form.watch("county");
   const watchedMunicipality = form.watch("municipality");
 
-  // --- Draft persistence ---
-  useEffect(() => {
-    if (open && !isSubmitted) {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (parsed.data) {
-            Object.entries(parsed.data).forEach(([key, value]) => {
-              if (value) form.setValue(key as keyof FormData, value as string);
-            });
-            if (typeof parsed.step === "number") setCurrentStep(Math.min(parsed.step, mobileSteps.length - 1));
-          }
-        }
-      } catch (e) { console.error("Failed to restore draft:", e); }
-    }
-  }, [open]);
+  // Draft restoration removed – form always starts fresh
 
   useEffect(() => {
     if (open && !isSubmitted) {
@@ -228,8 +212,8 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
     }
   };
 
-  const handleClose = () => { setCurrentStep(0); setIsSubmitted(false); setSubmittedData(null); onOpenChange(false); };
-  const handleClearAndClose = () => { form.reset(); clearDraft(); handleClose(); };
+  const handleClose = () => { form.reset(); clearDraft(); setCurrentStep(0); setShowLocationDetails(false); setIsSubmitted(false); setSubmittedData(null); onOpenChange(false); };
+  const handleClearAndClose = () => { handleClose(); };
 
   // --- Step navigation ---
   const validateCurrentStep = async () => {
@@ -529,13 +513,13 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
     }
 
     return (
-      <Dialog open={open} onOpenChange={onOpenChange}>
+      <Dialog open={open} onOpenChange={(val) => { if (!val) handleClearAndClose(); else onOpenChange(val); }}>
         <DialogContent className="w-full h-[100dvh] max-w-full max-h-full p-0 bg-background rounded-none left-0 top-0 translate-x-0 translate-y-0 border-0 [&>button:last-child]:hidden">
           <Form {...form}>
             <form className="h-full flex flex-col" style={{ height: '100dvh' }}>
               {/* Top bar: close + progress - fixed */}
               <div className="flex-shrink-0 flex items-center gap-3 px-4 pt-4 pb-2">
-                <button type="button" onClick={currentStep === 0 ? () => onOpenChange(false) : handlePrev} className="p-2 -ml-2 rounded-full hover:bg-muted transition-colors" aria-label="Tillbaka">
+                <button type="button" onClick={currentStep === 0 ? handleClearAndClose : handlePrev} className="p-2 -ml-2 rounded-full hover:bg-muted transition-colors" aria-label="Tillbaka">
                   {currentStep === 0 ? <X className="w-5 h-5 text-muted-foreground" /> : <ChevronLeft className="w-5 h-5 text-muted-foreground" />}
                 </button>
                 <div className="flex-1 bg-muted h-1 rounded-full overflow-hidden">
@@ -547,7 +531,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                   />
                 </div>
                 <span className="text-xs text-muted-foreground tabular-nums text-right">{currentStep + 1}/{mobileSteps.length}</span>
-                <button type="button" onClick={() => onOpenChange(false)} className="p-2 -mr-2 rounded-full hover:bg-muted transition-colors" aria-label="Stäng">
+                <button type="button" onClick={handleClearAndClose} className="p-2 -mr-2 rounded-full hover:bg-muted transition-colors" aria-label="Stäng">
                   <X className="w-5 h-5 text-muted-foreground" />
                 </button>
               </div>
@@ -636,7 +620,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
   }
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={(val) => { if (!val) handleClearAndClose(); else onOpenChange(val); }}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto bg-background rounded-2xl p-0">
         <div className="p-6 pb-0">
           <DialogHeader>
