@@ -84,12 +84,26 @@
 
   html {
     scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
   }
 
   body {
     @apply bg-background text-foreground antialiased;
-    /* SF Pro font stack - uses system fonts on Apple devices, falls back to Inter/system fonts */
     font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, sans-serif;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: none;
+  }
+
+  /* GPU-accelerate all animated/transitioning elements */
+  img, video, svg, [class*="animate-"], [class*="transition-"] {
+    will-change: auto;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  /* Ensure smooth momentum scrolling on all scrollable containers */
+  [class*="overflow-auto"], [class*="overflow-y-auto"], [class*="overflow-scroll"], [class*="overflow-y-scroll"] {
+    -webkit-overflow-scrolling: touch;
   }
 }
 
