@@ -832,7 +832,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
             {/* Form content */}
             <Form {...form}>
               <form className="flex flex-col flex-1 min-h-0">
-                <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-6">
+                <div className="flex-1 min-h-0 overflow-hidden">
                   <AnimatePresence mode="popLayout" initial={false}>
                     <motion.div
                       key={currentStep}
@@ -840,7 +840,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                       animate={{ opacity: 1, x: 0 }}
                       exit={{ opacity: 0, x: -50 }}
                       transition={{ type: "spring", stiffness: 350, damping: 30, mass: 0.8 }}
-                      className="will-change-transform"
+                      className="will-change-transform h-full overflow-y-auto overscroll-contain px-6"
                     >
                       {step.isSummary ? (
                         <div className="pt-2 pb-4">
