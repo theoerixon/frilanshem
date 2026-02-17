@@ -530,89 +530,92 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
 
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="w-full h-[100dvh] max-w-full max-h-full p-0 bg-background rounded-none left-0 top-0 translate-x-0 translate-y-0 overflow-hidden">
-          <div className="flex flex-col h-full">
-            {/* Top bar: close + progress */}
-            <div className="flex items-center gap-3 px-4 pt-4 pb-2">
-              <button type="button" onClick={currentStep === 0 ? () => onOpenChange(false) : handlePrev} className="p-2 -ml-2 rounded-full hover:bg-muted transition-colors" aria-label="Tillbaka">
-                {currentStep === 0 ? <X className="w-5 h-5 text-muted-foreground" /> : <ChevronLeft className="w-5 h-5 text-muted-foreground" />}
-              </button>
-              <div className="flex-1 bg-muted h-1 rounded-full overflow-hidden">
-                <motion.div
-                  className="bg-primary h-full rounded-full"
-                  initial={false}
-                  animate={{ width: `${((currentStep + 1) / mobileSteps.length) * 100}%` }}
-                  transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                />
+        <DialogContent className="w-full h-[100dvh] max-w-full max-h-full p-0 bg-background rounded-none left-0 top-0 translate-x-0 translate-y-0 border-0 [&>button:last-child]:hidden">
+          <Form {...form}>
+            <form className="h-full flex flex-col" style={{ height: '100dvh' }}>
+              {/* Top bar: close + progress - fixed */}
+              <div className="flex-shrink-0 flex items-center gap-3 px-4 pt-4 pb-2">
+                <button type="button" onClick={currentStep === 0 ? () => onOpenChange(false) : handlePrev} className="p-2 -ml-2 rounded-full hover:bg-muted transition-colors" aria-label="Tillbaka">
+                  {currentStep === 0 ? <X className="w-5 h-5 text-muted-foreground" /> : <ChevronLeft className="w-5 h-5 text-muted-foreground" />}
+                </button>
+                <div className="flex-1 bg-muted h-1 rounded-full overflow-hidden">
+                  <motion.div
+                    className="bg-primary h-full rounded-full"
+                    initial={false}
+                    animate={{ width: `${((currentStep + 1) / mobileSteps.length) * 100}%` }}
+                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                  />
+                </div>
+                <span className="text-xs text-muted-foreground tabular-nums w-8 text-right">{currentStep + 1}/{mobileSteps.length}</span>
               </div>
-              <span className="text-xs text-muted-foreground tabular-nums w-8 text-right">{currentStep + 1}/{mobileSteps.length}</span>
-            </div>
 
-            {/* Step header */}
-            <div className="px-6 pt-2 pb-3">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={currentStep}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.15 }}
-                >
-                  <h2 className="text-xl font-semibold">{step.title}</h2>
-                  <p className="text-muted-foreground text-sm mt-0.5">{step.subtitle}</p>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-
-            {/* Scrollable content */}
-            <Form {...form}>
-              <form className="flex flex-col flex-1 min-h-0">
-                <div ref={scrollRef} className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
+              {/* Scrollable area: header + content */}
+              <div
+                ref={scrollRef}
+                className="flex-1 overflow-y-auto overscroll-contain"
+                style={{ minHeight: 0, WebkitOverflowScrolling: 'touch' }}
+              >
+                {/* Step header */}
+                <div className="px-6 pt-2 pb-3">
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.div
                       key={currentStep}
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.15 }}
-                      className="px-6 pb-4"
                     >
-                      {step.isSummary ? (
-                        <div className="pt-1">{renderSummary()}</div>
-                      ) : (
-                        <div className="py-2 max-w-sm mx-auto w-full">
-                          {step.fields.map(f => <div key={f}>{renderMobileField(f)}</div>)}
-                        </div>
-                      )}
+                      <h2 className="text-xl font-semibold">{step.title}</h2>
+                      <p className="text-muted-foreground text-sm mt-0.5">{step.subtitle}</p>
                     </motion.div>
                   </AnimatePresence>
                 </div>
 
-                {/* Bottom navigation */}
-                <div className="px-6 pt-3 pb-2 flex-shrink-0 border-t border-border/20 bg-background" style={{ paddingBottom: 'max(env(safe-area-inset-bottom, 0px), 1.25rem)' }}>
-                  {isLastStep ? (
-                    <>
-                      <button type="button" onClick={handleMobileSubmit} disabled={isSubmitting}
-                        className="w-full h-13 bg-primary text-primary-foreground font-semibold rounded-full hover:opacity-90 transition-opacity disabled:opacity-50 text-[15px]"
-                      >
-                        {isSubmitting ? "Skickar..." : "Skicka förfrågan"}
-                      </button>
-                      <p className="text-[11px] text-muted-foreground text-center mt-2.5">
-                        Genom att skicka godkänner du våra villkor och integritetspolicy.
-                      </p>
-                    </>
-                  ) : (
-                    <button type="button" onClick={handleNext}
-                      className="w-full h-13 bg-primary text-primary-foreground font-semibold rounded-full hover:opacity-90 transition-opacity flex items-center justify-center gap-2 text-[15px]"
+                {/* Step content */}
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={currentStep}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.15 }}
+                    className="px-6 pb-6"
+                  >
+                    {step.isSummary ? (
+                      <div className="pt-1">{renderSummary()}</div>
+                    ) : (
+                      <div className="py-2 max-w-sm mx-auto w-full">
+                        {step.fields.map(f => <div key={f}>{renderMobileField(f)}</div>)}
+                      </div>
+                    )}
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              {/* Bottom navigation - fixed */}
+              <div className="flex-shrink-0 px-6 pt-3 pb-2 border-t border-border/20 bg-background" style={{ paddingBottom: 'max(env(safe-area-inset-bottom, 0px), 1.25rem)' }}>
+                {isLastStep ? (
+                  <>
+                    <button type="button" onClick={handleMobileSubmit} disabled={isSubmitting}
+                      className="w-full h-13 bg-primary text-primary-foreground font-semibold rounded-full hover:opacity-90 transition-opacity disabled:opacity-50 text-[15px]"
                     >
-                      Nästa
-                      <ChevronRight className="w-4 h-4" />
+                      {isSubmitting ? "Skickar..." : "Skicka förfrågan"}
                     </button>
-                  )}
-                </div>
-              </form>
-            </Form>
-          </div>
+                    <p className="text-[11px] text-muted-foreground text-center mt-2.5">
+                      Genom att skicka godkänner du våra villkor och integritetspolicy.
+                    </p>
+                  </>
+                ) : (
+                  <button type="button" onClick={handleNext}
+                    className="w-full h-13 bg-primary text-primary-foreground font-semibold rounded-full hover:opacity-90 transition-opacity flex items-center justify-center gap-2 text-[15px]"
+                  >
+                    Nästa
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+            </form>
+          </Form>
         </DialogContent>
       </Dialog>
     );
