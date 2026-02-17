@@ -1,61 +1,77 @@
 
 
-# Forenkla "Ansok gratis"-formularet
+# Fix: Kategoriväljaren och scroll i "Ansök gratis"-formuläret
 
-## Problem idag
-Formularet har **12 steg** pa mobilen -- ett falt per steg. Det ar for manga klick for kunden. Dessutom kan vissa falt tas bort eller kombineras for att gora processen snabbare.
+## Problemet
 
-## Forandringar
+Kategorierna i "Vad behöver du hjälp med?" klipps av och scroll fungerar inte. Grundorsaken ar tva lager av `AnimatePresence mode="popLayout"`:
 
-### 1. Minska antalet steg fran 12 till 6
+1. **I RequestFreelancerModal** (rad 566): Varje steg animeras med `popLayout`, vilket gor att innehallet far `position: absolute` under transition. Scrollcontainern vet inte hur hogt innehallet ar.
+2. **I ServiceCategoryPicker** (rad 194-195): Ytterligare en `AnimatePresence mode="popLayout"` med `overflow-hidden` pa foraldradiven -- detta klipper bort allt som sticker ut fran den (felaktigt) beraknade hojden.
 
-Nuvarande 12 steg kombineras till 6 steg:
+---
 
-| Steg | Innehall | Andring |
-|------|----------|---------|
-| 1 | Namn + E-post + Telefon | Tre kontaktfalt pa en sida |
-| 2 | Kategori + Uppdragstitel | Kombinerat -- vad behover du? |
-| 3 | Beskrivning | Eget steg (storrt textfalt) |
-| 4 | Budget + Tidsram | **Klickbara kort** istallet for dropdowns |
-| 5 | Lan (bara lan, kommun/stad valfritt) | Forenklat |
-| 6 | Sammanfattning | Granska och skicka |
+## Losning
 
-### 2. Ta bort falt fran forsta formularet
+### 1. ServiceCategoryPicker -- ta bort overflow-hidden och byt animationsmode
 
-- **Personnummer** -- tas bort fran formularet. Det kan samlas in senare i processen nar det verkligen behovs, inte nar kunden bara vill gora en forfragan.
-- **Foretagsnamn** -- tas bort fran forsta formularet (valfritt falt som saktar ner).
-- Validerings-schemat (zod) uppdateras sa dessa falt ar helt valfria/borttagna.
+**Fil:** `src/components/ServiceCategoryPicker.tsx`
 
-### 3. Budget och tidsram som klickbara kort
+- Byt `overflow-hidden` pa wrapper-diven (rad 194) till `overflow-visible` eller ta bort den helt
+- Byt `AnimatePresence mode="popLayout"` till `mode="wait"` -- detta anvander inte absolute positioning och laster innehallet styra hojden korrekt
+- Justera animationen till opacity-baserad (fade) istallet for x-slide sa att det inte kraver overflow-hidden
 
-Istallet for dropdown-menyer far kunden **tappbara kort** med tydliga alternativ. Varje kort visar beloppet/tidsramen och markeras med en check nar det ar valt. Detta ar snabbare och tydligare an att oppna en dropdown.
+### 2. RequestFreelancerModal -- byt till mode="wait" for steganimation
 
-### 4. Plats -- bara lan
+**Fil:** `src/components/RequestFreelancerModal.tsx`
 
-Forenklas till enbart ett val av lan. Kommun och stad gors helt valfria och dolda bakom en "Lagg till mer detaljer"-lank for de som vill specificera.
+- Byt `AnimatePresence mode="popLayout"` (rad 566) till `mode="wait"`
+- Detta saker att varje steg far sin naturliga hojd i DOM:en innan nasta steg visas
+- Scrollcontainern (`overflow-y-auto`, rad 565) kan da korrekt berakna hojden och tillata scroll
 
-### 5. Desktop-formularet
+### 3. Sakerstall att scroll aterstralls vid stegbyte
 
-Desktop-versionen uppdateras ocksa for att matcha -- personnummer och foretag tas bort, layout behalls som en langre form.
+- Lagg till en `useEffect` eller `ref`-baserad scroll-reset: nar `currentStep` andras, scrolla tillbaka till toppen av scrollcontainern
+- Detta forhindrar att anvandaren hamnar mitt i en lang lista nar de gar tillbaka fran underkategorier
 
 ---
 
 ## Tekniska detaljer
 
-### Fil som andras
-- `src/components/RequestFreelancerModal.tsx`
+### ServiceCategoryPicker.tsx
 
-### Specifika andringar
+```text
+Rad 194: <div className="relative overflow-hidden">
+  Andras till: <div className="relative">
 
-**Zod-schema**: Ta bort `personnummer` (obligatoriskt) och `company` fran schemat. Behall `county` som obligatoriskt, `municipality` och `city` som valfria.
+Rad 195: <AnimatePresence mode="popLayout" ...>
+  Andras till: <AnimatePresence mode="wait" ...>
 
-**mobileSteps-array**: Reduceras fran 12 till 6 poster med flera falt per steg.
+motion.div-animationerna andras fran x-baserade slides till
+opacity-baserade fades (initial/exit: opacity 0, animate: opacity 1)
+```
 
-**renderMobileField**: Uppdateras for att rendera flera falt per steg. Budget/tidsram far en ny "tappable card"-komponent (inline) med styling som matchar det svart-vita premium-temat.
+### RequestFreelancerModal.tsx
 
-**renderSummary**: Uppdateras for att exkludera personnummer och foretagsnamn.
+```text
+Rad 565-566:
+  <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain relative">
+    <AnimatePresence mode="popLayout" ...>
 
-**Desktop-formularet**: Tar bort personnummer- och foretags-falten, behalller den befintliga layouten i ovrigt.
+Andras till:
+  <div ref={scrollRef} className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
+    <AnimatePresence mode="wait" ...>
 
-**Databasinladdning**: `personnummer` och `company` skickas som `null` vid insert (kolumnerna behaljs i databasen for framtida anvandning).
+Ny useEffect:
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ top: 0 });
+  }, [currentStep]);
+```
+
+### Resultat
+
+- Alla 15 kategorier i rutnatet syns utan att klippas
+- Underkategorilistorna gar att scrolla genom helt
+- Scroll aterstralls till toppen vid varje stegbyte
+- Animationerna behaljs men med fade istallet for slide (enklare, inga overflow-problem)
 
