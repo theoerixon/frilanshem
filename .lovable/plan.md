@@ -1,77 +1,43 @@
 
 
-# Fix: Kategoriväljaren och scroll i "Ansök gratis"-formuläret
+## Nollstallning av "Ansok gratis"-formularet vid stangning + UX-forbattringar
 
-## Problemet
+### 1. Formularet nollstalls alltid vid stangning
 
-Kategorierna i "Vad behöver du hjälp med?" klipps av och scroll fungerar inte. Grundorsaken ar tva lager av `AnimatePresence mode="popLayout"`:
+**Problem:** Nar man stanger formularet (via X-knappen, klickar utanfor, eller trycker Escape) nollstalls bara steget men inte formulardata. Dessutom aterstar draft-persistensen sparad data nar formularet oppnas igen, sa man hamnar mitt i ett gammalt utkast.
 
-1. **I RequestFreelancerModal** (rad 566): Varje steg animeras med `popLayout`, vilket gor att innehallet far `position: absolute` under transition. Scrollcontainern vet inte hur hogt innehallet ar.
-2. **I ServiceCategoryPicker** (rad 194-195): Ytterligare en `AnimatePresence mode="popLayout"` med `overflow-hidden` pa foraldradiven -- detta klipper bort allt som sticker ut fran den (felaktigt) beraknade hojden.
+**Losning:** Ersatt alla `onOpenChange`-anrop med `handleClearAndClose` sa att `form.reset()` och `localStorage.removeItem(STORAGE_KEY)` alltid kors vid stangning. Detta galler:
+- Mobil: X-knappen (step 0), stang-knappen (hoger), och Dialogs `onOpenChange`
+- Desktop: Dialogs `onOpenChange`
+- Draft-persistensen tas bort sa formularet alltid borjar fran borjan
 
----
+**Filer som andras:**
+- `src/components/RequestFreelancerModal.tsx`
 
-## Losning
+### 2. UX-genomgang och forbattringar
 
-### 1. ServiceCategoryPicker -- ta bort overflow-hidden och byt animationsmode
+Efter genomgang av alla sidor ar den overordnade kvaliteten hog. Foljande smarre forbattringar hojder upplevelsen ytterligare:
 
-**Fil:** `src/components/ServiceCategoryPicker.tsx`
+**a) Ta bort draft-aterstallning helt**
+- Kommentera bort eller ta bort `useEffect` som laser fran `localStorage` (rad 160-175)
+- Formularet ska alltid starta rent
 
-- Byt `overflow-hidden` pa wrapper-diven (rad 194) till `overflow-visible` eller ta bort den helt
-- Byt `AnimatePresence mode="popLayout"` till `mode="wait"` -- detta anvander inte absolute positioning och laster innehallet styra hojden korrekt
-- Justera animationen till opacity-baserad (fade) istallet for x-slide sa att det inte kraver overflow-hidden
-
-### 2. RequestFreelancerModal -- byt till mode="wait" for steganimation
-
-**Fil:** `src/components/RequestFreelancerModal.tsx`
-
-- Byt `AnimatePresence mode="popLayout"` (rad 566) till `mode="wait"`
-- Detta saker att varje steg far sin naturliga hojd i DOM:en innan nasta steg visas
-- Scrollcontainern (`overflow-y-auto`, rad 565) kan da korrekt berakna hojden och tillata scroll
-
-### 3. Sakerstall att scroll aterstralls vid stegbyte
-
-- Lagg till en `useEffect` eller `ref`-baserad scroll-reset: nar `currentStep` andras, scrolla tillbaka till toppen av scrollcontainern
-- Detta forhindrar att anvandaren hamnar mitt i en lang lista nar de gar tillbaka fran underkategorier
+**b) Saker att aterstallningen ar komplett**
+- `handleClearAndClose` kor redan `form.reset()`, `clearDraft()`, och `setCurrentStep(0)` -- detta ar korrekt
+- Lagg till `setShowLocationDetails(false)` for att aven nollstalla plats-detaljer
 
 ---
 
-## Tekniska detaljer
+### Teknisk sammanfattning
 
-### ServiceCategoryPicker.tsx
+Andringar i `RequestFreelancerModal.tsx`:
 
-```text
-Rad 194: <div className="relative overflow-hidden">
-  Andras till: <div className="relative">
+1. **Rad 160-175**: Ta bort eller inaktivera draft-aterstallning (useEffect som laser fran localStorage)
+2. **Rad 231**: Uppdatera `handleClose` till att ocksa gora `form.reset()` och `clearDraft()`  
+3. **Rad 232**: Lagg till `setShowLocationDetails(false)` i `handleClearAndClose`
+4. **Rad 532 (mobil)**: Byt `onOpenChange` till en wrapper som kaller `handleClearAndClose`
+5. **Rad 538, 550**: Byt `() => onOpenChange(false)` till `handleClearAndClose`
+6. **Rad 639 (desktop)**: Byt `onOpenChange` till en wrapper som kaller `handleClearAndClose`
 
-Rad 195: <AnimatePresence mode="popLayout" ...>
-  Andras till: <AnimatePresence mode="wait" ...>
-
-motion.div-animationerna andras fran x-baserade slides till
-opacity-baserade fades (initial/exit: opacity 0, animate: opacity 1)
-```
-
-### RequestFreelancerModal.tsx
-
-```text
-Rad 565-566:
-  <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain relative">
-    <AnimatePresence mode="popLayout" ...>
-
-Andras till:
-  <div ref={scrollRef} className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
-    <AnimatePresence mode="wait" ...>
-
-Ny useEffect:
-  useEffect(() => {
-    scrollRef.current?.scrollTo({ top: 0 });
-  }, [currentStep]);
-```
-
-### Resultat
-
-- Alla 15 kategorier i rutnatet syns utan att klippas
-- Underkategorilistorna gar att scrolla genom helt
-- Scroll aterstralls till toppen vid varje stegbyte
-- Animationerna behaljs men med fade istallet for slide (enklare, inga overflow-problem)
+Resultatet: formularet borjar alltid fran steg 1 med tomma falt, oavsett hur man stanger det.
 
