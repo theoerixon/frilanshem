@@ -270,6 +270,10 @@
   opacity: 0.85;
 }
 
+.dark .emoji-mono {
+  opacity: 0.55;
+}
+
 /* Hide scrollbar */
 .scrollbar-none {
   -ms-overflow-style: none;
