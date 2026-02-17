@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useRef, useCallback } from "react";
 import { Search, Check, ChevronDown, X, PenLine } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { serviceCategories, getServiceCategoryLabel, getServiceMainCategoryLabel } from "@/data/serviceCategories";
@@ -46,10 +46,21 @@ const ServiceCategoryPicker = ({ value, onValueChange, className }: ServiceCateg
     return expandedGroup ? [expandedGroup] : [];
   }, [search, filteredCategories, expandedGroup]);
 
-  const handleToggleGroup = (groupId: string) => {
-    if (search.trim()) return; // Don't toggle during search
-    setExpandedGroup(prev => prev === groupId ? null : groupId);
-  };
+  const groupRefs = useRef<Record<string, HTMLDivElement | null>>({});
+
+  const handleToggleGroup = useCallback((groupId: string) => {
+    if (search.trim()) return;
+    setExpandedGroup(prev => {
+      const next = prev === groupId ? null : groupId;
+      if (next) {
+        // Scroll the expanded group into view after the animation starts
+        setTimeout(() => {
+          groupRefs.current[next]?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }, 100);
+      }
+      return next;
+    });
+  }, [search]);
 
   const handleSelect = (subcategoryValue: string) => {
     onValueChange(subcategoryValue);
@@ -148,6 +159,7 @@ const ServiceCategoryPicker = ({ value, onValueChange, className }: ServiceCateg
 
             return (
               <div
+                ref={(el) => { groupRefs.current[cat.id] = el; }}
                 key={cat.id}
                 className={cn(
                   "rounded-xl border transition-all duration-200 overflow-hidden",
