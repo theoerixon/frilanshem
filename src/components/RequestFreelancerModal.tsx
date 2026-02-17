@@ -562,7 +562,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
             {/* Scrollable content */}
             <Form {...form}>
               <form className="flex flex-col flex-1 min-h-0">
-                <div className="flex-1 min-h-0 overflow-hidden relative">
+                <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain relative">
                   <AnimatePresence mode="popLayout" initial={false} custom={direction}>
                     <motion.div
                       key={currentStep}
@@ -571,7 +571,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                       animate={{ opacity: 1, x: 0 }}
                       exit={{ opacity: 0, x: direction * -60 }}
                       transition={{ type: "spring", stiffness: 400, damping: 35, mass: 0.8 }}
-                      className="h-full overflow-y-auto overscroll-contain px-6 pb-4"
+                      className="px-6 pb-4"
                     >
                       {step.isSummary ? (
                         <div className="pt-1">{renderSummary()}</div>
