@@ -548,13 +548,14 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
               >
                 {/* Step header */}
                 <div className="px-6 pt-2 pb-3">
-                  <AnimatePresence mode="wait" initial={false}>
+                  <AnimatePresence mode="wait" initial={false} custom={direction}>
                     <motion.div
                       key={currentStep}
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
-                      transition={{ duration: 0.15 }}
+                      custom={direction}
+                      initial={{ opacity: 0, x: direction * 40 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: direction * -40 }}
+                      transition={{ type: "spring", stiffness: 400, damping: 35, mass: 0.8 }}
                     >
                       <h2 className="text-xl font-semibold">{step.title}</h2>
                       <p className="text-muted-foreground text-sm mt-0.5">{step.subtitle}</p>
@@ -563,13 +564,14 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                 </div>
 
                 {/* Step content */}
-                <AnimatePresence mode="wait" initial={false}>
+                <AnimatePresence mode="wait" initial={false} custom={direction}>
                   <motion.div
                     key={currentStep}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.15 }}
+                    custom={direction}
+                    initial={{ opacity: 0, x: direction * 60 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: direction * -60 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 35, mass: 0.8 }}
                     className="px-6 pb-6"
                   >
                     {step.isSummary ? (
