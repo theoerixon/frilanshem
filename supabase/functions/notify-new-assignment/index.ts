@@ -6,7 +6,7 @@ const ELKS_API_USERNAME = Deno.env.get("ELKS_API_USERNAME");
 const ELKS_API_PASSWORD = Deno.env.get("ELKS_API_PASSWORD");
 const ELKS_SENDER = Deno.env.get("ELKS_SENDER") || "Frilanshem";
 
-const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/brand%2Flogo.png";
+const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/logo.png";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",

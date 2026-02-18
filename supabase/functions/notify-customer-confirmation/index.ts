@@ -135,93 +135,80 @@ const handler = async (req: Request): Promise<Response> => {
     const budgetLabel = BUDGET_LABELS[data.budget] || data.budget;
     const timelineLabel = TIMELINE_LABELS[data.timeline] || data.timeline;
 
+    const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/logo.png";
+    
     const codeSection = uniqueCode ? `
-      <div style="background: linear-gradient(135deg, #d4a418 0%, #f0c850 100%); padding: 30px; border-radius: 12px; margin: 25px 0; text-align: center;">
-        <h3 style="color: #000; font-size: 16px; margin: 0 0 10px; font-weight: 600;">Din unika uppföljningskod</h3>
-        <p style="color: rgba(0,0,0,0.7); font-size: 14px; margin: 0 0 15px;">Använd denna kod för att följa din förfrågan på vår hemsida</p>
-        <div style="background: rgba(255,255,255,0.95); border-radius: 8px; padding: 20px; display: inline-block; min-width: 200px;">
-          <code style="font-family: 'Courier New', monospace; font-size: 28px; font-weight: bold; letter-spacing: 4px; color: #000;">${uniqueCode}</code>
-        </div>
-        <p style="color: rgba(0,0,0,0.6); font-size: 12px; margin: 15px 0 0;">Klicka för att kopiera och spara koden</p>
+      <div style="background: #151515; border: 2px solid #333; border-radius: 12px; padding: 28px; text-align: center; margin-bottom: 24px;">
+        <p style="margin: 0 0 8px; color: #888888; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Din unika uppföljningskod</p>
+        <p style="margin: 0 0 12px; color: #ffffff; font-size: 36px; font-weight: 800; letter-spacing: 6px; font-family: 'SF Mono', 'Monaco', 'Inconsolata', monospace;">${uniqueCode}</p>
+        <p style="margin: 0; color: #666666; font-size: 12px;">Använd denna kod för att följa din förfrågan</p>
       </div>
-      
-      <div style="background: #f8f4e8; padding: 20px; border-radius: 8px; margin: 25px 0; border-left: 4px solid #d4a418;">
-        <h4 style="color: #b8941a; margin: 0 0 10px; font-size: 14px;">Så använder du din kod</h4>
-        <ol style="margin: 0; padding-left: 20px; color: #333;">
-          <li style="margin-bottom: 8px;">Gå till <a href="https://frilanshem.lovable.app" style="color: #d4a418; text-decoration: underline;">frilanshem.lovable.app</a></li>
-          <li style="margin-bottom: 8px;">Klicka på <strong>"Ange din kod"</strong> högst upp på sidan</li>
-          <li style="margin-bottom: 8px;">Ange din kod för att se status på din förfrågan</li>
-          <li style="margin-bottom: 0;">När en frilansare tar sig an ditt uppdrag kan du chatta direkt!</li>
-        </ol>
+      <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
+        <p style="margin: 0 0 12px; color: #ffffff; font-size: 15px; font-weight: 600;">Så använder du din kod:</p>
+        <table cellpadding="0" cellspacing="0" style="width: 100%;">
+          <tr><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px;">1. Gå till <a href="https://frilanshem.lovable.app" style="color: #ffffff; text-decoration: none; font-weight: 600;">frilanshem.lovable.app</a></td></tr>
+          <tr><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px;">2. Klicka på "Ange din kod" högst upp</td></tr>
+          <tr><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px;">3. Ange din kod för att se status på din förfrågan</td></tr>
+          <tr><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px;">4. När en frilansare tar sig an ditt uppdrag kan du chatta direkt!</td></tr>
+        </table>
       </div>
     ` : '';
 
     const emailHtml = `
       <!DOCTYPE html>
       <html>
-      <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      </head>
-      <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f5f5f5;">
-        <div style="background: linear-gradient(135deg, #d4a418 0%, #f0c850 100%); padding: 40px 30px; border-radius: 12px 12px 0 0; text-align: center;">
-          <img src="https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/brand%2Flogo.png" alt="Frilanshem" style="height: 36px; margin-bottom: 16px;" />
-          <h1 style="color: #000; margin: 0; font-size: 28px;">✓ Tack för din förfrågan!</h1>
-          <p style="color: rgba(0,0,0,0.7); margin: 10px 0 0; font-size: 16px;">Vi har tagit emot ditt uppdrag</p>
-        </div>
-        
-        <div style="background: white; padding: 40px 30px; border-radius: 0 0 12px 12px;">
-          <p style="font-size: 16px; margin-top: 0;">Hej ${safeName}!</p>
-          
-          <p style="color: #666;">Vi har mottagit din förfrågan och börjar genast leta efter den perfekta frilansaren för ditt projekt.</p>
-          
-          ${codeSection}
-          
-          <div style="background: #f8f9fa; padding: 25px; border-radius: 8px; margin: 25px 0;">
-            <h3 style="color: #333; font-size: 16px; margin-top: 0; margin-bottom: 15px;">Din förfrågan</h3>
-            <table style="width: 100%; border-collapse: collapse;">
-              <tr>
-                <td style="padding: 8px 0; color: #666; width: 120px;">Uppdrag:</td>
-                <td style="padding: 8px 0; font-weight: 600;">${safeTitle}</td>
-              </tr>
-              <tr>
-                <td style="padding: 8px 0; color: #666;">Kategori:</td>
-                <td style="padding: 8px 0;">${escapeHtml(categoryLabel)}</td>
-              </tr>
-              <tr>
-                <td style="padding: 8px 0; color: #666;">Budget:</td>
-                <td style="padding: 8px 0;">${escapeHtml(budgetLabel)}</td>
-              </tr>
-              <tr>
-                <td style="padding: 8px 0; color: #666;">Tidsram:</td>
-                <td style="padding: 8px 0;">${escapeHtml(timelineLabel)}</td>
-              </tr>
+      <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
+      <body style="margin: 0; padding: 0; background-color: #000000; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+        <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #000000; padding: 40px 16px;">
+          <tr><td align="center">
+            <table width="560" cellpadding="0" cellspacing="0" style="max-width: 560px; width: 100%;">
+              <tr><td style="background: #000000; border-radius: 16px 16px 0 0; padding: 40px 32px; text-align: center; border-bottom: 1px solid #222;">
+                <img src="${logoUrl}" alt="Frilanshem" style="height: 48px; margin-bottom: 12px;" />
+                <p style="color: #ffffff; font-size: 16px; font-weight: 700; margin: 0 0 8px;">Frilanshem</p>
+                <p style="color: #999999; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; margin: 0; font-weight: 500;">Din väg till rätt frilansare</p>
+              </td></tr>
+              <tr><td style="background: #0a0a0a; padding: 40px 32px;">
+                <h1 style="font-size: 24px; color: #ffffff; margin: 0 0 8px; font-weight: 700;">Tack för din förfrågan!</h1>
+                <p style="color: #a0a0a0; font-size: 15px; line-height: 1.7; margin: 0 0 28px;">
+                  Hej <strong style="color: #ffffff;">${safeName}</strong>, vi har mottagit din förfrågan och börjar genast leta efter den perfekta frilansaren för ditt projekt.
+                </p>
+                
+                ${codeSection}
+                
+                <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
+                  <p style="margin: 0 0 4px; color: #888888; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Din förfrågan</p>
+                  <table cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 12px;">
+                    <tr><td style="padding: 6px 0; color: #888888; font-size: 14px; width: 100px;">Uppdrag:</td><td style="padding: 6px 0; color: #ffffff; font-size: 14px; font-weight: 600;">${safeTitle}</td></tr>
+                    <tr><td style="padding: 6px 0; color: #888888; font-size: 14px;">Kategori:</td><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px;">${escapeHtml(categoryLabel)}</td></tr>
+                    <tr><td style="padding: 6px 0; color: #888888; font-size: 14px;">Budget:</td><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px;">${escapeHtml(budgetLabel)}</td></tr>
+                    <tr><td style="padding: 6px 0; color: #888888; font-size: 14px;">Tidsram:</td><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px;">${escapeHtml(timelineLabel)}</td></tr>
+                  </table>
+                </div>
+                
+                <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
+                  <p style="margin: 0 0 12px; color: #ffffff; font-size: 15px; font-weight: 600;">Vad händer nu?</p>
+                  <table cellpadding="0" cellspacing="0" style="width: 100%;">
+                    <tr><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px;">1. Vi granskar din förfrågan och matchar dig med lämpliga frilansare</td></tr>
+                    <tr><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px;">2. Du får ett mail när en frilansare tar sig an ditt uppdrag</td></tr>
+                    <tr><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px;">3. Ni kommer överens om detaljer och påbörjar samarbetet</td></tr>
+                  </table>
+                </div>
+                
+                <div style="text-align: center; margin-bottom: 24px;">
+                  <a href="https://frilanshem.lovable.app" style="display: inline-block; background: #ffffff; color: #000000; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px;">Besök Frilanshem →</a>
+                </div>
+                
+                <div style="background: #1a1a0a; border: 1px solid #333300; border-radius: 8px; padding: 14px 18px;">
+                  <p style="margin: 0; color: #cccc88; font-size: 13px;">⚠️ <strong>Viktigt:</strong> Spara din kod! Du behöver den för att följa din förfrågan.</p>
+                </div>
+              </td></tr>
+              <tr><td style="background: #000000; border-radius: 0 0 16px 16px; padding: 24px 32px; text-align: center; border-top: 1px solid #222;">
+                <p style="margin: 0 0 4px; color: #ffffff; font-size: 14px; font-weight: 600;">Frilanshem</p>
+                <p style="margin: 0; color: #666666; font-size: 12px; letter-spacing: 1px; text-transform: uppercase;">Din väg till rätt frilansare</p>
+              </td></tr>
             </table>
-          </div>
-          
-          <div style="background: #e8f5e9; padding: 20px; border-radius: 8px; margin: 25px 0; border-left: 4px solid #16a34a;">
-            <h4 style="color: #16a34a; margin: 0 0 10px; font-size: 14px;">Vad händer nu?</h4>
-            <ol style="margin: 0; padding-left: 20px; color: #333;">
-              <li style="margin-bottom: 8px;">Vi granskar din förfrågan och matchar dig med lämpliga frilansare</li>
-              <li style="margin-bottom: 8px;">Du får ett mail när en frilansare tar sig an ditt uppdrag</li>
-              <li style="margin-bottom: 8px;">Använd din kod ovan för att följa statusen och chatta</li>
-              <li style="margin-bottom: 0;">Ni kommer överens om detaljer och påbörjar samarbetet</li>
-            </ol>
-          </div>
-          
-          <p style="color: #666; font-size: 14px;">Har du frågor? Svara på detta mail så hjälper vi dig!</p>
-          
-          <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee;">
-            <a href="https://frilanshem.lovable.app" style="display: inline-block; background: linear-gradient(135deg, #d4a418 0%, #f0c850 100%); color: #000; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 14px;">
-              Besök Frilanshem
-            </a>
-          </div>
-        </div>
-        
-        <div style="text-align: center; padding: 20px; color: #999; font-size: 12px;">
-          <p style="margin: 0;">© ${new Date().getFullYear()} Frilanshem. Alla rättigheter förbehållna.</p>
-          <p style="margin: 5px 0 0;">Detta är ett automatiskt meddelande.</p>
-        </div>
+          </td></tr>
+        </table>
       </body>
       </html>
     `;

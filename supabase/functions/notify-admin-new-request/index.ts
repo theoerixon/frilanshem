@@ -175,53 +175,55 @@ const handler = async (req: Request): Promise<Response> => {
     const safeTitle = escapeHtml(data.title.slice(0, 200));
     const safeDescription = escapeHtml(data.description.slice(0, 5000));
 
+    const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/logo.png";
     const emailHtml = `
       <!DOCTYPE html>
       <html>
-      <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      </head>
-      <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
-        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; border-radius: 12px 12px 0 0; text-align: center;">
-          <img src="https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/brand%2Flogo.png" alt="Frilanshem" style="height: 36px; margin-bottom: 16px;" />
-          <h1 style="color: white; margin: 0; font-size: 24px;">🆕 Ny kundförfrågan</h1>
-        </div>
-        
-        <div style="background: #f8f9fa; padding: 30px; border: 1px solid #e9ecef; border-top: none;">
-          <h2 style="color: #333; margin-top: 0; font-size: 20px;">${safeTitle}</h2>
-          
-          <div style="background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-            <h3 style="color: #666; font-size: 14px; text-transform: uppercase; margin-top: 0;">Kontaktuppgifter</h3>
-            <p style="margin: 8px 0;"><strong>Namn:</strong> ${safeName}</p>
-            <p style="margin: 8px 0;"><strong>E-post:</strong> <a href="mailto:${safeEmail}" style="color: #667eea;">${safeEmail}</a></p>
-            <p style="margin: 8px 0;"><strong>Telefon:</strong> <a href="tel:${safePhone}" style="color: #667eea;">${safePhone}</a></p>
-            ${safeCompany ? `<p style="margin: 8px 0;"><strong>Företag:</strong> ${safeCompany}</p>` : ''}
-          </div>
-          
-          <div style="background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-            <h3 style="color: #666; font-size: 14px; text-transform: uppercase; margin-top: 0;">Uppdragsdetaljer</h3>
-            <p style="margin: 8px 0;"><strong>Kategori:</strong> ${escapeHtml(categoryLabel)}</p>
-            <p style="margin: 8px 0;"><strong>Beskrivning:</strong></p>
-            <p style="margin: 8px 0; background: #f8f9fa; padding: 15px; border-radius: 6px; white-space: pre-wrap;">${safeDescription}</p>
-          </div>
-          
-          <div style="background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-            <h3 style="color: #666; font-size: 14px; text-transform: uppercase; margin-top: 0;">Budget & Tidsram</h3>
-            <p style="margin: 8px 0;"><strong>Budget:</strong> ${escapeHtml(budgetLabel)}</p>
-            <p style="margin: 8px 0;"><strong>Tidsram:</strong> ${escapeHtml(timelineLabel)}</p>
-          </div>
-          
-          <div style="text-align: center; margin-top: 30px;">
-            <a href="https://frilanshem.lovable.app/admin" style="display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-weight: 600;">
-              Öppna adminpanelen
-            </a>
-          </div>
-        </div>
-        
-        <div style="text-align: center; padding: 20px; color: #999; font-size: 12px;">
-          <p>Detta är ett automatiskt meddelande från Frilanshem</p>
-        </div>
+      <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
+      <body style="margin: 0; padding: 0; background-color: #000000; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+        <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #000000; padding: 40px 16px;">
+          <tr><td align="center">
+            <table width="560" cellpadding="0" cellspacing="0" style="max-width: 560px; width: 100%;">
+              <tr><td style="background: #000000; border-radius: 16px 16px 0 0; padding: 40px 32px; text-align: center; border-bottom: 1px solid #222;">
+                <img src="${logoUrl}" alt="Frilanshem" style="height: 48px; margin-bottom: 12px;" />
+                <p style="color: #ffffff; font-size: 16px; font-weight: 700; margin: 0 0 8px;">Frilanshem</p>
+                <p style="color: #999999; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; margin: 0; font-weight: 500;">Admin-notifiering</p>
+              </td></tr>
+              <tr><td style="background: #0a0a0a; padding: 40px 32px;">
+                <h1 style="font-size: 24px; color: #ffffff; margin: 0 0 8px; font-weight: 700;">🆕 Ny kundförfrågan</h1>
+                <p style="color: #a0a0a0; font-size: 15px; line-height: 1.7; margin: 0 0 28px;">${safeTitle}</p>
+                
+                <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 24px; margin-bottom: 20px;">
+                  <p style="margin: 0 0 4px; color: #888888; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Kontaktuppgifter</p>
+                  <table cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 12px;">
+                    <tr><td style="padding: 6px 0; color: #888888; font-size: 14px; width: 80px;">Namn:</td><td style="padding: 6px 0; color: #ffffff; font-size: 14px; font-weight: 600;">${safeName}</td></tr>
+                    <tr><td style="padding: 6px 0; color: #888888; font-size: 14px;">E-post:</td><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px;">${safeEmail}</td></tr>
+                    <tr><td style="padding: 6px 0; color: #888888; font-size: 14px;">Telefon:</td><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px;">${safePhone}</td></tr>
+                    ${safeCompany ? `<tr><td style="padding: 6px 0; color: #888888; font-size: 14px;">Företag:</td><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px;">${safeCompany}</td></tr>` : ''}
+                  </table>
+                </div>
+                
+                <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 24px; margin-bottom: 20px;">
+                  <p style="margin: 0 0 4px; color: #888888; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Uppdragsdetaljer</p>
+                  <table cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 12px;">
+                    <tr><td style="padding: 6px 0; color: #888888; font-size: 14px; width: 80px;">Kategori:</td><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px;">${escapeHtml(categoryLabel)}</td></tr>
+                    <tr><td style="padding: 6px 0; color: #888888; font-size: 14px;">Budget:</td><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px;">${escapeHtml(budgetLabel)}</td></tr>
+                    <tr><td style="padding: 6px 0; color: #888888; font-size: 14px;">Tidsram:</td><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px;">${escapeHtml(timelineLabel)}</td></tr>
+                  </table>
+                  <p style="margin: 16px 0 0; color: #a0a0a0; font-size: 14px; line-height: 1.6; border-top: 1px solid #2a2a2a; padding-top: 16px;">${safeDescription}</p>
+                </div>
+                
+                <div style="text-align: center;">
+                  <a href="https://frilanshem.lovable.app/admin" style="display: inline-block; background: #ffffff; color: #000000; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px;">Öppna adminpanelen →</a>
+                </div>
+              </td></tr>
+              <tr><td style="background: #000000; border-radius: 0 0 16px 16px; padding: 24px 32px; text-align: center; border-top: 1px solid #222;">
+                <p style="margin: 0 0 4px; color: #ffffff; font-size: 14px; font-weight: 600;">Frilanshem</p>
+                <p style="margin: 0; color: #666666; font-size: 12px; letter-spacing: 1px; text-transform: uppercase;">Admin-notifiering</p>
+              </td></tr>
+            </table>
+          </td></tr>
+        </table>
       </body>
       </html>
     `;
