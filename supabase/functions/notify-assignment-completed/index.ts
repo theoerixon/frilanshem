@@ -88,57 +88,46 @@ const handler = async (req: Request): Promise<Response> => {
     const safeTitle = escapeHtml(data.assignmentTitle.slice(0, 200));
     const reviewUrl = `https://frilanshem.lovable.app/?chat=${data.conversationCode}`;
 
+    const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/logo.png";
     const emailHtml = `
       <!DOCTYPE html>
       <html>
-      <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      </head>
-      <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f5f5f5;">
-        <div style="background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%); padding: 40px 30px; border-radius: 12px 12px 0 0; text-align: center;">
-          <img src="https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/brand%2Flogo.png" alt="Frilanshem" style="height: 36px; margin-bottom: 16px;" />
-          <h1 style="color: #fff; margin: 0; font-size: 28px;">✓ Uppdraget är slutfört!</h1>
-          <p style="color: rgba(255,255,255,0.9); margin: 10px 0 0; font-size: 16px;">${safeTitle}</p>
-        </div>
-        
-        <div style="background: white; padding: 40px 30px; border-radius: 0 0 12px 12px;">
-          <p style="font-size: 16px; margin-top: 0;">Hej ${safeCustomerName}!</p>
-          
-          <p style="color: #666;">
-            Fantastiska nyheter! <strong>${safeFreelancerName}</strong> har markerat ditt uppdrag som slutfört. 
-            Vi hoppas att du är nöjd med resultatet!
-          </p>
-          
-          <div style="background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); padding: 30px; border-radius: 12px; margin: 25px 0; text-align: center;">
-            <h3 style="color: #000; font-size: 18px; margin: 0 0 10px; font-weight: 600;">⭐ Lämna ett omdöme</h3>
-            <p style="color: rgba(0,0,0,0.7); font-size: 14px; margin: 0 0 20px;">
-              Din feedback hjälper andra kunder att hitta rätt frilansare och hjälper ${safeFreelancerName} att förbättras.
-            </p>
-            <a href="${reviewUrl}" style="display: inline-block; background: #000; color: #fff; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 14px;">
-              Lämna omdöme
-            </a>
-          </div>
-          
-          <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 25px 0;">
-            <h4 style="color: #333; font-size: 14px; margin: 0 0 10px;">Din unika kod</h4>
-            <code style="display: inline-block; padding: 10px 20px; background: #e5e7eb; border-radius: 6px; font-family: 'Courier New', monospace; font-size: 18px; font-weight: bold; letter-spacing: 2px;">${data.conversationCode}</code>
-            <p style="color: #666; font-size: 12px; margin: 10px 0 0;">
-              Använd denna kod för att se uppdraget och lämna ditt omdöme.
-            </p>
-          </div>
-          
-          <div style="border-top: 1px solid #eee; padding-top: 20px; margin-top: 25px;">
-            <p style="color: #666; font-size: 14px; margin: 0;">
-              Tack för att du använde Frilanshem! Vi hoppas att du är nöjd med ditt samarbete.
-            </p>
-          </div>
-        </div>
-        
-        <div style="text-align: center; padding: 20px; color: #999; font-size: 12px;">
-          <p style="margin: 0;">© ${new Date().getFullYear()} Frilanshem. Alla rättigheter förbehållna.</p>
-          <p style="margin: 5px 0 0;">Detta är ett automatiskt meddelande.</p>
-        </div>
+      <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
+      <body style="margin: 0; padding: 0; background-color: #000000; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+        <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #000000; padding: 40px 16px;">
+          <tr><td align="center">
+            <table width="560" cellpadding="0" cellspacing="0" style="max-width: 560px; width: 100%;">
+              <tr><td style="background: #000000; border-radius: 16px 16px 0 0; padding: 40px 32px; text-align: center; border-bottom: 1px solid #222;">
+                <img src="${logoUrl}" alt="Frilanshem" style="height: 48px; margin-bottom: 12px;" />
+                <p style="color: #ffffff; font-size: 16px; font-weight: 700; margin: 0 0 8px;">Frilanshem</p>
+                <p style="color: #999999; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; margin: 0; font-weight: 500;">Din väg till rätt frilansare</p>
+              </td></tr>
+              <tr><td style="background: #0a0a0a; padding: 40px 32px;">
+                <h1 style="font-size: 24px; color: #ffffff; margin: 0 0 8px; font-weight: 700;">✓ Uppdraget är slutfört!</h1>
+                <p style="color: #a0a0a0; font-size: 15px; line-height: 1.7; margin: 0 0 28px;">
+                  Hej <strong style="color: #ffffff;">${safeCustomerName}</strong>, fantastiska nyheter! <strong style="color: #ffffff;">${safeFreelancerName}</strong> har markerat ditt uppdrag som slutfört.
+                </p>
+                <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
+                  <p style="margin: 0 0 4px; color: #888888; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Uppdrag</p>
+                  <p style="margin: 0; color: #ffffff; font-size: 16px; font-weight: 600;">${safeTitle}</p>
+                </div>
+                <div style="background: #151515; border: 2px solid #333; border-radius: 12px; padding: 28px; text-align: center; margin-bottom: 24px;">
+                  <p style="margin: 0 0 8px; color: #888888; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Din unika kod</p>
+                  <p style="margin: 0; color: #ffffff; font-size: 28px; font-weight: 800; letter-spacing: 4px; font-family: 'SF Mono', 'Monaco', 'Inconsolata', monospace;">${data.conversationCode}</p>
+                </div>
+                <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 24px; text-align: center; margin-bottom: 24px;">
+                  <p style="margin: 0 0 8px; color: #ffffff; font-size: 16px; font-weight: 600;">⭐ Lämna ett omdöme</p>
+                  <p style="margin: 0 0 16px; color: #a0a0a0; font-size: 14px;">Din feedback hjälper andra kunder och hjälper ${safeFreelancerName} att förbättras.</p>
+                  <a href="${reviewUrl}" style="display: inline-block; background: #ffffff; color: #000000; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px;">Lämna omdöme →</a>
+                </div>
+              </td></tr>
+              <tr><td style="background: #000000; border-radius: 0 0 16px 16px; padding: 24px 32px; text-align: center; border-top: 1px solid #222;">
+                <p style="margin: 0 0 4px; color: #ffffff; font-size: 14px; font-weight: 600;">Frilanshem</p>
+                <p style="margin: 0; color: #666666; font-size: 12px; letter-spacing: 1px; text-transform: uppercase;">Din väg till rätt frilansare</p>
+              </td></tr>
+            </table>
+          </td></tr>
+        </table>
       </body>
       </html>
     `;

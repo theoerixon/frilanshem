@@ -138,70 +138,44 @@ const handler = async (req: Request): Promise<Response> => {
 
     console.log(`Sending approval notification to: ${safeName} (${safeEmail})`);
 
+    const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/logo.png";
     const emailHtml = `
       <!DOCTYPE html>
       <html>
-      <head>
-        <meta charset="utf-8">
-        <style>
-          body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; margin: 0; padding: 0; }
-          .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-          .header { background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%); color: white; padding: 40px 30px; border-radius: 12px 12px 0 0; text-align: center; }
-          .header h1 { margin: 0; font-size: 28px; }
-          .header p { margin: 10px 0 0; opacity: 0.9; font-size: 16px; }
-          .content { background: #f8f9fa; padding: 40px 30px; border-radius: 0 0 12px 12px; }
-          .welcome-box { background: white; padding: 25px; border-radius: 8px; margin-bottom: 25px; text-align: center; }
-          .welcome-box h2 { margin: 0 0 10px; color: #1f2937; font-size: 20px; }
-          .welcome-box p { margin: 0; color: #6b7280; }
-          .features { background: white; padding: 25px; border-radius: 8px; margin-bottom: 25px; }
-          .features h3 { margin: 0 0 15px; color: #1f2937; font-size: 16px; }
-          .feature-item { display: flex; align-items: center; margin-bottom: 12px; }
-          .feature-icon { width: 24px; height: 24px; background: #dcfce7; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 12px; color: #16a34a; font-size: 14px; }
-          .feature-text { color: #4b5563; font-size: 14px; }
-          .cta { text-align: center; margin: 30px 0; }
-          .cta a { display: inline-block; background: #16a34a; color: white; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 16px; }
-          .footer { text-align: center; margin-top: 20px; color: #9ca3af; font-size: 13px; }
-        </style>
-      </head>
-      <body>
-        <div class="container">
-          <div class="header">
-            <img src="https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/brand%2Flogo.png" alt="Frilanshem" style="height: 36px; margin-bottom: 16px;" />
-            <h1>🎉 Grattis, ${escapeHtml(safeName)}!</h1>
-            <p>Ditt konto har blivit godkänt</p>
-          </div>
-          <div class="content">
-            <div class="welcome-box">
-              <h2>Välkommen till Frilanshem!</h2>
-              <p>Du är nu en verifierad frilansare och kan börja ta emot uppdrag.</p>
-            </div>
-            
-            <div class="features">
-              <h3>Vad händer nu?</h3>
-              <div class="feature-item">
-                <div class="feature-icon">✓</div>
-                <div class="feature-text">Du kan nu se och acceptera uppdrag som matchar dina kategorier</div>
-              </div>
-              <div class="feature-item">
-                <div class="feature-icon">✓</div>
-                <div class="feature-text">Lägg till projekt i din portfolio för att stärka din profil</div>
-              </div>
-              <div class="feature-item">
-                <div class="feature-icon">✓</div>
-                <div class="feature-text">Uppdatera din profilbild för ett professionellt intryck</div>
-              </div>
-            </div>
-
-            <div class="cta">
-              <a href="https://frilanshem.se/dashboard">Gå till Dashboard</a>
-            </div>
-            
-            <div class="footer">
-              <p>Har du frågor? Kontakta oss via hemsidan.</p>
-              <p>Detta är ett automatiskt meddelande från Frilanshem.</p>
-            </div>
-          </div>
-        </div>
+      <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
+      <body style="margin: 0; padding: 0; background-color: #000000; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+        <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #000000; padding: 40px 16px;">
+          <tr><td align="center">
+            <table width="560" cellpadding="0" cellspacing="0" style="max-width: 560px; width: 100%;">
+              <tr><td style="background: #000000; border-radius: 16px 16px 0 0; padding: 40px 32px; text-align: center; border-bottom: 1px solid #222;">
+                <img src="${logoUrl}" alt="Frilanshem" style="height: 48px; margin-bottom: 12px;" />
+                <p style="color: #ffffff; font-size: 16px; font-weight: 700; margin: 0 0 8px;">Frilanshem</p>
+                <p style="color: #999999; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; margin: 0; font-weight: 500;">Din väg till rätt frilansare</p>
+              </td></tr>
+              <tr><td style="background: #0a0a0a; padding: 40px 32px;">
+                <h1 style="font-size: 24px; color: #ffffff; margin: 0 0 8px; font-weight: 700;">🎉 Grattis, ${escapeHtml(safeName)}!</h1>
+                <p style="color: #a0a0a0; font-size: 15px; line-height: 1.7; margin: 0 0 28px;">
+                  Ditt konto har blivit godkänt. Du är nu en verifierad frilansare på Frilanshem!
+                </p>
+                <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
+                  <p style="margin: 0 0 4px; color: #888888; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Vad händer nu?</p>
+                  <table cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 12px;">
+                    <tr><td style="padding: 8px 0; color: #a0a0a0; font-size: 14px;">✓ Du kan nu se och acceptera uppdrag som matchar dina kategorier</td></tr>
+                    <tr><td style="padding: 8px 0; color: #a0a0a0; font-size: 14px;">✓ Lägg till projekt i din portfolio för att stärka din profil</td></tr>
+                    <tr><td style="padding: 8px 0; color: #a0a0a0; font-size: 14px;">✓ Uppdatera din profilbild för ett professionellt intryck</td></tr>
+                  </table>
+                </div>
+                <div style="text-align: center; margin-bottom: 24px;">
+                  <a href="https://frilanshem.lovable.app/dashboard" style="display: inline-block; background: #ffffff; color: #000000; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px;">Gå till Dashboard →</a>
+                </div>
+              </td></tr>
+              <tr><td style="background: #000000; border-radius: 0 0 16px 16px; padding: 24px 32px; text-align: center; border-top: 1px solid #222;">
+                <p style="margin: 0 0 4px; color: #ffffff; font-size: 14px; font-weight: 600;">Frilanshem</p>
+                <p style="margin: 0; color: #666666; font-size: 12px; letter-spacing: 1px; text-transform: uppercase;">Din väg till rätt frilansare</p>
+              </td></tr>
+            </table>
+          </td></tr>
+        </table>
       </body>
       </html>
     `;

@@ -109,53 +109,46 @@ const handler = async (req: Request): Promise<Response> => {
       timeStyle: "short",
     });
 
+    const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/logo.png";
     const emailHtml = `
       <!DOCTYPE html>
       <html>
-      <head>
-        <meta charset="utf-8">
-        <style>
-          body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
-          .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-          .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: white; padding: 30px; border-radius: 12px 12px 0 0; }
-          .content { background: #f8f9fa; padding: 30px; border-radius: 0 0 12px 12px; }
-          .info-box { background: white; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #f59e0b; }
-          .label { font-size: 12px; color: #6b7280; text-transform: uppercase; margin-bottom: 4px; }
-          .value { font-size: 16px; font-weight: 500; color: #1f2937; }
-          .footer { text-align: center; margin-top: 20px; color: #6b7280; font-size: 14px; }
-        </style>
-      </head>
-      <body>
-        <div class="container">
-          <div class="header">
-            <img src="https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/brand%2Flogo.png" alt="Frilanshem" style="height: 36px; margin-bottom: 16px;" />
-            <h1 style="margin: 0; font-size: 24px;">🎉 Ny frilansare registrerad!</h1>
-          </div>
-          <div class="content">
-            <p>En ny frilansare har registrerat sig på Frilanshem och väntar på granskning.</p>
-            
-            <div class="info-box">
-              <div style="margin-bottom: 16px;">
-                <div class="label">Namn</div>
-                <div class="value">${escapeHtml(safeName)}</div>
-              </div>
-              <div style="margin-bottom: 16px;">
-                <div class="label">E-postadress</div>
-                <div class="value">${escapeHtml(safeEmail)}</div>
-              </div>
-              <div>
-                <div class="label">Registrerad</div>
-                <div class="value">${escapeHtml(formattedDate)}</div>
-              </div>
-            </div>
-            
-            <p>Gå till admin-panelen för att granska och godkänna kontot.</p>
-            
-            <div class="footer">
-              <p>Detta är ett automatiskt meddelande från Frilanshem.</p>
-            </div>
-          </div>
-        </div>
+      <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
+      <body style="margin: 0; padding: 0; background-color: #000000; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+        <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #000000; padding: 40px 16px;">
+          <tr><td align="center">
+            <table width="560" cellpadding="0" cellspacing="0" style="max-width: 560px; width: 100%;">
+              <tr><td style="background: #000000; border-radius: 16px 16px 0 0; padding: 40px 32px; text-align: center; border-bottom: 1px solid #222;">
+                <img src="${logoUrl}" alt="Frilanshem" style="height: 48px; margin-bottom: 12px;" />
+                <p style="color: #ffffff; font-size: 16px; font-weight: 700; margin: 0 0 8px;">Frilanshem</p>
+                <p style="color: #999999; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; margin: 0; font-weight: 500;">Admin-notifiering</p>
+              </td></tr>
+              <tr><td style="background: #0a0a0a; padding: 40px 32px;">
+                <h1 style="font-size: 24px; color: #ffffff; margin: 0 0 8px; font-weight: 700;">🎉 Ny frilansare registrerad!</h1>
+                <p style="color: #a0a0a0; font-size: 15px; line-height: 1.7; margin: 0 0 28px;">
+                  En ny frilansare har registrerat sig och väntar på granskning.
+                </p>
+                <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
+                  <table cellpadding="0" cellspacing="0" style="width: 100%;">
+                    <tr><td style="padding: 8px 0; color: #888888; font-size: 12px; text-transform: uppercase; letter-spacing: 1px;">Namn</td></tr>
+                    <tr><td style="padding: 0 0 16px; color: #ffffff; font-size: 16px; font-weight: 600;">${escapeHtml(safeName)}</td></tr>
+                    <tr><td style="padding: 8px 0; color: #888888; font-size: 12px; text-transform: uppercase; letter-spacing: 1px;">E-postadress</td></tr>
+                    <tr><td style="padding: 0 0 16px; color: #ffffff; font-size: 16px;">${escapeHtml(safeEmail)}</td></tr>
+                    <tr><td style="padding: 8px 0; color: #888888; font-size: 12px; text-transform: uppercase; letter-spacing: 1px;">Registrerad</td></tr>
+                    <tr><td style="padding: 0; color: #a0a0a0; font-size: 14px;">${escapeHtml(formattedDate)}</td></tr>
+                  </table>
+                </div>
+                <div style="text-align: center;">
+                  <a href="https://frilanshem.lovable.app/admin" style="display: inline-block; background: #ffffff; color: #000000; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px;">Öppna adminpanelen →</a>
+                </div>
+              </td></tr>
+              <tr><td style="background: #000000; border-radius: 0 0 16px 16px; padding: 24px 32px; text-align: center; border-top: 1px solid #222;">
+                <p style="margin: 0 0 4px; color: #ffffff; font-size: 14px; font-weight: 600;">Frilanshem</p>
+                <p style="margin: 0; color: #666666; font-size: 12px; letter-spacing: 1px; text-transform: uppercase;">Admin-notifiering</p>
+              </td></tr>
+            </table>
+          </td></tr>
+        </table>
       </body>
       </html>
     `;

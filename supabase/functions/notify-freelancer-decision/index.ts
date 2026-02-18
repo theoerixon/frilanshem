@@ -74,110 +74,62 @@ const handler = async (req: Request): Promise<Response> => {
 
     const isApproved = decision === "approved";
     
-    const emailHtml = isApproved ? `
+    const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/logo.png";
+    
+    const darkEmailWrapper = (title: string, bodyContent: string) => `
       <!DOCTYPE html>
       <html>
-      <head>
-        <meta charset="utf-8">
-        <style>
-          body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; margin: 0; padding: 0; }
-          .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-          .header { background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%); color: white; padding: 40px 30px; border-radius: 12px 12px 0 0; text-align: center; }
-          .header h1 { margin: 0; font-size: 24px; }
-          .content { background: #f8f9fa; padding: 40px 30px; border-radius: 0 0 12px 12px; }
-          .info-box { background: white; padding: 25px; border-radius: 8px; margin-bottom: 25px; }
-          .info-box h2 { margin: 0 0 15px; color: #1f2937; font-size: 18px; }
-          .info-box p { margin: 0 0 10px; color: #6b7280; }
-          .highlight { font-weight: 600; color: #1f2937; }
-          .cta { text-align: center; margin: 30px 0; }
-          .cta a { display: inline-block; background: #16a34a; color: white; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; }
-          .footer { text-align: center; margin-top: 20px; color: #9ca3af; font-size: 13px; }
-        </style>
-      </head>
-      <body>
-        <div class="container">
-          <div class="header">
-            <img src="https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/brand%2Flogo.png" alt="Frilanshem" style="height: 36px; margin-bottom: 16px;" />
-            <h1>🎉 Kunden har godkänt dig!</h1>
-          </div>
-          <div class="content">
-            <div class="info-box">
-              <h2>Grattis, ${safeName}!</h2>
-              <p><span class="highlight">${safeCustomerName}</span> har godkänt dig för uppdraget:</p>
-              <p><span class="highlight">"${safeTitle}"</span></p>
-              <p style="margin-top: 20px;">Det innebär att ett bindande avtal nu uppstår mellan dig och kunden. Kontakta kunden för att diskutera detaljer och påbörja arbetet.</p>
-            </div>
-
-            <div class="cta">
-              <a href="https://frilanshem.se/dashboard">Gå till Dashboard</a>
-            </div>
-            
-            <div class="footer">
-              <p>Lycka till med uppdraget!</p>
-              <p>Detta är ett automatiskt meddelande från Frilanshem.</p>
-            </div>
-          </div>
-        </div>
-      </body>
-      </html>
-    ` : `
-      <!DOCTYPE html>
-      <html>
-      <head>
-        <meta charset="utf-8">
-        <style>
-          body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; margin: 0; padding: 0; }
-          .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-          .header { background: linear-gradient(135deg, #6b7280 0%, #9ca3af 100%); color: white; padding: 40px 30px; border-radius: 12px 12px 0 0; text-align: center; }
-          .header h1 { margin: 0; font-size: 24px; }
-          .content { background: #f8f9fa; padding: 40px 30px; border-radius: 0 0 12px 12px; }
-          .info-box { background: white; padding: 25px; border-radius: 8px; margin-bottom: 25px; }
-          .info-box h2 { margin: 0 0 15px; color: #1f2937; font-size: 18px; }
-          .info-box p { margin: 0 0 10px; color: #6b7280; }
-          .highlight { font-weight: 600; color: #1f2937; }
-          .reason-box { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 15px; margin-top: 15px; border-radius: 0 8px 8px 0; }
-          .reason-box p { margin: 0; color: #92400e; font-size: 14px; }
-          .encouragement { background: #f0fdf4; border-radius: 8px; padding: 20px; margin-top: 20px; text-align: center; }
-          .encouragement p { margin: 0; color: #166534; }
-          .cta { text-align: center; margin: 30px 0; }
-          .cta a { display: inline-block; background: #1f2937; color: white; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; }
-          .footer { text-align: center; margin-top: 20px; color: #9ca3af; font-size: 13px; }
-        </style>
-      </head>
-      <body>
-        <div class="container">
-          <div class="header">
-            <img src="https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/brand%2Flogo.png" alt="Frilanshem" style="height: 36px; margin-bottom: 16px;" />
-            <h1>Uppdragsuppdatering</h1>
-          </div>
-          <div class="content">
-            <div class="info-box">
-              <h2>Hej ${safeName},</h2>
-              <p>Tyvärr har <span class="highlight">${safeCustomerName}</span> valt att gå vidare med en annan frilansare för uppdraget:</p>
-              <p><span class="highlight">"${safeTitle}"</span></p>
-              ${safeReason ? `
-              <div class="reason-box">
-                <p><strong>Kundens meddelande:</strong> ${safeReason}</p>
-              </div>
-              ` : ''}
-              <div class="encouragement">
-                <p>💪 Oroa dig inte – nya uppdrag kommer in regelbundet!</p>
-              </div>
-            </div>
-
-            <div class="cta">
-              <a href="https://frilanshem.se/dashboard">Se nya uppdrag</a>
-            </div>
-            
-            <div class="footer">
-              <p>Fortsätt kämpa – rätt uppdrag väntar!</p>
-              <p>Detta är ett automatiskt meddelande från Frilanshem.</p>
-            </div>
-          </div>
-        </div>
+      <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
+      <body style="margin: 0; padding: 0; background-color: #000000; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+        <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #000000; padding: 40px 16px;">
+          <tr><td align="center">
+            <table width="560" cellpadding="0" cellspacing="0" style="max-width: 560px; width: 100%;">
+              <tr><td style="background: #000000; border-radius: 16px 16px 0 0; padding: 40px 32px; text-align: center; border-bottom: 1px solid #222;">
+                <img src="${logoUrl}" alt="Frilanshem" style="height: 48px; margin-bottom: 12px;" />
+                <p style="color: #ffffff; font-size: 16px; font-weight: 700; margin: 0 0 8px;">Frilanshem</p>
+                <p style="color: #999999; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; margin: 0; font-weight: 500;">Din väg till rätt frilansare</p>
+              </td></tr>
+              <tr><td style="background: #0a0a0a; padding: 40px 32px;">
+                <h1 style="font-size: 24px; color: #ffffff; margin: 0 0 8px; font-weight: 700;">${title}</h1>
+                ${bodyContent}
+              </td></tr>
+              <tr><td style="background: #000000; border-radius: 0 0 16px 16px; padding: 24px 32px; text-align: center; border-top: 1px solid #222;">
+                <p style="margin: 0 0 4px; color: #ffffff; font-size: 14px; font-weight: 600;">Frilanshem</p>
+                <p style="margin: 0; color: #666666; font-size: 12px; letter-spacing: 1px; text-transform: uppercase;">Din väg till rätt frilansare</p>
+              </td></tr>
+            </table>
+          </td></tr>
+        </table>
       </body>
       </html>
     `;
+    
+    const emailHtml = isApproved ? darkEmailWrapper("🎉 Kunden har godkänt dig!", `
+      <p style="color: #a0a0a0; font-size: 15px; line-height: 1.7; margin: 0 0 28px;">
+        Grattis <strong style="color: #ffffff;">${safeName}</strong>! <strong style="color: #ffffff;">${safeCustomerName}</strong> har godkänt dig för uppdraget.
+      </p>
+      <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
+        <p style="margin: 0 0 4px; color: #888888; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Uppdrag</p>
+        <p style="margin: 0 0 12px; color: #ffffff; font-size: 16px; font-weight: 600;">"${safeTitle}"</p>
+        <p style="margin: 0; color: #a0a0a0; font-size: 14px;">Ett bindande avtal har nu uppstått. Kontakta kunden för att diskutera detaljer och påbörja arbetet.</p>
+      </div>
+      <div style="text-align: center;">
+        <a href="https://frilanshem.lovable.app/dashboard" style="display: inline-block; background: #ffffff; color: #000000; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px;">Gå till Dashboard →</a>
+      </div>
+    `) : darkEmailWrapper("Uppdragsuppdatering", `
+      <p style="color: #a0a0a0; font-size: 15px; line-height: 1.7; margin: 0 0 28px;">
+        Hej <strong style="color: #ffffff;">${safeName}</strong>, tyvärr har <strong style="color: #ffffff;">${safeCustomerName}</strong> valt att gå vidare med en annan frilansare för uppdraget.
+      </p>
+      <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
+        <p style="margin: 0 0 4px; color: #888888; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Uppdrag</p>
+        <p style="margin: 0; color: #ffffff; font-size: 16px; font-weight: 600;">"${safeTitle}"</p>
+        ${safeReason ? `<p style="margin: 12px 0 0; color: #a0a0a0; font-size: 14px; border-top: 1px solid #2a2a2a; padding-top: 12px;"><strong style="color: #ffffff;">Kundens meddelande:</strong> ${safeReason}</p>` : ''}
+      </div>
+      <p style="color: #a0a0a0; font-size: 14px; margin: 0 0 24px;">💪 Oroa dig inte – nya uppdrag kommer in regelbundet!</p>
+      <div style="text-align: center;">
+        <a href="https://frilanshem.lovable.app/dashboard" style="display: inline-block; background: #ffffff; color: #000000; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px;">Se nya uppdrag →</a>
+      </div>
+    `);
 
     const subject = isApproved 
       ? `🎉 Kunden har godkänt dig för "${safeTitle}"`
