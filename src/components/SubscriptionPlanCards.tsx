@@ -94,39 +94,40 @@ const SubscriptionPlanCards = ({
           selectedPlan === "pro" ? "ring-2 ring-white" : ""
         )}
         style={{
-          background: "linear-gradient(135deg, #27272a 0%, #71717a 30%, #a1a1aa 50%, #71717a 70%, #27272a 100%)",
+          background: "linear-gradient(135deg, #1a1a1a 0%, #525252 25%, #d4d4d4 50%, #525252 75%, #1a1a1a 100%)",
         }}
       >
-        <div className="absolute -inset-1 bg-gradient-to-r from-zinc-500/30 via-zinc-400/30 to-zinc-500/30 blur-lg opacity-60" />
+        <div className="absolute -inset-1 bg-gradient-to-r from-white/15 via-zinc-300/25 to-white/15 blur-lg opacity-80" />
 
-        <div className="relative h-full bg-[#0c0c0c] rounded-2xl p-7">
-          <div className="absolute inset-0 bg-gradient-to-br from-zinc-400/5 via-transparent to-zinc-600/5 rounded-2xl" />
-          <div className="absolute top-0 left-1/4 w-1/2 h-px bg-gradient-to-r from-transparent via-zinc-400/50 to-transparent" />
+        <div className="relative h-full bg-[#080808] rounded-2xl p-7">
+          <div className="absolute inset-0 bg-gradient-to-br from-white/[0.04] via-transparent to-white/[0.02] rounded-2xl" />
+          <div className="absolute top-0 left-1/4 w-1/2 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+          <div className="absolute bottom-0 left-1/3 w-1/3 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
 
           {/* Popular badge */}
-          <div className="absolute -top-0 right-5 bg-gradient-to-r from-zinc-300 to-white text-black text-xs font-bold px-4 py-1.5 rounded-b-lg shadow-lg">
+          <div className="absolute -top-0 right-5 bg-gradient-to-r from-zinc-200 to-white text-black text-xs font-bold px-4 py-1.5 rounded-b-lg shadow-[0_4px_20px_rgba(255,255,255,0.25)]">
             POPULÄRAST
           </div>
 
           <div className="relative z-10">
             <div className="flex items-center justify-between mb-5">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-zinc-300 to-zinc-500 flex items-center justify-center shadow-lg shadow-zinc-500/30">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-zinc-200 via-white to-zinc-300 flex items-center justify-center shadow-[0_0_20px_rgba(255,255,255,0.2)]">
                   <Gem className="w-5 h-5 text-black" />
                 </div>
-                <h3 className="text-xl font-bold text-white">
+                <h3 className="text-xl font-bold bg-gradient-to-r from-white via-zinc-200 to-white bg-clip-text text-transparent">
                   Pro
                 </h3>
               </div>
               {currentPlan === "pro" && (
-                <span className="text-xs font-medium bg-zinc-700 text-zinc-300 px-3 py-1 rounded-full border border-zinc-600">
+                <span className="text-xs font-medium bg-white/10 text-white px-3 py-1 rounded-full border border-white/20">
                   Din plan
                 </span>
               )}
             </div>
 
             <div className="mb-5">
-              <span className="text-4xl font-bold text-white">
+              <span className="text-4xl font-bold bg-gradient-to-r from-white via-zinc-200 to-white bg-clip-text text-transparent">
                 149
               </span>
               <span className="text-zinc-400 ml-1">kr/månad</span>
@@ -136,7 +137,7 @@ const SubscriptionPlanCards = ({
             <ul className="space-y-2.5 mb-7">
               {SUBSCRIPTION_PLANS.pro.features.map((feature, index) => (
                 <li key={index} className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-zinc-300 flex-shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-white/70 flex-shrink-0 mt-0.5" />
                   <span className="text-zinc-300 text-sm">{feature}</span>
                 </li>
               ))}
@@ -149,10 +150,10 @@ const SubscriptionPlanCards = ({
                 className={cn(
                   "w-full py-3 px-6 rounded-full font-medium transition-all text-sm",
                   currentPlan === "pro"
-                    ? "bg-zinc-700 text-zinc-500 cursor-not-allowed border border-zinc-600"
+                    ? "bg-white/10 text-white/40 cursor-not-allowed border border-white/10"
                     : selectedPlan === "pro"
-                    ? "bg-white text-black shadow-lg shadow-white/20"
-                    : "bg-white text-black hover:shadow-lg hover:shadow-white/30"
+                    ? "bg-white text-black shadow-[0_0_30px_rgba(255,255,255,0.3)]"
+                    : "bg-white text-black hover:shadow-[0_0_30px_rgba(255,255,255,0.3)]"
                 )}
               >
                 {currentPlan === "pro"
