@@ -81,8 +81,33 @@ serve(async (req) => {
 
     if (hasActiveSub) {
       const subscription = subscriptions.data[0];
-      subscriptionEnd = new Date(subscription.current_period_end * 1000).toISOString();
       stripeSubscriptionId = subscription.id;
+      
+      // Safely handle period end - could be number (unix) or string
+      const periodEnd = subscription.current_period_end;
+      const periodStart = subscription.current_period_start;
+      
+      try {
+        if (typeof periodEnd === 'number') {
+          subscriptionEnd = new Date(periodEnd * 1000).toISOString();
+        } else if (periodEnd) {
+          subscriptionEnd = new Date(String(periodEnd)).toISOString();
+        }
+      } catch (e) {
+        logStep("Warning: Could not parse period_end", { periodEnd });
+        subscriptionEnd = null;
+      }
+
+      let periodStartISO: string | null = null;
+      try {
+        if (typeof periodStart === 'number') {
+          periodStartISO = new Date(periodStart * 1000).toISOString();
+        } else if (periodStart) {
+          periodStartISO = new Date(String(periodStart)).toISOString();
+        }
+      } catch (e) {
+        logStep("Warning: Could not parse period_start", { periodStart });
+      }
       
       const productId = subscription.items.data[0].price.product as string;
       plan = PRODUCTS[productId as keyof typeof PRODUCTS] || null;
@@ -98,18 +123,20 @@ serve(async (req) => {
 
       if (profile) {
         // Upsert subscription record
+        const upsertData: Record<string, unknown> = {
+          freelancer_id: profile.id,
+          plan: plan as "bas" | "pro" | "premium",
+          stripe_customer_id: customerId,
+          stripe_subscription_id: stripeSubscriptionId,
+          status: "active",
+          updated_at: new Date().toISOString(),
+        };
+        if (periodStartISO) upsertData.current_period_start = periodStartISO;
+        if (subscriptionEnd) upsertData.current_period_end = subscriptionEnd;
+        
         await supabaseClient
           .from("freelancer_subscriptions")
-          .upsert({
-            freelancer_id: profile.id,
-            plan: plan as "bas" | "pro" | "premium",
-            stripe_customer_id: customerId,
-            stripe_subscription_id: stripeSubscriptionId,
-            status: "active",
-            current_period_start: new Date(subscription.current_period_start * 1000).toISOString(),
-            current_period_end: subscriptionEnd,
-            updated_at: new Date().toISOString(),
-          }, { onConflict: "freelancer_id" });
+          .upsert(upsertData, { onConflict: "freelancer_id" });
 
         // Get monthly usage for Bas plan
         const currentMonth = new Date().toISOString().slice(0, 7);
