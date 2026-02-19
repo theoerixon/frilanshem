@@ -91,54 +91,53 @@ const SubscriptionPlanCards = ({
         transition={{ duration: 0.5, delay: 0.1 }}
         className={cn(
           "relative overflow-hidden rounded-2xl p-[1px]",
-          selectedPlan === "pro" ? "ring-2 ring-white" : ""
+          selectedPlan === "pro" ? "ring-2 ring-sky-400" : ""
         )}
         style={{
-          background: "linear-gradient(135deg, #1a1a1a 0%, #525252 25%, #d4d4d4 50%, #525252 75%, #1a1a1a 100%)",
+          background: "linear-gradient(135deg, #0c4a6e 0%, #38bdf8 30%, #7dd3fc 50%, #38bdf8 70%, #0c4a6e 100%)",
         }}
       >
-        <div className="absolute -inset-1 bg-gradient-to-r from-white/15 via-zinc-300/25 to-white/15 blur-lg opacity-80" />
+        <div className="absolute -inset-1 bg-gradient-to-r from-sky-500/40 via-cyan-400/40 to-sky-500/40 blur-lg opacity-60" />
 
-        <div className="relative h-full bg-[#080808] rounded-2xl p-7">
-          <div className="absolute inset-0 bg-gradient-to-br from-white/[0.04] via-transparent to-white/[0.02] rounded-2xl" />
-          <div className="absolute top-0 left-1/4 w-1/2 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
-          <div className="absolute bottom-0 left-1/3 w-1/3 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+        <div className="relative h-full bg-[#18181b] rounded-2xl p-7">
+          <div className="absolute inset-0 bg-gradient-to-br from-sky-400/8 via-transparent to-cyan-600/8 rounded-2xl" />
+          <div className="absolute top-0 left-1/4 w-1/2 h-px bg-gradient-to-r from-transparent via-sky-400/50 to-transparent" />
 
           {/* Popular badge */}
-          <div className="absolute -top-0 right-5 bg-gradient-to-r from-zinc-200 to-white text-black text-xs font-bold px-4 py-1.5 rounded-b-lg shadow-[0_4px_20px_rgba(255,255,255,0.25)]">
+          <div className="absolute -top-0 right-5 bg-gradient-to-r from-sky-500 to-cyan-400 text-black text-xs font-bold px-4 py-1.5 rounded-b-lg shadow-lg">
             POPULÄRAST
           </div>
 
           <div className="relative z-10">
             <div className="flex items-center justify-between mb-5">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-zinc-200 via-white to-zinc-300 flex items-center justify-center shadow-[0_0_20px_rgba(255,255,255,0.2)]">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-sky-400 to-cyan-500 flex items-center justify-center shadow-lg shadow-sky-500/30">
                   <Gem className="w-5 h-5 text-black" />
                 </div>
-                <h3 className="text-xl font-bold bg-gradient-to-r from-white via-zinc-200 to-white bg-clip-text text-transparent">
+                <h3 className="text-xl font-bold bg-gradient-to-r from-sky-400 to-cyan-300 bg-clip-text text-transparent">
                   Pro
                 </h3>
               </div>
               {currentPlan === "pro" && (
-                <span className="text-xs font-medium bg-white/10 text-white px-3 py-1 rounded-full border border-white/20">
+                <span className="text-xs font-medium bg-sky-500/20 text-sky-400 px-3 py-1 rounded-full border border-sky-500/30">
                   Din plan
                 </span>
               )}
             </div>
 
             <div className="mb-5">
-              <span className="text-4xl font-bold bg-gradient-to-r from-white via-zinc-200 to-white bg-clip-text text-transparent">
+              <span className="text-4xl font-bold bg-gradient-to-r from-sky-400 to-cyan-300 bg-clip-text text-transparent">
                 149
               </span>
-              <span className="text-zinc-400 ml-1">kr/månad</span>
-              <p className="text-xs text-zinc-500 mt-1">Inkl. 25% moms</p>
+              <span className="text-sky-400/70 ml-1">kr/månad</span>
+              <p className="text-xs text-sky-500/50 mt-1">Inkl. 25% moms</p>
             </div>
 
             <ul className="space-y-2.5 mb-7">
               {SUBSCRIPTION_PLANS.pro.features.map((feature, index) => (
                 <li key={index} className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-white/70 flex-shrink-0 mt-0.5" />
-                  <span className="text-zinc-300 text-sm">{feature}</span>
+                  <Check className="w-4 h-4 text-sky-400 flex-shrink-0 mt-0.5" />
+                  <span className="text-sky-100/80 text-sm">{feature}</span>
                 </li>
               ))}
             </ul>
@@ -150,10 +149,10 @@ const SubscriptionPlanCards = ({
                 className={cn(
                   "w-full py-3 px-6 rounded-full font-medium transition-all text-sm",
                   currentPlan === "pro"
-                    ? "bg-white/10 text-white/40 cursor-not-allowed border border-white/10"
+                    ? "bg-sky-500/20 text-sky-400/50 cursor-not-allowed border border-sky-500/30"
                     : selectedPlan === "pro"
-                    ? "bg-white text-black shadow-[0_0_30px_rgba(255,255,255,0.3)]"
-                    : "bg-white text-black hover:shadow-[0_0_30px_rgba(255,255,255,0.3)]"
+                    ? "bg-gradient-to-r from-sky-500 to-cyan-400 text-black shadow-lg shadow-sky-500/30"
+                    : "bg-gradient-to-r from-sky-500 to-cyan-400 text-black hover:shadow-lg hover:shadow-sky-500/40"
                 )}
               >
                 {currentPlan === "pro"
