@@ -29,8 +29,9 @@ const Index = () => {
   };
 
   return (
-    <PageTransition>
+    <>
       <AnimatedBackdrop />
+      <PageTransition>
       <div className="min-h-screen relative z-10">
         <Header
           onRequestFreelancer={handleOpenRequestModal} 
@@ -74,7 +75,8 @@ const Index = () => {
           onOpenChange={setIsSignupModalOpen} 
         />
       </div>
-    </PageTransition>
+      </PageTransition>
+    </>
   );
 };
 
