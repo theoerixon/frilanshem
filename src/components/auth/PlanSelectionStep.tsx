@@ -33,14 +33,14 @@ const planMeta: Record<SubscriptionPlanId, {
   },
   pro: {
     icon: Gem,
-    gradient: "from-sky-400 to-cyan-500",
-    borderGradient: "linear-gradient(135deg, #0c4a6e 0%, #38bdf8 30%, #7dd3fc 50%, #38bdf8 70%, #0c4a6e 100%)",
-    glowClass: "absolute -inset-0.5 bg-gradient-to-r from-sky-500/30 via-cyan-400/30 to-sky-500/30 blur-sm opacity-75",
+    gradient: "from-zinc-300 to-zinc-500",
+    borderGradient: "linear-gradient(135deg, #27272a 0%, #71717a 30%, #a1a1aa 50%, #71717a 70%, #27272a 100%)",
+    glowClass: "absolute -inset-0.5 bg-gradient-to-r from-zinc-500/20 via-zinc-400/20 to-zinc-500/20 blur-sm opacity-75",
     badge: "POPULÄRAST",
-    badgeGradient: "bg-gradient-to-r from-sky-500 to-cyan-400",
-    accentClass: "text-sky-400",
-    selectedRing: "ring-sky-400",
-    checkmarkBg: "bg-gradient-to-r from-sky-500 to-cyan-400",
+    badgeGradient: "bg-gradient-to-r from-zinc-300 to-white",
+    accentClass: "text-white",
+    selectedRing: "ring-white",
+    checkmarkBg: "bg-white",
     subtitle: "Max 5 uppdrag/månad",
   },
   premium: {
@@ -172,7 +172,7 @@ const PlanSelectionStep = ({ userEmail, userName }: PlanSelectionStepProps) => {
                         id === "bas"
                           ? "bg-zinc-800 text-zinc-400"
                           : id === "pro"
-                          ? "bg-sky-500/10 text-sky-400 border border-sky-500/20"
+                          ? "bg-zinc-800 text-zinc-300 border border-zinc-600"
                           : "bg-amber-500/10 text-amber-400 border border-amber-500/20"
                       )}
                     >
