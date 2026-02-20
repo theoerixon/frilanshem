@@ -5,8 +5,8 @@ const WhyFrilanshem = () => {
   return (
     <section className="section-padding bg-[#050505]/[0.97] border-t border-white/5">
       <div className="container-custom">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="heading-lg text-center mb-10">
+      <div className="max-w-3xl mx-auto">
+          <h2 className="heading-lg text-center mb-10 whitespace-nowrap">
             <TypewriterText
               text="Varför vi skapade Frilanshem"
               delay={0.3}
@@ -22,15 +22,15 @@ const WhyFrilanshem = () => {
             transition={{ duration: 0.6 }}
           >
             <p>
-              Vi vet hur det är. Du har ett projekt som behöver genomföras, men att hitta rätt frilansare tar tid, energi och ofta fler försök än man hade tänkt sig. Plötsligt lägger du mer tid på att leta hjälp än på att faktiskt driva ditt företag framåt.
+              Vi vet hur det är. Oavsett om du driver företag eller är privatperson – att hitta rätt frilansare för det uppdrag du behöver hjälp med tar tid, energi och ofta fler försök än man hade tänkt sig. Plötsligt lägger du mer tid på att leta hjälp än på att faktiskt komma framåt.
             </p>
             <p>
-              Det var därför vi skapade <span className="text-white font-semibold">Frilanshem</span> – en plattform där allt finns samlat på ett ställe. Inga ändlösa sökningar, inga osäkra avtal, ingen väntan. Du beskriver vad du behöver, och vi matchar dig med kvalitetsgranskade frilansare som har rätt kompetens för just ditt uppdrag.
+              Det var därför vi skapade <span className="text-white font-semibold">Frilanshem</span> – en plattform där allt finns samlat på ett ställe, för både företag och privatpersoner. Inga ändlösa sökningar, inga osäkra avtal, ingen väntan. Du beskriver vad du behöver, och vi matchar dig med kvalitetsgranskade frilansare som har rätt kompetens för just ditt uppdrag.
             </p>
             <p>
-              Vår vision är enkel: att göra samarbetet mellan företag och frilansare så smidigt, tryggt och professionellt som möjligt. Med tydliga avtal, säker betalning och stöd i varje steg ser vi till att båda parter alltid går ut som vinnare.
+              Vår vision är enkel: att göra samarbetet mellan dig och frilansare så smidigt, tryggt och professionellt som möjligt. Med tydliga avtal, säker betalning och stöd i varje steg ser vi till att båda parter alltid går ut som vinnare.
             </p>
-            <p className="text-white/50 italic">
+            <p className="text-white font-medium italic text-base md:text-lg border-l-2 border-white/20 pl-4">
               Frilanshem – för att din tid är för värdefull för att lägga på att leta.
             </p>
           </motion.div>
