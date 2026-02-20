@@ -1,43 +1,35 @@
 
 
-## Nollstallning av "Ansok gratis"-formularet vid stangning + UX-forbattringar
+# Rekonfiguration av abonnemang -- Stripe-synkronisering
 
-### 1. Formularet nollstalls alltid vid stangning
+## Sammanfattning
 
-**Problem:** Nar man stanger formularet (via X-knappen, klickar utanfor, eller trycker Escape) nollstalls bara steget men inte formulardata. Dessutom aterstar draft-persistensen sparad data nar formularet oppnas igen, sa man hamnar mitt i ett gammalt utkast.
+Stripe-produkterna, priserna och ID:n matchar redan koden. Problemet ligger i att datumhanteringen i webhook-funktionen inte har samma skydd som nyligen lades till i `check-subscription`, vilket kan orsaka krascher och att prenumerationens slutdatum inte visas korrekt i dashboarden.
 
-**Losning:** Ersatt alla `onOpenChange`-anrop med `handleClearAndClose` sa att `form.reset()` och `localStorage.removeItem(STORAGE_KEY)` alltid kors vid stangning. Detta galler:
-- Mobil: X-knappen (step 0), stang-knappen (hoger), och Dialogs `onOpenChange`
-- Desktop: Dialogs `onOpenChange`
-- Draft-persistensen tas bort sa formularet alltid borjar fran borjan
+## Vad som ska fixas
 
-**Filer som andras:**
-- `src/components/RequestFreelancerModal.tsx`
+### 1. Säker datumhantering i subscription-webhook
+Webhook-funktionen (`subscription-webhook/index.ts`) gör fortfarande `new Date(subscription.current_period_start * 1000)` direkt, utan try/catch eller typkontroll. Samma fix som gjordes i `check-subscription` behover appliceras har.
 
-### 2. UX-genomgang och forbattringar
+### 2. Forbattrad datumtolkning i check-subscription
+Stripe API:t (version `2025-08-27.basil`) kan returnera perioddata i ovantat format. Vi loggar det faktiska vardet fran Stripe for att diagnostisera och hantera alla mojliga format (Unix-timestamp som nummer, ISO-strang, eller annat).
 
-Efter genomgang av alla sidor ar den overordnade kvaliteten hog. Foljande smarre forbattringar hojder upplevelsen ytterligare:
+### 3. Omdeploy av alla abonnemangsfunktioner
+Efter andringarna deployas bade `check-subscription` och `subscription-webhook` for att sakerstalla konsistens.
 
-**a) Ta bort draft-aterstallning helt**
-- Kommentera bort eller ta bort `useEffect` som laser fran `localStorage` (rad 160-175)
-- Formularet ska alltid starta rent
+## Tekniska detaljer
 
-**b) Saker att aterstallningen ar komplett**
-- `handleClearAndClose` kor redan `form.reset()`, `clearDraft()`, och `setCurrentStep(0)` -- detta ar korrekt
-- Lagg till `setShowLocationDetails(false)` for att aven nollstalla plats-detaljer
+### Fil 1: `supabase/functions/subscription-webhook/index.ts`
+- Rad 127-128: Byt ut `new Date(subscription.current_period_start * 1000).toISOString()` mot samma saker datumhantering med try/catch och typkontroll som i `check-subscription`
+- Lagg till loggning av rav-varden fran Stripe for felsokning
 
----
+### Fil 2: `supabase/functions/check-subscription/index.ts`
+- Lagg till extra loggning av det faktiska vardet som `current_period_end` returnerar fran Stripe, for att identifiera varfor `subscription_end` ar `null`
+- Forstarkt typkontroll for att hantera alla mojliga Stripe-format
 
-### Teknisk sammanfattning
-
-Andringar i `RequestFreelancerModal.tsx`:
-
-1. **Rad 160-175**: Ta bort eller inaktivera draft-aterstallning (useEffect som laser fran localStorage)
-2. **Rad 231**: Uppdatera `handleClose` till att ocksa gora `form.reset()` och `clearDraft()`  
-3. **Rad 232**: Lagg till `setShowLocationDetails(false)` i `handleClearAndClose`
-4. **Rad 532 (mobil)**: Byt `onOpenChange` till en wrapper som kaller `handleClearAndClose`
-5. **Rad 538, 550**: Byt `() => onOpenChange(false)` till `handleClearAndClose`
-6. **Rad 639 (desktop)**: Byt `onOpenChange` till en wrapper som kaller `handleClearAndClose`
-
-Resultatet: formularet borjar alltid fran steg 1 med tomma falt, oavsett hur man stanger det.
+### Ingen andring kravs for:
+- `src/lib/subscriptionPlans.ts` -- produkt-ID:n och pris-ID:n matchar Stripe exakt
+- `src/components/auth/PlanSelectionStep.tsx` -- korrekt konfigurerad
+- `src/components/dashboard/SubscriptionTab.tsx` -- korrekt konfigurerad
+- `supabase/functions/create-subscription/index.ts` -- korrekt konfigurerad
 
