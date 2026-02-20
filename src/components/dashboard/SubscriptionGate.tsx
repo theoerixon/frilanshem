@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Lock, CreditCard, Sparkles, CheckCircle2, Crown } from "lucide-react";
+import { Lock, CreditCard, Sparkles, CheckCircle2, Crown, Gem } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSubscription } from "@/hooks/useSubscription";
 import { SUBSCRIPTION_PLANS } from "@/lib/subscriptionPlans";
@@ -15,7 +15,7 @@ export default function SubscriptionGate({ children }: SubscriptionGateProps) {
   const { subscribed, loading } = useSubscription();
   const [isProcessing, setIsProcessing] = useState(false);
 
-  const handleSubscribe = async (plan: "bas" | "premium") => {
+  const handleSubscribe = async (plan: "bas" | "pro" | "premium") => {
     setIsProcessing(true);
     try {
       const { data, error } = await supabase.functions.invoke("create-subscription", {
@@ -25,7 +25,7 @@ export default function SubscriptionGate({ children }: SubscriptionGateProps) {
       if (error) throw error;
 
       if (data?.url) {
-        window.location.href = data.url;
+        window.open(data.url, "_blank");
       }
     } catch (err) {
       console.error("Error creating subscription:", err);
@@ -65,14 +65,14 @@ export default function SubscriptionGate({ children }: SubscriptionGateProps) {
         <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/70 to-background/95" />
       </div>
 
-      {/* Subscription CTA overlay - positioned within the content area */}
+      {/* Subscription CTA overlay */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
         className="absolute inset-0 flex items-start justify-center pt-8 px-4 overflow-y-auto"
       >
-        <div className="w-full max-w-4xl pb-8">
+        <div className="w-full max-w-5xl pb-8">
           {/* Lock icon and message */}
           <div className="text-center mb-8">
             <motion.div
@@ -92,12 +92,12 @@ export default function SubscriptionGate({ children }: SubscriptionGateProps) {
             </p>
           </div>
 
-          {/* Plan cards */}
-          <div className="grid md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+          {/* Plan cards - 3 columns */}
+          <div className="grid md:grid-cols-3 gap-6 max-w-3xl mx-auto">
             {/* Standard Plan */}
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
               className="relative bg-card rounded-2xl p-6 border border-border shadow-lg"
             >
@@ -113,11 +113,11 @@ export default function SubscriptionGate({ children }: SubscriptionGateProps) {
 
               <div className="mb-4">
                 <span className="text-3xl font-bold">{SUBSCRIPTION_PLANS.bas.price}</span>
-                <span className="text-muted-foreground"> kr/månad</span>
+                <span className="text-muted-foreground"> kr/mån</span>
               </div>
 
               <ul className="space-y-2 mb-6">
-                {SUBSCRIPTION_PLANS.bas.features.slice(0, 3).map((feature, i) => (
+                {SUBSCRIPTION_PLANS.bas.features.map((feature, i) => (
                   <li key={i} className="flex items-center gap-2 text-sm">
                     <CheckCircle2 className="w-4 h-4 text-green-500 flex-shrink-0" />
                     <span>{feature}</span>
@@ -135,18 +135,64 @@ export default function SubscriptionGate({ children }: SubscriptionGateProps) {
               </Button>
             </motion.div>
 
+            {/* Pro Plan */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.35 }}
+              className="relative bg-gradient-to-br from-sky-50 to-cyan-50 dark:from-sky-950/20 dark:to-cyan-950/20 rounded-2xl p-6 border-2 border-sky-200 dark:border-sky-800 shadow-xl"
+            >
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+                <span className="inline-flex items-center gap-1 px-3 py-1 bg-gradient-to-r from-sky-500 to-cyan-400 text-black text-xs font-semibold rounded-full shadow-lg">
+                  <Sparkles className="w-3 h-3" />
+                  Populärast
+                </span>
+              </div>
+
+              <div className="flex items-center gap-3 mb-4 mt-2">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-sky-400 to-cyan-500 flex items-center justify-center shadow-lg">
+                  <Gem className="w-5 h-5 text-black" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-lg">Pro</h3>
+                  <p className="text-sm text-muted-foreground">Mer kapacitet</p>
+                </div>
+              </div>
+
+              <div className="mb-4">
+                <span className="text-3xl font-bold">{SUBSCRIPTION_PLANS.pro.price}</span>
+                <span className="text-muted-foreground"> kr/mån</span>
+              </div>
+
+              <ul className="space-y-2 mb-6">
+                {SUBSCRIPTION_PLANS.pro.features.map((feature, i) => (
+                  <li key={i} className="flex items-center gap-2 text-sm">
+                    <CheckCircle2 className="w-4 h-4 text-sky-500 flex-shrink-0" />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <Button
+                onClick={() => handleSubscribe("pro")}
+                disabled={isProcessing}
+                className="w-full bg-gradient-to-r from-sky-500 to-cyan-400 text-black hover:shadow-lg hover:shadow-sky-500/30 border-0"
+              >
+                {isProcessing ? "Laddar..." : "Välj Pro"}
+              </Button>
+            </motion.div>
+
             {/* Premium Plan */}
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
               className="relative bg-gradient-to-br from-amber-50 to-yellow-50 dark:from-amber-950/20 dark:to-yellow-950/20 rounded-2xl p-6 border-2 border-amber-200 dark:border-amber-800 shadow-xl"
             >
-              {/* Popular badge */}
               <div className="absolute -top-3 left-1/2 -translate-x-1/2">
                 <span className="inline-flex items-center gap-1 px-3 py-1 bg-gradient-to-r from-amber-500 to-yellow-400 text-black text-xs font-semibold rounded-full shadow-lg">
-                  <Sparkles className="w-3 h-3" />
-                  Populärast
+                  <Crown className="w-3 h-3" />
+                  Bästa valet
                 </span>
               </div>
 
@@ -162,11 +208,11 @@ export default function SubscriptionGate({ children }: SubscriptionGateProps) {
 
               <div className="mb-4">
                 <span className="text-3xl font-bold">{SUBSCRIPTION_PLANS.premium.price}</span>
-                <span className="text-muted-foreground"> kr/månad</span>
+                <span className="text-muted-foreground"> kr/mån</span>
               </div>
 
               <ul className="space-y-2 mb-6">
-                {SUBSCRIPTION_PLANS.premium.features.slice(0, 3).map((feature, i) => (
+                {SUBSCRIPTION_PLANS.premium.features.map((feature, i) => (
                   <li key={i} className="flex items-center gap-2 text-sm">
                     <CheckCircle2 className="w-4 h-4 text-amber-500 flex-shrink-0" />
                     <span>{feature}</span>
