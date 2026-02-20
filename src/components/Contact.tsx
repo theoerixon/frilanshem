@@ -62,7 +62,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
   };
 
   return (
-    <section id="kontakt" className="section-padding bg-[#050505]/[0.97] border-t border-white/5">
+    <section id="kontakt" className="section-padding bg-[#050505]/[0.97]">
       <div className="container-custom">
         <div className="max-w-5xl mx-auto">
           <SectionHeader

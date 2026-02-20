@@ -77,7 +77,7 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
 
 
   return (
-    <section id="hur-det-fungerar" ref={sectionRef} className="section-padding bg-[#050505]/[0.97] border-t border-white/5">
+    <section id="hur-det-fungerar" ref={sectionRef} className="section-padding bg-[#050505]/[0.97]">
       <div className="container-custom">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="heading-lg whitespace-nowrap">

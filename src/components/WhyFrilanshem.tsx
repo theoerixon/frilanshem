@@ -3,7 +3,7 @@ import TypewriterText from "./TypewriterText";
 
 const WhyFrilanshem = () => {
   return (
-    <section className="section-padding bg-[#050505]/[0.97] border-t border-white/5">
+    <section className="section-padding bg-[#050505]/[0.97]">
       <div className="container-custom">
       <div className="max-w-3xl mx-auto">
           <h2 className="heading-lg text-center mb-10 md:whitespace-nowrap">
