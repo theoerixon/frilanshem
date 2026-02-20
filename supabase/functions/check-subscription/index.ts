@@ -7,7 +7,7 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
-const PRODUCTS = {
+const PRODUCTS: Record<string, string> = {
   "prod_TsTrtu0z6HcHjg": "bas",
   "prod_TxL1jTOt0YOLo6": "pro",
   "prod_TsTrfo3exPZuxi": "premium",
@@ -16,6 +16,26 @@ const PRODUCTS = {
 const logStep = (step: string, details?: unknown) => {
   const detailsStr = details ? ` - ${JSON.stringify(details)}` : '';
   console.log(`[CHECK-SUBSCRIPTION] ${step}${detailsStr}`);
+};
+
+/** Safely convert a Stripe timestamp (unix seconds or ISO string) to ISO string */
+function toISO(value: unknown): string | null {
+  try {
+    if (typeof value === "number" && value > 0) {
+      return new Date(value * 1000).toISOString();
+    }
+    if (typeof value === "string" && value.length > 0) {
+      const d = new Date(value);
+      if (!isNaN(d.getTime())) return d.toISOString();
+    }
+  } catch { /* ignore */ }
+  return null;
+}
+
+const UNSUBSCRIBED = {
+  subscribed: false, plan: null, subscription_end: null,
+  can_accept_assignments: false, monthly_usage: 0, monthly_limit: 0,
+  is_trialing: false,
 };
 
 serve(async (req) => {
@@ -37,24 +57,21 @@ serve(async (req) => {
 
     const authHeader = req.headers.get("Authorization");
     if (!authHeader) {
-      return new Response(JSON.stringify({ 
-        subscribed: false, plan: null, subscription_end: null,
-        can_accept_assignments: false, monthly_usage: 0, monthly_limit: 0,
-      }), { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 200 });
+      return new Response(JSON.stringify(UNSUBSCRIBED), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 200,
+      });
     }
 
     const token = authHeader.replace("Bearer ", "");
     const { data: userData, error: userError } = await supabaseClient.auth.getUser(token);
-    
+
     if (userError || !userData?.user?.email) {
-      logStep("Auth failed, returning unsubscribed", { error: userError?.message });
-      return new Response(JSON.stringify({ 
-        subscribed: false, plan: null, subscription_end: null,
-        can_accept_assignments: false, monthly_usage: 0, monthly_limit: 0,
-      }), { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 200 });
+      logStep("Auth failed", { error: userError?.message });
+      return new Response(JSON.stringify(UNSUBSCRIBED), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 200,
+      });
     }
     const user = userData.user;
-    
     logStep("User authenticated", { userId: user.id, email: user.email });
 
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
@@ -62,121 +79,27 @@ serve(async (req) => {
 
     if (customers.data.length === 0) {
       logStep("No Stripe customer found");
-      return new Response(JSON.stringify({ 
-        subscribed: false,
-        plan: null,
-        subscription_end: null,
-        can_accept_assignments: false,
-        monthly_usage: 0,
-        monthly_limit: 0,
-      }), {
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-        status: 200,
+      return new Response(JSON.stringify(UNSUBSCRIBED), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 200,
       });
     }
 
     const customerId = customers.data[0].id;
     logStep("Found Stripe customer", { customerId });
 
+    // Check for BOTH active AND trialing subscriptions
     const subscriptions = await stripe.subscriptions.list({
       customer: customerId,
-      status: "active",
-      limit: 1,
+      limit: 10,
     });
 
-    const hasActiveSub = subscriptions.data.length > 0;
-    let plan: string | null = null;
-    let subscriptionEnd: string | null = null;
-    let stripeSubscriptionId: string | null = null;
+    // Find the best subscription: active > trialing > others
+    const activeSub = subscriptions.data.find(s => s.status === "active")
+      || subscriptions.data.find(s => s.status === "trialing");
 
-    if (hasActiveSub) {
-      const subscription = subscriptions.data[0];
-      stripeSubscriptionId = subscription.id;
-      
-      // Safely handle period end - could be number (unix) or string
-      const periodEnd = subscription.current_period_end;
-      const periodStart = subscription.current_period_start;
-      logStep("Raw Stripe period values", { periodEnd, periodStart, typeEnd: typeof periodEnd, typeStart: typeof periodStart });
-      
-      try {
-        if (typeof periodEnd === 'number') {
-          subscriptionEnd = new Date(periodEnd * 1000).toISOString();
-        } else if (periodEnd) {
-          subscriptionEnd = new Date(String(periodEnd)).toISOString();
-        }
-      } catch (e) {
-        logStep("Warning: Could not parse period_end", { periodEnd });
-        subscriptionEnd = null;
-      }
+    if (!activeSub) {
+      logStep("No active or trialing subscription found");
 
-      let periodStartISO: string | null = null;
-      try {
-        if (typeof periodStart === 'number') {
-          periodStartISO = new Date(periodStart * 1000).toISOString();
-        } else if (periodStart) {
-          periodStartISO = new Date(String(periodStart)).toISOString();
-        }
-      } catch (e) {
-        logStep("Warning: Could not parse period_start", { periodStart });
-      }
-      
-      const productId = subscription.items.data[0].price.product as string;
-      plan = PRODUCTS[productId as keyof typeof PRODUCTS] || null;
-      
-      logStep("Active subscription found", { subscriptionId: subscription.id, plan, endDate: subscriptionEnd });
-
-      // Get freelancer profile
-      const { data: profile } = await supabaseClient
-        .from("freelancer_profiles")
-        .select("id")
-        .eq("user_id", user.id)
-        .maybeSingle();
-
-      if (profile) {
-        // Upsert subscription record
-        const upsertData: Record<string, unknown> = {
-          freelancer_id: profile.id,
-          plan: plan as "bas" | "pro" | "premium",
-          stripe_customer_id: customerId,
-          stripe_subscription_id: stripeSubscriptionId,
-          status: "active",
-          updated_at: new Date().toISOString(),
-        };
-        if (periodStartISO) upsertData.current_period_start = periodStartISO;
-        if (subscriptionEnd) upsertData.current_period_end = subscriptionEnd;
-        
-        await supabaseClient
-          .from("freelancer_subscriptions")
-          .upsert(upsertData, { onConflict: "freelancer_id" });
-
-        // Get monthly usage for Bas plan
-        const currentMonth = new Date().toISOString().slice(0, 7);
-        const { data: usage } = await supabaseClient
-          .from("monthly_assignment_usage")
-          .select("accepted_count")
-          .eq("freelancer_id", profile.id)
-          .eq("month_year", currentMonth)
-          .maybeSingle();
-
-        const monthlyUsage = usage?.accepted_count || 0;
-        const monthlyLimit = plan === "bas" ? 3 : plan === "pro" ? 5 : -1; // -1 = unlimited
-        const canAcceptAssignments = plan === "premium" || (plan === "pro" ? monthlyUsage < 5 : monthlyUsage < 3);
-
-        return new Response(JSON.stringify({
-          subscribed: true,
-          plan,
-          subscription_end: subscriptionEnd,
-          can_accept_assignments: canAcceptAssignments,
-          monthly_usage: monthlyUsage,
-          monthly_limit: monthlyLimit,
-        }), {
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-          status: 200,
-        });
-      }
-    } else {
-      logStep("No active subscription found");
-      
       // Mark subscription as cancelled in DB if exists
       const { data: profile } = await supabaseClient
         .from("freelancer_profiles")
@@ -190,25 +113,99 @@ serve(async (req) => {
           .update({ status: "cancelled", updated_at: new Date().toISOString() })
           .eq("freelancer_id", profile.id);
       }
+
+      return new Response(JSON.stringify(UNSUBSCRIBED), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 200,
+      });
     }
 
-    return new Response(JSON.stringify({
-      subscribed: hasActiveSub,
+    // We have an active or trialing subscription
+    const isTrialing = activeSub.status === "trialing";
+    const subscriptionEnd = toISO(activeSub.current_period_end);
+    const periodStartISO = toISO(activeSub.current_period_start);
+
+    // For trialing subs, also check trial_end
+    const trialEnd = isTrialing ? toISO(activeSub.trial_end) : null;
+
+    const productId = activeSub.items.data[0].price.product as string;
+    const plan = PRODUCTS[productId] || null;
+
+    logStep("Subscription found", {
+      subscriptionId: activeSub.id,
+      status: activeSub.status,
       plan,
-      subscription_end: subscriptionEnd,
+      isTrialing,
+      endDate: subscriptionEnd,
+      trialEnd,
+    });
+
+    // Get freelancer profile
+    const { data: profile } = await supabaseClient
+      .from("freelancer_profiles")
+      .select("id")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (profile) {
+      // Upsert subscription record — treat trialing as active
+      const upsertData: Record<string, unknown> = {
+        freelancer_id: profile.id,
+        plan: plan as "bas" | "pro" | "premium",
+        stripe_customer_id: customerId,
+        stripe_subscription_id: activeSub.id,
+        status: "active",
+        updated_at: new Date().toISOString(),
+      };
+      if (periodStartISO) upsertData.current_period_start = periodStartISO;
+      if (subscriptionEnd) upsertData.current_period_end = subscriptionEnd;
+
+      await supabaseClient
+        .from("freelancer_subscriptions")
+        .upsert(upsertData, { onConflict: "freelancer_id" });
+
+      // Get monthly usage
+      const currentMonth = new Date().toISOString().slice(0, 7);
+      const { data: usage } = await supabaseClient
+        .from("monthly_assignment_usage")
+        .select("accepted_count")
+        .eq("freelancer_id", profile.id)
+        .eq("month_year", currentMonth)
+        .maybeSingle();
+
+      const monthlyUsage = usage?.accepted_count || 0;
+      const monthlyLimit = plan === "bas" ? 3 : plan === "pro" ? 5 : -1;
+      const canAcceptAssignments = plan === "premium" || (plan === "pro" ? monthlyUsage < 5 : monthlyUsage < 3);
+
+      return new Response(JSON.stringify({
+        subscribed: true,
+        plan,
+        subscription_end: trialEnd || subscriptionEnd,
+        can_accept_assignments: canAcceptAssignments,
+        monthly_usage: monthlyUsage,
+        monthly_limit: monthlyLimit,
+        is_trialing: isTrialing,
+      }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 200,
+      });
+    }
+
+    // No profile found but subscription exists
+    return new Response(JSON.stringify({
+      subscribed: true,
+      plan,
+      subscription_end: trialEnd || subscriptionEnd,
       can_accept_assignments: false,
       monthly_usage: 0,
       monthly_limit: 0,
+      is_trialing: isTrialing,
     }), {
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-      status: 200,
+      headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 200,
     });
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
     logStep("ERROR", { message: errorMessage });
     return new Response(JSON.stringify({ error: errorMessage }), {
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-      status: 500,
+      headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 500,
     });
   }
 });

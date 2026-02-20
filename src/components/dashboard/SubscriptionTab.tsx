@@ -57,6 +57,7 @@ const SubscriptionTab = () => {
     subscriptionEnd,
     monthlyUsage,
     monthlyLimit,
+    isTrialing,
     loading,
     openPortal,
     refresh,
@@ -247,14 +248,16 @@ const SubscriptionTab = () => {
             </div>
 
             <span className={cn("text-xs font-medium px-3 py-1.5 rounded-full", style.badgeClass)}>
-              Aktiv
+              {isTrialing ? "Provperiod" : "Aktiv"}
             </span>
           </div>
 
           {/* Subscription details */}
           <div className="grid sm:grid-cols-2 gap-4 mb-6">
             <div className="bg-muted/50 rounded-xl p-4">
-              <p className="text-sm text-muted-foreground mb-1">Nästa betalning</p>
+              <p className="text-sm text-muted-foreground mb-1">
+                {isTrialing ? "Provperiod slutar" : "Nästa betalning"}
+              </p>
               <p className="font-medium">{formattedEndDate}</p>
             </div>
             <div className="bg-muted/50 rounded-xl p-4">
