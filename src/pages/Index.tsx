@@ -8,6 +8,7 @@ import RequestFreelancerModal from "@/components/RequestFreelancerModal";
 import FreelancerSignupModal from "@/components/FreelancerSignupModal";
 
 // Lazy load below-the-fold components
+const WhyFrilanshem = lazy(() => import("@/components/WhyFrilanshem"));
 const HowItWorks = lazy(() => import("@/components/HowItWorks"));
 const FAQ = lazy(() => import("@/components/FAQ"));
 const Contact = lazy(() => import("@/components/Contact"));
@@ -44,6 +45,7 @@ const Index = () => {
           />
           
           <Suspense fallback={null}>
+            <WhyFrilanshem />
             <HowItWorks onRequestFreelancer={handleOpenRequestModal} />
             
             
