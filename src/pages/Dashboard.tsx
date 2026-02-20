@@ -206,9 +206,8 @@ const Dashboard = () => {
     }
   };
 
-  const handleSignOut = async () => {
-    await signOut();
-    navigate("/");
+  const handleSignOut = () => {
+    navigate("/logga-ut");
   };
 
   if (loading || !profile) {
@@ -393,7 +392,7 @@ const Dashboard = () => {
 
           {/* Tab content with subscription gate */}
           {activeTab === "map" && (
-            <SubscriptionGate>
+            subscribed ? (
               <PremiumMapDashboard
                 assignments={pendingAssignments}
                 loading={loadingAssignments}
@@ -403,7 +402,19 @@ const Dashboard = () => {
                 hasIncompleteAssignment={hasIncompleteAssignment}
                 isSubscribed={subscribed}
               />
-            </SubscriptionGate>
+            ) : (
+              <SubscriptionGate>
+                <PremiumMapDashboard
+                  assignments={[]}
+                  loading={false}
+                  categoryLabels={CATEGORY_LABELS}
+                  onAccept={() => {}}
+                  canAccept={false}
+                  hasIncompleteAssignment={false}
+                  isSubscribed={false}
+                />
+              </SubscriptionGate>
+            )
           )}
 
           {activeTab === "assignments" && (
