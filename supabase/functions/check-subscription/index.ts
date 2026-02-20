@@ -86,6 +86,7 @@ serve(async (req) => {
       // Safely handle period end - could be number (unix) or string
       const periodEnd = subscription.current_period_end;
       const periodStart = subscription.current_period_start;
+      logStep("Raw Stripe period values", { periodEnd, periodStart, typeEnd: typeof periodEnd, typeStart: typeof periodStart });
       
       try {
         if (typeof periodEnd === 'number') {

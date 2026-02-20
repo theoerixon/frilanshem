@@ -118,16 +118,45 @@ serve(async (req) => {
           .maybeSingle();
 
         if (profile) {
-          await supabase.from("freelancer_subscriptions").upsert({
+          const periodStart = subscription.current_period_start;
+          const periodEnd = subscription.current_period_end;
+          logStep("Raw period values from Stripe", { periodStart, periodEnd, typeStart: typeof periodStart, typeEnd: typeof periodEnd });
+
+          let periodStartISO: string | null = null;
+          let periodEndISO: string | null = null;
+
+          try {
+            if (typeof periodStart === 'number') {
+              periodStartISO = new Date(periodStart * 1000).toISOString();
+            } else if (periodStart) {
+              periodStartISO = new Date(String(periodStart)).toISOString();
+            }
+          } catch (e) {
+            logStep("Warning: Could not parse period_start", { periodStart });
+          }
+
+          try {
+            if (typeof periodEnd === 'number') {
+              periodEndISO = new Date(periodEnd * 1000).toISOString();
+            } else if (periodEnd) {
+              periodEndISO = new Date(String(periodEnd)).toISOString();
+            }
+          } catch (e) {
+            logStep("Warning: Could not parse period_end", { periodEnd });
+          }
+
+          const upsertData: Record<string, unknown> = {
             freelancer_id: profile.id,
             plan: plan as "bas" | "pro" | "premium",
             stripe_customer_id: customerId,
             stripe_subscription_id: subscription.id,
             status: subscription.status === "active" ? "active" : "inactive",
-            current_period_start: new Date(subscription.current_period_start * 1000).toISOString(),
-            current_period_end: new Date(subscription.current_period_end * 1000).toISOString(),
             updated_at: new Date().toISOString(),
-          }, { onConflict: "freelancer_id" });
+          };
+          if (periodStartISO) upsertData.current_period_start = periodStartISO;
+          if (periodEndISO) upsertData.current_period_end = periodEndISO;
+
+          await supabase.from("freelancer_subscriptions").upsert(upsertData, { onConflict: "freelancer_id" });
 
           logStep("Subscription record updated", { freelancerId: profile.id, plan });
 
