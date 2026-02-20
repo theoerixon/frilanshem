@@ -202,18 +202,6 @@ const FreelancerAuth = () => {
             description: `Vi har skickat en verifieringskod till ${formData.email}.`,
           });
 
-          // Notify admin about new signup
-          try {
-            await supabase.functions.invoke("notify-admin-new-signup", {
-              body: {
-                freelancerName: formData.fullName,
-                freelancerEmail: formData.email,
-                registeredAt: new Date().toISOString(),
-              },
-            });
-          } catch (notifyError) {
-            console.error("Failed to send admin notification:", notifyError);
-          }
         }
       } else if (viewMode === "forgot-password") {
         const result = resetSchema.safeParse({ email: formData.email });
