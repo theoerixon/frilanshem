@@ -404,7 +404,7 @@ const FreelancerSignupModal = ({ open, onOpenChange }: FreelancerSignupModalProp
           <div className="space-y-3">
             <Label htmlFor="experience" className="text-base font-semibold">Hur många års erfarenhet har du?</Label>
             <Select onValueChange={(value) => setValue("experience", value, { shouldValidate: true })} value={formValues.experience}>
-              <SelectTrigger className="h-14 text-lg">
+              <SelectTrigger className="h-14 text-lg text-foreground">
                 <SelectValue placeholder="Välj antal år" />
               </SelectTrigger>
               <SelectContent>

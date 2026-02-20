@@ -220,13 +220,13 @@ const ServiceCategoryPicker = ({ value, onValueChange, className }: ServiceCateg
                       >
                         <div className={cn(
                           "w-10 h-10 rounded-xl flex items-center justify-center transition-colors",
-                          hasSelectedSub ? "bg-primary/15 text-primary" : "bg-muted/40 text-muted-foreground"
+                          hasSelectedSub ? "bg-primary/15 text-primary" : "bg-muted/40 text-foreground"
                         )}>
                           <Icon className="w-5 h-5" />
                         </div>
                         <span className={cn(
                           "text-[11px] leading-tight font-medium line-clamp-2",
-                          hasSelectedSub ? "text-primary" : "text-foreground/70"
+                          hasSelectedSub ? "text-primary" : "text-foreground"
                         )}>
                           {cat.label}
                         </span>
@@ -241,7 +241,7 @@ const ServiceCategoryPicker = ({ value, onValueChange, className }: ServiceCateg
                     <button
                       type="button"
                       onClick={() => setShowAnnat(true)}
-                      className="w-full flex items-center justify-center gap-2 rounded-xl border border-dashed border-border/50 px-4 py-3 text-sm text-muted-foreground hover:border-border hover:text-foreground transition-colors active:scale-[0.98]"
+                      className="w-full flex items-center justify-center gap-2 rounded-xl border border-dashed border-border/50 px-4 py-3 text-sm text-foreground/70 hover:border-border hover:text-foreground transition-colors active:scale-[0.98]"
                     >
                       <PenLine className="w-4 h-4" />
                       <span className="font-medium">Hittar du inte? Skriv eget</span>
