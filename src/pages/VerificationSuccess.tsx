@@ -17,24 +17,24 @@ interface ConfettiPiece {
 }
 
 const CONFETTI_COLORS = [
-  "hsl(var(--primary))",
-  "#f59e0b",
-  "#10b981",
-  "#6366f1",
-  "#ec4899",
-  "#f97316",
-  "#14b8a6",
+  "#ffffff",
+  "#d4d4d4",
+  "#a3a3a3",
+  "#737373",
+  "#404040",
+  "#e5e5e5",
+  "#171717",
 ];
 
-function useConfetti(count = 60): ConfettiPiece[] {
+function useConfetti(count = 80): ConfettiPiece[] {
   const [pieces] = useState<ConfettiPiece[]>(() =>
     Array.from({ length: count }, (_, i) => ({
       id: i,
       x: Math.random() * 100,
-      delay: Math.random() * 0.8,
-      duration: 2 + Math.random() * 2,
+      delay: Math.random() * 1.2,
+      duration: 3 + Math.random() * 2.5,
       color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
-      size: 6 + Math.random() * 8,
+      size: 5 + Math.random() * 10,
       rotation: Math.random() * 360,
     }))
   );
@@ -45,7 +45,7 @@ const VerificationSuccess = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const name = searchParams.get("name") || "frilansare";
-  const confetti = useConfetti(50);
+  const confetti = useConfetti(80);
 
   const handleContinue = useCallback(() => {
     navigate("/frilansare/logga-in?mode=plan-selection");
