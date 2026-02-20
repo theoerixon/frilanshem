@@ -40,6 +40,7 @@ const FreelancerAuth = () => {
 
   const getInitialViewMode = (): ViewMode => {
     if (subscriptionSuccess) return "subscription-success";
+    if (modeParam === "plan-selection") return "plan-selection";
     if (modeParam === "signup") return "signup";
     return "login";
   };
@@ -263,11 +264,8 @@ const FreelancerAuth = () => {
           variant: "destructive",
         });
       } else {
-        toast({
-          title: "E-post verifierad!",
-          description: "Välj nu din abonnemangsplan.",
-        });
-        setViewMode("plan-selection");
+        // Navigate to celebration page
+        navigate(`/verifierad?name=${encodeURIComponent(formData.fullName)}`);
       }
     } catch (err) {
       toast({

@@ -16,6 +16,7 @@ const AboutUs = lazy(() => import("@/pages/AboutUs"));
 const SubscriptionSuccess = lazy(() => import("@/pages/SubscriptionSuccess"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 const Logout = lazy(() => import("@/pages/Logout"));
+const VerificationSuccess = lazy(() => import("@/pages/VerificationSuccess"));
 
 // Minimal loading fallback
 const PageLoader = () => (
@@ -45,6 +46,8 @@ export default function AnimatedRoutes() {
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/prenumeration/tack" element={<SubscriptionSuccess />} />
           <Route path="/logga-ut" element={<Logout />} />
+          <Route path="/verifierad" element={<VerificationSuccess />} />
+          <Route path="*" element={<NotFound />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
