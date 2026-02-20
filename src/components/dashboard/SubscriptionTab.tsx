@@ -247,9 +247,19 @@ const SubscriptionTab = () => {
               </div>
             </div>
 
-            <span className={cn("text-xs font-medium px-3 py-1.5 rounded-full", style.badgeClass)}>
-              {isTrialing ? "Provperiod" : "Aktiv"}
-            </span>
+            <div className="flex flex-col items-end gap-1">
+              <span className={cn("text-xs font-medium px-3 py-1.5 rounded-full", style.badgeClass)}>
+                {isTrialing ? "Provperiod" : "Aktiv"}
+              </span>
+              {isTrialing && subscriptionEnd && (() => {
+                const daysLeft = Math.max(0, Math.ceil((new Date(subscriptionEnd).getTime() - Date.now()) / (1000 * 60 * 60 * 24)));
+                return (
+                  <span className="text-xs text-green-500 font-medium">
+                    {daysLeft} {daysLeft === 1 ? "dag" : "dagar"} kvar
+                  </span>
+                );
+              })()}
+            </div>
           </div>
 
           {/* Subscription details */}
