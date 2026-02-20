@@ -24,7 +24,7 @@ interface AuthContextType {
   session: Session | null;
   profile: FreelancerProfile | null;
   categories: FreelancerCategory[];
-  isAdmin: boolean;
+  
   loading: boolean;
   signIn: (email: string, password: string) => Promise<{ error: Error | null }>;
   signUp: (email: string, password: string, fullName: string) => Promise<{ error: Error | null }>;
@@ -39,7 +39,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<FreelancerProfile | null>(null);
   const [categories, setCategories] = useState<FreelancerCategory[]>([]);
-  const [isAdmin, setIsAdmin] = useState(false);
+  
   const [loading, setLoading] = useState(true);
 
   const fetchProfile = async (userId: string) => {
@@ -60,14 +60,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setCategories(categoriesData || []);
     }
 
-    const { data: roleData } = await supabase
-      .from("user_roles")
-      .select("role")
-      .eq("user_id", userId)
-      .eq("role", "admin")
-      .maybeSingle();
-
-    setIsAdmin(!!roleData);
   };
 
   const refreshProfile = async () => {
@@ -91,7 +83,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         } else {
           setProfile(null);
           setCategories([]);
-          setIsAdmin(false);
         }
       }
     );
@@ -141,7 +132,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setSession(null);
     setProfile(null);
     setCategories([]);
-    setIsAdmin(false);
+    
   };
 
   return (
@@ -151,7 +142,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         session,
         profile,
         categories,
-        isAdmin,
+        
         loading,
         signIn,
         signUp,
