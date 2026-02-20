@@ -199,8 +199,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
 
       clearDraft();
 
-      // Fire-and-forget notifications
-      supabase.functions.invoke('notify-admin-new-request', { body: { name: data.name, email: data.email, phone: data.phone, category: data.category, title: data.title, description: data.description, budget: data.budget, timeline: data.timeline } });
+      // Send customer confirmation
       supabase.functions.invoke('notify-customer-confirmation', { body: { name: data.name, email: data.email, title: data.title, category: data.category, budget: data.budget, timeline: data.timeline, description: data.description, requestId: insertedData.id } });
 
       setSubmittedData(data);
