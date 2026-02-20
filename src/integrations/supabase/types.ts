@@ -450,6 +450,7 @@ export type Database = {
           id: string
           is_verified: boolean
           phone: string | null
+          unsubscribed_from_reminders: boolean
           updated_at: string
           user_id: string
         }
@@ -462,6 +463,7 @@ export type Database = {
           id?: string
           is_verified?: boolean
           phone?: string | null
+          unsubscribed_from_reminders?: boolean
           updated_at?: string
           user_id: string
         }
@@ -474,6 +476,7 @@ export type Database = {
           id?: string
           is_verified?: boolean
           phone?: string | null
+          unsubscribed_from_reminders?: boolean
           updated_at?: string
           user_id?: string
         }

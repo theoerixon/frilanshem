@@ -6,7 +6,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/logo-small.png";
 
-const COUNTDOWN_SECONDS = 3;
+const COUNTDOWN_SECONDS = 6;
 
 const Logout = () => {
   const { signOut } = useAuth();
