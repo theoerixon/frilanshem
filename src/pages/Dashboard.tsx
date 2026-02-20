@@ -242,10 +242,12 @@ const Dashboard = () => {
                 <div className={`hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium ${
                   plan === "premium" 
                     ? "bg-gradient-to-r from-amber-100 to-yellow-100 dark:from-amber-950/30 dark:to-yellow-950/30 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800"
+                    : plan === "pro"
+                    ? "bg-sky-100 dark:bg-sky-950/30 text-sky-700 dark:text-sky-400 border border-sky-200 dark:border-sky-800"
                     : "bg-primary/5 text-primary border border-primary/10"
                 }`}>
                   {plan === "premium" && <Sparkles className="w-3 h-3" />}
-                  {plan === "premium" ? "Premium" : "Standard"}
+                  {plan === "premium" ? "Premium" : plan === "pro" ? "Pro" : "Standard"}
                 </div>
               )}
               
@@ -300,18 +302,6 @@ const Dashboard = () => {
             </div>
           )}
 
-          {/* Category verification warning - only if subscribed but no verified categories */}
-          {subscribed && verifiedCategories.length === 0 && (
-            <div className="bg-blue-50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-800 rounded-2xl p-4 mb-6 flex items-start gap-3">
-              <AlertCircle className="w-5 h-5 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5" />
-              <div>
-                <p className="font-medium text-blue-800 dark:text-blue-300">Inga verifierade kategorier</p>
-                <p className="text-sm text-blue-700/80 dark:text-blue-400/70 mt-1">
-                  Dina kategorier måste verifieras av en administratör innan du kan ta emot uppdrag.
-                </p>
-              </div>
-            </div>
-          )}
 
           {/* Desktop Tabs - hidden on mobile */}
           <div className="hidden md:flex gap-1 mb-6 p-1 bg-slate-100 dark:bg-slate-900 rounded-xl overflow-x-auto">
