@@ -264,6 +264,11 @@ const FreelancerAuth = () => {
           variant: "destructive",
         });
       } else {
+        // Send welcome email (fire and forget)
+        supabase.functions.invoke("send-welcome-email", {
+          body: { name: formData.fullName, email: formData.email },
+        }).catch((err) => console.error("Welcome email error:", err));
+        
         // Navigate to celebration page
         navigate(`/verifierad?name=${encodeURIComponent(formData.fullName)}`);
       }
