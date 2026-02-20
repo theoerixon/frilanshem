@@ -9,6 +9,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Footer from "@/components/Footer";
 import RequestFreelancerModal from "@/components/RequestFreelancerModal";
+import TrialBanner from "@/components/TrialBanner";
 
 const benefits = [
   "Bli en del av ett nätverk med kvalitetsgranskade frilansare",
@@ -58,6 +59,13 @@ const ForFreelancersPage = () => {
                   Välj ett abonnemang och få tillgång till spännande uppdrag från både företag och privatpersoner som söker just din kompetens.
                 </motion.p>
               </div>
+            </div>
+          </section>
+
+          {/* Trial Banner */}
+          <section className="py-6 md:py-8 bg-[#050505]/[0.97]">
+            <div className="container-custom px-5 md:px-8">
+              <TrialBanner />
             </div>
           </section>
 
