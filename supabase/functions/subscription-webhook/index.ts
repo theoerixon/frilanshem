@@ -145,12 +145,13 @@ serve(async (req) => {
             logStep("Warning: Could not parse period_end", { periodEnd });
           }
 
+          const isAccessible = subscription.status === "active" || subscription.status === "trialing";
           const upsertData: Record<string, unknown> = {
             freelancer_id: profile.id,
             plan: plan as "bas" | "pro" | "premium",
             stripe_customer_id: customerId,
             stripe_subscription_id: subscription.id,
-            status: subscription.status === "active" ? "active" : "inactive",
+            status: isAccessible ? "active" : "cancelled",
             updated_at: new Date().toISOString(),
           };
           if (periodStartISO) upsertData.current_period_start = periodStartISO;

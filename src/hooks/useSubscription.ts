@@ -9,6 +9,7 @@ interface SubscriptionStatus {
   canAcceptAssignments: boolean;
   monthlyUsage: number;
   monthlyLimit: number;
+  isTrialing: boolean;
   loading: boolean;
   error: string | null;
 }
@@ -22,6 +23,7 @@ export function useSubscription() {
     canAcceptAssignments: false,
     monthlyUsage: 0,
     monthlyLimit: 0,
+    isTrialing: false,
     loading: true,
     error: null,
   });
@@ -46,6 +48,7 @@ export function useSubscription() {
         canAcceptAssignments: data.can_accept_assignments,
         monthlyUsage: data.monthly_usage,
         monthlyLimit: data.monthly_limit,
+        isTrialing: data.is_trialing || false,
         loading: false,
         error: null,
       });
