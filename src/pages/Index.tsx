@@ -4,7 +4,6 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import AnimatedBackdrop from "@/components/AnimatedBackdrop";
 import Footer from "@/components/Footer";
-import TrialBanner from "@/components/TrialBanner";
 import RequestFreelancerModal from "@/components/RequestFreelancerModal";
 import FreelancerSignupModal from "@/components/FreelancerSignupModal";
 
@@ -43,7 +42,6 @@ const Index = () => {
             onRequestFreelancer={handleOpenRequestModal} 
             onFreelancerSignup={() => setIsSignupModalOpen(true)}
           />
-          <TrialBanner onFreelancerSignup={() => setIsSignupModalOpen(true)} />
           
           <Suspense fallback={null}>
             <HowItWorks onRequestFreelancer={handleOpenRequestModal} />
