@@ -71,8 +71,11 @@ serve(async (req) => {
 
     const origin = req.headers.get("origin") || "https://frilanshem.lovable.app";
 
+    // Determine trial period (30 days for bas and pro, none for premium)
+    const trialDays = (plan === "bas" || plan === "pro") ? 30 : undefined;
+
     // Create checkout session for subscription
-    const session = await stripe.checkout.sessions.create({
+    const sessionParams: any = {
       customer: customerId,
       customer_email: customerId ? undefined : userEmail,
       line_items: [
@@ -94,8 +97,11 @@ serve(async (req) => {
           plan,
           freelancer_email: userEmail,
         },
+        ...(trialDays ? { trial_period_days: trialDays } : {}),
       },
-    });
+    };
+
+    const session = await stripe.checkout.sessions.create(sessionParams);
 
     console.log("Subscription checkout session created:", session.id);
 

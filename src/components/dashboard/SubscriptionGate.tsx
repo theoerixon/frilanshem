@@ -125,13 +125,17 @@ export default function SubscriptionGate({ children }: SubscriptionGateProps) {
                 ))}
               </ul>
 
+              <p className="text-xs text-green-600 dark:text-green-400 font-medium mb-2">
+                🎉 30 dagars gratis provperiod
+              </p>
+
               <Button
                 onClick={() => handleSubscribe("bas")}
                 disabled={isProcessing}
                 variant="outline"
                 className="w-full"
               >
-                {isProcessing ? "Laddar..." : "Välj Standard"}
+                {isProcessing ? "Laddar..." : "Prova gratis i 30 dagar"}
               </Button>
             </motion.div>
 
@@ -173,12 +177,16 @@ export default function SubscriptionGate({ children }: SubscriptionGateProps) {
                 ))}
               </ul>
 
+              <p className="text-xs text-green-600 dark:text-green-400 font-medium mb-2">
+                🎉 30 dagars gratis provperiod
+              </p>
+
               <Button
                 onClick={() => handleSubscribe("pro")}
                 disabled={isProcessing}
                 className="w-full bg-gradient-to-r from-sky-500 to-cyan-400 text-black hover:shadow-lg hover:shadow-sky-500/30 border-0"
               >
-                {isProcessing ? "Laddar..." : "Välj Pro"}
+                {isProcessing ? "Laddar..." : "Prova gratis i 30 dagar"}
               </Button>
             </motion.div>
 
