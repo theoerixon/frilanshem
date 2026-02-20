@@ -42,9 +42,13 @@ const TrialBanner = () => {
               {" "}— Testa Standard eller Pro utan kostnad. Ingen bindningstid.
             </p>
             <div className="flex items-center justify-center md:justify-start gap-1.5 mt-1.5">
-              <Clock className="w-3.5 h-3.5 text-amber-400/70" />
+              <Clock className="w-3.5 h-3.5 text-amber-400/70 animate-pulse" />
               <span className="text-xs text-amber-300/70 font-medium">
-                Erbjudandet gäller idag — {hoursLeft}h {minutesLeft}m kvar
+                Erbjudandet gäller idag —{" "}
+                <span className="inline-flex items-center gap-1">
+                  <span className="inline-block min-w-[4ch] text-amber-300 font-semibold animate-pulse">{hoursLeft}h {minutesLeft}m</span>
+                  kvar
+                </span>
               </span>
             </div>
           </div>
