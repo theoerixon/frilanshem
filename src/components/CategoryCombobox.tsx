@@ -84,12 +84,11 @@ const CategoryCombobox = ({
           role="combobox"
           aria-expanded={open}
           className={cn(
-            "w-full justify-between font-normal",
-            !value && "text-muted-foreground",
+            "w-full justify-between font-normal text-foreground",
             triggerClassName
           )}
         >
-          {selectedCategory ? selectedCategory.label : placeholder}
+          <span className={cn(!value && "text-muted-foreground", value && "text-foreground")}>{selectedCategory ? selectedCategory.label : placeholder}</span>
           <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>
@@ -122,7 +121,7 @@ const CategoryCombobox = ({
                 const GroupIcon = group.icon;
                 return (
                   <div key={group.name} className="mb-2">
-                    <div className="px-2 py-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider sticky top-0 bg-popover flex items-center gap-2">
+                    <div className="px-2 py-2 text-xs font-semibold text-foreground/70 uppercase tracking-wider sticky top-0 bg-popover flex items-center gap-2">
                       {GroupIcon && <GroupIcon className="h-3.5 w-3.5" />}
                       {group.name}
                     </div>
@@ -132,7 +131,7 @@ const CategoryCombobox = ({
                         type="button"
                         onClick={() => handleSelect(cat.value)}
                         className={cn(
-                          "relative flex w-full cursor-pointer select-none items-center rounded-sm py-2 pl-8 pr-2 text-sm outline-none transition-colors",
+                          "relative flex w-full cursor-pointer select-none items-center rounded-sm py-2 pl-8 pr-2 text-sm text-foreground outline-none transition-colors",
                           "hover:bg-accent hover:text-accent-foreground",
                           "focus:bg-accent focus:text-accent-foreground",
                           value === cat.value && "bg-accent"
