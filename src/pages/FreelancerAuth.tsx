@@ -1,6 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { Eye, EyeOff, ArrowLeft, Loader2, CheckCircle } from "lucide-react";
+import { Eye, EyeOff, ArrowLeft, Loader2, CheckCircle, Mail, RefreshCw } from "lucide-react";
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import { z } from "zod";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
@@ -29,7 +30,7 @@ const resetSchema = z.object({
   email: z.string().trim().email("Ogiltig e-postadress"),
 });
 
-type ViewMode = "login" | "signup" | "forgot-password" | "reset-sent" | "plan-selection" | "subscription-success";
+type ViewMode = "login" | "signup" | "forgot-password" | "reset-sent" | "email-verification" | "plan-selection" | "subscription-success";
 
 const FreelancerAuth = () => {
   const [searchParams] = useSearchParams();
@@ -47,6 +48,10 @@ const FreelancerAuth = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [otpCode, setOtpCode] = useState("");
+  const [isVerifyingOtp, setIsVerifyingOtp] = useState(false);
+  const [isResending, setIsResending] = useState(false);
+  const [resendCooldown, setResendCooldown] = useState(0);
   
   const [formData, setFormData] = useState({
     fullName: "",
@@ -86,6 +91,14 @@ const FreelancerAuth = () => {
     }
   };
 
+  // Resend cooldown timer
+  useEffect(() => {
+    if (resendCooldown > 0) {
+      const timer = setTimeout(() => setResendCooldown(resendCooldown - 1), 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [resendCooldown]);
+
   useEffect(() => {
     // If user is logged in and subscription is successful, redirect to dashboard
     if (!loading && user && subscriptionSuccess) {
@@ -95,8 +108,8 @@ const FreelancerAuth = () => {
       return () => clearTimeout(timer);
     }
     
-    // If user is logged in (not during subscription flow), redirect to dashboard
-    if (!loading && user && viewMode !== "plan-selection" && viewMode !== "subscription-success") {
+    // If user is logged in (not during subscription/verification flow), redirect to dashboard
+    if (!loading && user && viewMode !== "plan-selection" && viewMode !== "subscription-success" && viewMode !== "email-verification") {
       navigate("/dashboard");
     }
   }, [user, loading, navigate, viewMode, subscriptionSuccess]);
@@ -180,6 +193,14 @@ const FreelancerAuth = () => {
             variant: "destructive",
           });
         } else {
+          // Move to email verification
+          setViewMode("email-verification");
+          setResendCooldown(60);
+          toast({
+            title: "Verifieringskod skickad!",
+            description: `Vi har skickat en verifieringskod till ${formData.email}.`,
+          });
+
           // Notify admin about new signup
           try {
             await supabase.functions.invoke("notify-admin-new-signup", {
@@ -189,17 +210,9 @@ const FreelancerAuth = () => {
                 registeredAt: new Date().toISOString(),
               },
             });
-            console.log("Admin notification sent");
           } catch (notifyError) {
             console.error("Failed to send admin notification:", notifyError);
           }
-
-          // Move to plan selection
-          setViewMode("plan-selection");
-          toast({
-            title: "Konto skapat!",
-            description: "Välj nu din abonnemangsplan.",
-          });
         }
       } else if (viewMode === "forgot-password") {
         const result = resetSchema.safeParse({ email: formData.email });
@@ -234,8 +247,69 @@ const FreelancerAuth = () => {
     }
   };
 
+  const handleVerifyOtp = async () => {
+    if (otpCode.length !== 6) return;
+    setIsVerifyingOtp(true);
+    try {
+      const { error } = await supabase.auth.verifyOtp({
+        email: formData.email,
+        token: otpCode,
+        type: "signup",
+      });
+      if (error) {
+        toast({
+          title: "Felaktig kod",
+          description: "Koden är ogiltig eller har gått ut. Försök igen eller begär en ny kod.",
+          variant: "destructive",
+        });
+      } else {
+        toast({
+          title: "E-post verifierad!",
+          description: "Välj nu din abonnemangsplan.",
+        });
+        setViewMode("plan-selection");
+      }
+    } catch (err) {
+      toast({
+        title: "Ett fel uppstod",
+        description: "Försök igen.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsVerifyingOtp(false);
+    }
+  };
+
+  const handleResendCode = async () => {
+    if (resendCooldown > 0) return;
+    setIsResending(true);
+    try {
+      const { error } = await supabase.auth.resend({
+        type: "signup",
+        email: formData.email,
+      });
+      if (error) {
+        toast({
+          title: "Kunde inte skicka kod",
+          description: "Försök igen om en stund.",
+          variant: "destructive",
+        });
+      } else {
+        setResendCooldown(60);
+        setOtpCode("");
+        toast({
+          title: "Ny kod skickad!",
+          description: `Vi har skickat en ny verifieringskod till ${formData.email}.`,
+        });
+      }
+    } finally {
+      setIsResending(false);
+    }
+  };
+
   const resetForm = () => {
     setErrors({});
+    setOtpCode("");
     setFormData({ fullName: "", email: "", password: "", confirmPassword: "" });
   };
 
@@ -253,6 +327,7 @@ const FreelancerAuth = () => {
       case "signup": return "Skapa frilansarkonto";
       case "forgot-password": return "Återställ lösenord";
       case "reset-sent": return "E-post skickad";
+      case "email-verification": return "Verifiera din e-post";
       case "plan-selection": return "Välj din plan";
       case "subscription-success": return "Välkommen till Frilanshem!";
     }
@@ -264,6 +339,7 @@ const FreelancerAuth = () => {
       case "signup": return "Registrera dig för att börja ta emot uppdrag.";
       case "forgot-password": return "Ange din e-postadress så skickar vi en återställningslänk.";
       case "reset-sent": return `Vi har skickat en återställningslänk till ${formData.email}. Kontrollera din inkorg.`;
+      case "email-verification": return `Vi har skickat en 6-siffrig verifieringskod till ${formData.email}. Ange koden nedan.`;
       case "plan-selection": return "Välj den plan som passar dig bäst för att slutföra din registrering.";
       case "subscription-success": return `Din ${subscriptionPlan === "premium" ? "Premium" : "Standard"}-prenumeration är nu aktiv. Du omdirigeras till din dashboard...`;
     }
@@ -330,6 +406,64 @@ const FreelancerAuth = () => {
                 >
                   Tillbaka till inloggning
                 </button>
+              </div>
+            )}
+
+            {/* Email Verification View */}
+            {viewMode === "email-verification" && (
+              <div className="space-y-6">
+                <div className="flex justify-center">
+                  <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
+                    <Mail className="w-8 h-8 text-primary" />
+                  </div>
+                </div>
+
+                <div className="flex justify-center">
+                  <InputOTP
+                    maxLength={6}
+                    value={otpCode}
+                    onChange={setOtpCode}
+                  >
+                    <InputOTPGroup>
+                      <InputOTPSlot index={0} />
+                      <InputOTPSlot index={1} />
+                      <InputOTPSlot index={2} />
+                      <InputOTPSlot index={3} />
+                      <InputOTPSlot index={4} />
+                      <InputOTPSlot index={5} />
+                    </InputOTPGroup>
+                  </InputOTP>
+                </div>
+
+                <button
+                  onClick={handleVerifyOtp}
+                  disabled={otpCode.length !== 6 || isVerifyingOtp}
+                  className="w-full h-12 bg-white text-black rounded-full font-medium hover:bg-white/95 transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(255,255,255,0.15)]"
+                >
+                  {isVerifyingOtp && <Loader2 className="w-4 h-4 animate-spin" />}
+                  Verifiera e-post
+                </button>
+
+                <div className="text-center space-y-2">
+                  <p className="text-sm text-muted-foreground">
+                    Fick du ingen kod? Kolla även skräpposten.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={handleResendCode}
+                    disabled={resendCooldown > 0 || isResending}
+                    className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:underline disabled:opacity-50 disabled:no-underline"
+                  >
+                    {isResending ? (
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                    ) : (
+                      <RefreshCw className="w-4 h-4" />
+                    )}
+                    {resendCooldown > 0
+                      ? `Skicka igen om ${resendCooldown}s`
+                      : "Skicka ny kod"}
+                  </button>
+                </div>
               </div>
             )}
 
