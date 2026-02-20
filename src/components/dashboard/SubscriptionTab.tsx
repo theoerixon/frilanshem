@@ -181,6 +181,12 @@ const SubscriptionTab = () => {
                     ))}
                   </ul>
 
+                  {p.trialDays > 0 && (
+                    <p className="text-xs text-green-600 dark:text-green-400 font-medium mb-2 text-center">
+                      🎉 {p.trialDays} dagars gratis provperiod
+                    </p>
+                  )}
+
                   <Button
                     onClick={() => handleSelectPlan(id)}
                     disabled={!!loadingPlan}
@@ -193,7 +199,7 @@ const SubscriptionTab = () => {
                     {loadingPlan === id ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
                     ) : (
-                      `Välj ${p.name}`
+                      p.trialDays > 0 ? `Prova gratis i ${p.trialDays} dagar` : `Välj ${p.name}`
                     )}
                   </Button>
                 </div>
