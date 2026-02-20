@@ -45,8 +45,8 @@ const Index = () => {
           />
           
           <Suspense fallback={null}>
-            <WhyFrilanshem />
             <HowItWorks onRequestFreelancer={handleOpenRequestModal} />
+            <WhyFrilanshem />
             
             
             <FAQ />
