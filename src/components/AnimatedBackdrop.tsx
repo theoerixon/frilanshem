@@ -28,7 +28,7 @@ const AnimatedBackdrop = () => {
         }`}
         style={{ 
           objectFit: "cover",
-          objectPosition: "center 45%",
+          objectPosition: "center 35%",
           transform: "translateZ(0)",
         }}
       />
@@ -38,10 +38,10 @@ const AnimatedBackdrop = () => {
         className="absolute inset-0 pointer-events-none"
         style={{
           background: `
-            radial-gradient(ellipse 140% 70% at 50% 0%, rgba(5, 5, 5, 0.85) 0%, rgba(5, 5, 5, 0.4) 25%, transparent 50%),
+            radial-gradient(ellipse 140% 50% at 50% 0%, rgba(5, 5, 5, 0.7) 0%, rgba(5, 5, 5, 0.2) 30%, transparent 55%),
             radial-gradient(ellipse 140% 70% at 50% 100%, rgba(5, 5, 5, 0.85) 0%, rgba(5, 5, 5, 0.4) 25%, transparent 50%),
-            radial-gradient(ellipse 70% 130% at 0% 50%, rgba(5, 5, 5, 0.6) 0%, transparent 45%),
-            radial-gradient(ellipse 70% 130% at 100% 50%, rgba(5, 5, 5, 0.6) 0%, transparent 45%)
+            radial-gradient(ellipse 70% 130% at 0% 50%, rgba(5, 5, 5, 0.5) 0%, transparent 45%),
+            radial-gradient(ellipse 70% 130% at 100% 50%, rgba(5, 5, 5, 0.5) 0%, transparent 45%)
           `,
         }}
       />
