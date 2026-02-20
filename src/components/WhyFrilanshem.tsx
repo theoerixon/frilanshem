@@ -31,7 +31,7 @@ const WhyFrilanshem = () => {
               Vår vision är enkel: att göra samarbetet mellan dig och frilansare så smidigt, tryggt och professionellt som möjligt. Med tydliga avtal, säker betalning och stöd i varje steg ser vi till att båda parter alltid går ut som vinnare.
             </p>
             <p className="text-white font-medium italic text-base md:text-lg border-l-2 border-white/20 pl-4">
-              Frilanshem – för att din tid är för värdefull för att lägga på att leta.
+              Frilanshem – för att din tid är för värdefull för att lägga tid på att leta.
             </p>
           </motion.div>
         </div>
