@@ -337,6 +337,27 @@ export type Database = {
           },
         ]
       }
+      email_reminders: {
+        Row: {
+          id: string
+          reminder_type: string
+          sent_at: string
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          reminder_type: string
+          sent_at?: string
+          user_id: string
+        }
+        Update: {
+          id?: string
+          reminder_type?: string
+          sent_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       freelancer_categories: {
         Row: {
           category: Database["public"]["Enums"]["freelancer_category"]
