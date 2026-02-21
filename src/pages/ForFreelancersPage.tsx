@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import Footer from "@/components/Footer";
 import RequestFreelancerModal from "@/components/RequestFreelancerModal";
 import TrialBanner from "@/components/TrialBanner";
+import freelancerMockup from "@/assets/freelancer-mockup.png";
 
 const benefits = [
   "Bli en del av ett nätverk med kvalitetsgranskade frilansare",
@@ -32,32 +33,54 @@ const ForFreelancersPage = () => {
           {/* Hero Section */}
           <section className="pt-28 pb-16 md:pt-36 md:pb-24 bg-[#050505]/[0.97] text-foreground border-b border-white/5">
             <div className="container-custom px-5 md:px-8">
-              <div className="max-w-4xl mx-auto text-center">
-                <motion.span
-                  className="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-white/50 mb-4 md:mb-6"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, ease: "easeOut" }}
-                >
-                  För frilansare
-                </motion.span>
-                <div className="mb-6 md:mb-8">
-                  <TypewriterText
-                    text="Bygg din karriär med Frilanshem"
-                    as="h1"
-                    className="text-3xl md:text-5xl lg:text-6xl font-bold leading-tight tracking-tight"
-                    delay={0.2}
-                    characterDelay={0.03}
-                  />
+              <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-10 md:gap-16">
+                {/* Text content */}
+                <div className="flex-1 text-center md:text-left">
+                  <motion.span
+                    className="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-white/50 mb-4 md:mb-6"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, ease: "easeOut" }}
+                  >
+                    För frilansare
+                  </motion.span>
+                  <div className="mb-6 md:mb-8">
+                    <TypewriterText
+                      text="Bygg din karriär med Frilanshem"
+                      as="h1"
+                      className="text-3xl md:text-5xl lg:text-6xl font-bold leading-tight tracking-tight"
+                      delay={0.2}
+                      characterDelay={0.03}
+                    />
+                  </div>
+                  <motion.p
+                    className="text-base md:text-xl font-medium text-white leading-relaxed max-w-xl"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 1.2 }}
+                  >
+                    Välj ett abonnemang och få tillgång till spännande uppdrag från både företag och privatpersoner som söker just din kompetens.
+                  </motion.p>
                 </div>
-                <motion.p
-                  className="text-base md:text-xl font-medium text-white leading-relaxed max-w-3xl mx-auto"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 1.2 }}
+
+                {/* Mockup image */}
+                <motion.div
+                  className="flex-shrink-0 w-[240px] md:w-[300px] lg:w-[340px]"
+                  initial={{ opacity: 0, y: 30, scale: 0.95 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ duration: 0.8, delay: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
                 >
-                  Välj ett abonnemang och få tillgång till spännande uppdrag från både företag och privatpersoner som söker just din kompetens.
-                </motion.p>
+                  <div className="relative">
+                    {/* Glow effect behind the phone */}
+                    <div className="absolute -inset-8 bg-gradient-to-b from-amber-500/10 via-amber-500/5 to-transparent rounded-full blur-3xl" />
+                    <img
+                      src={freelancerMockup}
+                      alt="Frilanshem app visad på en iPhone"
+                      className="relative w-full h-auto drop-shadow-[0_20px_60px_rgba(0,0,0,0.6)]"
+                      loading="eager"
+                    />
+                  </div>
+                </motion.div>
               </div>
             </div>
           </section>
