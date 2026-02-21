@@ -91,7 +91,12 @@
     @apply bg-background text-foreground antialiased;
     font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, sans-serif;
     -webkit-overflow-scrolling: touch;
-    overscroll-behavior-y: none;
+    overscroll-behavior: none;
+    overflow-x: hidden;
+  }
+
+  html {
+    overscroll-behavior: none;
   }
 
   /* GPU-accelerate all animated/transitioning elements */
