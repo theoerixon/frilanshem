@@ -6,9 +6,14 @@ const AnimatedBackdrop = () => {
 
   return (
     <div 
-      className="fixed inset-0 z-0 overflow-hidden" 
+      className="fixed z-0 overflow-hidden" 
       aria-hidden="true"
-      style={{ contain: "strict" }}
+      style={{ 
+        top: "-10vh",
+        left: "-5vw",
+        right: "-5vw",
+        bottom: "-10vh",
+      }}
     >
       {/* Base dark background */}
       <div className="absolute inset-0 bg-[#050505]" />
@@ -28,7 +33,7 @@ const AnimatedBackdrop = () => {
         }`}
         style={{ 
           objectFit: "cover",
-          objectPosition: "center 35%",
+          objectPosition: "center 40%",
           transform: "translateZ(0)",
         }}
       />
