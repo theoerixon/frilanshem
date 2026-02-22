@@ -1,35 +1,33 @@
 
 
-# Rekonfiguration av abonnemang -- Stripe-synkronisering
+# Uppdatera typsnitt till SF Pro Text
 
 ## Sammanfattning
+Byta huvudtypsnitt over hela sajten till SF Pro Text for en enhetlig, premium Apple-inspirerad estetik. SF Pro Text ar redan listat i font-stacken men inte prioriterat -- planen ar att flytta det till forsta position och optimera typografin.
 
-Stripe-produkterna, priserna och ID:n matchar redan koden. Problemet ligger i att datumhanteringen i webhook-funktionen inte har samma skydd som nyligen lades till i `check-subscription`, vilket kan orsaka krascher och att prenumerationens slutdatum inte visas korrekt i dashboarden.
+## Andringar
 
-## Vad som ska fixas
+### 1. `tailwind.config.ts` -- Uppdatera font-family
+Flytta "SF Pro Text" till forsta position i `fontFamily.sans`, foljt av "SF Pro Display" som fallback for rubriker, sedan Inter och system-ui.
 
-### 1. Säker datumhantering i subscription-webhook
-Webhook-funktionen (`subscription-webhook/index.ts`) gör fortfarande `new Date(subscription.current_period_start * 1000)` direkt, utan try/catch eller typkontroll. Samma fix som gjordes i `check-subscription` behover appliceras har.
+```
+sans: ['SF Pro Text', 'SF Pro Display', '-apple-system', 'BlinkMacSystemFont', 'Inter', 'system-ui', 'sans-serif']
+```
 
-### 2. Forbattrad datumtolkning i check-subscription
-Stripe API:t (version `2025-08-27.basil`) kan returnera perioddata i ovantat format. Vi loggar det faktiska vardet fran Stripe for att diagnostisera och hantera alla mojliga format (Unix-timestamp som nummer, ISO-strang, eller annat).
+### 2. `src/index.css` -- Uppdatera body och rubrik-typsnitt
+- Andra `body`-fonten till att prioritera SF Pro Text
+- Andra alla rubrikklasser (`heading-hero`, `heading-xl`, `heading-lg`, `heading-md`) till SF Pro Text forst
+- Justera `letter-spacing` och `font-weight` for premium-kansla med SF Pro Text
 
-### 3. Omdeploy av alla abonnemangsfunktioner
-Efter andringarna deployas bade `check-subscription` och `subscription-webhook` for att sakerstalla konsistens.
+### 3. `index.html` -- Uppdatera critical CSS
+Andra den inline `font-family`-deklarationen i body-stylen fran nuvarande ordning till SF Pro Text forst.
+
+---
 
 ## Tekniska detaljer
 
-### Fil 1: `supabase/functions/subscription-webhook/index.ts`
-- Rad 127-128: Byt ut `new Date(subscription.current_period_start * 1000).toISOString()` mot samma saker datumhantering med try/catch och typkontroll som i `check-subscription`
-- Lagg till loggning av rav-varden fran Stripe for felsokning
-
-### Fil 2: `supabase/functions/check-subscription/index.ts`
-- Lagg till extra loggning av det faktiska vardet som `current_period_end` returnerar fran Stripe, for att identifiera varfor `subscription_end` ar `null`
-- Forstarkt typkontroll for att hantera alla mojliga Stripe-format
-
-### Ingen andring kravs for:
-- `src/lib/subscriptionPlans.ts` -- produkt-ID:n och pris-ID:n matchar Stripe exakt
-- `src/components/auth/PlanSelectionStep.tsx` -- korrekt konfigurerad
-- `src/components/dashboard/SubscriptionTab.tsx` -- korrekt konfigurerad
-- `supabase/functions/create-subscription/index.ts` -- korrekt konfigurerad
+- SF Pro Text ar Apple:s systemtypsnitt och finns tillgangligt pa macOS/iOS utan extra nedladdning
+- Pa Windows/Android faller det tillbaka till Inter och system-ui, vilket ger en liknande premium-kansla
+- Ingen extern font-laddning behovs, vilket ger noll prestandapaverkan
+- Totalt 3 filer andras: `tailwind.config.ts`, `src/index.css`, `index.html`
 
