@@ -22,16 +22,16 @@ const WhyFrilanshem = () => {
             transition={{ duration: 0.6 }}
           >
             <p>
-              Vi vet hur det är. Oavsett om du driver företag eller är privatperson – att hitta rätt frilansare för det uppdrag du behöver hjälp med tar tid, energi och ofta fler försök än man hade tänkt sig. Plötsligt lägger du mer tid på att leta hjälp än på att faktiskt komma framåt.
+              Att hitta rätt frilansare tar tid – oavsett om du driver företag eller är privatperson. Ändlösa sökningar, osäkra avtal och onödig väntan stjäl fokus från det som faktiskt betyder något.
             </p>
             <p>
-              Det var därför vi skapade <span className="text-white font-semibold">Frilanshem</span> – en plattform där allt finns samlat på ett ställe, för både företag och privatpersoner. Inga ändlösa sökningar, inga osäkra avtal, ingen väntan. Du beskriver vad du behöver, och vi matchar dig med kvalitetsgranskade frilansare som har rätt kompetens för just ditt uppdrag.
+              <span className="text-white font-semibold">Frilanshem</span> samlar allt på ett ställe. Du beskriver ditt behov, vi matchar dig med kvalitetsgranskade frilansare som har rätt kompetens för just ditt uppdrag. Snabbt, tryggt och professionellt.
             </p>
             <p>
-              Vår vision är enkel: att göra samarbetet mellan dig och frilansare så smidigt, tryggt och professionellt som möjligt. Med tydliga avtal, säker betalning och stöd i varje steg ser vi till att båda parter alltid går ut som vinnare.
+              Med tydliga avtal, säker betalning och stöd i varje steg ser vi till att samarbetet fungerar – för båda parter.
             </p>
             <p className="text-white font-medium italic text-base md:text-lg border-l-2 border-white/20 pl-4">
-              Frilanshem – för att din tid är för värdefull för att lägga tid på att leta.
+              Din tid är för värdefull för att lägga på att leta.
             </p>
           </motion.div>
         </div>
