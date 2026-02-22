@@ -15,7 +15,7 @@ const WhyFrilanshem = () => {
           </h2>
 
           <motion.div
-            className="space-y-6 text-base md:text-lg text-white/70 leading-relaxed tracking-tight"
+            className="space-y-6 text-base md:text-lg text-white/70 leading-relaxed tracking-tight text-center"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
@@ -30,7 +30,7 @@ const WhyFrilanshem = () => {
             <p>
               Med tydliga avtal, säker betalning och stöd i varje steg ser vi till att samarbetet fungerar – för båda parter.
             </p>
-            <p className="text-white font-medium italic text-base md:text-lg border-l-2 border-white/20 pl-4">
+            <p className="text-white font-medium italic text-base md:text-lg pt-2">
               Din tid är för värdefull för att lägga på att leta.
             </p>
           </motion.div>
