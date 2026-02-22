@@ -8,7 +8,7 @@ const WhyFrilanshem = () => {
       <div className="max-w-3xl mx-auto">
           <h2 className="heading-lg text-center mb-10 md:whitespace-nowrap">
             <TypewriterText
-              text="Varför vi skapade Frilanshem"
+              text="Varför Frilanshem?"
               delay={0.3}
               characterDelay={0.04}
             />
