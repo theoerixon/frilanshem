@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Cookie, X } from "lucide-react";
+import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const CookieBanner = () => {
@@ -53,8 +53,8 @@ const CookieBanner = () => {
             <div className="relative p-6 md:p-7">
               {/* Icon + Title row */}
               <div className="flex items-center gap-3 mb-3.5">
-                <div className="h-10 w-10 rounded-2xl bg-gradient-to-br from-amber-500/20 to-orange-400/10 border border-amber-400/15 flex items-center justify-center shadow-[0_4px_16px_rgba(245,158,11,0.12)]">
-                  <Cookie className="h-[18px] w-[18px] text-amber-400" />
+                <div className="h-10 w-10 rounded-2xl bg-gradient-to-br from-amber-500/15 to-orange-400/5 border border-amber-400/10 flex items-center justify-center">
+                  <span className="text-lg leading-none">🍪</span>
                 </div>
                 <div>
                   <h3 className="text-[15px] font-semibold text-white tracking-tight leading-none">
