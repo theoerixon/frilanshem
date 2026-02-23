@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
+import heroVideo from "@/assets/hero-video.mp4";
 
 interface HeroProps {
   onRequestFreelancer: () => void;
@@ -22,6 +23,7 @@ const freelancerCategories = [
 const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
   const sectionRef = useRef<HTMLElement>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [videoLoaded, setVideoLoaded] = useState(false);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -33,40 +35,79 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
   return (
     <section 
       ref={sectionRef} 
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      className="relative min-h-screen flex items-end overflow-hidden"
       aria-label="Hjälte-sektion"
     >
-      <div className="relative z-10 container-custom px-8 md:px-12">
-        <div className="max-w-5xl mx-auto text-center flex flex-col items-center justify-center">
-          <h1 className="heading-hero text-foreground px-4">
-            <span className="text-foreground/85">Vi hjälper dig att hitta din </span>
-            <span className="inline-block relative min-w-[260px] md:min-w-[420px]">
+      {/* Video backdrop */}
+      <div className="absolute inset-0 z-0">
+        <motion.video
+          src={heroVideo}
+          autoPlay
+          loop
+          muted
+          playsInline
+          onLoadedData={() => setVideoLoaded(true)}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: videoLoaded ? 1 : 0 }}
+          transition={{ duration: 1.2, ease: "easeOut" }}
+          className="w-full h-full object-cover"
+        />
+        {/* Gradient overlays for readability */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0F0F10] via-[#0F0F10]/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0F0F10]/80 via-transparent to-transparent" />
+      </div>
+
+      {/* Content — left-aligned, bottom-anchored */}
+      <div className="relative z-10 w-full px-6 md:px-16 lg:px-24 pb-20 md:pb-28">
+        <div className="max-w-2xl">
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            className="text-[#A1A1A6] text-sm md:text-base font-medium tracking-wide uppercase mb-4"
+          >
+            Frilanshem
+          </motion.p>
+
+          <h1 className="text-[clamp(2rem,5vw,3.5rem)] font-semibold leading-[1.1] tracking-tight text-[#F5F5F7]">
+            <span className="text-[#F5F5F7]/85">Vi hjälper dig att hitta din </span>
+            <br className="hidden md:block" />
+            <span className="inline-block relative">
               <AnimatePresence mode="wait">
                 <motion.span
                   key={currentIndex}
-                  initial={{ opacity: 0, transform: "translateY(20px)", filter: "blur(8px)" }}
-                  animate={{ opacity: 1, transform: "translateY(0px)", filter: "blur(0px)" }}
-                  exit={{ opacity: 0, transform: "translateY(-20px)", filter: "blur(8px)" }}
+                  initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, y: -20, filter: "blur(8px)" }}
                   transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
-                  className="inline-block text-foreground"
+                  className="inline-block text-[#F5F5F7]"
                 >
                   {freelancerCategories[currentIndex]}
                 </motion.span>
               </AnimatePresence>
             </span>
           </h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut", delay: 0.15 }}
+            className="mt-5 text-[#A1A1A6] text-base md:text-lg leading-relaxed max-w-lg"
+          >
+            Boka verifierade frilansare inom minuter — helt kostnadsfritt att ansöka.
+          </motion.p>
           
           <motion.div 
-            className="flex justify-center mt-8 md:mt-10 will-change-transform"
-            initial={{ opacity: 0, transform: "translateY(30px)" }}
-            animate={{ opacity: 1, transform: "translateY(0px)" }}
+            className="flex mt-8 will-change-transform"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut", delay: 0.3 }}
           >
             <motion.button 
               onClick={onRequestFreelancer}
-              className="group relative overflow-hidden inline-flex items-center justify-center h-14 px-8 text-base font-medium bg-foreground text-background rounded-full transition-all duration-200"
+              className="group relative overflow-hidden inline-flex items-center justify-center h-14 px-8 text-base font-medium bg-white text-black rounded-full transition-all duration-200 shadow-[0_0_30px_rgba(255,255,255,0.1)]"
               whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
+              whileTap={{ scale: 0.97 }}
               transition={{ type: "spring", stiffness: 400, damping: 20 }}
             >
               <span className="relative z-10">Ansök gratis</span>
