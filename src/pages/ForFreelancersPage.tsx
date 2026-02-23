@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import Footer from "@/components/Footer";
 import RequestFreelancerModal from "@/components/RequestFreelancerModal";
 import TrialBanner from "@/components/TrialBanner";
+import freelancerHeroVideo from "@/assets/freelancer-hero-video.mp4";
 
 const benefits = [
   "Bli en del av ett nätverk med kvalitetsgranskade frilansare",
@@ -28,34 +29,64 @@ const ForFreelancersPage = () => {
 
         <main>
           {/* Hero Section */}
-          <section className="pt-28 pb-16 md:pt-36 md:pb-24 bg-[#0F0F10] text-[#F5F5F7] border-b border-[#2A2A2E]">
-            <div className="container-custom px-5 md:px-8">
-              <div className="max-w-4xl mx-auto text-center">
+          <section className="relative min-h-[85vh] flex items-end overflow-hidden text-[#F5F5F7]">
+            {/* Video backdrop */}
+            <div className="absolute inset-0 z-0">
+              <video
+                src={freelancerHeroVideo}
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0F0F10] via-[#0F0F10]/60 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0F0F10]/80 via-transparent to-transparent" />
+            </div>
+
+            <div className="relative z-10 w-full px-6 md:px-16 lg:px-24 pb-16 md:pb-24">
+              <div className="max-w-2xl">
                 <motion.span
-                  className="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-[#A1A1A6] mb-4 md:mb-6"
-                  initial={{ opacity: 0, y: 20 }}
+                  className="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-[#A1A1A6] mb-4 md:mb-5"
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, ease: "easeOut" }}
                 >
                   För frilansare
                 </motion.span>
-                <div className="mb-6 md:mb-8">
+                <div className="mb-5 md:mb-6">
                   <TypewriterText
                     text="Bygg din karriär med Frilanshem"
                     as="h1"
-                    className="text-3xl md:text-5xl lg:text-6xl font-semibold leading-tight tracking-tight"
+                    className="text-3xl md:text-5xl lg:text-6xl font-semibold leading-[1.1] tracking-tight"
                     delay={0.2}
                     characterDelay={0.03}
                   />
                 </div>
                 <motion.p
-                  className="text-base md:text-xl font-medium text-[#A1A1A6] leading-relaxed max-w-3xl mx-auto"
-                  initial={{ opacity: 0, y: 20 }}
+                  className="text-base md:text-lg font-medium text-[#A1A1A6] leading-relaxed max-w-lg"
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 1.2 }}
                 >
-                  Välj ett abonnemang och få tillgång till spännande uppdrag från både företag och privatpersoner som söker just din kompetens.
+                  Välj ett abonnemang och få tillgång till spännande uppdrag från både företag och privatpersoner.
                 </motion.p>
+                <motion.div
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 1.5 }}
+                  className="mt-8"
+                >
+                  <Button
+                    asChild
+                    size="lg"
+                    className="group relative overflow-hidden bg-white hover:bg-white/90 text-black font-semibold px-8 py-5 text-sm md:text-base rounded-full shadow-[0_0_30px_rgba(255,255,255,0.1)] transition-all duration-200"
+                  >
+                    <Link to="/frilansare/logga-in?mode=signup">
+                      <span className="relative z-10">Skapa frilansarkonto</span>
+                    </Link>
+                  </Button>
+                </motion.div>
               </div>
             </div>
           </section>
