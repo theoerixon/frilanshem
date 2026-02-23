@@ -4,7 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { memo, useEffect, useState, useRef } from "react";
+import { memo, useEffect, useState, useRef, forwardRef } from "react";
 import TypewriterText from "./TypewriterText";
 import SectionHeader from "./SectionHeader";
 
@@ -110,20 +110,22 @@ const faqCategories: FAQCategory[] = [
   },
 ];
 
-const FadeInOnView = memo(({ 
-  children, 
-  delay = 0, 
-  className = "" 
-}: { 
+const FadeInOnView = memo(forwardRef<HTMLDivElement, { 
   children: React.ReactNode; 
   delay?: number; 
   className?: string;
-}) => {
+}>(({ children, delay = 0, className = "" }, forwardedRef) => {
   const [isVisible, setIsVisible] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
+  const internalRef = useRef<HTMLDivElement>(null);
+
+  const setRefs = (node: HTMLDivElement | null) => {
+    (internalRef as React.MutableRefObject<HTMLDivElement | null>).current = node;
+    if (typeof forwardedRef === "function") forwardedRef(node);
+    else if (forwardedRef) (forwardedRef as React.MutableRefObject<HTMLDivElement | null>).current = node;
+  };
 
   useEffect(() => {
-    const element = ref.current;
+    const element = internalRef.current;
     if (!element) return;
 
     let observer: IntersectionObserver | null = null;
@@ -149,7 +151,7 @@ const FadeInOnView = memo(({
 
   return (
     <div
-      ref={ref}
+      ref={setRefs}
       className={`${className} transition-all duration-500 ease-out ${
         isVisible 
           ? "opacity-100 translate-y-0" 
@@ -160,7 +162,7 @@ const FadeInOnView = memo(({
       {children}
     </div>
   );
-});
+}));
 
 FadeInOnView.displayName = "FadeInOnView";
 
