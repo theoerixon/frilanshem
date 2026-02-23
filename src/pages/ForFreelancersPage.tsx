@@ -11,6 +11,7 @@ import Footer from "@/components/Footer";
 import RequestFreelancerModal from "@/components/RequestFreelancerModal";
 import TrialBanner from "@/components/TrialBanner";
 import freelancerHeroVideo from "@/assets/freelancer-hero-video.mp4";
+import ScrollIndicator from "@/components/ScrollIndicator";
 
 const benefits = [
   "Bli en del av ett nätverk med kvalitetsgranskade frilansare",
@@ -89,6 +90,8 @@ const ForFreelancersPage = () => {
                 </motion.div>
               </div>
             </div>
+
+            <ScrollIndicator />
           </section>
 
           {/* Trial Banner */}

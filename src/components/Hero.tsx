@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import heroVideo from "@/assets/hero-video.mp4";
+import ScrollIndicator from "@/components/ScrollIndicator";
 
 interface HeroProps {
   onRequestFreelancer: () => void;
@@ -115,6 +116,8 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
           </motion.div>
         </div>
       </div>
+
+      <ScrollIndicator />
     </section>
   );
 };
