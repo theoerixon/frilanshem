@@ -403,10 +403,8 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
             className="fixed z-50 flex flex-col bg-[#0a0a0c] border border-white/10 shadow-[0_24px_80px_rgba(0,0,0,0.6)] overflow-hidden
-              /* Mobile: fullscreen */
-              inset-0 rounded-none
-              /* Desktop: positioned widget */
-              md:inset-auto md:bottom-6 md:right-6 md:w-[420px] md:max-w-[calc(100vw-2rem)] md:h-[600px] md:max-h-[calc(100vh-6rem)] md:rounded-3xl"
+              top-0 left-0 right-0 bottom-0 rounded-none
+              md:top-auto md:left-auto md:right-6 md:bottom-6 md:w-[420px] md:max-w-[calc(100vw-2rem)] md:h-[600px] md:max-h-[calc(100vh-6rem)] md:rounded-3xl"
           >
             {/* Header - Premium gradient */}
             <div className="flex items-center justify-between px-5 py-4 bg-[#0c0c0e] border-b border-white/[0.06]">
