@@ -409,7 +409,7 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
               md:inset-auto md:bottom-6 md:right-6 md:w-[420px] md:max-w-[calc(100vw-2rem)] md:h-[600px] md:max-h-[calc(100vh-6rem)] md:rounded-3xl"
           >
             {/* Header - Premium gradient */}
-            <div className="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-[#0c0c0e] via-[#12110f] to-[#0c0c0e] border-b border-gold-accent/20">
+            <div className="flex items-center justify-between px-5 py-4 bg-[#0c0c0e] border-b border-white/[0.06]">
               <div className="flex items-center gap-4">
                 <div className="relative w-12 h-12 flex-shrink-0 rounded-full overflow-hidden ring-2 ring-white/10 shadow-lg">
                   <video 
@@ -422,7 +422,7 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                   />
                 </div>
                 <div className="flex items-center">
-                  <p className="font-bold text-xl tracking-tight text-gold-accent animate-gold-shimmer">
+                  <p className="font-semibold text-xl tracking-tight text-[#F5F5F7]">
                     Frilanshjälparen
                   </p>
                 </div>
@@ -540,7 +540,7 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                     onKeyDown={handleKeyDown}
                     placeholder="Skriv ett meddelande..."
                     disabled={isLoading}
-                    className="w-full h-14 pl-5 pr-4 bg-[#141416] border-white/10 rounded-full text-[15px] text-white placeholder:text-white/40 focus-visible:ring-2 focus-visible:ring-white/20 focus-visible:border-white/20 transition-all"
+                    className="w-full h-14 pl-5 pr-4 bg-[#141416] border-none rounded-full text-[15px] text-white placeholder:text-white/40 focus-visible:ring-0 focus-visible:ring-offset-0 transition-all"
                   />
                 </div>
                 <Button
