@@ -10,14 +10,14 @@ interface SectionHeaderProps {
 const SectionHeader = ({ title, subtitle, className = "" }: SectionHeaderProps) => {
   return (
     <div className={`text-center max-w-3xl mx-auto mb-12 ${className}`}>
-      <h2 className="heading-lg">
+      <h2 className="heading-lg text-foreground">
         <TypewriterText 
           text={title} 
           delay={0.3}
           characterDelay={0.04}
         />
       </h2>
-      <p className="mt-6 max-w-2xl mx-auto text-lg md:text-xl text-white leading-relaxed font-medium tracking-tight">
+      <p className="mt-6 max-w-2xl mx-auto text-lg md:text-xl text-muted-foreground leading-relaxed font-normal tracking-tight">
         {subtitle}
       </p>
     </div>

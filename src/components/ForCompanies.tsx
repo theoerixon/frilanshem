@@ -31,7 +31,7 @@ interface ForCompaniesProps {
 
 const ForCompanies = ({ onRequestFreelancer }: ForCompaniesProps) => {
   return (
-    <section id="for-foretag" className="section-padding">
+    <section id="for-foretag" className="section-padding bg-background">
       <div className="container-custom">
         <div className="max-w-4xl mx-auto text-center">
           <motion.div
@@ -43,7 +43,7 @@ const ForCompanies = ({ onRequestFreelancer }: ForCompaniesProps) => {
             <span className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
               För företag & privatpersoner
             </span>
-            <h2 className="heading-lg mt-4">
+            <h2 className="heading-lg mt-4 text-foreground">
               Hitta experthjälp för alla typer av projekt
             </h2>
             <p className="body-md mt-6 max-w-2xl mx-auto">
@@ -55,16 +55,16 @@ const ForCompanies = ({ onRequestFreelancer }: ForCompaniesProps) => {
               {benefits.map((benefit, index) => (
                 <motion.div 
                   key={benefit.title} 
-                  className="flex flex-col items-center text-center p-6"
+                  className="flex flex-col items-center text-center p-6 rounded-2xl bg-card/60 backdrop-blur-xl border border-border/50"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-50px" }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                 >
                   <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center mb-4">
-                    <benefit.icon className="w-5 h-5" strokeWidth={1.5} />
+                    <benefit.icon className="w-5 h-5 text-foreground" strokeWidth={1.5} />
                   </div>
-                  <h3 className="font-semibold mb-2">{benefit.title}</h3>
+                  <h3 className="font-semibold mb-2 text-foreground">{benefit.title}</h3>
                   <p className="text-sm text-muted-foreground">{benefit.description}</p>
                 </motion.div>
               ))}
@@ -72,7 +72,7 @@ const ForCompanies = ({ onRequestFreelancer }: ForCompaniesProps) => {
 
             {/* Trust Indicators */}
             <motion.div 
-              className="mt-12 bg-secondary/50 rounded-2xl p-6 max-w-xl mx-auto"
+              className="mt-12 bg-card/60 backdrop-blur-xl border border-border/50 rounded-2xl p-6 max-w-xl mx-auto"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
@@ -81,7 +81,7 @@ const ForCompanies = ({ onRequestFreelancer }: ForCompaniesProps) => {
               <ul className="space-y-3">
                 {trustIndicators.map((indicator, index) => (
                   <li key={index} className="flex items-start gap-3 text-sm">
-                    <CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                    <CheckCircle className="w-5 h-5 text-foreground flex-shrink-0 mt-0.5" strokeWidth={1.5} />
                     <span className="text-muted-foreground">{indicator}</span>
                   </li>
                 ))}
@@ -90,11 +90,13 @@ const ForCompanies = ({ onRequestFreelancer }: ForCompaniesProps) => {
 
             <motion.button 
               onClick={onRequestFreelancer}
-              className="inline-flex items-center justify-center h-12 px-6 mt-10 text-sm font-medium bg-primary text-primary-foreground rounded-full hover:opacity-90 transition-opacity hover-lift"
+              className="inline-flex items-center justify-center h-12 px-6 mt-10 text-sm font-medium bg-foreground text-background rounded-full hover:bg-foreground/90 transition-all duration-200"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: 0.4 }}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
             >
               Kom igång idag
             </motion.button>

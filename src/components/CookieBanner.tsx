@@ -35,16 +35,13 @@ const CookieBanner = () => {
           transition={{ type: "spring", damping: 26, stiffness: 300, delay: 0.1 }}
           className="fixed bottom-4 left-4 right-4 md:bottom-8 md:left-auto md:right-8 z-50 md:max-w-[420px]"
         >
-          <div className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-[#0c0c0f]/[0.97] backdrop-blur-3xl shadow-[0_20px_60px_-10px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.04),inset_0_1px_0_rgba(255,255,255,0.06)]">
-            {/* Top shimmer accent */}
-            <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
-            
-            {/* Subtle glow effect */}
-            <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-40 h-40 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
+          <div className="relative overflow-hidden rounded-2xl border border-border bg-card/95 backdrop-blur-2xl shadow-[0_20px_60px_-10px_rgba(0,0,0,0.5)]">
+            {/* Top accent line */}
+            <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-foreground/20 to-transparent" />
 
             <button
               onClick={acceptNecessary}
-              className="absolute top-4 right-4 p-1.5 rounded-full text-white/20 hover:text-white/60 hover:bg-white/5 transition-all duration-300 z-10"
+              className="absolute top-4 right-4 p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-secondary transition-all duration-200 z-10"
               aria-label="Stäng"
             >
               <X className="h-3.5 w-3.5" />
@@ -53,22 +50,22 @@ const CookieBanner = () => {
             <div className="relative p-6 md:p-7">
               {/* Icon + Title row */}
               <div className="flex items-center gap-3 mb-3.5">
-                <div className="h-10 w-10 rounded-2xl bg-gradient-to-br from-amber-500/15 to-orange-400/5 border border-amber-400/10 flex items-center justify-center">
+                <div className="h-10 w-10 rounded-2xl bg-secondary border border-border flex items-center justify-center">
                   <span className="text-lg leading-none">🍪</span>
                 </div>
                 <div>
-                  <h3 className="text-[15px] font-semibold text-white tracking-tight leading-none">
+                  <h3 className="text-[15px] font-semibold text-foreground tracking-tight leading-none">
                     Cookies & integritet
                   </h3>
                 </div>
               </div>
 
               {/* Description */}
-              <p className="text-[13px] leading-[1.6] text-white/40 mb-5 pr-6">
+              <p className="text-[13px] leading-[1.6] text-muted-foreground mb-5 pr-6">
                 Vi använder cookies för att ge dig bästa möjliga upplevelse och anpassa innehåll.{" "}
                 <Link
                   to="/cookiepolicy"
-                  className="text-white/60 hover:text-white underline underline-offset-[3px] decoration-white/15 hover:decoration-white/40 transition-colors duration-300"
+                  className="text-foreground/70 hover:text-foreground underline underline-offset-[3px] decoration-foreground/15 hover:decoration-foreground/40 transition-colors duration-200"
                 >
                   Läs vår cookiepolicy
                 </Link>
@@ -77,15 +74,15 @@ const CookieBanner = () => {
               {/* Buttons */}
               <div className="flex gap-2.5">
                 <Button
-                  variant="ghost"
+                  variant="outline"
                   onClick={acceptNecessary}
-                  className="flex-1 h-10 text-[13px] font-medium text-white/40 hover:text-white/80 hover:bg-white/[0.04] border border-white/[0.06] hover:border-white/[0.1] rounded-xl transition-all duration-300"
+                  className="flex-1 h-10 text-[13px] font-medium rounded-xl"
                 >
                   Bara nödvändiga
                 </Button>
                 <Button
                   onClick={acceptAll}
-                  className="flex-1 h-10 text-[13px] font-semibold bg-white text-[#0c0c0f] hover:bg-white/90 rounded-xl shadow-[0_4px_16px_rgba(255,255,255,0.08),inset_0_1px_0_rgba(255,255,255,0.3)] hover:shadow-[0_4px_20px_rgba(255,255,255,0.12)] transition-all duration-300"
+                  className="flex-1 h-10 text-[13px] font-semibold rounded-xl"
                 >
                   Acceptera alla
                 </Button>

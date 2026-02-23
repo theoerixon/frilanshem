@@ -16,7 +16,7 @@ const TikTokIcon = ({ className }: { className?: string }) => (
 
 const Footer = () => {
   return (
-    <footer className="bg-gradient-to-b from-[#0c0c0c] to-[#080808] text-foreground py-16 border-t border-white/10">
+    <footer className="bg-background text-foreground py-16 border-t border-border">
       <div className="container-custom">
         <motion.div 
           className="grid md:grid-cols-4 gap-12 md:gap-8"
@@ -28,49 +28,49 @@ const Footer = () => {
           <div className="md:col-span-1">
             <Link to="/" className="flex items-center gap-3" onClick={() => window.scrollTo({ top: 0, behavior: 'instant' })}>
               <img src={logo} alt="Frilanshem" className="h-10 w-10 object-contain" width={40} height={40} loading="lazy" />
-              <span className="text-xl font-semibold">Frilanshem</span>
+              <span className="text-xl font-semibold text-foreground">Frilanshem</span>
             </Link>
-            <p className="text-sm opacity-60 mt-4 max-w-xs">
+            <p className="text-sm text-muted-foreground mt-4 max-w-xs leading-relaxed">
               Vi kopplar ihop talang med möjligheter. Enklare frilansning för alla.
             </p>
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4">Utforska</h4>
-            <ul className="space-y-3 text-sm opacity-70">
-              <li><a href="/#hur-det-fungerar" className="hover:opacity-100 transition-opacity">Hur det fungerar</a></li>
-              <li><a href="/#faq" className="hover:opacity-100 transition-opacity">Vanliga frågor</a></li>
-              <li><Link to="/for-frilansare" className="hover:opacity-100 transition-opacity">För frilansare</Link></li>
-              <li><Link to="/om-oss" className="hover:opacity-100 transition-opacity">Om oss</Link></li>
+            <h4 className="font-semibold mb-4 text-foreground">Utforska</h4>
+            <ul className="space-y-3 text-sm text-muted-foreground">
+              <li><a href="/#hur-det-fungerar" className="hover:text-foreground transition-colors duration-200">Hur det fungerar</a></li>
+              <li><a href="/#faq" className="hover:text-foreground transition-colors duration-200">Vanliga frågor</a></li>
+              <li><Link to="/for-frilansare" className="hover:text-foreground transition-colors duration-200">För frilansare</Link></li>
+              <li><Link to="/om-oss" className="hover:text-foreground transition-colors duration-200">Om oss</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4">Juridiskt</h4>
-            <ul className="space-y-3 text-sm opacity-70">
-              <li><Link to="/villkor" className="hover:opacity-100 transition-opacity">Användarvillkor</Link></li>
-              <li><Link to="/integritetspolicy" className="hover:opacity-100 transition-opacity">Integritetspolicy</Link></li>
-              <li><Link to="/cookiepolicy" className="hover:opacity-100 transition-opacity">Cookiepolicy</Link></li>
-              <li><Link to="/gdpr" className="hover:opacity-100 transition-opacity">GDPR</Link></li>
+            <h4 className="font-semibold mb-4 text-foreground">Juridiskt</h4>
+            <ul className="space-y-3 text-sm text-muted-foreground">
+              <li><Link to="/villkor" className="hover:text-foreground transition-colors duration-200">Användarvillkor</Link></li>
+              <li><Link to="/integritetspolicy" className="hover:text-foreground transition-colors duration-200">Integritetspolicy</Link></li>
+              <li><Link to="/cookiepolicy" className="hover:text-foreground transition-colors duration-200">Cookiepolicy</Link></li>
+              <li><Link to="/gdpr" className="hover:text-foreground transition-colors duration-200">GDPR</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4">Kontakt</h4>
-            <ul className="space-y-3 text-sm opacity-70">
-              <li><a href="mailto:support@frilanshem.se" className="hover:opacity-100 transition-opacity">support@frilanshem.se</a></li>
+            <h4 className="font-semibold mb-4 text-foreground">Kontakt</h4>
+            <ul className="space-y-3 text-sm text-muted-foreground">
+              <li><a href="mailto:support@frilanshem.se" className="hover:text-foreground transition-colors duration-200">support@frilanshem.se</a></li>
             </ul>
           </div>
         </motion.div>
 
         <motion.div 
-          className="border-t border-white/20 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4"
+          className="border-t border-border mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.5, delay: 0.2 }}
         >
-          <p className="text-sm opacity-60">
+          <p className="text-sm text-muted-foreground">
             © {new Date().getFullYear()} Frilanshem. Alla rättigheter förbehållna.
           </p>
           <div className="flex gap-4">
@@ -78,7 +78,7 @@ const Footer = () => {
               href="https://www.facebook.com/share/1BwHEXjcRD/?mibextid=wwXIfr" 
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white opacity-70 hover:opacity-100 hover:scale-125 transition-all duration-200"
+              className="text-muted-foreground hover:text-foreground transition-colors duration-200"
               aria-label="Facebook"
             >
               <Facebook className="h-5 w-5" />
@@ -87,7 +87,7 @@ const Footer = () => {
               href="https://www.linkedin.com/company/frilanshem/" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="text-white opacity-70 hover:opacity-100 hover:scale-125 transition-all duration-200"
+              className="text-muted-foreground hover:text-foreground transition-colors duration-200"
               aria-label="LinkedIn"
             >
               <Linkedin className="h-5 w-5" />
@@ -96,7 +96,7 @@ const Footer = () => {
               href="https://www.instagram.com/frilanshem.se?igsh=MWM2czJieGdnNnYxbA==" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="text-white opacity-70 hover:opacity-100 hover:scale-125 transition-all duration-200"
+              className="text-muted-foreground hover:text-foreground transition-colors duration-200"
               aria-label="Instagram"
             >
               <Instagram className="h-5 w-5" />
@@ -105,7 +105,7 @@ const Footer = () => {
               href="https://www.tiktok.com/@frilanshem?_r=1&_t=ZN-92ny1vCEHQM" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="text-white opacity-70 hover:opacity-100 hover:scale-125 transition-all duration-200"
+              className="text-muted-foreground hover:text-foreground transition-colors duration-200"
               aria-label="TikTok"
             >
               <TikTokIcon className="h-5 w-5" />

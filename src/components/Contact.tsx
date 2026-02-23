@@ -62,7 +62,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
   };
 
   return (
-    <section id="kontakt" className="section-padding bg-[#050505]/[0.97]">
+    <section id="kontakt" className="section-padding bg-background">
       <div className="container-custom">
         <div className="max-w-5xl mx-auto">
           <SectionHeader
@@ -73,7 +73,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
           <div className="grid lg:grid-cols-5 gap-8">
             {/* Contact Form */}
             <motion.div
-              className="lg:col-span-3 bg-white/5 border border-white/10 rounded-2xl p-8"
+              className="lg:col-span-3 bg-card/80 backdrop-blur-xl border border-border rounded-2xl p-8"
               initial={{ opacity: 0, x: -40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-50px" }}
@@ -91,7 +91,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
                           <FormControl>
                             <Input
                               placeholder="Ditt namn"
-                              className="bg-white/5 border-white/10 focus:border-white/30 text-foreground placeholder:text-muted-foreground/50"
+                              className="bg-secondary/50 border-border focus:border-foreground/30 text-foreground placeholder:text-muted-foreground/50"
                               {...field}
                             />
                           </FormControl>
@@ -109,7 +109,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
                             <Input
                               type="email"
                               placeholder="din@email.se"
-                              className="bg-white/5 border-white/10 focus:border-white/30 text-foreground placeholder:text-muted-foreground/50"
+                              className="bg-secondary/50 border-border focus:border-foreground/30 text-foreground placeholder:text-muted-foreground/50"
                               {...field}
                             />
                           </FormControl>
@@ -129,7 +129,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
                           <Input
                             type="tel"
                             placeholder="07X-XXX XX XX"
-                            className="bg-white/5 border-white/10 focus:border-white/30 text-foreground placeholder:text-muted-foreground/50"
+                            className="bg-secondary/50 border-border focus:border-foreground/30 text-foreground placeholder:text-muted-foreground/50"
                             {...field}
                           />
                         </FormControl>
@@ -146,7 +146,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
                         <FormLabel className="text-foreground/80">Ämne</FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                           <FormControl>
-                            <SelectTrigger className="bg-white/5 border-white/10 focus:border-white/30 text-foreground">
+                            <SelectTrigger className="bg-secondary/50 border-border focus:border-foreground/30 text-foreground">
                               <SelectValue placeholder="Välj ämne" />
                             </SelectTrigger>
                           </FormControl>
@@ -175,7 +175,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
                           <Textarea
                             placeholder="Beskriv ditt ärende..."
                             rows={5}
-                            className="bg-white/5 border-white/10 focus:border-white/30 text-foreground placeholder:text-muted-foreground/50 resize-none"
+                            className="bg-secondary/50 border-border focus:border-foreground/30 text-foreground placeholder:text-muted-foreground/50 resize-none"
                             {...field}
                           />
                         </FormControl>
@@ -187,7 +187,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
                   <Button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full bg-foreground text-background hover:bg-foreground/90 transition-colors"
+                    className="w-full"
                   >
                     {isSubmitting ? (
                       <>
@@ -213,15 +213,15 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: 0.1, ease: [0.25, 0.1, 0.25, 1] }}
             >
-              <div className="p-8 bg-white/5 border border-white/10 rounded-2xl text-center w-full">
+              <div className="p-8 bg-card/80 backdrop-blur-xl border border-border rounded-2xl text-center w-full">
                 <motion.div
                   animate={{ y: [0, -3, 0] }}
                   transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
                 >
                   <MessageCircle className="w-8 h-8 mx-auto mb-3 text-muted-foreground" strokeWidth={1.5} />
                 </motion.div>
-                <p className="font-semibold text-lg mb-1">Kundservice</p>
-                <p className="text-sm text-white">
+                <p className="font-semibold text-lg text-foreground mb-1">Kundservice</p>
+                <p className="text-sm text-muted-foreground">
                   Måndag–fredag, 07:00–16:00
                 </p>
               </div>

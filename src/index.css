@@ -4,76 +4,68 @@
 
 @layer base {
   :root {
-    /* Frilanshem Monochrome Premium Design System */
-    --background: 0 0% 98%; /* Pure off-white */
-    --foreground: 0 0% 4%; /* Deep black */
+    /* Apple-inspired Light Mode (fallback) */
+    --background: 240 6% 97%;
+    --foreground: 240 6% 10%;
 
-    --card: 0 0% 98%;
-    --card-foreground: 0 0% 4%;
+    --card: 240 6% 97%;
+    --card-foreground: 240 6% 10%;
 
-    --popover: 0 0% 98%;
-    --popover-foreground: 0 0% 4%;
+    --popover: 240 6% 97%;
+    --popover-foreground: 240 6% 10%;
 
-    --primary: 0 0% 8%; /* Near black */
-    --primary-foreground: 0 0% 98%;
+    --primary: 240 6% 10%;
+    --primary-foreground: 240 6% 97%;
 
-    --secondary: 0 0% 92%; /* Light gray */
-    --secondary-foreground: 0 0% 4%;
+    --secondary: 240 4% 92%;
+    --secondary-foreground: 240 6% 10%;
 
-    --muted: 0 0% 94%;
-    --muted-foreground: 0 0% 40%;
+    --muted: 240 4% 94%;
+    --muted-foreground: 240 4% 46%;
 
-    --accent: 0 0% 8%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 240 6% 10%;
+    --accent-foreground: 240 6% 97%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 0 0% 88%;
-    --input: 0 0% 88%;
-    --ring: 0 0% 8%;
+    --border: 240 4% 88%;
+    --input: 240 4% 88%;
+    --ring: 240 6% 10%;
 
-    --radius: 0.5rem;
+    --radius: 1rem;
 
-    /* Premium Monochrome Palette */
-    --gold: 0 0% 15%; /* Replace gold with dark gray */
-    --gold-light: 0 0% 25%; /* Light gray accent */
-    --gold-dark: 0 0% 8%; /* Near black */
-    --gold-muted: 0 0% 60%; /* Muted gray */
-
-    /* Custom tokens */
     --header-height: 80px;
-    --section-padding: 120px;
+    --section-padding: 140px;
     --overlay: 0 0% 0% / 0.55;
   }
 
   .dark {
-    --background: 0 0% 3%; /* Pure black */
-    --foreground: 0 0% 96%; /* Off-white */
-    --card: 0 0% 6%; /* Slightly lighter card */
-    --card-foreground: 0 0% 96%;
-    --popover: 0 0% 6%;
-    --popover-foreground: 0 0% 96%;
-    --primary: 0 0% 96%; /* White */
-    --primary-foreground: 0 0% 3%;
-    --secondary: 0 0% 12%;
-    --secondary-foreground: 0 0% 96%;
-    --muted: 0 0% 12%;
-    --muted-foreground: 0 0% 55%;
-    --accent: 0 0% 96%;
-    --accent-foreground: 0 0% 3%;
-    --border: 0 0% 18%;
-    --input: 0 0% 14%;
-    --ring: 0 0% 96%;
+    /* Apple Dark Mode — #0F0F10 base */
+    --background: 240 4% 6%;
+    --foreground: 240 6% 97%;
 
-    /* Premium Monochrome Palette - Dark Mode */
-    --gold: 0 0% 96%; /* White replaces gold */
-    --gold-light: 0 0% 85%; /* Light gray */
-    --gold-dark: 0 0% 75%; /* Medium gray */
-    --gold-muted: 0 0% 35%; /* Muted gray */
-    
-    /* Special Gold Accent for Frilanshjälparen */
-    --gold-accent: 45 80% 50%;
+    --card: 240 3% 12%;
+    --card-foreground: 240 6% 97%;
+
+    --popover: 240 3% 12%;
+    --popover-foreground: 240 6% 97%;
+
+    --primary: 240 6% 97%;
+    --primary-foreground: 240 4% 6%;
+
+    --secondary: 240 3% 14%;
+    --secondary-foreground: 240 6% 97%;
+
+    --muted: 240 3% 14%;
+    --muted-foreground: 240 4% 64%;
+
+    --accent: 240 6% 97%;
+    --accent-foreground: 240 4% 6%;
+
+    --border: 240 3% 18%;
+    --input: 240 3% 12%;
+    --ring: 240 6% 97%;
   }
 }
 
@@ -89,10 +81,12 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, sans-serif;
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: none;
     overflow-x: hidden;
+    line-height: 1.6;
+    font-weight: 400;
   }
 
   html {
@@ -114,7 +108,7 @@
 
 @layer utilities {
   .section-padding {
-    @apply py-20 md:py-32;
+    @apply py-24 md:py-36;
   }
 
   .container-custom {
@@ -122,36 +116,41 @@
   }
 
   .heading-xl {
-    @apply text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight;
-    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
-    letter-spacing: -0.02em;
+    @apply text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight;
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
   }
 
   .heading-hero {
-    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
-    @apply text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight;
-    text-shadow: 0 2px 40px rgba(0, 0, 0, 0.3);
-    letter-spacing: -0.025em;
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    @apply text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
   }
 
   .heading-lg {
-    @apply text-3xl md:text-4xl font-bold tracking-tight;
-    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
-    letter-spacing: -0.02em;
+    @apply text-3xl md:text-4xl font-semibold tracking-tight;
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
   }
 
   .heading-md {
-    @apply text-2xl md:text-3xl font-bold tracking-tight;
-    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
-    letter-spacing: -0.015em;
+    @apply text-2xl md:text-3xl font-semibold tracking-tight;
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
   }
 
   .body-lg {
-    @apply text-lg md:text-xl text-muted-foreground leading-relaxed font-medium;
+    @apply text-lg md:text-xl text-muted-foreground leading-relaxed font-normal;
+    line-height: 1.7;
   }
 
   .body-md {
-    @apply text-base md:text-lg text-muted-foreground leading-relaxed font-medium;
+    @apply text-base md:text-lg text-muted-foreground leading-relaxed font-normal;
+    line-height: 1.65;
   }
 }
 
@@ -164,37 +163,6 @@
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes pulse-slow {
-  0%, 100% {
-    opacity: 0.6;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.8;
-    transform: scale(1.05);
-  }
-}
-
-@keyframes pulse-slow-delayed {
-  0%, 100% {
-    opacity: 0.5;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.7;
-    transform: scale(1.08);
-  }
-}
-
-@keyframes gold-shimmer {
-  0%, 100% {
-    filter: drop-shadow(0 0 8px rgba(212, 164, 24, 0.4));
-  }
-  50% {
-    filter: drop-shadow(0 0 16px rgba(212, 164, 24, 0.6));
   }
 }
 
@@ -230,25 +198,6 @@
   animation: scale-in 0.5s ease-out forwards;
 }
 
-.animate-gold-shimmer {
-  animation: gold-shimmer 3s ease-in-out infinite;
-  transition: filter 0.3s ease, text-shadow 0.3s ease;
-}
-
-.animate-gold-shimmer:hover {
-  filter: drop-shadow(0 0 20px rgba(212, 164, 24, 0.7));
-  text-shadow: 0 0 8px rgba(212, 164, 24, 0.5);
-}
-
-.animate-pulse-slow {
-  animation: pulse-slow 8s ease-in-out infinite;
-}
-
-.animate-pulse-slow-delayed {
-  animation: pulse-slow-delayed 10s ease-in-out infinite;
-  animation-delay: 2s;
-}
-
 .animation-delay-100 {
   animation-delay: 100ms;
 }
@@ -281,16 +230,6 @@
 /* Mobile bottom nav safe area */
 .safe-area-bottom {
   padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-
-/* Monochrome emoji - premium white look */
-.emoji-mono {
-  filter: grayscale(1) brightness(100);
-  opacity: 0.85;
-}
-
-.dark .emoji-mono {
-  opacity: 0.55;
 }
 
 /* Hide scrollbar */

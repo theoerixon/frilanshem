@@ -18,7 +18,7 @@ interface FreelancerCategoriesProps {
 
 const FreelancerCategories = ({ onCategoryClick }: FreelancerCategoriesProps) => {
   return (
-    <section className="py-20 bg-secondary/30">
+    <section className="section-padding bg-background">
       <div className="container mx-auto px-4">
         <motion.div
           className="text-center mb-12"
@@ -27,7 +27,7 @@ const FreelancerCategories = ({ onCategoryClick }: FreelancerCategoriesProps) =>
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-3xl md:text-4xl font-bold">Våra kompetensområden</h2>
+          <h2 className="heading-lg text-foreground">Våra kompetensområden</h2>
           <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
             Hitta rätt expertis för ditt projekt bland våra noggrant utvalda frilansare
           </p>
@@ -39,17 +39,18 @@ const FreelancerCategories = ({ onCategoryClick }: FreelancerCategoriesProps) =>
             return (
               <motion.div
                 key={category.name}
-                className="bg-background rounded-xl p-6 text-center hover:shadow-lg transition-all duration-300 group cursor-pointer hover:scale-[1.02]"
+                className="bg-card/80 backdrop-blur-xl rounded-2xl p-6 text-center border border-border/50 transition-all duration-300 group cursor-pointer hover:border-border hover:shadow-[0_8px_30px_rgba(0,0,0,0.2)]"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 onClick={() => onCategoryClick?.(category.formValue)}
+                whileHover={{ scale: 1.02, y: -4 }}
               >
-                <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-secondary flex items-center justify-center group-hover:bg-primary/10 transition-colors duration-300">
-                  <Icon className="w-8 h-8 text-primary" />
+                <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-secondary flex items-center justify-center group-hover:bg-foreground/10 transition-colors duration-300">
+                  <Icon className="w-8 h-8 text-foreground" strokeWidth={1.5} />
                 </div>
-                <h3 className="font-semibold text-lg mb-2">{category.name}</h3>
+                <h3 className="font-semibold text-lg mb-2 text-foreground">{category.name}</h3>
                 <p className="text-sm text-muted-foreground">{category.description}</p>
               </motion.div>
             );

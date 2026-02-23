@@ -6,7 +6,6 @@ import {
 } from "@/components/ui/accordion";
 import { memo, useEffect, useState, useRef } from "react";
 import TypewriterText from "./TypewriterText";
-
 import SectionHeader from "./SectionHeader";
 
 interface FAQItem {
@@ -111,7 +110,6 @@ const faqCategories: FAQCategory[] = [
   },
 ];
 
-// CSS-based fade-in animation component to avoid Framer Motion reflows
 const FadeInOnView = memo(({ 
   children, 
   delay = 0, 
@@ -170,12 +168,12 @@ const FAQ = memo(() => {
   const [activeCategory, setActiveCategory] = useState(0);
 
   return (
-    <section id="faq" className="section-padding bg-[#050505]/[0.97]">
+    <section id="faq" className="section-padding bg-background">
       <div className="container-custom">
         <div className="max-w-4xl mx-auto">
           <SectionHeader
             title="Vanliga frågor"
-            subtitle={<>Hittar du inte svaret du söker? Prata med <span className="font-bold text-gold-accent">Frilanshjälparen</span> nere i hörnet!</>}
+            subtitle={<>Hittar du inte svaret du söker? Prata med <span className="font-semibold text-foreground">Frilanshjälparen</span> nere i hörnet!</>}
           />
 
           {/* Category tabs */}
@@ -185,10 +183,10 @@ const FAQ = memo(() => {
                 <button
                   key={index}
                   onClick={() => setActiveCategory(index)}
-                  className={`px-4 py-2.5 rounded-full text-sm font-medium transition-all text-center ${
+                  className={`px-4 py-2.5 rounded-full text-sm font-medium transition-all duration-200 text-center ${
                     activeCategory === index
-                      ? "bg-white text-black"
-                      : "bg-white/10 text-white/80 hover:bg-white/20 hover:text-white"
+                      ? "bg-foreground text-background"
+                      : "bg-secondary text-muted-foreground hover:bg-secondary/80 hover:text-foreground"
                   }`}
                 >
                   {category.title}
@@ -199,7 +197,7 @@ const FAQ = memo(() => {
 
           {/* Category description */}
           <FadeInOnView delay={300}>
-            <p className="text-center text-white mb-6">
+            <p className="text-center text-muted-foreground mb-6">
               {faqCategories[activeCategory].description}
             </p>
           </FadeInOnView>
@@ -210,9 +208,9 @@ const FAQ = memo(() => {
               <FadeInOnView key={`${activeCategory}-${index}`} delay={350 + index * 50}>
                 <AccordionItem 
                   value={`item-${activeCategory}-${index}`}
-                  className="bg-[#0a0a0a] rounded-xl px-6 border border-white/10 data-[state=open]:shadow-sm data-[state=open]:border-white/20 data-[state=open]:shadow-white/5 transition-shadow duration-300"
+                  className="bg-card/80 backdrop-blur-xl rounded-2xl px-6 border border-border data-[state=open]:border-border data-[state=open]:shadow-[0_4px_20px_rgba(0,0,0,0.2)] transition-all duration-300"
                 >
-                  <AccordionTrigger className="text-left font-medium hover:no-underline py-5">
+                  <AccordionTrigger className="text-left font-medium text-foreground hover:no-underline py-5">
                     {faq.question}
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground pb-5 leading-relaxed">

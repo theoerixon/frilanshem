@@ -51,7 +51,6 @@ interface HowItWorksProps {
 }
 
 const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
-  
   const [hoveredStep, setHoveredStep] = useState<number | null>(null);
   const [activeStep, setActiveStep] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
@@ -66,7 +65,6 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
     damping: 25,
   });
 
-  // Calculate active step based on scroll progress
   useEffect(() => {
     const unsubscribe = smoothProgress.on("change", (value) => {
       const step = Math.min(Math.floor(value * steps.length) + 1, steps.length);
@@ -75,19 +73,18 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
     return () => unsubscribe();
   }, [smoothProgress]);
 
-
   return (
-    <section id="hur-det-fungerar" ref={sectionRef} className="section-padding bg-[#050505]/[0.97]">
+    <section id="hur-det-fungerar" ref={sectionRef} className="section-padding bg-background">
       <div className="container-custom">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="heading-lg whitespace-nowrap">
+          <h2 className="heading-lg text-foreground whitespace-nowrap">
             <TypewriterText 
               text="Från ansökan till leverans" 
               delay={0.3}
               characterDelay={0.04}
             />
           </h2>
-          <p className="mt-6 max-w-2xl mx-auto text-lg md:text-xl text-white leading-relaxed font-medium tracking-tight">
+          <p className="mt-6 max-w-2xl mx-auto text-lg md:text-xl text-muted-foreground leading-relaxed font-normal tracking-tight">
             En enkel och trygg process där du alltid har kontroll. Avtal sker direkt mellan dig och frilansaren.
           </p>
         </div>
@@ -166,59 +163,35 @@ const LazyVideo = forwardRef<HTMLDivElement, { src: string }>(({ src }, ref) => 
   );
 });
 LazyVideo.displayName = "LazyVideo";
+
 const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, onHoverEnd }: StepCardProps) => {
   const IconComponent = step.icon as React.ComponentType<any> | null;
 
   return (
     <div className="relative group">
       <motion.div 
-        className={`relative bg-[#0a0a0a] rounded-2xl p-6 md:p-8 border cursor-pointer transition-all duration-500 ${
+        className={`relative bg-card/80 backdrop-blur-xl rounded-2xl p-6 md:p-8 border cursor-pointer transition-all duration-500 ${
           isActive || isCurrent
-            ? "border-white/30 shadow-[0_0_30px_rgba(255,255,255,0.08)]"
+            ? "border-border shadow-[0_0_40px_rgba(255,255,255,0.04)]"
             : isHovered 
-              ? "border-white/20" 
-              : "border-white/10"
+              ? "border-border/80" 
+              : "border-border/50"
         }`}
-        
         onHoverStart={onHoverStart}
         onHoverEnd={onHoverEnd}
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ delay: index * 0.1, duration: 0.5 }}
-        style={{
-          background: isActive || isCurrent
-            ? "linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%)"
-            : undefined,
-        }}
       >
-        {/* Active/Current glow effect */}
-        {(isActive || isCurrent) && (
-          <motion.div
-            className="absolute inset-0 rounded-2xl pointer-events-none"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            style={{
-              background: "radial-gradient(ellipse at top, rgba(255,255,255,0.1) 0%, transparent 60%)",
-            }}
-          />
-        )}
-
         <div 
           className={`w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center mb-4 md:mb-6 relative overflow-visible transition-all duration-300 ${
             isActive || isCurrent
-              ? "bg-white/20 border border-white/40"
+              ? "bg-foreground/15 border border-foreground/25"
               : isHovered 
-                ? "bg-white/15 border border-white/25" 
-                : "bg-white/10 border border-white/20"
+                ? "bg-foreground/10 border border-foreground/15" 
+                : "bg-secondary border border-border"
           }`}
-          style={{
-            boxShadow: isActive || isCurrent
-              ? '0 0 40px rgba(255, 255, 255, 0.3), 0 0 80px rgba(255, 255, 255, 0.15), inset 0 0 20px rgba(255, 255, 255, 0.1)'
-              : isHovered 
-                ? '0 0 30px rgba(255, 255, 255, 0.2), 0 0 60px rgba(255, 255, 255, 0.1)'
-                : '0 0 20px rgba(255, 255, 255, 0.1)'
-          }}
         >
           {IconComponent ? (
             <motion.div
@@ -228,17 +201,16 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
               variants={iconAnimations}
               transition={{ duration: 0.5 }}
             >
-              <IconComponent className="w-6 h-6 md:w-7 md:h-7 text-white" strokeWidth={1.5} />
+              <IconComponent className="w-6 h-6 md:w-7 md:h-7 text-foreground" strokeWidth={1.5} />
             </motion.div>
           ) : step.video ? (
             <LazyVideo src={step.video} />
           ) : null}
           
-          {/* Pulse ring animation */}
           <AnimatePresence>
             {(isActive || isCurrent || isHovered) && (
               <motion.div
-                className="absolute inset-0 rounded-full border-2 border-white/30"
+                className="absolute inset-0 rounded-full border border-foreground/20"
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={{ scale: 1.5, opacity: 0 }}
                 exit={{ opacity: 0 }}
@@ -249,19 +221,19 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
         </div>
       
         <span className={`text-xs font-medium uppercase tracking-wider transition-colors duration-300 ${
-          isActive || isCurrent ? "text-white/80" : "text-muted-foreground"
+          isActive || isCurrent ? "text-foreground/70" : "text-muted-foreground"
         }`}>
           Steg {index + 1}
         </span>
         
         <h3 className={`text-lg md:text-xl font-semibold mt-2 mb-3 transition-colors duration-300 ${
-          isActive || isCurrent ? "text-white" : "text-foreground"
+          isActive || isCurrent ? "text-foreground" : "text-foreground/80"
         }`}>
           {step.title}
         </h3>
         
         <p className={`text-sm leading-relaxed mb-2 transition-colors duration-300 ${
-          isActive || isCurrent ? "text-white/70" : "text-muted-foreground"
+          isActive || isCurrent ? "text-muted-foreground" : "text-muted-foreground/80"
         }`}>
           {step.description}
         </p>
@@ -270,10 +242,10 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
           <ul className="space-y-2 mb-3">
             {step.bullets.map((bullet, i) => (
               <li key={i} className={`flex items-center gap-2.5 text-sm transition-colors duration-300 ${
-                isActive || isCurrent ? "text-white/80" : "text-muted-foreground"
+                isActive || isCurrent ? "text-muted-foreground" : "text-muted-foreground/80"
               }`}>
                 <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
-                  isActive || isCurrent ? "bg-white/60" : "bg-white/30"
+                  isActive || isCurrent ? "bg-foreground/40" : "bg-foreground/20"
                 }`} />
                 <span className="tracking-tight">{bullet}</span>
               </li>
@@ -283,7 +255,7 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
 
         {step.descriptionAfter && (
           <p className={`text-sm leading-relaxed mb-4 transition-colors duration-300 ${
-            isActive || isCurrent ? "text-white/70" : "text-muted-foreground"
+            isActive || isCurrent ? "text-muted-foreground" : "text-muted-foreground/80"
           }`}>
             {step.descriptionAfter}
           </p>
@@ -292,7 +264,6 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
         {!step.bullets && (
           <div className="mb-4" />
         )}
-
       </motion.div>
     </div>
   );
