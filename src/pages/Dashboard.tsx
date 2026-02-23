@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useNavigate, Link, useSearchParams } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
 import PageTransition from "@/components/PageTransition";
 import {
   User,
@@ -57,6 +58,32 @@ const CATEGORY_LABELS: Record<string, string> = {
   copywriter: "Copywriter",
 };
 
+const TAB_ORDER: TabType[] = ["map", "assignments", "archive", "profile", "subscription", "community"];
+
+const tabTransitionVariants = {
+  enter: (direction: number) => ({
+    opacity: 0,
+    x: direction > 0 ? 24 : -24,
+    scale: 0.98,
+  }),
+  center: {
+    opacity: 1,
+    x: 0,
+    scale: 1,
+  },
+  exit: (direction: number) => ({
+    opacity: 0,
+    x: direction > 0 ? -24 : 24,
+    scale: 0.98,
+  }),
+};
+
+const tabTransition = {
+  type: "tween" as const,
+  ease: [0.25, 0.46, 0.45, 0.94] as [number, number, number, number],
+  duration: 0.28,
+};
+
 type TabType = "map" | "assignments" | "archive" | "profile" | "subscription" | "community";
 
 const Dashboard = () => {
@@ -68,8 +95,18 @@ const Dashboard = () => {
   const isMobile = useIsMobile();
 
   const [activeTab, setActiveTab] = useState<TabType>("assignments");
+  const [tabDirection, setTabDirection] = useState(0);
+  const prevTabRef = useRef<TabType>("assignments");
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [loadingAssignments, setLoadingAssignments] = useState(true);
+
+  const handleTabChange = (tab: TabType) => {
+    const oldIndex = TAB_ORDER.indexOf(prevTabRef.current);
+    const newIndex = TAB_ORDER.indexOf(tab);
+    setTabDirection(newIndex >= oldIndex ? 1 : -1);
+    prevTabRef.current = tab;
+    setActiveTab(tab);
+  };
 
   useEffect(() => {
     if (!loading && !user) {
@@ -90,7 +127,7 @@ const Dashboard = () => {
       searchParams.delete("from_success");
       searchParams.delete("plan");
       setSearchParams(searchParams, { replace: true });
-      setActiveTab("map");
+      handleTabChange("map");
     }
   }, [searchParams]);
 
@@ -123,7 +160,7 @@ const Dashboard = () => {
         description: "Du behöver ett aktivt abonnemang för att ta emot uppdrag.",
         variant: "destructive",
       });
-      setActiveTab("subscription");
+      handleTabChange("subscription");
       return;
     }
 
@@ -133,7 +170,7 @@ const Dashboard = () => {
         description: "Du har nått maxgränsen för uppdrag denna månad. Uppgradera till Premium för obegränsat.",
         variant: "destructive",
       });
-      setActiveTab("subscription");
+      handleTabChange("subscription");
       return;
     }
 
@@ -300,7 +337,7 @@ const Dashboard = () => {
           {/* Desktop Tabs - hidden on mobile */}
           <div className="hidden md:flex gap-1 mb-6 p-1 bg-[#1C1C1E] rounded-xl overflow-x-auto border border-[#2A2A2E]">
             <button
-              onClick={() => setActiveTab("map")}
+              onClick={() => handleTabChange("map")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg transition-all whitespace-nowrap ${
                 activeTab === "map"
                   ? "bg-[#2A2A2E] text-[#F5F5F7] shadow-sm"
@@ -311,7 +348,7 @@ const Dashboard = () => {
               Sök uppdrag
             </button>
             <button
-              onClick={() => setActiveTab("assignments")}
+              onClick={() => handleTabChange("assignments")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg transition-all whitespace-nowrap ${
                 activeTab === "assignments"
                   ? "bg-[#2A2A2E] text-[#F5F5F7] shadow-sm"
@@ -327,7 +364,7 @@ const Dashboard = () => {
               )}
             </button>
             <button
-              onClick={() => setActiveTab("archive")}
+              onClick={() => handleTabChange("archive")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg transition-all whitespace-nowrap ${
                 activeTab === "archive"
                   ? "bg-[#2A2A2E] text-[#F5F5F7] shadow-sm"
@@ -338,7 +375,7 @@ const Dashboard = () => {
               Arkiv
             </button>
             <button
-              onClick={() => setActiveTab("profile")}
+              onClick={() => handleTabChange("profile")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg transition-all whitespace-nowrap ${
                 activeTab === "profile"
                   ? "bg-[#2A2A2E] text-[#F5F5F7] shadow-sm"
@@ -349,7 +386,7 @@ const Dashboard = () => {
               Profil
             </button>
             <button
-              onClick={() => setActiveTab("subscription")}
+              onClick={() => handleTabChange("subscription")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg transition-all whitespace-nowrap ${
                 activeTab === "subscription"
                   ? "bg-[#2A2A2E] text-[#F5F5F7] shadow-sm"
@@ -361,7 +398,7 @@ const Dashboard = () => {
             </button>
             {plan === "premium" && (
               <button
-                onClick={() => setActiveTab("community")}
+                onClick={() => handleTabChange("community")}
                 className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg transition-all whitespace-nowrap ${
                   activeTab === "community"
                     ? "bg-[#2A2A2E] text-[#F5F5F7] shadow-sm"
@@ -374,164 +411,225 @@ const Dashboard = () => {
             )}
           </div>
 
-          {/* Tab content with subscription gate */}
-          {activeTab === "map" && (
-            subscribed ? (
-              <PremiumMapDashboard
-                assignments={pendingAssignments}
-                loading={loadingAssignments}
-                categoryLabels={CATEGORY_LABELS}
-                onAccept={handleAcceptAssignment}
-                canAccept={!hasIncompleteAssignment && subscribed && canAcceptAssignments}
-                hasIncompleteAssignment={hasIncompleteAssignment}
-                isSubscribed={subscribed}
-              />
-            ) : (
-              <SubscriptionGate>
-                <PremiumMapDashboard
-                  assignments={[]}
-                  loading={false}
-                  categoryLabels={CATEGORY_LABELS}
-                  onAccept={() => {}}
-                  canAccept={false}
-                  hasIncompleteAssignment={false}
-                  isSubscribed={false}
-                />
-              </SubscriptionGate>
-            )
-          )}
-
-          {activeTab === "assignments" && (
-              <div className="space-y-6">
-                {loadingAssignments ? (
-                  <div className="flex items-center justify-center py-12">
-                    <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-                  </div>
-                ) : acceptedAssignments.length === 0 ? (
-                   <div className="text-center py-12 bg-[#1C1C1E] rounded-2xl border border-[#2A2A2E]">
-                     <Briefcase className="w-12 h-12 text-[#A1A1A6] mx-auto mb-4" />
-                    <h3 className="text-lg font-medium mb-2">Inga aktiva uppdrag</h3>
-                    <p className="text-muted-foreground text-sm">
-                      Sök efter uppdrag och ta dig an ett för att komma igång.
-                    </p>
-                  </div>
+          {/* Tab content with animated transitions */}
+          <AnimatePresence mode="wait" custom={tabDirection}>
+            {activeTab === "map" && (
+              <motion.div
+                key="map"
+                custom={tabDirection}
+                variants={tabTransitionVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={tabTransition}
+              >
+                {subscribed ? (
+                  <PremiumMapDashboard
+                    assignments={pendingAssignments}
+                    loading={loadingAssignments}
+                    categoryLabels={CATEGORY_LABELS}
+                    onAccept={handleAcceptAssignment}
+                    canAccept={!hasIncompleteAssignment && subscribed && canAcceptAssignments}
+                    hasIncompleteAssignment={hasIncompleteAssignment}
+                    isSubscribed={subscribed}
+                  />
                 ) : (
-                   <div className="bg-[#1C1C1E] rounded-2xl p-6 border border-[#2A2A2E]">
-                     <h2 className="text-lg font-semibold mb-4 flex items-center gap-2 text-[#F5F5F7]">
-                       <Briefcase className="w-5 h-5 text-[#A1A1A6]" />
-                      Pågående uppdrag
-                    </h2>
-                    <div className="space-y-4">
-                      {acceptedAssignments.map((assignment) => (
-                        <AssignmentCard
-                          key={assignment.id}
-                          assignment={assignment}
-                          categoryLabels={CATEGORY_LABELS}
-                          isAccepted
-                          freelancerId={profile.id}
-                          freelancerName={profile.full_name}
-                          freelancerAvatar={profile.avatar_url || undefined}
-                          freelancerBio={profile.bio || undefined}
-                          freelancerEmail={profile.email}
-                          freelancerPhone={profile.phone || undefined}
-                          onComplete={fetchAssignments}
-                        />
-                      ))}
-                    </div>
-                  </div>
+                  <SubscriptionGate>
+                    <PremiumMapDashboard
+                      assignments={[]}
+                      loading={false}
+                      categoryLabels={CATEGORY_LABELS}
+                      onAccept={() => {}}
+                      canAccept={false}
+                      hasIncompleteAssignment={false}
+                      isSubscribed={false}
+                    />
+                  </SubscriptionGate>
                 )}
-              </div>
-          )}
+              </motion.div>
+            )}
 
-          {activeTab === "archive" && (
-              <div className="space-y-6">
-                {loadingAssignments ? (
-                  <div className="flex items-center justify-center py-12">
-                    <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-                  </div>
-                ) : completedAssignments.length === 0 ? (
-                   <div className="text-center py-12 bg-[#1C1C1E] rounded-2xl border border-[#2A2A2E]">
-                     <Archive className="w-12 h-12 text-[#A1A1A6] mx-auto mb-4" />
-                    <h3 className="text-lg font-medium mb-2">Inga avklarade uppdrag</h3>
-                    <p className="text-muted-foreground text-sm">
-                      Uppdrag du slutfört hamnar här.
-                    </p>
-                  </div>
-                ) : (
-                   <div className="bg-[#1C1C1E] rounded-2xl p-6 border border-[#2A2A2E]">
-                     <h2 className="text-lg font-semibold mb-4 flex items-center gap-2 text-[#F5F5F7]">
-                       <CheckCircle2 className="w-5 h-5 text-[#A1A1A6]" />
-                      Avklarade uppdrag
-                    </h2>
-                    <div className="space-y-4">
-                      {completedAssignments.map((assignment) => (
-                        <AssignmentCard
-                          key={assignment.id}
-                          assignment={assignment}
-                          categoryLabels={CATEGORY_LABELS}
-                          isAccepted
-                          freelancerId={profile.id}
-                          freelancerName={profile.full_name}
-                          freelancerAvatar={profile.avatar_url || undefined}
-                          freelancerBio={profile.bio || undefined}
-                          freelancerEmail={profile.email}
-                          freelancerPhone={profile.phone || undefined}
-                        />
-                      ))}
+            {activeTab === "assignments" && (
+              <motion.div
+                key="assignments"
+                custom={tabDirection}
+                variants={tabTransitionVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={tabTransition}
+              >
+                <div className="space-y-6">
+                  {loadingAssignments ? (
+                    <div className="flex items-center justify-center py-12">
+                      <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
                     </div>
-                  </div>
-                )}
-              </div>
-          )}
-
-          {/* Mobile: show EditableProfileCard in profile tab */}
-          {activeTab === "profile" && isMobile && (
-            <div className="space-y-6">
-              <EditableProfileCard
-                profile={profile}
-                verifiedCategories={verifiedCategories}
-                pendingCategories={pendingCategories}
-                categoryLabels={CATEGORY_LABELS}
-                onProfileUpdate={refreshProfile}
-              />
-              {subscribed && (
-               <div className="bg-[#1C1C1E] rounded-2xl p-6 border border-[#2A2A2E]">
-                   <NotificationPreferences />
-                 </div>
-              )}
-            </div>
-          )}
-
-          {activeTab === "profile" && !isMobile && (
-            <div className="space-y-6">
-              <div className="bg-[#1C1C1E] rounded-2xl border border-[#2A2A2E]">
-                <ProfileCard
-                  profile={profile}
-                  verifiedCategories={verifiedCategories}
-                  pendingCategories={pendingCategories}
-                  categoryLabels={CATEGORY_LABELS}
-                  onProfileUpdate={refreshProfile}
-                />
-              </div>
-              {subscribed && (
-                <div className="bg-white dark:bg-card rounded-2xl p-6 border border-primary/5">
-                  <NotificationPreferences />
+                  ) : acceptedAssignments.length === 0 ? (
+                    <div className="text-center py-12 bg-[#1C1C1E] rounded-2xl border border-[#2A2A2E]">
+                      <Briefcase className="w-12 h-12 text-[#A1A1A6] mx-auto mb-4" />
+                      <h3 className="text-lg font-medium mb-2">Inga aktiva uppdrag</h3>
+                      <p className="text-muted-foreground text-sm">
+                        Sök efter uppdrag och ta dig an ett för att komma igång.
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="bg-[#1C1C1E] rounded-2xl p-6 border border-[#2A2A2E]">
+                      <h2 className="text-lg font-semibold mb-4 flex items-center gap-2 text-[#F5F5F7]">
+                        <Briefcase className="w-5 h-5 text-[#A1A1A6]" />
+                        Pågående uppdrag
+                      </h2>
+                      <div className="space-y-4">
+                        {acceptedAssignments.map((assignment) => (
+                          <AssignmentCard
+                            key={assignment.id}
+                            assignment={assignment}
+                            categoryLabels={CATEGORY_LABELS}
+                            isAccepted
+                            freelancerId={profile.id}
+                            freelancerName={profile.full_name}
+                            freelancerAvatar={profile.avatar_url || undefined}
+                            freelancerBio={profile.bio || undefined}
+                            freelancerEmail={profile.email}
+                            freelancerPhone={profile.phone || undefined}
+                            onComplete={fetchAssignments}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
-          )}
+              </motion.div>
+            )}
 
-          {activeTab === "subscription" && (
-            <div className="bg-[#1C1C1E] rounded-2xl p-6 border border-[#2A2A2E]">
-              <SubscriptionTab />
-            </div>
-          )}
+            {activeTab === "archive" && (
+              <motion.div
+                key="archive"
+                custom={tabDirection}
+                variants={tabTransitionVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={tabTransition}
+              >
+                <div className="space-y-6">
+                  {loadingAssignments ? (
+                    <div className="flex items-center justify-center py-12">
+                      <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+                    </div>
+                  ) : completedAssignments.length === 0 ? (
+                    <div className="text-center py-12 bg-[#1C1C1E] rounded-2xl border border-[#2A2A2E]">
+                      <Archive className="w-12 h-12 text-[#A1A1A6] mx-auto mb-4" />
+                      <h3 className="text-lg font-medium mb-2">Inga avklarade uppdrag</h3>
+                      <p className="text-muted-foreground text-sm">
+                        Uppdrag du slutfört hamnar här.
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="bg-[#1C1C1E] rounded-2xl p-6 border border-[#2A2A2E]">
+                      <h2 className="text-lg font-semibold mb-4 flex items-center gap-2 text-[#F5F5F7]">
+                        <CheckCircle2 className="w-5 h-5 text-[#A1A1A6]" />
+                        Avklarade uppdrag
+                      </h2>
+                      <div className="space-y-4">
+                        {completedAssignments.map((assignment) => (
+                          <AssignmentCard
+                            key={assignment.id}
+                            assignment={assignment}
+                            categoryLabels={CATEGORY_LABELS}
+                            isAccepted
+                            freelancerId={profile.id}
+                            freelancerName={profile.full_name}
+                            freelancerAvatar={profile.avatar_url || undefined}
+                            freelancerBio={profile.bio || undefined}
+                            freelancerEmail={profile.email}
+                            freelancerPhone={profile.phone || undefined}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </motion.div>
+            )}
 
-          {activeTab === "community" && (
-            <div className="bg-[#1C1C1E] rounded-2xl p-6 border border-[#2A2A2E]">
-              <CommunityChat />
-            </div>
-          )}
+            {activeTab === "profile" && (
+              <motion.div
+                key="profile"
+                custom={tabDirection}
+                variants={tabTransitionVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={tabTransition}
+              >
+                {isMobile ? (
+                  <div className="space-y-6">
+                    <EditableProfileCard
+                      profile={profile}
+                      verifiedCategories={verifiedCategories}
+                      pendingCategories={pendingCategories}
+                      categoryLabels={CATEGORY_LABELS}
+                      onProfileUpdate={refreshProfile}
+                    />
+                    {subscribed && (
+                      <div className="bg-[#1C1C1E] rounded-2xl p-6 border border-[#2A2A2E]">
+                        <NotificationPreferences />
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <div className="space-y-6">
+                    <div className="bg-[#1C1C1E] rounded-2xl border border-[#2A2A2E]">
+                      <ProfileCard
+                        profile={profile}
+                        verifiedCategories={verifiedCategories}
+                        pendingCategories={pendingCategories}
+                        categoryLabels={CATEGORY_LABELS}
+                        onProfileUpdate={refreshProfile}
+                      />
+                    </div>
+                    {subscribed && (
+                      <div className="bg-[#1C1C1E] rounded-2xl p-6 border border-[#2A2A2E]">
+                        <NotificationPreferences />
+                      </div>
+                    )}
+                  </div>
+                )}
+              </motion.div>
+            )}
+
+            {activeTab === "subscription" && (
+              <motion.div
+                key="subscription"
+                custom={tabDirection}
+                variants={tabTransitionVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={tabTransition}
+              >
+                <div className="bg-[#1C1C1E] rounded-2xl p-6 border border-[#2A2A2E]">
+                  <SubscriptionTab />
+                </div>
+              </motion.div>
+            )}
+
+            {activeTab === "community" && (
+              <motion.div
+                key="community"
+                custom={tabDirection}
+                variants={tabTransitionVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={tabTransition}
+              >
+                <div className="bg-[#1C1C1E] rounded-2xl p-6 border border-[#2A2A2E]">
+                  <CommunityChat />
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
           {/* Bottom padding for mobile nav */}
           <div className="h-20 md:hidden" />
         </div>
@@ -539,7 +637,7 @@ const Dashboard = () => {
         {/* Mobile Bottom Navigation */}
         <MobileBottomNav
           activeTab={activeTab}
-          onTabChange={setActiveTab}
+          onTabChange={handleTabChange}
           showCommunity={plan === "premium"}
           pendingCount={pendingAssignments.length}
         />
