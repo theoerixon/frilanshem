@@ -212,7 +212,7 @@ const Dashboard = () => {
 
   if (loading || !profile) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-blue-50/30 dark:from-background dark:to-background">
+      <div className="min-h-screen flex items-center justify-center bg-[#0F0F10]">
         <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
       </div>
     );
@@ -227,36 +227,30 @@ const Dashboard = () => {
 
   return (
     <PageTransition>
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/30 dark:from-background dark:via-background dark:to-background">
+      <div className="min-h-screen bg-[#0F0F10]">
         {/* Premium Header */}
-        <header className="sticky top-0 z-50 bg-white/80 dark:bg-background/80 backdrop-blur-xl border-b border-primary/5">
+        <header className="sticky top-0 z-50 bg-[#0F0F10]/80 backdrop-blur-xl border-b border-[#2A2A2E]">
           <div className="container-custom flex items-center justify-between h-16">
             <Link to="/" className="flex items-center gap-3 group">
               <img src={logo} alt="Frilanshem" className="h-8 w-8 object-contain transition-transform group-hover:scale-105" />
-              <span className="text-lg font-semibold tracking-tight text-foreground">Frilanshem</span>
+              <span className="text-lg font-semibold tracking-tight text-[#F5F5F7]">Frilanshem</span>
             </Link>
 
             <div className="flex items-center gap-4">
               {/* Subscription badge */}
               {subscribed && (
-                <div className={`hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium ${
-                  plan === "premium" 
-                    ? "bg-gradient-to-r from-amber-100 to-yellow-100 dark:from-amber-950/30 dark:to-yellow-950/30 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800"
-                    : plan === "pro"
-                    ? "bg-sky-100 dark:bg-sky-950/30 text-sky-700 dark:text-sky-400 border border-sky-200 dark:border-sky-800"
-                    : "bg-primary/5 text-primary border border-primary/10"
-                }`}>
+                <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-[#1C1C1E] text-[#A1A1A6] border border-[#2A2A2E]">
                   {plan === "premium" && <Sparkles className="w-3 h-3" />}
                   {plan === "premium" ? "Premium" : plan === "pro" ? "Pro" : "Standard"}
                 </div>
               )}
               
-              <span className="text-sm text-muted-foreground hidden sm:block">
+              <span className="text-sm text-[#A1A1A6] hidden sm:block">
                 {profile.full_name}
               </span>
               <button
                 onClick={handleSignOut}
-                className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                className="flex items-center gap-2 text-sm font-medium text-[#A1A1A6] hover:text-[#F5F5F7] transition-colors"
               >
                 <LogOut className="w-4 h-4" />
                 <span className="hidden sm:inline">Logga ut</span>
@@ -268,10 +262,10 @@ const Dashboard = () => {
         <div className="container-custom py-4 md:py-8">
           {/* Welcome section - compact on mobile */}
           <div className="mb-4 md:mb-8">
-            <h1 className="text-xl md:text-3xl font-bold mb-1 md:mb-2 text-foreground">
+            <h1 className="text-xl md:text-3xl font-semibold mb-1 md:mb-2 text-[#F5F5F7]">
               Välkommen, {profile.full_name.split(" ")[0]}!
             </h1>
-            <p className="text-sm md:text-base text-muted-foreground">
+            <p className="text-sm md:text-base text-[#A1A1A6]">
               Här kan du hantera dina uppdrag och din profil.
             </p>
           </div>
@@ -291,11 +285,11 @@ const Dashboard = () => {
 
           {/* Warnings - only show if subscribed */}
           {subscribed && hasIncompleteAssignment && (
-            <div className="bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 rounded-2xl p-4 mb-6 flex items-start gap-3">
-              <AlertCircle className="w-5 h-5 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
+            <div className="bg-[#1C1C1E] border border-[#2A2A2E] rounded-2xl p-4 mb-6 flex items-start gap-3">
+              <AlertCircle className="w-5 h-5 text-[#A1A1A6] flex-shrink-0 mt-0.5" />
               <div>
-                <p className="font-medium text-amber-800 dark:text-amber-300">Du har ett pågående uppdrag</p>
-                <p className="text-sm text-amber-700/80 dark:text-amber-400/70 mt-1">
+                <p className="font-medium text-[#F5F5F7]">Du har ett pågående uppdrag</p>
+                <p className="text-sm text-[#A1A1A6] mt-1">
                   Du kan inte acceptera nya uppdrag förrän ditt pågående uppdrag är slutfört.
                 </p>
               </div>
@@ -304,13 +298,13 @@ const Dashboard = () => {
 
 
           {/* Desktop Tabs - hidden on mobile */}
-          <div className="hidden md:flex gap-1 mb-6 p-1 bg-slate-100 dark:bg-slate-900 rounded-xl overflow-x-auto">
+          <div className="hidden md:flex gap-1 mb-6 p-1 bg-[#1C1C1E] rounded-xl overflow-x-auto border border-[#2A2A2E]">
             <button
               onClick={() => setActiveTab("map")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg transition-all whitespace-nowrap ${
                 activeTab === "map"
-                  ? "bg-white dark:bg-card text-foreground shadow-sm"
-                  : "text-muted-foreground hover:text-foreground hover:bg-white/50 dark:hover:bg-card/50"
+                  ? "bg-[#2A2A2E] text-[#F5F5F7] shadow-sm"
+                  : "text-[#A1A1A6] hover:text-[#F5F5F7] hover:bg-[#2A2A2E]/50"
               }`}
             >
               <Filter className="w-4 h-4" />
@@ -320,14 +314,14 @@ const Dashboard = () => {
               onClick={() => setActiveTab("assignments")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg transition-all whitespace-nowrap ${
                 activeTab === "assignments"
-                  ? "bg-white dark:bg-card text-foreground shadow-sm"
-                  : "text-muted-foreground hover:text-foreground hover:bg-white/50 dark:hover:bg-card/50"
+                  ? "bg-[#2A2A2E] text-[#F5F5F7] shadow-sm"
+                  : "text-[#A1A1A6] hover:text-[#F5F5F7] hover:bg-[#2A2A2E]/50"
               }`}
             >
               <Briefcase className="w-4 h-4" />
               Mina uppdrag
               {acceptedAssignments.length > 0 && (
-                <span className="ml-1 w-5 h-5 bg-primary/15 text-primary text-xs font-bold rounded-full flex items-center justify-center">
+                <span className="ml-1 w-5 h-5 bg-white/10 text-[#F5F5F7] text-xs font-bold rounded-full flex items-center justify-center">
                   {acceptedAssignments.length}
                 </span>
               )}
@@ -336,8 +330,8 @@ const Dashboard = () => {
               onClick={() => setActiveTab("archive")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg transition-all whitespace-nowrap ${
                 activeTab === "archive"
-                  ? "bg-white dark:bg-card text-foreground shadow-sm"
-                  : "text-muted-foreground hover:text-foreground hover:bg-white/50 dark:hover:bg-card/50"
+                  ? "bg-[#2A2A2E] text-[#F5F5F7] shadow-sm"
+                  : "text-[#A1A1A6] hover:text-[#F5F5F7] hover:bg-[#2A2A2E]/50"
               }`}
             >
               <Archive className="w-4 h-4" />
@@ -347,8 +341,8 @@ const Dashboard = () => {
               onClick={() => setActiveTab("profile")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg transition-all whitespace-nowrap ${
                 activeTab === "profile"
-                  ? "bg-white dark:bg-card text-foreground shadow-sm"
-                  : "text-muted-foreground hover:text-foreground hover:bg-white/50 dark:hover:bg-card/50"
+                  ? "bg-[#2A2A2E] text-[#F5F5F7] shadow-sm"
+                  : "text-[#A1A1A6] hover:text-[#F5F5F7] hover:bg-[#2A2A2E]/50"
               }`}
             >
               <User className="w-4 h-4" />
@@ -358,8 +352,8 @@ const Dashboard = () => {
               onClick={() => setActiveTab("subscription")}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg transition-all whitespace-nowrap ${
                 activeTab === "subscription"
-                  ? "bg-white dark:bg-card text-foreground shadow-sm"
-                  : "text-muted-foreground hover:text-foreground hover:bg-white/50 dark:hover:bg-card/50"
+                  ? "bg-[#2A2A2E] text-[#F5F5F7] shadow-sm"
+                  : "text-[#A1A1A6] hover:text-[#F5F5F7] hover:bg-[#2A2A2E]/50"
               }`}
             >
               <CreditCard className="w-4 h-4" />
@@ -370,8 +364,8 @@ const Dashboard = () => {
                 onClick={() => setActiveTab("community")}
                 className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg transition-all whitespace-nowrap ${
                   activeTab === "community"
-                    ? "bg-gradient-to-r from-amber-100 to-yellow-100 dark:from-amber-950/50 dark:to-yellow-950/50 text-amber-700 dark:text-amber-400 shadow-sm"
-                    : "text-amber-600 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/30"
+                    ? "bg-[#2A2A2E] text-[#F5F5F7] shadow-sm"
+                    : "text-[#A1A1A6] hover:text-[#F5F5F7] hover:bg-[#2A2A2E]/50"
                 }`}
               >
                 <MessageSquare className="w-4 h-4" />
@@ -414,17 +408,17 @@ const Dashboard = () => {
                     <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
                   </div>
                 ) : acceptedAssignments.length === 0 ? (
-                  <div className="text-center py-12 bg-white dark:bg-card rounded-2xl border border-primary/5">
-                    <Briefcase className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
+                   <div className="text-center py-12 bg-[#1C1C1E] rounded-2xl border border-[#2A2A2E]">
+                     <Briefcase className="w-12 h-12 text-[#A1A1A6] mx-auto mb-4" />
                     <h3 className="text-lg font-medium mb-2">Inga aktiva uppdrag</h3>
                     <p className="text-muted-foreground text-sm">
                       Sök efter uppdrag och ta dig an ett för att komma igång.
                     </p>
                   </div>
                 ) : (
-                  <div className="bg-white dark:bg-card rounded-2xl p-6 border border-primary/5">
-                    <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
-                      <Briefcase className="w-5 h-5 text-primary" />
+                   <div className="bg-[#1C1C1E] rounded-2xl p-6 border border-[#2A2A2E]">
+                     <h2 className="text-lg font-semibold mb-4 flex items-center gap-2 text-[#F5F5F7]">
+                       <Briefcase className="w-5 h-5 text-[#A1A1A6]" />
                       Pågående uppdrag
                     </h2>
                     <div className="space-y-4">
@@ -456,17 +450,17 @@ const Dashboard = () => {
                     <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
                   </div>
                 ) : completedAssignments.length === 0 ? (
-                  <div className="text-center py-12 bg-white dark:bg-card rounded-2xl border border-primary/5">
-                    <Archive className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
+                   <div className="text-center py-12 bg-[#1C1C1E] rounded-2xl border border-[#2A2A2E]">
+                     <Archive className="w-12 h-12 text-[#A1A1A6] mx-auto mb-4" />
                     <h3 className="text-lg font-medium mb-2">Inga avklarade uppdrag</h3>
                     <p className="text-muted-foreground text-sm">
                       Uppdrag du slutfört hamnar här.
                     </p>
                   </div>
                 ) : (
-                  <div className="bg-white dark:bg-card rounded-2xl p-6 border border-primary/5">
-                    <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
-                      <CheckCircle2 className="w-5 h-5 text-green-500" />
+                   <div className="bg-[#1C1C1E] rounded-2xl p-6 border border-[#2A2A2E]">
+                     <h2 className="text-lg font-semibold mb-4 flex items-center gap-2 text-[#F5F5F7]">
+                       <CheckCircle2 className="w-5 h-5 text-[#A1A1A6]" />
                       Avklarade uppdrag
                     </h2>
                     <div className="space-y-4">
@@ -501,16 +495,16 @@ const Dashboard = () => {
                 onProfileUpdate={refreshProfile}
               />
               {subscribed && (
-                <div className="bg-white dark:bg-card rounded-2xl p-6 border border-primary/5">
-                  <NotificationPreferences />
-                </div>
+               <div className="bg-[#1C1C1E] rounded-2xl p-6 border border-[#2A2A2E]">
+                   <NotificationPreferences />
+                 </div>
               )}
             </div>
           )}
 
           {activeTab === "profile" && !isMobile && (
             <div className="space-y-6">
-              <div className="bg-white dark:bg-card rounded-2xl border border-primary/5">
+              <div className="bg-[#1C1C1E] rounded-2xl border border-[#2A2A2E]">
                 <ProfileCard
                   profile={profile}
                   verifiedCategories={verifiedCategories}
@@ -528,13 +522,13 @@ const Dashboard = () => {
           )}
 
           {activeTab === "subscription" && (
-            <div className="bg-white dark:bg-card rounded-2xl p-6 border border-primary/5">
+            <div className="bg-[#1C1C1E] rounded-2xl p-6 border border-[#2A2A2E]">
               <SubscriptionTab />
             </div>
           )}
 
           {activeTab === "community" && (
-            <div className="bg-white dark:bg-card rounded-2xl p-6 border border-primary/5">
+            <div className="bg-[#1C1C1E] rounded-2xl p-6 border border-[#2A2A2E]">
               <CommunityChat />
             </div>
           )}
