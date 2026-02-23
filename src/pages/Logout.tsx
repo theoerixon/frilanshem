@@ -45,36 +45,36 @@ const Logout = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-white to-blue-50/30 dark:from-background dark:via-background dark:to-background px-4">
+    <div className="min-h-screen flex items-center justify-center bg-[#0F0F10] px-4">
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.4 }}
         className="w-full max-w-md text-center"
       >
-        <div className="bg-card rounded-3xl border border-border p-8 shadow-xl">
+        <div className="bg-[#1C1C1E] rounded-3xl border border-[#2A2A2E] p-8 shadow-xl">
           <motion.div
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ delay: 0.15, type: "spring", stiffness: 200 }}
-            className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary/10 border border-primary/20 mb-6"
+            className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-white/10 border border-white/10 mb-6"
           >
             <img src={logo} alt="Frilanshem" className="w-10 h-10 object-contain" />
           </motion.div>
 
-          <h1 className="text-2xl font-bold text-foreground mb-2">
+          <h1 className="text-2xl font-semibold text-[#F5F5F7] mb-2">
             Tack för idag! 👋
           </h1>
-          <p className="text-muted-foreground mb-6">
+          <p className="text-[#A1A1A6] mb-6">
             Du loggas ut från din dashboard om{" "}
-            <span className="font-bold text-primary text-lg">{countdown}</span>{" "}
+            <span className="font-semibold text-[#F5F5F7] text-lg">{countdown}</span>{" "}
             {countdown === 1 ? "sekund" : "sekunder"}...
           </p>
 
           {/* Progress bar */}
-          <div className="w-full h-1.5 bg-muted rounded-full mb-8 overflow-hidden">
+          <div className="w-full h-1.5 bg-[#2A2A2E] rounded-full mb-8 overflow-hidden">
             <motion.div
-              className="h-full bg-primary rounded-full"
+              className="h-full bg-white rounded-full"
               initial={{ width: "100%" }}
               animate={{ width: "0%" }}
               transition={{ duration: COUNTDOWN_SECONDS, ease: "linear" }}
@@ -91,7 +91,7 @@ const Logout = () => {
             Ångra – stanna kvar
           </Button>
 
-          <p className="text-xs text-muted-foreground mt-4">
+          <p className="text-xs text-[#A1A1A6] mt-4">
             Vi ses snart igen! Dina uppdrag och profil sparas tryggt.
           </p>
         </div>
