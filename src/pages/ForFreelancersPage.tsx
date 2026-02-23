@@ -39,11 +39,11 @@ const ForFreelancersPage = () => {
                 loop
                 muted
                 playsInline
-                className="w-full h-full object-cover object-center"
+                className="w-full h-full object-cover object-[center_60%] md:object-center"
               />
               {/* Softer gradient on mobile so phone stays visible */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0F0F10] via-[#0F0F10]/50 to-transparent" />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#0F0F10]/70 via-transparent to-transparent md:from-[#0F0F10]/80" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0F0F10] via-[#0F0F10]/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0F0F10]/60 via-transparent to-transparent md:from-[#0F0F10]/75" />
             </div>
 
             <div className="relative z-10 w-full px-5 md:px-16 lg:px-24 pb-12 md:pb-24">
