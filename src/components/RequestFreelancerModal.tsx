@@ -118,11 +118,11 @@ const TappableCard = ({ options, value, onChange }: { options: { value: string; 
           onClick={() => onChange(opt.value)}
           className={`relative flex items-center justify-center rounded-xl border px-3 py-3.5 text-sm font-medium transition-all duration-200 ${
             selected
-              ? "border-primary bg-primary/10 text-foreground ring-1 ring-primary/30 shadow-sm"
-              : "border-border/50 bg-card text-muted-foreground hover:border-border hover:text-foreground active:scale-[0.97]"
+              ? "border-white/20 bg-white/10 text-[#F5F5F7] ring-1 ring-white/20 shadow-sm"
+              : "border-[#2A2A2E] bg-[#1C1C1E] text-[#A1A1A6] hover:border-white/20 hover:text-[#F5F5F7] active:scale-[0.97]"
           }`}
         >
-          {selected && <Check className="absolute top-2 right-2 w-3.5 h-3.5 text-primary" />}
+          {selected && <Check className="absolute top-2 right-2 w-3.5 h-3.5 text-[#F5F5F7]" />}
           {opt.label}
         </button>
       );
@@ -253,9 +253,9 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
         initial={{ scale: 0.5, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ type: "spring", stiffness: 300, damping: 20, delay: 0.1 }}
-        className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mb-6"
+        className="w-20 h-20 bg-white/10 rounded-full flex items-center justify-center mb-6"
       >
-        <CheckCircle2 className="w-10 h-10 text-primary" />
+        <CheckCircle2 className="w-10 h-10 text-[#F5F5F7]" />
       </motion.div>
       
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
@@ -266,23 +266,23 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
       </motion.div>
       
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="w-full max-w-sm space-y-3 mb-8">
-        <div className="flex items-start gap-4 bg-muted/40 rounded-xl p-4 text-left">
-          <Mail className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+        <div className="flex items-start gap-4 bg-[#1C1C1E] rounded-xl p-4 text-left">
+          <Mail className="w-5 h-5 text-[#F5F5F7] mt-0.5 flex-shrink-0" />
           <div>
-            <p className="font-medium text-sm">Bekräftelse skickad</p>
-            <p className="text-sm text-muted-foreground">En bekräftelse har skickats till {submittedData?.email}</p>
+            <p className="font-medium text-sm text-[#F5F5F7]">Bekräftelse skickad</p>
+            <p className="text-sm text-[#A1A1A6]">En bekräftelse har skickats till {submittedData?.email}</p>
           </div>
         </div>
-        <div className="flex items-start gap-4 bg-muted/40 rounded-xl p-4 text-left">
-          <Clock className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+        <div className="flex items-start gap-4 bg-[#1C1C1E] rounded-xl p-4 text-left">
+          <Clock className="w-5 h-5 text-[#F5F5F7] mt-0.5 flex-shrink-0" />
           <div>
-            <p className="font-medium text-sm">Vad händer nu?</p>
-            <p className="text-sm text-muted-foreground">Vi återkommer inom 24 timmar med förslag på matchande frilansare.</p>
+            <p className="font-medium text-sm text-[#F5F5F7]">Vad händer nu?</p>
+            <p className="text-sm text-[#A1A1A6]">Vi återkommer inom 24 timmar med förslag på matchande frilansare.</p>
           </div>
         </div>
       </motion.div>
       
-      <button type="button" onClick={handleClose} className="w-full max-w-sm h-14 bg-primary text-primary-foreground font-medium rounded-full hover:opacity-90 transition-opacity">
+      <button type="button" onClick={handleClose} className="w-full max-w-sm h-14 bg-white text-black font-medium rounded-full hover:bg-white/90 transition-opacity">
         Stäng
       </button>
     </div>
@@ -391,7 +391,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
             )} />
             
             {watchedCounty && !showLocationDetails && (
-              <button type="button" onClick={() => setShowLocationDetails(true)} className="text-sm text-primary hover:underline">
+              <button type="button" onClick={() => setShowLocationDetails(true)} className="text-sm text-[#F5F5F7] hover:underline">
                 + Lägg till kommun och stad
               </button>
             )}
@@ -589,7 +589,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                 {isLastStep ? (
                   <>
                     <button type="button" onClick={handleMobileSubmit} disabled={isSubmitting}
-                      className="w-full h-14 bg-primary text-primary-foreground font-semibold rounded-full hover:opacity-90 transition-opacity disabled:opacity-50 text-base"
+                      className="w-full h-14 bg-white text-black font-semibold rounded-full hover:bg-white/90 transition-opacity disabled:opacity-50 text-base"
                     >
                       {isSubmitting ? "Skickar..." : "Skicka förfrågan"}
                     </button>
@@ -599,7 +599,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                   </>
                 ) : (
                   <button type="button" onClick={handleNext}
-                    className="w-full h-14 bg-primary text-primary-foreground font-semibold rounded-full hover:opacity-90 transition-opacity flex items-center justify-center gap-2 text-base"
+                    className="w-full h-14 bg-white text-black font-semibold rounded-full hover:bg-white/90 transition-opacity flex items-center justify-center gap-2 text-base"
                   >
                     Nästa
                     <ChevronRight className="w-4 h-4" />

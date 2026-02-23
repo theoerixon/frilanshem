@@ -97,7 +97,7 @@ const VerificationSuccess = () => {
           transition={{ duration: 0.5, delay: 0.3 }}
           className="w-full max-w-md text-center z-10"
         >
-          <div className="bg-card rounded-3xl border border-border p-8 md:p-10 shadow-xl relative">
+          <div className="bg-[#1C1C1E] rounded-3xl border border-[#2A2A2E] p-8 md:p-10 shadow-xl relative">
             {/* Sparkle accents */}
             <motion.div
               initial={{ opacity: 0, scale: 0 }}
@@ -105,7 +105,7 @@ const VerificationSuccess = () => {
               transition={{ delay: 0.6, type: "spring" }}
               className="absolute -top-3 -right-3"
             >
-              <Sparkles className="w-8 h-8 text-amber-400" />
+              <Sparkles className="w-8 h-8 text-[#A1A1A6]" />
             </motion.div>
             <motion.div
               initial={{ opacity: 0, scale: 0 }}
@@ -113,7 +113,7 @@ const VerificationSuccess = () => {
               transition={{ delay: 0.8, type: "spring" }}
               className="absolute -bottom-2 -left-2"
             >
-              <Sparkles className="w-6 h-6 text-primary/60" />
+              <Sparkles className="w-6 h-6 text-[#A1A1A6]/40" />
             </motion.div>
 
             {/* Success icon */}
@@ -121,9 +121,9 @@ const VerificationSuccess = () => {
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ delay: 0.4, type: "spring", stiffness: 200, damping: 12 }}
-              className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-green-500/15 border-2 border-green-500/30 mb-6"
+              className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-white/10 border-2 border-white/20 mb-6"
             >
-              <CheckCircle className="w-10 h-10 text-green-500" />
+              <CheckCircle className="w-10 h-10 text-[#F5F5F7]" />
             </motion.div>
 
             {/* Logo */}
@@ -140,7 +140,7 @@ const VerificationSuccess = () => {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.55 }}
-              className="text-2xl md:text-3xl font-bold text-foreground mb-2"
+              className="text-2xl md:text-3xl font-semibold text-[#F5F5F7] mb-2"
             >
               Välkommen, {name.split(" ")[0]}! 🎉
             </motion.h1>
@@ -149,7 +149,7 @@ const VerificationSuccess = () => {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.65 }}
-              className="text-muted-foreground mb-2"
+              className="text-[#A1A1A6] mb-2"
             >
               Din e-post har verifierats framgångsrikt.
             </motion.p>
@@ -158,7 +158,7 @@ const VerificationSuccess = () => {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.75 }}
-              className="text-sm text-muted-foreground/70 mb-8"
+              className="text-sm text-[#A1A1A6]/70 mb-8"
             >
               Nästa steg: välj ett abonnemang för att börja ta emot uppdrag.
             </motion.p>
@@ -182,7 +182,7 @@ const VerificationSuccess = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1.2 }}
-              className="text-xs text-muted-foreground mt-4"
+              className="text-xs text-[#A1A1A6] mt-4"
             >
               Du omdirigeras automatiskt om några sekunder...
             </motion.p>
