@@ -99,7 +99,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
             transition={{ duration: 0.6, ease: "easeOut", delay: 0.15 }}
             className="mt-5 text-[#A1A1A6] text-base md:text-lg leading-relaxed max-w-lg"
           >
-            Boka verifierade frilansare inom minuter — helt kostnadsfritt att ansöka.
+            Vi matchar dig med kvalificerade frilansare — helt utan kostnad.
           </motion.p>
           
           <motion.div 
