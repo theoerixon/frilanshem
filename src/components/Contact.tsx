@@ -73,7 +73,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
           <div className="grid lg:grid-cols-5 gap-8">
             {/* Contact Form */}
             <motion.div
-              className="lg:col-span-3 bg-card/80 backdrop-blur-xl border border-border rounded-2xl p-8"
+              className="lg:col-span-3 bg-card/80 backdrop-blur-xl border border-border rounded-2xl p-8 transition-all duration-300 hover:border-border/80 hover:shadow-[0_8px_30px_rgba(0,0,0,0.2)]"
               initial={{ opacity: 0, x: -40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-50px" }}
@@ -213,7 +213,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: 0.1, ease: [0.25, 0.1, 0.25, 1] }}
             >
-              <div className="p-8 bg-card/80 backdrop-blur-xl border border-border rounded-2xl text-center w-full">
+              <div className="p-8 bg-card/80 backdrop-blur-xl border border-border rounded-2xl text-center w-full transition-all duration-300 hover:border-border/80 hover:shadow-[0_8px_30px_rgba(0,0,0,0.2)]">
                 <motion.div
                   animate={{ y: [0, -3, 0] }}
                   transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}

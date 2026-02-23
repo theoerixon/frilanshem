@@ -92,7 +92,7 @@ const Testimonials = () => {
             <motion.div
               key={index}
               variants={itemVariants}
-              className="bg-card/80 backdrop-blur-xl p-8 rounded-2xl border border-border/50 transition-all duration-300"
+              className="bg-card/80 backdrop-blur-xl p-8 rounded-2xl border border-border/50 transition-all duration-300 cursor-default"
               whileHover={{ 
                 y: -5, 
                 borderColor: "hsl(240 3% 25%)",

@@ -39,13 +39,14 @@ const FreelancerCategories = ({ onCategoryClick }: FreelancerCategoriesProps) =>
             return (
               <motion.div
                 key={category.name}
-                className="bg-card/80 backdrop-blur-xl rounded-2xl p-6 text-center border border-border/50 transition-all duration-300 group cursor-pointer hover:border-border hover:shadow-[0_8px_30px_rgba(0,0,0,0.2)]"
+                className="bg-card/80 backdrop-blur-xl rounded-2xl p-6 text-center border border-border/50 transition-all duration-300 group cursor-pointer hover:border-border hover:shadow-[0_12px_40px_rgba(0,0,0,0.25)]"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 onClick={() => onCategoryClick?.(category.formValue)}
-                whileHover={{ scale: 1.02, y: -4 }}
+                whileHover={{ scale: 1.03, y: -6 }}
+                whileTap={{ scale: 0.98 }}
               >
                 <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-secondary flex items-center justify-center group-hover:bg-foreground/10 transition-colors duration-300">
                   <Icon className="w-8 h-8 text-foreground" strokeWidth={1.5} />

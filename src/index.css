@@ -220,11 +220,19 @@
 
 /* Hover effects */
 .hover-lift {
-  @apply transition-transform duration-300 ease-out;
+  @apply transition-all duration-300 ease-out;
 }
 
 .hover-lift:hover {
   transform: translateY(-4px);
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.3);
+}
+
+/* Apple-style smooth focus for inputs */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 /* Mobile bottom nav safe area */

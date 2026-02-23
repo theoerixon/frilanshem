@@ -183,10 +183,10 @@ const FAQ = memo(() => {
                 <button
                   key={index}
                   onClick={() => setActiveCategory(index)}
-                  className={`px-4 py-2.5 rounded-full text-sm font-medium transition-all duration-200 text-center ${
+                  className={`px-4 py-2.5 rounded-full text-sm font-medium transition-all duration-200 text-center active:scale-[0.95] ${
                     activeCategory === index
-                      ? "bg-foreground text-background"
-                      : "bg-secondary text-muted-foreground hover:bg-secondary/80 hover:text-foreground"
+                      ? "bg-foreground text-background shadow-[0_2px_12px_rgba(255,255,255,0.1)]"
+                      : "bg-secondary text-muted-foreground hover:bg-secondary/80 hover:text-foreground hover:scale-[1.03]"
                   }`}
                 >
                   {category.title}
@@ -208,7 +208,7 @@ const FAQ = memo(() => {
               <FadeInOnView key={`${activeCategory}-${index}`} delay={350 + index * 50}>
                 <AccordionItem 
                   value={`item-${activeCategory}-${index}`}
-                  className="bg-card/80 backdrop-blur-xl rounded-2xl px-6 border border-border data-[state=open]:border-border data-[state=open]:shadow-[0_4px_20px_rgba(0,0,0,0.2)] transition-all duration-300"
+                  className="bg-card/80 backdrop-blur-xl rounded-2xl px-6 border border-border hover:border-border/80 hover:shadow-[0_4px_20px_rgba(0,0,0,0.15)] data-[state=open]:border-border data-[state=open]:shadow-[0_4px_20px_rgba(0,0,0,0.2)] transition-all duration-300"
                 >
                   <AccordionTrigger className="text-left font-medium text-foreground hover:no-underline py-5">
                     {faq.question}
