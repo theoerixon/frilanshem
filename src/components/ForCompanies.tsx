@@ -55,11 +55,12 @@ const ForCompanies = ({ onRequestFreelancer }: ForCompaniesProps) => {
               {benefits.map((benefit, index) => (
                 <motion.div 
                   key={benefit.title} 
-                  className="flex flex-col items-center text-center p-6 rounded-2xl bg-card/60 backdrop-blur-xl border border-border/50"
+                  className="flex flex-col items-center text-center p-6 rounded-2xl bg-card/60 backdrop-blur-xl border border-border/50 transition-all duration-300"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-50px" }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
+                  whileHover={{ y: -4, borderColor: "hsl(240 3% 25%)", boxShadow: "0 12px 30px -10px rgba(0,0,0,0.3)" }}
                 >
                   <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center mb-4">
                     <benefit.icon className="w-5 h-5 text-foreground" strokeWidth={1.5} />
@@ -72,11 +73,12 @@ const ForCompanies = ({ onRequestFreelancer }: ForCompaniesProps) => {
 
             {/* Trust Indicators */}
             <motion.div 
-              className="mt-12 bg-card/60 backdrop-blur-xl border border-border/50 rounded-2xl p-6 max-w-xl mx-auto"
+              className="mt-12 bg-card/60 backdrop-blur-xl border border-border/50 rounded-2xl p-6 max-w-xl mx-auto transition-all duration-300"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: 0.3 }}
+              whileHover={{ borderColor: "hsl(240 3% 25%)", boxShadow: "0 8px 24px -8px rgba(0,0,0,0.25)" }}
             >
               <ul className="space-y-3">
                 {trustIndicators.map((indicator, index) => (
