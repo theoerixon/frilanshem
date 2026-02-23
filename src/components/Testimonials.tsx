@@ -47,12 +47,11 @@ const containerVariants = {
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 40, scale: 0.95, rotateX: 10 },
+  hidden: { opacity: 0, y: 40, scale: 0.95 },
   visible: {
     opacity: 1,
     y: 0,
     scale: 1,
-    rotateX: 0,
     transition: {
       duration: 0.6,
       ease: [0.25, 0.1, 0.25, 1] as const,
@@ -62,7 +61,7 @@ const itemVariants = {
 
 const Testimonials = () => {
   return (
-    <section className="section-padding bg-accent/30">
+    <section className="section-padding bg-background">
       <div className="container-custom">
         <motion.div 
           className="text-center max-w-2xl mx-auto mb-16"
@@ -74,10 +73,10 @@ const Testimonials = () => {
           <span className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
             Omdömen
           </span>
-          <h2 className="heading-lg mt-4">
+          <h2 className="heading-lg mt-4 text-foreground">
             Vad våra kunder och frilansare säger
           </h2>
-          <p className="body-md mt-4 text-muted-foreground">
+          <p className="body-md mt-4">
             Läs vad andra har upplevt med Frilanshem
           </p>
         </motion.div>
@@ -93,17 +92,16 @@ const Testimonials = () => {
             <motion.div
               key={index}
               variants={itemVariants}
-              className="bg-background p-8 rounded-2xl border border-border/50 hover-lift transition-all duration-300"
+              className="bg-card/80 backdrop-blur-xl p-8 rounded-2xl border border-border/50 transition-all duration-300"
               whileHover={{ 
                 y: -5, 
-                boxShadow: "0 20px 40px -15px rgba(212,164,24,0.15)",
-                borderColor: "hsl(43 74% 49% / 0.3)"
+                borderColor: "hsl(240 3% 25%)",
+                boxShadow: "0 20px 40px -15px rgba(0,0,0,0.3)"
               }}
-              style={{ perspective: "1000px" }}
             >
               <div className="flex gap-1 mb-4">
                 {[...Array(testimonial.rating)].map((_, i) => (
-                  <Star key={i} className="w-5 h-5 fill-gold text-gold" />
+                  <Star key={i} className="w-5 h-5 fill-foreground/80 text-foreground/80" />
                 ))}
               </div>
               
@@ -113,8 +111,8 @@ const Testimonials = () => {
               
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-gold/15 flex items-center justify-center">
-                    <span className="text-sm font-semibold text-gold">{testimonial.initials}</span>
+                  <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center">
+                    <span className="text-sm font-semibold text-foreground">{testimonial.initials}</span>
                   </div>
                   <div>
                     <div className="font-medium text-foreground">
@@ -125,7 +123,7 @@ const Testimonials = () => {
                     </div>
                   </div>
                 </div>
-                <span className="text-xs font-medium px-3 py-1 rounded-full bg-gold/10 text-gold border border-gold/20">
+                <span className="text-xs font-medium px-3 py-1 rounded-full bg-secondary text-muted-foreground border border-border/50">
                   {testimonial.type}
                 </span>
               </div>

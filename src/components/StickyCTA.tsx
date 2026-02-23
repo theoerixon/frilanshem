@@ -49,14 +49,13 @@ const StickyCTA = ({ onRequestFreelancer }: StickyCTAProps) => {
         >
           <motion.button
             onClick={onRequestFreelancer}
-            className="group relative overflow-hidden inline-flex items-center gap-2 h-12 px-6 text-sm font-medium bg-white text-black rounded-full shadow-[0_8px_30px_rgba(255,255,255,0.15)] border border-white/20"
-            whileHover={{ scale: 1.05, y: -2 }}
+            className="inline-flex items-center gap-2 h-12 px-6 text-sm font-medium bg-foreground text-background rounded-full border border-foreground/20 shadow-[0_8px_30px_rgba(0,0,0,0.3)]"
+            whileHover={{ scale: 1.02, y: -2 }}
             whileTap={{ scale: 0.98 }}
-            transition={{ type: "spring", stiffness: 400, damping: 17 }}
+            transition={{ type: "spring", stiffness: 400, damping: 20 }}
           >
-            <span className="relative z-10 font-semibold tracking-tight">Ansök gratis</span>
-            <ArrowRight className="relative z-10 w-4 h-4" />
-            <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out bg-gradient-to-r from-transparent via-black/10 to-transparent" />
+            <span className="font-medium tracking-tight">Ansök gratis</span>
+            <ArrowRight className="w-4 h-4" />
           </motion.button>
         </motion.div>
       )}
