@@ -48,7 +48,6 @@ export default function AnimatedRoutes() {
           <Route path="/logga-ut" element={<Logout />} />
           <Route path="/verifierad" element={<VerificationSuccess />} />
           <Route path="*" element={<NotFound />} />
-          <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
     </AnimatePresence>
