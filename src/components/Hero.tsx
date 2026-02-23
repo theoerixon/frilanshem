@@ -51,7 +51,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
           initial={{ opacity: 0 }}
           animate={{ opacity: videoLoaded ? 1 : 0 }}
           transition={{ duration: 1.2, ease: "easeOut" }}
-          className="w-full h-full object-cover object-[20%_center] md:object-[30%_center]"
+          className="w-full h-full object-cover"
         />
         {/* Gradient overlays for readability */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#0F0F10] via-[#0F0F10]/60 to-transparent" />
