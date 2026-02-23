@@ -2,7 +2,7 @@ import { useState, lazy, Suspense } from "react";
 import PageTransition from "@/components/PageTransition";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import AnimatedBackdrop from "@/components/AnimatedBackdrop";
+
 import Footer from "@/components/Footer";
 import RequestFreelancerModal from "@/components/RequestFreelancerModal";
 import FreelancerSignupModal from "@/components/FreelancerSignupModal";
@@ -30,9 +30,7 @@ const Index = () => {
   };
 
   return (
-    <>
-      <AnimatedBackdrop />
-      <PageTransition>
+    <PageTransition>
       <div className="min-h-screen relative z-10">
         <Header
           onRequestFreelancer={handleOpenRequestModal} 
@@ -77,8 +75,7 @@ const Index = () => {
           onOpenChange={setIsSignupModalOpen} 
         />
       </div>
-      </PageTransition>
-    </>
+    </PageTransition>
   );
 };
 
