@@ -1,7 +1,9 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
-import heroVideo from "@/assets/hero-video.mp4";
+import heroVideoMobile from "@/assets/hero-video.mp4";
+import heroVideoDesktop from "@/assets/hero-video-desktop.mp4";
 import ScrollIndicator from "@/components/ScrollIndicator";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface HeroProps {
   onRequestFreelancer: () => void;
@@ -22,6 +24,7 @@ const freelancerCategories = [
 ];
 
 const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
+  const isMobile = useIsMobile();
   const sectionRef = useRef<HTMLElement>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [videoLoaded, setVideoLoaded] = useState(false);
@@ -42,7 +45,8 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
       {/* Video backdrop */}
       <div className="absolute inset-0 z-0">
         <motion.video
-          src={heroVideo}
+          key={isMobile ? "mobile" : "desktop"}
+          src={isMobile ? heroVideoMobile : heroVideoDesktop}
           autoPlay
           loop
           muted
