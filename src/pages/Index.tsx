@@ -6,6 +6,7 @@ import Hero from "@/components/Hero";
 import Footer from "@/components/Footer";
 import RequestFreelancerModal from "@/components/RequestFreelancerModal";
 import FreelancerSignupModal from "@/components/FreelancerSignupModal";
+import CustomerPortal from "@/components/CustomerPortal";
 
 // Lazy load below-the-fold components
 const WhyFrilanshem = lazy(() => import("@/components/WhyFrilanshem"));
@@ -14,7 +15,6 @@ const FAQ = lazy(() => import("@/components/FAQ"));
 const Contact = lazy(() => import("@/components/Contact"));
 const StickyCTA = lazy(() => import("@/components/StickyCTA"));
 const ChatWidget = lazy(() => import("@/components/ChatWidget"));
-const CustomerPortal = lazy(() => import("@/components/CustomerPortal"));
 
 const Index = () => {
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
@@ -60,11 +60,12 @@ const Index = () => {
         <Suspense fallback={null}>
           <StickyCTA onRequestFreelancer={handleOpenRequestModal} />
           <ChatWidget onOpenRequestForm={handleOpenRequestModal} />
-          <CustomerPortal
-            open={isCustomerPortalOpen}
-            onOpenChange={setIsCustomerPortalOpen}
-          />
         </Suspense>
+        
+        <CustomerPortal
+          open={isCustomerPortalOpen}
+          onOpenChange={setIsCustomerPortalOpen}
+        />
         
         <RequestFreelancerModal 
           open={isRequestModalOpen} 
