@@ -74,6 +74,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
           ref={videoRef}
           key={isMobile ? "mobile" : "desktop"}
           src={isMobile ? heroVideoMobile : heroVideoDesktop}
+          poster="/images/hero-poster.webp"
           loop
           muted
           playsInline
