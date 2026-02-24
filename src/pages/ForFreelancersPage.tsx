@@ -29,25 +29,30 @@ const ForFreelancersPage = () => {
     const video = videoRef.current;
     if (!video) return;
 
+    setVideoLoaded(false);
+
     const playVideo = async () => {
       try {
+        video.muted = true;
         await video.play();
       } catch (err) {
         console.log("Autoplay blocked, video will show as background");
       }
     };
 
-    if (video.readyState >= 3) {
+    const onCanPlay = () => {
       setVideoLoaded(true);
       playVideo();
-    } else {
-      const onLoaded = () => {
-        setVideoLoaded(true);
-        playVideo();
-      };
-      video.addEventListener("loadeddata", onLoaded);
-      return () => video.removeEventListener("loadeddata", onLoaded);
+    };
+
+    video.addEventListener("canplay", onCanPlay);
+    video.load();
+
+    if (video.readyState >= 3) {
+      onCanPlay();
     }
+
+    return () => video.removeEventListener("canplay", onCanPlay);
   }, []);
 
   return (
