@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import heroVideoMobile from "@/assets/hero-video.mp4";
+import heroVideoMobileWebm from "@/assets/hero-video-mobile.webm";
 import heroVideoDesktop from "@/assets/hero-video-desktop.mp4";
 import heroVideoDesktopWebm from "@/assets/hero-video-desktop.webm";
 import ScrollIndicator from "@/components/ScrollIndicator";
@@ -84,7 +85,10 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
           className={`w-full h-full object-cover transition-opacity duration-1000 ${videoLoaded ? 'opacity-100' : 'opacity-0'}`}
         >
           {isMobile ? (
-            <source src={heroVideoMobile} type="video/mp4" />
+            <>
+              <source src={heroVideoMobileWebm} type="video/webm" />
+              <source src={heroVideoMobile} type="video/mp4" />
+            </>
           ) : (
             <>
               <source src={heroVideoDesktopWebm} type="video/webm" />
