@@ -10,53 +10,6 @@ interface PlanSelectionStepProps {
   userName: string;
 }
 
-const planMeta: Record<SubscriptionPlanId, {
-  icon: typeof Zap;
-  gradient: string;
-  borderGradient: string;
-  glowClass?: string;
-  badge?: string;
-  badgeGradient?: string;
-  accentClass: string;
-  selectedRing: string;
-  checkmarkBg: string;
-  subtitle: string;
-}> = {
-  bas: {
-    icon: Zap,
-    gradient: "from-zinc-400 to-zinc-600",
-    borderGradient: "linear-gradient(135deg, #71717a 0%, #a1a1aa 50%, #71717a 100%)",
-    accentClass: "text-zinc-400",
-    selectedRing: "ring-white",
-    checkmarkBg: "bg-white",
-    subtitle: "Max 3 uppdrag/månad",
-  },
-  pro: {
-    icon: Gem,
-    gradient: "from-sky-400 to-cyan-500",
-    borderGradient: "linear-gradient(135deg, #0c4a6e 0%, #38bdf8 30%, #7dd3fc 50%, #38bdf8 70%, #0c4a6e 100%)",
-    glowClass: "absolute -inset-0.5 bg-gradient-to-r from-sky-500/30 via-cyan-400/30 to-sky-500/30 blur-sm opacity-75",
-    badge: "POPULÄRAST",
-    badgeGradient: "bg-gradient-to-r from-sky-500 to-cyan-400",
-    accentClass: "text-sky-400",
-    selectedRing: "ring-sky-400",
-    checkmarkBg: "bg-gradient-to-r from-sky-500 to-cyan-400",
-    subtitle: "Max 5 uppdrag/månad",
-  },
-  premium: {
-    icon: Crown,
-    gradient: "from-amber-400 to-yellow-500",
-    borderGradient: "linear-gradient(135deg, #b45309 0%, #fbbf24 30%, #f59e0b 50%, #fbbf24 70%, #b45309 100%)",
-    glowClass: "absolute -inset-0.5 bg-gradient-to-r from-amber-500/30 via-yellow-400/30 to-amber-500/30 blur-sm opacity-75",
-    badge: "BÄSTA VALET",
-    badgeGradient: "bg-gradient-to-r from-amber-500 to-yellow-400",
-    accentClass: "text-amber-400",
-    selectedRing: "ring-amber-400",
-    checkmarkBg: "bg-gradient-to-r from-amber-500 to-yellow-400",
-    subtitle: "Obegränsat + Dedikerad kontaktperson",
-  },
-};
-
 const PlanSelectionStep = ({ userEmail, userName }: PlanSelectionStepProps) => {
   const [selectedPlan, setSelectedPlan] = useState<SubscriptionPlanId | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -83,24 +36,22 @@ const PlanSelectionStep = ({ userEmail, userName }: PlanSelectionStepProps) => {
     }
   };
 
-  const planOrder: SubscriptionPlanId[] = ["bas", "pro", "premium"];
-
   return (
     <div className="space-y-6">
       {/* Info banner */}
       <div className="bg-zinc-800/50 border border-zinc-700 rounded-lg p-4">
         <div className="flex gap-3">
-          <AlertCircle className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
+          <AlertCircle className="w-5 h-5 text-[#C9A84C] flex-shrink-0 mt-0.5" />
           <div className="text-sm text-zinc-300">
             <p className="font-medium text-white mb-1">Viktig information</p>
             <p>
               Du ansvarar själv för fakturering via eget företag (F-skatt).
               Saknar du företag rekommenderar vi{" "}
-              <a href="https://frilansfinans.se" target="_blank" rel="noopener noreferrer" className="text-amber-400 hover:underline">
+              <a href="https://frilansfinans.se" target="_blank" rel="noopener noreferrer" className="text-[#C9A84C] hover:underline">
                 Frilans Finans
               </a>{" "}
               eller{" "}
-              <a href="https://coolcompany.com" target="_blank" rel="noopener noreferrer" className="text-amber-400 hover:underline">
+              <a href="https://coolcompany.com" target="_blank" rel="noopener noreferrer" className="text-[#C9A84C] hover:underline">
                 Cool Company
               </a>.
             </p>
@@ -110,89 +61,168 @@ const PlanSelectionStep = ({ userEmail, userName }: PlanSelectionStepProps) => {
 
       {/* Plan cards */}
       <div className="grid gap-3">
-        {planOrder.map((id, index) => {
-          const p = SUBSCRIPTION_PLANS[id];
-          const meta = planMeta[id];
-          const Icon = meta.icon;
-          const isSelected = selectedPlan === id;
-
-          return (
-            <motion.button
-              key={id}
-              type="button"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: index * 0.08 }}
-              onClick={() => setSelectedPlan(id)}
-              className={cn(
-                "relative overflow-hidden rounded-xl p-[1px] text-left transition-all",
-                isSelected ? `ring-2 ${meta.selectedRing}` : "hover:ring-1 hover:ring-zinc-600"
-              )}
-              style={{ background: meta.borderGradient }}
-            >
-              {meta.glowClass && <div className={meta.glowClass} />}
-
-              <div className="relative bg-zinc-900 rounded-xl p-5">
-                {meta.badge && (
-                  <div className={cn("absolute -top-0 right-4 text-black text-[10px] font-bold px-2 py-1 rounded-b-md", meta.badgeGradient)}>
-                    {meta.badge}
-                  </div>
-                )}
-
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className={cn("w-10 h-10 rounded-full bg-gradient-to-br flex items-center justify-center shadow-lg", meta.gradient)}>
-                      <Icon className="w-5 h-5 text-black" />
-                    </div>
-                    <div>
-                      <h3 className={cn("text-lg font-bold", id === "bas" ? "text-zinc-200" : meta.accentClass)}>
-                        {p.name}
-                      </h3>
-                      <p className={cn("text-sm", id === "bas" ? "text-zinc-400" : `${meta.accentClass} opacity-70`)}>
-                        {meta.subtitle}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <span className={cn("text-2xl font-bold", id === "bas" ? "text-white" : meta.accentClass)}>
-                      {p.price}
-                    </span>
-                    <span className={cn("text-sm ml-1", id === "bas" ? "text-zinc-400" : `${meta.accentClass} opacity-70`)}>
-                      kr/mån
-                    </span>
-                  </div>
+        {/* Standard */}
+        <motion.button
+          type="button"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3 }}
+          onClick={() => setSelectedPlan("bas")}
+          className={cn(
+            "relative overflow-hidden rounded-xl border border-[#2A2A2E] text-left transition-all",
+            selectedPlan === "bas" ? "ring-2 ring-white" : "hover:ring-1 hover:ring-zinc-600"
+          )}
+        >
+          <div className="relative bg-[#1C1C1E] rounded-xl p-5">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center">
+                  <Zap className="w-5 h-5 text-[#A1A1A6]" />
                 </div>
-
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {p.features.slice(0, 2).map((feature, fi) => (
-                    <span
-                      key={fi}
-                      className={cn(
-                        "text-xs px-2 py-1 rounded-full flex items-center gap-1",
-                        id === "bas"
-                          ? "bg-zinc-800 text-zinc-400"
-                          : id === "pro"
-                          ? "bg-sky-500/10 text-sky-400 border border-sky-500/20"
-                          : "bg-amber-500/10 text-amber-400 border border-amber-500/20"
-                      )}
-                    >
-                      <Check className="w-3 h-3" />
-                      {feature}
-                    </span>
-                  ))}
+                <div>
+                  <h3 className="text-lg font-bold text-[#F5F5F7]">Standard</h3>
+                  <p className="text-sm text-[#A1A1A6]">Max 3 uppdrag/månad</p>
                 </div>
-
-                {isSelected && (
-                  <div className="absolute top-3 right-3" style={{ marginTop: meta.badge ? "20px" : "0" }}>
-                    <div className={cn("w-5 h-5 rounded-full flex items-center justify-center", meta.checkmarkBg)}>
-                      <Check className="w-3 h-3 text-black" />
-                    </div>
-                  </div>
-                )}
               </div>
-            </motion.button>
-          );
-        })}
+              <div className="text-right">
+                <span className="text-2xl font-bold text-[#F5F5F7]">{SUBSCRIPTION_PLANS.bas.price}</span>
+                <span className="text-sm ml-1 text-[#A1A1A6]">kr/mån</span>
+              </div>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {SUBSCRIPTION_PLANS.bas.features.slice(0, 2).map((feature, i) => (
+                <span key={i} className="text-xs px-2 py-1 rounded-full flex items-center gap-1 bg-[#2A2A2E] text-[#A1A1A6]">
+                  <Check className="w-3 h-3" />
+                  {feature}
+                </span>
+              ))}
+            </div>
+            {selectedPlan === "bas" && (
+              <div className="absolute top-3 right-3">
+                <div className="w-5 h-5 rounded-full bg-white flex items-center justify-center">
+                  <Check className="w-3 h-3 text-black" />
+                </div>
+              </div>
+            )}
+          </div>
+        </motion.button>
+
+        {/* Pro — Black Premium with shimmer */}
+        <motion.button
+          type="button"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, delay: 0.08 }}
+          onClick={() => setSelectedPlan("pro")}
+          className={cn(
+            "relative rounded-xl p-[1px] text-left transition-all",
+            selectedPlan === "pro" ? "ring-2 ring-white" : "hover:ring-1 hover:ring-zinc-600"
+          )}
+        >
+          {/* Shimmer border */}
+          <div
+            className="absolute inset-0 rounded-xl animate-shimmer-white"
+            style={{
+              background: "linear-gradient(90deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.15) 25%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0.15) 75%, rgba(255,255,255,0.05) 100%)",
+              backgroundSize: "200% 100%",
+            }}
+          />
+          <div className="relative bg-[#0A0A0A] rounded-xl p-5 overflow-hidden">
+            <div className="absolute -top-20 -right-20 w-40 h-40 bg-white/[0.03] rounded-full blur-3xl" />
+            <div className="absolute -top-0 right-4 bg-white text-black text-[10px] font-bold px-2 py-1 rounded-b-md z-10">
+              POPULÄRAST
+            </div>
+            <div className="flex items-center justify-between relative z-10">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center">
+                  <Gem className="w-5 h-5 text-white" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold text-white">Pro</h3>
+                  <p className="text-sm text-white/40">Max 5 uppdrag/månad</p>
+                </div>
+              </div>
+              <div className="text-right">
+                <span className="text-2xl font-bold text-white">{SUBSCRIPTION_PLANS.pro.price}</span>
+                <span className="text-sm ml-1 text-white/40">kr/mån</span>
+              </div>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-2 relative z-10">
+              {SUBSCRIPTION_PLANS.pro.features.slice(0, 2).map((feature, i) => (
+                <span key={i} className="text-xs px-2 py-1 rounded-full flex items-center gap-1 bg-white/[0.06] text-white/60 border border-white/10">
+                  <Check className="w-3 h-3" />
+                  {feature}
+                </span>
+              ))}
+            </div>
+            {selectedPlan === "pro" && (
+              <div className="absolute top-3 right-3 z-10" style={{ marginTop: "20px" }}>
+                <div className="w-5 h-5 rounded-full bg-white flex items-center justify-center">
+                  <Check className="w-3 h-3 text-black" />
+                </div>
+              </div>
+            )}
+          </div>
+        </motion.button>
+
+        {/* Premium — Golden Exclusive with shimmer */}
+        <motion.button
+          type="button"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, delay: 0.16 }}
+          onClick={() => setSelectedPlan("premium")}
+          className={cn(
+            "relative rounded-xl p-[1px] text-left transition-all",
+            selectedPlan === "premium" ? "ring-2 ring-[#C9A84C]/60" : "hover:ring-1 hover:ring-[#C9A84C]/30"
+          )}
+        >
+          {/* Golden shimmer border */}
+          <div
+            className="absolute inset-0 rounded-xl animate-shimmer-gold"
+            style={{
+              background: "linear-gradient(90deg, rgba(201,168,76,0.1) 0%, rgba(201,168,76,0.3) 25%, rgba(232,212,139,0.5) 50%, rgba(201,168,76,0.3) 75%, rgba(201,168,76,0.1) 100%)",
+              backgroundSize: "200% 100%",
+            }}
+          />
+          <div className="relative bg-gradient-to-b from-[#1A1708] to-[#0F0D06] rounded-xl p-5 overflow-hidden">
+            <div className="absolute -top-20 -right-20 w-40 h-40 bg-[#C9A84C]/[0.06] rounded-full blur-3xl" />
+            <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-[#C9A84C]/[0.04] rounded-full blur-3xl" />
+            <div className="absolute -top-0 right-4 bg-gradient-to-r from-[#C9A84C] to-[#E8D48B] text-black text-[10px] font-bold px-2 py-1 rounded-b-md z-10">
+              BÄSTA VALET
+            </div>
+            <div className="flex items-center justify-between relative z-10">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-[#C9A84C]/10 border border-[#C9A84C]/20 flex items-center justify-center">
+                  <Crown className="w-5 h-5 text-[#C9A84C]" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold bg-gradient-to-r from-[#C9A84C] to-[#E8D48B] bg-clip-text text-transparent">Premium</h3>
+                  <p className="text-sm text-[#C9A84C]/40">Obegränsat + Dedikerad kontaktperson</p>
+                </div>
+              </div>
+              <div className="text-right">
+                <span className="text-2xl font-bold bg-gradient-to-r from-[#C9A84C] to-[#E8D48B] bg-clip-text text-transparent">{SUBSCRIPTION_PLANS.premium.price}</span>
+                <span className="text-sm ml-1 text-[#C9A84C]/50">kr/mån</span>
+              </div>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-2 relative z-10">
+              {SUBSCRIPTION_PLANS.premium.features.slice(0, 2).map((feature, i) => (
+                <span key={i} className="text-xs px-2 py-1 rounded-full flex items-center gap-1 bg-[#C9A84C]/10 text-[#C9A84C]/70 border border-[#C9A84C]/20">
+                  <Check className="w-3 h-3" />
+                  {feature}
+                </span>
+              ))}
+            </div>
+            {selectedPlan === "premium" && (
+              <div className="absolute top-3 right-3 z-10" style={{ marginTop: "20px" }}>
+                <div className="w-5 h-5 rounded-full bg-gradient-to-r from-[#C9A84C] to-[#E8D48B] flex items-center justify-center">
+                  <Check className="w-3 h-3 text-black" />
+                </div>
+              </div>
+            )}
+          </div>
+        </motion.button>
       </div>
 
       {/* Error message */}
@@ -207,7 +237,12 @@ const PlanSelectionStep = ({ userEmail, userName }: PlanSelectionStepProps) => {
         type="button"
         onClick={handleContinueToPayment}
         disabled={!selectedPlan || isLoading}
-        className="w-full h-12 bg-white text-black rounded-full font-medium hover:bg-white/95 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(255,255,255,0.15)]"
+        className={cn(
+          "w-full h-12 rounded-full font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2",
+          selectedPlan === "premium"
+            ? "bg-gradient-to-r from-[#C9A84C] to-[#E8D48B] text-black hover:shadow-[0_4px_24px_rgba(201,168,76,0.25)]"
+            : "bg-white text-black hover:bg-white/95 shadow-[0_4px_16px_rgba(255,255,255,0.15)]"
+        )}
       >
         {isLoading ? (
           <>

@@ -74,22 +74,28 @@ const SubscriptionPlanCards = ({
         </div>
       </motion.div>
 
-      {/* Pro Plan — Black Premium */}
+      {/* Pro Plan — Black Premium with shimmer */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.1 }}
         className={cn(
-          "relative overflow-hidden rounded-2xl border border-white/10",
+          "relative rounded-2xl p-[1px]",
           selectedPlan === "pro" ? "ring-2 ring-white" : ""
         )}
       >
-        <div className="relative h-full bg-[#0A0A0A] rounded-2xl p-7">
-          {/* Subtle top shine */}
-          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+        {/* Shimmer border */}
+        <div
+          className="absolute inset-0 rounded-2xl animate-shimmer-white"
+          style={{
+            background: "linear-gradient(90deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.15) 25%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0.15) 75%, rgba(255,255,255,0.05) 100%)",
+            backgroundSize: "200% 100%",
+          }}
+        />
+        <div className="relative h-full bg-[#0A0A0A] rounded-2xl p-7 overflow-hidden">
           {/* Corner glow */}
           <div className="absolute -top-20 -right-20 w-40 h-40 bg-white/[0.03] rounded-full blur-3xl" />
-          <div className="absolute -top-0 right-5 bg-white text-black text-xs font-bold px-4 py-1.5 rounded-b-lg tracking-wider">
+          <div className="absolute -top-0 right-5 bg-white text-black text-xs font-bold px-4 py-1.5 rounded-b-lg tracking-wider z-10">
             POPULÄRAST
           </div>
           <div className="relative z-10">
@@ -135,23 +141,29 @@ const SubscriptionPlanCards = ({
         </div>
       </motion.div>
 
-      {/* Premium Plan — Golden Exclusive */}
+      {/* Premium Plan — Golden Exclusive with shimmer */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.2 }}
         className={cn(
-          "relative overflow-hidden rounded-2xl border border-[#C9A84C]/30",
+          "relative rounded-2xl p-[1px]",
           selectedPlan === "premium" ? "ring-2 ring-[#C9A84C]/60" : ""
         )}
       >
-        <div className="relative h-full bg-gradient-to-b from-[#1A1708] to-[#0F0D06] rounded-2xl p-7">
-          {/* Golden top shine */}
-          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C9A84C]/50 to-transparent" />
+        {/* Golden shimmer border */}
+        <div
+          className="absolute inset-0 rounded-2xl animate-shimmer-gold"
+          style={{
+            background: "linear-gradient(90deg, rgba(201,168,76,0.1) 0%, rgba(201,168,76,0.3) 25%, rgba(232,212,139,0.5) 50%, rgba(201,168,76,0.3) 75%, rgba(201,168,76,0.1) 100%)",
+            backgroundSize: "200% 100%",
+          }}
+        />
+        <div className="relative h-full bg-gradient-to-b from-[#1A1708] to-[#0F0D06] rounded-2xl p-7 overflow-hidden">
           {/* Golden corner glow */}
           <div className="absolute -top-20 -right-20 w-40 h-40 bg-[#C9A84C]/[0.06] rounded-full blur-3xl" />
           <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-[#C9A84C]/[0.04] rounded-full blur-3xl" />
-          <div className="absolute -top-0 right-5 bg-gradient-to-r from-[#C9A84C] to-[#E8D48B] text-black text-xs font-bold px-4 py-1.5 rounded-b-lg tracking-wider">
+          <div className="absolute -top-0 right-5 bg-gradient-to-r from-[#C9A84C] to-[#E8D48B] text-black text-xs font-bold px-4 py-1.5 rounded-b-lg tracking-wider z-10">
             BÄSTA VALET
           </div>
           <div className="relative z-10">
