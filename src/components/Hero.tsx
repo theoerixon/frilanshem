@@ -1,7 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
-import heroVideoMobile from "@/assets/hero-video.mp4";
-import heroVideoMobileWebm from "@/assets/hero-video-mobile.webm";
+import heroVideoMobile from "@/assets/hero-video-mobile-new.mp4";
 import heroVideoDesktop from "@/assets/hero-video-desktop.mp4";
 import heroVideoDesktopWebm from "@/assets/hero-video-desktop.webm";
 import ScrollIndicator from "@/components/ScrollIndicator";
@@ -91,7 +90,6 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
         >
           {isMobile ? (
             <>
-              <source src={heroVideoMobileWebm} type="video/webm" />
               <source src={heroVideoMobile} type="video/mp4" />
             </>
           ) : (
