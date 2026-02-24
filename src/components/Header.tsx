@@ -69,23 +69,27 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
                 <span className="max-w-[120px] truncate">{profile.full_name}</span>
               </button>
             ) : (
-              <Link
-                to="/frilansare/logga-in"
-                className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors duration-200"
-              >
-                <LogIn className="w-4 h-4" />
-                Logga in
-              </Link>
+              <>
+                <Link
+                  to="/frilansare/logga-in"
+                  className="inline-flex items-center justify-center h-10 px-5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors duration-200"
+                >
+                  Logga in
+                </Link>
+                <motion.div
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                >
+                  <Link
+                    to="/frilansare/logga-in?mode=signup"
+                    className="inline-flex items-center justify-center h-10 px-5 text-sm font-medium bg-foreground text-background rounded-full transition-all duration-200 hover:bg-foreground/90 hover:shadow-[0_4px_20px_rgba(255,255,255,0.12)]"
+                  >
+                    Skapa konto
+                  </Link>
+                </motion.div>
+              </>
             )}
-            <motion.button 
-              onClick={onRequestFreelancer}
-              className="inline-flex items-center justify-center h-10 px-5 text-sm font-medium bg-foreground text-background rounded-full transition-all duration-200 hover:bg-foreground/90"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              transition={{ type: "spring", stiffness: 400, damping: 20 }}
-            >
-              Ansök gratis
-            </motion.button>
           </div>
 
           {/* Mobile menu button */}
