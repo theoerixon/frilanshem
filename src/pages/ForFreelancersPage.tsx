@@ -48,44 +48,43 @@ const ForFreelancersPage = () => {
           </section>
 
           {/* Text Content */}
-          <section className="relative z-10 -mt-24 md:-mt-32 pb-16 md:pb-24">
+          <section className="relative z-10 -mt-32 md:-mt-40 pb-20 md:pb-28">
             <div className="container-custom px-5 md:px-8">
-              <div className="max-w-2xl mx-auto text-center">
+              <div className="max-w-3xl mx-auto text-center">
                 <motion.span
-                  className="inline-block text-[10px] md:text-xs font-semibold uppercase tracking-[0.2em] text-[#A1A1A6] mb-3 md:mb-5"
-                  initial={{ opacity: 0, y: 16 }}
+                  className="inline-block text-[11px] md:text-xs font-semibold uppercase tracking-[0.25em] text-[#86868B] mb-4 md:mb-6"
+                  initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, ease: "easeOut" }}
+                  transition={{ duration: 0.7, ease: "easeOut" }}
                 >
                   För frilansare
                 </motion.span>
-                <div className="mb-4 md:mb-6">
-                  <TypewriterText
-                    text="Bygg din karriär med Frilanshem"
-                    as="h1"
-                    className="text-[1.75rem] leading-[1.15] md:text-5xl lg:text-6xl font-semibold md:leading-[1.1] tracking-tight text-[#F5F5F7]"
-                    delay={0.2}
-                    characterDelay={0.03}
-                  />
-                </div>
-                <motion.p
-                  className="text-sm md:text-lg font-medium text-[#A1A1A6] leading-relaxed max-w-lg mx-auto"
-                  initial={{ opacity: 0, y: 16 }}
+                <motion.h1
+                  className="text-[2rem] leading-[1.1] md:text-5xl lg:text-[3.5rem] font-semibold tracking-[-0.03em] text-white mb-5 md:mb-7"
+                  initial={{ opacity: 0, y: 24 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 1.2 }}
+                  transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
+                >
+                  Bygg din karriär med Frilanshem
+                </motion.h1>
+                <motion.p
+                  className="text-[15px] md:text-lg font-normal text-[#A1A1A6] leading-[1.6] max-w-xl mx-auto"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.7, delay: 0.4 }}
                 >
                   Välj ett abonnemang och få tillgång till spännande uppdrag från både företag och privatpersoner.
                 </motion.p>
                 <motion.div
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 1.5 }}
-                  className="mt-6 md:mt-8"
+                  transition={{ duration: 0.7, delay: 0.6 }}
+                  className="mt-8 md:mt-10"
                 >
                   <Button
                     asChild
                     size="lg"
-                    className="group relative overflow-hidden bg-white hover:bg-white/90 text-black font-semibold px-7 md:px-8 py-4 md:py-5 text-sm md:text-base rounded-full shadow-[0_0_30px_rgba(255,255,255,0.1)] transition-all duration-200"
+                    className="group relative overflow-hidden bg-white hover:bg-white/90 text-black font-semibold px-8 md:px-10 py-5 md:py-6 text-sm md:text-base rounded-full shadow-[0_0_40px_rgba(255,255,255,0.08)] transition-all duration-300 hover:shadow-[0_0_50px_rgba(255,255,255,0.15)]"
                   >
                     <Link to="/frilansare/logga-in?mode=signup">
                       <span className="relative z-10">Skapa frilansarkonto</span>
