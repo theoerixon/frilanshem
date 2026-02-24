@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import PageTransition from "@/components/PageTransition";
 import Header from "@/components/Header";
 import { CheckCircle, AlertTriangle } from "lucide-react";
@@ -22,6 +22,32 @@ const benefits = [
 const ForFreelancersPage = () => {
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
   const [videoLoaded, setVideoLoaded] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const playVideo = async () => {
+      try {
+        await video.play();
+      } catch (err) {
+        console.log("Autoplay blocked, video will show as background");
+      }
+    };
+
+    if (video.readyState >= 3) {
+      setVideoLoaded(true);
+      playVideo();
+    } else {
+      const onLoaded = () => {
+        setVideoLoaded(true);
+        playVideo();
+      };
+      video.addEventListener("loadeddata", onLoaded);
+      return () => video.removeEventListener("loadeddata", onLoaded);
+    }
+  }, []);
 
   return (
     <PageTransition>
@@ -30,18 +56,17 @@ const ForFreelancersPage = () => {
 
         <main>
           {/* Cinematic Video Header */}
-          <section className="relative w-full h-[65vh] md:h-[75vh] overflow-hidden">
-            <motion.video
+          <section className="relative w-full h-[65vh] md:h-[75vh] overflow-hidden bg-[#0F0F10]">
+            <video
+              ref={videoRef}
               src={freelancerHeroVideo}
-              autoPlay
               loop
               muted
               playsInline
-              onLoadedData={() => setVideoLoaded(true)}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: videoLoaded ? 1 : 0 }}
-              transition={{ duration: 1.2, ease: "easeOut" }}
-              className="w-full h-full object-cover"
+              // @ts-ignore webkit-playsinline for iOS
+              webkit-playsinline=""
+              preload="auto"
+              className={`w-full h-full object-cover transition-opacity duration-1000 ${videoLoaded ? 'opacity-100' : 'opacity-0'}`}
             />
             {/* Dark overlay for contrast */}
             <div className="absolute inset-0 bg-black/30" />

@@ -26,6 +26,7 @@ const freelancerCategories = [
 const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
   const isMobile = useIsMobile();
   const sectionRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [videoLoaded, setVideoLoaded] = useState(false);
 
@@ -36,6 +37,31 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
     return () => clearInterval(interval);
   }, []);
 
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const playVideo = async () => {
+      try {
+        await video.play();
+      } catch (err) {
+        console.log("Autoplay blocked, video will show as background");
+      }
+    };
+
+    if (video.readyState >= 3) {
+      setVideoLoaded(true);
+      playVideo();
+    } else {
+      const onLoaded = () => {
+        setVideoLoaded(true);
+        playVideo();
+      };
+      video.addEventListener("loadeddata", onLoaded);
+      return () => video.removeEventListener("loadeddata", onLoaded);
+    }
+  }, [isMobile]);
+
   return (
     <section 
       ref={sectionRef} 
@@ -43,19 +69,18 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
       aria-label="Hjälte-sektion"
     >
       {/* Video backdrop */}
-      <div className="absolute inset-0 z-0">
-        <motion.video
+      <div className="absolute inset-0 z-0 bg-[#0F0F10]">
+        <video
+          ref={videoRef}
           key={isMobile ? "mobile" : "desktop"}
           src={isMobile ? heroVideoMobile : heroVideoDesktop}
-          autoPlay
           loop
           muted
           playsInline
-          onLoadedData={() => setVideoLoaded(true)}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: videoLoaded ? 1 : 0 }}
-          transition={{ duration: 1.2, ease: "easeOut" }}
-          className="w-full h-full object-cover"
+          // @ts-ignore webkit-playsinline for iOS
+          webkit-playsinline=""
+          preload="auto"
+          className={`w-full h-full object-cover transition-opacity duration-1000 ${videoLoaded ? 'opacity-100' : 'opacity-0'}`}
         />
         {/* Gradient overlays for readability */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#0F0F10] via-[#0F0F10]/60 to-transparent" />
