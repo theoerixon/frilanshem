@@ -61,29 +61,27 @@ export default {
       },
       keyframes: {
         "accordion-down": {
-          from: { 
-            height: "0",
-            opacity: "0"
-          },
-          to: { 
-            height: "var(--radix-accordion-content-height)",
-            opacity: "1"
-          },
+          from: { height: "0", opacity: "0" },
+          to: { height: "var(--radix-accordion-content-height)", opacity: "1" },
         },
         "accordion-up": {
-          from: { 
-            height: "var(--radix-accordion-content-height)",
-            opacity: "1"
-          },
-          to: { 
-            height: "0",
-            opacity: "0"
-          },
+          from: { height: "var(--radix-accordion-content-height)", opacity: "1" },
+          to: { height: "0", opacity: "0" },
+        },
+        "shimmer-white": {
+          "0%": { backgroundPosition: "-200% 0" },
+          "100%": { backgroundPosition: "200% 0" },
+        },
+        "shimmer-gold": {
+          "0%": { backgroundPosition: "-200% 0" },
+          "100%": { backgroundPosition: "200% 0" },
         },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out forwards",
         "accordion-up": "accordion-up 0.15s ease-out forwards",
+        "shimmer-white": "shimmer-white 4s ease-in-out infinite",
+        "shimmer-gold": "shimmer-gold 4s ease-in-out infinite",
       },
     },
   },
