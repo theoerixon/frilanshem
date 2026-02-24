@@ -60,6 +60,7 @@ const ForFreelancersPage = () => {
             <video
               ref={videoRef}
               src={freelancerHeroVideo}
+              poster="/images/freelancer-hero-poster.webp"
               loop
               muted
               playsInline
