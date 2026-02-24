@@ -39,7 +39,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
   return (
     <section 
       ref={sectionRef} 
-      className="relative min-h-screen flex items-end overflow-hidden"
+      className="relative min-h-screen flex items-center overflow-hidden"
       aria-label="Hjälte-sektion"
     >
       {/* Video backdrop */}
@@ -63,7 +63,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
       </div>
 
       {/* Content — left-aligned, bottom-anchored */}
-      <div className="relative z-10 w-full px-6 md:px-16 lg:px-24 pb-20 md:pb-28">
+      <div className="relative z-10 w-full px-6 md:px-16 lg:px-24">
         <div className="max-w-2xl">
           <motion.p
             initial={{ opacity: 0, y: 16 }}
