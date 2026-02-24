@@ -30,7 +30,7 @@ const ForFreelancersPage = () => {
 
         <main>
           {/* Cinematic Video Header */}
-          <section className="relative w-full h-[70vh] md:h-[80vh] overflow-hidden">
+          <section className="relative w-full h-[65vh] md:h-[75vh] overflow-hidden">
             <motion.video
               src={freelancerHeroVideo}
               autoPlay
@@ -43,12 +43,14 @@ const ForFreelancersPage = () => {
               transition={{ duration: 1.2, ease: "easeOut" }}
               className="w-full h-full object-cover"
             />
+            {/* Dark overlay for contrast */}
+            <div className="absolute inset-0 bg-black/30" />
             {/* Bottom fade into content */}
-            <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#0F0F10] to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#0F0F10] via-[#0F0F10]/60 to-transparent" />
           </section>
 
           {/* Text Content */}
-          <section className="relative z-10 -mt-32 md:-mt-40 pb-20 md:pb-28">
+          <section className="relative z-10 -mt-36 md:-mt-44 pb-20 md:pb-28">
             <div className="container-custom px-5 md:px-8">
               <div className="max-w-3xl mx-auto text-center">
                 <motion.span
