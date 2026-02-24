@@ -118,23 +118,27 @@ interface StepCardProps {
   onHoverEnd: () => void;
 }
 
-const LazyVideo = forwardRef<HTMLDivElement, { src: string }>(({ src }, ref) => {
+const LazyVideo = forwardRef<HTMLDivElement, { src: string; fallbackIndex: number }>(({ src, fallbackIndex }, ref) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const [failed, setFailed] = useState(false);
   const hasLoaded = useRef(false);
 
   useEffect(() => {
     const el = containerRef.current;
     const video = videoRef.current;
-    if (!el || !video) return;
+    if (!el || !video || failed) return;
 
     video.src = src;
+
+    const onError = () => setFailed(true);
+    video.addEventListener("error", onError);
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!videoRef.current) return;
         if (entry.isIntersecting) {
-          videoRef.current.play().catch(() => {});
+          videoRef.current.play().catch(() => setFailed(true));
         } else if (hasLoaded.current) {
           videoRef.current.pause();
         }
@@ -145,8 +149,19 @@ const LazyVideo = forwardRef<HTMLDivElement, { src: string }>(({ src }, ref) => 
 
     video.addEventListener("loadeddata", () => { hasLoaded.current = true; }, { once: true });
 
-    return () => observer.disconnect();
-  }, [src]);
+    return () => {
+      observer.disconnect();
+      video.removeEventListener("error", onError);
+    };
+  }, [src, failed]);
+
+  if (failed) {
+    return (
+      <div className="w-full h-full flex items-center justify-center">
+        <span className="text-lg font-bold text-foreground">{fallbackIndex}</span>
+      </div>
+    );
+  }
 
   return (
     <div ref={containerRef} className="w-full h-full">
@@ -204,7 +219,7 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
               <IconComponent className="w-6 h-6 md:w-7 md:h-7 text-foreground" strokeWidth={1.5} />
             </motion.div>
           ) : step.video ? (
-            <LazyVideo src={step.video} />
+            <LazyVideo src={step.video} fallbackIndex={index + 1} />
           ) : null}
           
           <AnimatePresence>
