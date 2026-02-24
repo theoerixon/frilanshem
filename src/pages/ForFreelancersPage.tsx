@@ -11,6 +11,7 @@ import Footer from "@/components/Footer";
 import RequestFreelancerModal from "@/components/RequestFreelancerModal";
 import TrialBanner from "@/components/TrialBanner";
 import freelancerHeroVideo from "@/assets/freelancer-hero-video-new.mp4";
+import freelancerHeroVideoWebm from "@/assets/freelancer-hero-video.webm";
 
 const benefits = [
   "Bli en del av ett nätverk med kvalitetsgranskade frilansare",
@@ -59,7 +60,6 @@ const ForFreelancersPage = () => {
           <section className="relative w-full h-[65vh] md:h-[75vh] overflow-hidden bg-[#0F0F10]">
             <video
               ref={videoRef}
-              src={freelancerHeroVideo}
               poster="/images/freelancer-hero-poster.webp"
               loop
               muted
@@ -68,7 +68,10 @@ const ForFreelancersPage = () => {
               webkit-playsinline=""
               preload="auto"
               className={`w-full h-full object-cover transition-opacity duration-1000 ${videoLoaded ? 'opacity-100' : 'opacity-0'}`}
-            />
+            >
+              <source src={freelancerHeroVideoWebm} type="video/webm" />
+              <source src={freelancerHeroVideo} type="video/mp4" />
+            </video>
             {/* Dark overlay for contrast */}
             <div className="absolute inset-0 bg-black/30" />
             {/* Bottom fade into content */}
