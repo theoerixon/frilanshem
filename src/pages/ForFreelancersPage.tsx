@@ -10,8 +10,7 @@ import { Button } from "@/components/ui/button";
 import Footer from "@/components/Footer";
 import RequestFreelancerModal from "@/components/RequestFreelancerModal";
 import TrialBanner from "@/components/TrialBanner";
-import freelancerHeroVideo from "@/assets/freelancer-hero-video.mp4";
-import ScrollIndicator from "@/components/ScrollIndicator";
+import freelancerHeroVideo from "@/assets/freelancer-hero-video-new.mp4";
 
 const benefits = [
   "Bli en del av ett nätverk med kvalitetsgranskade frilansare",
@@ -22,32 +21,36 @@ const benefits = [
 
 const ForFreelancersPage = () => {
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
+  const [videoLoaded, setVideoLoaded] = useState(false);
 
   return (
     <PageTransition>
-      <div className="min-h-screen">
+      <div className="min-h-screen bg-[#0F0F10]">
         <Header onRequestFreelancer={() => setIsRequestModalOpen(true)} />
 
         <main>
-          {/* Hero Section */}
-          <section className="relative min-h-[90vh] md:min-h-[85vh] flex items-end overflow-hidden text-[#F5F5F7]">
-            {/* Video backdrop */}
-            <div className="absolute inset-0 z-0">
-              <video
-                src={freelancerHeroVideo}
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="w-full h-full object-cover object-[center_60%] md:object-center"
-              />
-              {/* Softer gradient on mobile so phone stays visible */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0F0F10] via-[#0F0F10]/40 to-transparent" />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#0F0F10]/60 via-transparent to-transparent md:from-[#0F0F10]/75" />
-            </div>
+          {/* Cinematic Video Header */}
+          <section className="relative w-full h-[70vh] md:h-[80vh] overflow-hidden">
+            <motion.video
+              src={freelancerHeroVideo}
+              autoPlay
+              loop
+              muted
+              playsInline
+              onLoadedData={() => setVideoLoaded(true)}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: videoLoaded ? 1 : 0 }}
+              transition={{ duration: 1.2, ease: "easeOut" }}
+              className="w-full h-full object-cover"
+            />
+            {/* Bottom fade into content */}
+            <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#0F0F10] to-transparent" />
+          </section>
 
-            <div className="relative z-10 w-full px-5 md:px-16 lg:px-24 pb-12 md:pb-24">
-              <div className="max-w-2xl">
+          {/* Text Content */}
+          <section className="relative z-10 -mt-24 md:-mt-32 pb-16 md:pb-24">
+            <div className="container-custom px-5 md:px-8">
+              <div className="max-w-2xl mx-auto text-center">
                 <motion.span
                   className="inline-block text-[10px] md:text-xs font-semibold uppercase tracking-[0.2em] text-[#A1A1A6] mb-3 md:mb-5"
                   initial={{ opacity: 0, y: 16 }}
@@ -60,13 +63,13 @@ const ForFreelancersPage = () => {
                   <TypewriterText
                     text="Bygg din karriär med Frilanshem"
                     as="h1"
-                    className="text-[1.75rem] leading-[1.15] md:text-5xl lg:text-6xl font-semibold md:leading-[1.1] tracking-tight"
+                    className="text-[1.75rem] leading-[1.15] md:text-5xl lg:text-6xl font-semibold md:leading-[1.1] tracking-tight text-[#F5F5F7]"
                     delay={0.2}
                     characterDelay={0.03}
                   />
                 </div>
                 <motion.p
-                  className="text-sm md:text-lg font-medium text-[#A1A1A6] leading-relaxed max-w-lg"
+                  className="text-sm md:text-lg font-medium text-[#A1A1A6] leading-relaxed max-w-lg mx-auto"
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 1.2 }}
@@ -91,8 +94,6 @@ const ForFreelancersPage = () => {
                 </motion.div>
               </div>
             </div>
-
-            <ScrollIndicator />
           </section>
 
           {/* Trial Banner */}
