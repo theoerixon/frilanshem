@@ -31,54 +31,54 @@ const SubscriptionPlanCards = ({
       >
         {/* Subtle silver shimmer border */}
         <div
-          className="absolute inset-0 rounded-2xl animate-shimmer-white opacity-60"
+          className="absolute inset-0 rounded-2xl animate-shimmer-white opacity-70"
           style={{
-            background: "linear-gradient(90deg, rgba(161,161,166,0.05) 0%, rgba(161,161,166,0.12) 25%, rgba(200,200,210,0.22) 50%, rgba(161,161,166,0.12) 75%, rgba(161,161,166,0.05) 100%)",
+            background: "linear-gradient(90deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.2) 25%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0.2) 75%, rgba(255,255,255,0.08) 100%)",
             backgroundSize: "200% 100%",
           }}
         />
         <div className="relative h-full metal-silver rounded-2xl p-7 overflow-hidden">
           {/* Ambient glow */}
-          <div className="absolute -top-24 -left-24 w-48 h-48 bg-white/[0.04] rounded-full blur-3xl" />
-          <div className="absolute -bottom-16 -right-16 w-32 h-32 bg-white/[0.03] rounded-full blur-3xl" />
+          <div className="absolute -top-24 -left-24 w-48 h-48 bg-white/[0.06] rounded-full blur-3xl" />
+          <div className="absolute -bottom-16 -right-16 w-32 h-32 bg-white/[0.04] rounded-full blur-3xl" />
           {/* Top light line */}
-          <div className="absolute top-0 left-[5%] right-[5%] h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+          <div className="absolute top-0 left-[5%] right-[5%] h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
           {/* Bottom reflection */}
-          <div className="absolute bottom-0 left-[10%] right-[10%] h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+          <div className="absolute bottom-0 left-[10%] right-[10%] h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
 
           <div className="relative z-10">
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#3A3A3E] to-[#2A2A2E] border border-white/[0.08] flex items-center justify-center shadow-[0_2px_8px_rgba(0,0,0,0.3)]">
-                  <Zap className="w-5 h-5 text-[#C8C8CC]" />
+                <div className="w-11 h-11 rounded-full bg-black/[0.08] border border-black/[0.06] flex items-center justify-center shadow-[0_2px_8px_rgba(0,0,0,0.1)]">
+                  <Zap className="w-5 h-5 text-[#333]" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-semibold text-[#E8E8ED] tracking-tight">Standard</h3>
-                  <p className="text-xs text-[#7A7A80] mt-0.5">Kom igång</p>
+                  <h3 className="text-xl font-semibold text-[#1A1A1A] tracking-tight">Standard</h3>
+                  <p className="text-xs text-[#555] mt-0.5">Kom igång</p>
                 </div>
               </div>
               {currentPlan === "bas" && (
-                <span className="text-[10px] font-semibold uppercase tracking-wider bg-white/[0.06] text-[#A1A1A6] px-3 py-1 rounded-full border border-white/[0.08]">Din plan</span>
+                <span className="text-[10px] font-semibold uppercase tracking-wider bg-black/[0.06] text-[#444] px-3 py-1 rounded-full border border-black/[0.08]">Din plan</span>
               )}
             </div>
 
             <div className="mb-6">
               <div className="flex items-baseline gap-1">
-                <span className="text-5xl font-bold text-[#E8E8ED] tracking-tight">99</span>
-                <span className="text-sm text-[#7A7A80] font-medium">kr/månad</span>
+                <span className="text-5xl font-bold text-[#1A1A1A] tracking-tight">99</span>
+                <span className="text-sm text-[#555] font-medium">kr/månad</span>
               </div>
-              <p className="text-[11px] text-[#5A5A60] mt-1.5 tracking-wide uppercase">Inkl. 25% moms</p>
+              <p className="text-[11px] text-[#666] mt-1.5 tracking-wide uppercase">Inkl. 25% moms</p>
             </div>
 
-            <div className="w-full h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent mb-5" />
+            <div className="w-full h-px bg-gradient-to-r from-transparent via-black/[0.08] to-transparent mb-5" />
 
             <ul className="space-y-3 mb-7">
               {SUBSCRIPTION_PLANS.bas.features.map((feature, index) => (
                 <li key={index} className="flex items-start gap-2.5">
-                  <div className="w-4 h-4 rounded-full bg-white/[0.06] flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <Check className="w-2.5 h-2.5 text-[#A1A1A6]" />
+                  <div className="w-5 h-5 rounded-full bg-black/[0.08] flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <Check className="w-3 h-3 text-[#444]" />
                   </div>
-                  <span className="text-[#8A8A90] text-sm leading-relaxed">{feature}</span>
+                  <span className="text-[#333] text-sm font-medium leading-relaxed">{feature}</span>
                 </li>
               ))}
             </ul>
@@ -91,10 +91,10 @@ const SubscriptionPlanCards = ({
                 className={cn(
                   "w-full py-3.5 px-6 rounded-full font-medium transition-all text-sm",
                   currentPlan === "bas"
-                    ? "bg-white/[0.04] text-[#5A5A60] cursor-not-allowed border border-white/[0.06]"
+                    ? "bg-black/[0.06] text-[#888] cursor-not-allowed border border-black/[0.08]"
                     : selectedPlan === "bas"
-                    ? "bg-white text-black shadow-[0_4px_20px_rgba(255,255,255,0.12)]"
-                    : "bg-white/[0.06] text-[#E8E8ED] border border-white/[0.08] hover:bg-white/[0.1] hover:border-white/[0.15]"
+                    ? "bg-[#1A1A1A] text-white shadow-[0_4px_20px_rgba(0,0,0,0.2)]"
+                    : "bg-black/[0.08] text-[#1A1A1A] border border-black/[0.1] hover:bg-black/[0.14] hover:border-black/[0.2]"
                 )}
               >
                 {currentPlan === "bas" ? "Aktiv" : selectedPlan === "bas" ? "Vald" : "Välj Standard"}

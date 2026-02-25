@@ -76,22 +76,22 @@ const PlanSelectionStep = ({ userEmail, userName }: PlanSelectionStepProps) => {
           <div className="relative metal-silver rounded-xl p-5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center">
-                  <Zap className="w-5 h-5 text-[#A1A1A6]" />
+                <div className="w-10 h-10 rounded-full bg-black/[0.08] flex items-center justify-center">
+                  <Zap className="w-5 h-5 text-[#333]" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-[#F5F5F7]">Standard</h3>
-                  <p className="text-sm text-[#A1A1A6]">Max 3 uppdrag/månad</p>
+                  <h3 className="text-lg font-bold text-[#1A1A1A]">Standard</h3>
+                  <p className="text-sm text-[#555]">Max 3 uppdrag/månad</p>
                 </div>
               </div>
               <div className="text-right">
-                <span className="text-2xl font-bold text-[#F5F5F7]">{SUBSCRIPTION_PLANS.bas.price}</span>
-                <span className="text-sm ml-1 text-[#A1A1A6]">kr/mån</span>
+                <span className="text-2xl font-bold text-[#1A1A1A]">{SUBSCRIPTION_PLANS.bas.price}</span>
+                <span className="text-sm ml-1 text-[#555]">kr/mån</span>
               </div>
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
               {SUBSCRIPTION_PLANS.bas.features.slice(0, 2).map((feature, i) => (
-                <span key={i} className="text-xs px-2 py-1 rounded-full flex items-center gap-1 bg-[#2A2A2E] text-[#A1A1A6]">
+                <span key={i} className="text-xs px-2 py-1 rounded-full flex items-center gap-1 bg-black/[0.06] text-[#444]">
                   <Check className="w-3 h-3" />
                   {feature}
                 </span>
@@ -99,8 +99,8 @@ const PlanSelectionStep = ({ userEmail, userName }: PlanSelectionStepProps) => {
             </div>
             {selectedPlan === "bas" && (
               <div className="absolute top-3 right-3">
-                <div className="w-5 h-5 rounded-full bg-white flex items-center justify-center">
-                  <Check className="w-3 h-3 text-black" />
+                <div className="w-5 h-5 rounded-full bg-[#1A1A1A] flex items-center justify-center">
+                  <Check className="w-3 h-3 text-white" />
                 </div>
               </div>
             )}
