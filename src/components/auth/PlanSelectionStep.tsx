@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Check, Crown, Zap, Gem, Loader2, AlertCircle } from "lucide-react";
+import { Check, Crown, Rocket, Gem, Loader2, AlertCircle } from "lucide-react";
 import { motion } from "framer-motion";
 import { SUBSCRIPTION_PLANS, SubscriptionPlanId } from "@/lib/subscriptionPlans";
 import { supabase } from "@/integrations/supabase/client";
@@ -77,7 +77,7 @@ const PlanSelectionStep = ({ userEmail, userName }: PlanSelectionStepProps) => {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-black/[0.08] flex items-center justify-center">
-                  <Zap className="w-5 h-5 text-[#333]" />
+                  <Rocket className="w-5 h-5 text-[#333]" />
                 </div>
                 <div>
                   <h3 className="text-lg font-bold text-[#1A1A1A]">Standard</h3>
