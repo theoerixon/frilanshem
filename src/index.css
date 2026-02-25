@@ -248,3 +248,59 @@ select:focus-visible {
 .scrollbar-none::-webkit-scrollbar {
   display: none;
 }
+
+/* Brushed metal textures */
+.metal-silver {
+  background:
+    linear-gradient(105deg,
+      rgba(180,180,190,0.08) 0%,
+      rgba(220,220,230,0.15) 15%,
+      rgba(160,160,170,0.06) 30%,
+      rgba(200,200,210,0.18) 45%,
+      rgba(170,170,180,0.08) 60%,
+      rgba(210,210,220,0.14) 75%,
+      rgba(180,180,190,0.06) 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(200,200,210,0.03) 0px,
+      rgba(140,140,150,0.06) 1px,
+      rgba(200,200,210,0.03) 2px,
+      rgba(160,160,170,0.05) 3px),
+    linear-gradient(180deg, #2A2A2E 0%, #1C1C20 50%, #28282C 100%);
+}
+
+.metal-dark {
+  background:
+    linear-gradient(135deg,
+      rgba(255,255,255,0.03) 0%,
+      rgba(255,255,255,0.06) 20%,
+      rgba(255,255,255,0.02) 40%,
+      rgba(255,255,255,0.08) 60%,
+      rgba(255,255,255,0.03) 80%,
+      rgba(255,255,255,0.05) 100%),
+    repeating-linear-gradient(
+      120deg,
+      rgba(255,255,255,0.01) 0px,
+      rgba(255,255,255,0.04) 2px,
+      rgba(0,0,0,0.1) 4px),
+    linear-gradient(180deg, #111113 0%, #080809 50%, #0E0E10 100%);
+}
+
+.metal-gold {
+  background:
+    linear-gradient(105deg,
+      rgba(201,168,76,0.08) 0%,
+      rgba(232,212,139,0.2) 15%,
+      rgba(180,150,60,0.06) 30%,
+      rgba(220,200,120,0.22) 45%,
+      rgba(190,160,70,0.08) 60%,
+      rgba(232,212,139,0.16) 75%,
+      rgba(201,168,76,0.06) 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(201,168,76,0.03) 0px,
+      rgba(180,150,60,0.07) 1px,
+      rgba(201,168,76,0.03) 2px,
+      rgba(190,160,70,0.05) 3px),
+    linear-gradient(180deg, #1F1A0C 0%, #15120A 50%, #1C1708 100%);
+}

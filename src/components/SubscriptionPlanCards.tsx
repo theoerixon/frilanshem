@@ -37,12 +37,14 @@ const SubscriptionPlanCards = ({
             backgroundSize: "200% 100%",
           }}
         />
-        <div className="relative h-full bg-gradient-to-b from-[#1A1A1D] to-[#131315] rounded-2xl p-7 overflow-hidden backdrop-blur-xl">
+        <div className="relative h-full metal-silver rounded-2xl p-7 overflow-hidden">
           {/* Ambient glow */}
-          <div className="absolute -top-24 -left-24 w-48 h-48 bg-white/[0.02] rounded-full blur-3xl" />
-          <div className="absolute -bottom-16 -right-16 w-32 h-32 bg-white/[0.015] rounded-full blur-3xl" />
+          <div className="absolute -top-24 -left-24 w-48 h-48 bg-white/[0.04] rounded-full blur-3xl" />
+          <div className="absolute -bottom-16 -right-16 w-32 h-32 bg-white/[0.03] rounded-full blur-3xl" />
           {/* Top light line */}
-          <div className="absolute top-0 left-[10%] right-[10%] h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+          <div className="absolute top-0 left-[5%] right-[5%] h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+          {/* Bottom reflection */}
+          <div className="absolute bottom-0 left-[10%] right-[10%] h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
 
           <div className="relative z-10">
             <div className="flex items-center justify-between mb-6">
@@ -120,12 +122,14 @@ const SubscriptionPlanCards = ({
             backgroundSize: "200% 100%",
           }}
         />
-        <div className="relative h-full bg-gradient-to-b from-[#0C0C0C] to-[#060606] rounded-2xl p-7 overflow-hidden backdrop-blur-xl">
+        <div className="relative h-full metal-dark rounded-2xl p-7 overflow-hidden">
           {/* Ambient glows */}
-          <div className="absolute -top-24 -right-24 w-52 h-52 bg-white/[0.025] rounded-full blur-3xl" />
-          <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-white/[0.015] rounded-full blur-3xl" />
+          <div className="absolute -top-24 -right-24 w-52 h-52 bg-white/[0.03] rounded-full blur-3xl" />
+          <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-white/[0.02] rounded-full blur-3xl" />
           {/* Top light line */}
-          <div className="absolute top-0 left-[5%] right-[5%] h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+          <div className="absolute top-0 left-[5%] right-[5%] h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+          {/* Bottom reflection */}
+          <div className="absolute bottom-0 left-[10%] right-[10%] h-px bg-gradient-to-r from-transparent via-white/8 to-transparent" />
           
           {/* Badge */}
           <div className="absolute -top-0 right-5 z-20">
@@ -209,13 +213,15 @@ const SubscriptionPlanCards = ({
             backgroundSize: "200% 100%",
           }}
         />
-        <div className="relative h-full bg-gradient-to-b from-[#1A1708] to-[#0D0B04] rounded-2xl p-7 overflow-hidden backdrop-blur-xl">
+        <div className="relative h-full metal-gold rounded-2xl p-7 overflow-hidden">
           {/* Golden ambient glows */}
-          <div className="absolute -top-24 -right-24 w-52 h-52 bg-[#C9A84C]/[0.05] rounded-full blur-3xl" />
-          <div className="absolute -bottom-20 -left-20 w-44 h-44 bg-[#C9A84C]/[0.035] rounded-full blur-3xl" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-[#C9A84C]/[0.02] rounded-full blur-3xl" />
+          <div className="absolute -top-24 -right-24 w-52 h-52 bg-[#C9A84C]/[0.06] rounded-full blur-3xl" />
+          <div className="absolute -bottom-20 -left-20 w-44 h-44 bg-[#C9A84C]/[0.04] rounded-full blur-3xl" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-[#C9A84C]/[0.025] rounded-full blur-3xl" />
           {/* Top light line */}
-          <div className="absolute top-0 left-[5%] right-[5%] h-px bg-gradient-to-r from-transparent via-[#C9A84C]/40 to-transparent" />
+          <div className="absolute top-0 left-[5%] right-[5%] h-px bg-gradient-to-r from-transparent via-[#C9A84C]/50 to-transparent" />
+          {/* Bottom reflection */}
+          <div className="absolute bottom-0 left-[10%] right-[10%] h-px bg-gradient-to-r from-transparent via-[#C9A84C]/15 to-transparent" />
 
           {/* Badge */}
           <div className="absolute -top-0 right-5 z-20">
