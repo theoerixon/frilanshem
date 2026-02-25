@@ -225,7 +225,7 @@ const SubscriptionPlanCards = ({
 
           {/* Badge */}
           <div className="absolute -top-0 right-5 z-20">
-            <div className="bg-gradient-to-r from-[#C9A84C] to-[#E8D48B] text-black text-[10px] font-bold px-4 py-1.5 rounded-b-lg tracking-[0.15em] flex items-center gap-1.5 shadow-[0_4px_12px_rgba(201,168,76,0.2)]">
+            <div className="bg-gradient-to-r from-[#F5E6B0] to-[#E8D48B] text-[#2A2010] text-[10px] font-bold px-4 py-1.5 rounded-b-lg tracking-[0.15em] flex items-center gap-1.5 shadow-[0_4px_12px_rgba(0,0,0,0.15)]">
               <Crown className="w-3 h-3" />
               BÄSTA VALET
             </div>
@@ -234,36 +234,36 @@ const SubscriptionPlanCards = ({
           <div className="relative z-10">
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-full bg-[#C9A84C]/[0.08] border border-[#C9A84C]/[0.15] flex items-center justify-center shadow-[0_2px_8px_rgba(201,168,76,0.15),inset_0_1px_0_rgba(232,212,139,0.1)]">
-                  <Crown className="w-5 h-5 text-[#C9A84C]" />
+                <div className="w-11 h-11 rounded-full bg-black/[0.08] border border-black/[0.06] flex items-center justify-center shadow-[0_2px_8px_rgba(0,0,0,0.1)]">
+                  <Crown className="w-5 h-5 text-[#3D2E0A]" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-semibold bg-gradient-to-r from-[#C9A84C] to-[#E8D48B] bg-clip-text text-transparent tracking-tight">Premium</h3>
-                  <p className="text-xs text-[#C9A84C]/30 mt-0.5">Obegränsat</p>
+                  <h3 className="text-xl font-semibold text-[#1A1A1A] tracking-tight">Premium</h3>
+                  <p className="text-xs text-[#4A3B12] mt-0.5">Obegränsat</p>
                 </div>
               </div>
               {currentPlan === "premium" && (
-                <span className="text-[10px] font-semibold uppercase tracking-wider bg-[#C9A84C]/[0.08] text-[#C9A84C]/70 px-3 py-1 rounded-full border border-[#C9A84C]/[0.15]">Din plan</span>
+                <span className="text-[10px] font-semibold uppercase tracking-wider bg-black/[0.06] text-[#4A3B12] px-3 py-1 rounded-full border border-black/[0.08]">Din plan</span>
               )}
             </div>
 
             <div className="mb-6">
               <div className="flex items-baseline gap-1">
-                <span className="text-5xl font-bold bg-gradient-to-r from-[#C9A84C] to-[#E8D48B] bg-clip-text text-transparent tracking-tight">249</span>
-                <span className="text-sm text-[#C9A84C]/40 font-medium">kr/månad</span>
+                <span className="text-5xl font-bold text-[#1A1A1A] tracking-tight">249</span>
+                <span className="text-sm text-[#4A3B12] font-medium">kr/månad</span>
               </div>
-              <p className="text-[11px] text-[#C9A84C]/20 mt-1.5 tracking-wide uppercase">Inkl. 25% moms</p>
+              <p className="text-[11px] text-[#5A4A1A] mt-1.5 tracking-wide uppercase">Inkl. 25% moms</p>
             </div>
 
-            <div className="w-full h-px bg-gradient-to-r from-transparent via-[#C9A84C]/[0.12] to-transparent mb-5" />
+            <div className="w-full h-px bg-gradient-to-r from-transparent via-black/[0.1] to-transparent mb-5" />
 
             <ul className="space-y-3 mb-7">
               {SUBSCRIPTION_PLANS.premium.features.map((feature, index) => (
                 <li key={index} className="flex items-start gap-2.5">
-                  <div className="w-4 h-4 rounded-full bg-[#C9A84C]/[0.08] flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <Check className="w-2.5 h-2.5 text-[#C9A84C]/70" />
+                  <div className="w-5 h-5 rounded-full bg-black/[0.08] flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <Check className="w-3 h-3 text-[#3D2E0A]" />
                   </div>
-                  <span className="text-[#C9A84C]/45 text-sm leading-relaxed">{feature}</span>
+                  <span className="text-[#2A2010] text-sm font-medium leading-relaxed">{feature}</span>
                 </li>
               ))}
             </ul>
@@ -276,8 +276,8 @@ const SubscriptionPlanCards = ({
                 className={cn(
                   "w-full py-3.5 px-6 rounded-full font-medium transition-all text-sm",
                   currentPlan === "premium"
-                    ? "bg-[#C9A84C]/[0.06] text-[#C9A84C]/25 cursor-not-allowed border border-[#C9A84C]/[0.1]"
-                    : "bg-gradient-to-r from-[#C9A84C] to-[#E8D48B] text-black hover:shadow-[0_4px_24px_rgba(201,168,76,0.28)]"
+                    ? "bg-black/[0.06] text-[#888] cursor-not-allowed border border-black/[0.08]"
+                    : "bg-[#1A1A1A] text-[#E8D48B] hover:shadow-[0_4px_24px_rgba(0,0,0,0.3)]"
                 )}
               >
                 {currentPlan === "premium" ? "Aktiv" : selectedPlan === "premium" ? "Vald" : "Välj Premium"}
