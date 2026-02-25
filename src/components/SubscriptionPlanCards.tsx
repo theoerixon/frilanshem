@@ -1,4 +1,4 @@
-import { Check, Crown, Zap, Gem, Sparkles } from "lucide-react";
+import { Check, Crown, Rocket, Gem, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 import { SUBSCRIPTION_PLANS, SubscriptionPlanId } from "@/lib/subscriptionPlans";
 import { cn } from "@/lib/utils";
@@ -50,7 +50,7 @@ const SubscriptionPlanCards = ({
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-3">
                 <div className="w-11 h-11 rounded-full bg-black/[0.08] border border-black/[0.06] flex items-center justify-center shadow-[0_2px_8px_rgba(0,0,0,0.1)]">
-                  <Zap className="w-5 h-5 text-[#333]" />
+                  <Rocket className="w-5 h-5 text-[#333]" />
                 </div>
                 <div>
                   <h3 className="text-xl font-semibold text-[#1A1A1A] tracking-tight">Standard</h3>
