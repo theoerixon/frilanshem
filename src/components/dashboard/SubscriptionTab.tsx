@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CreditCard, Crown, Rocket, Gem, ExternalLink, Loader2, AlertCircle, Check } from "lucide-react";
+import { CreditCard, Crown, Rocket, Gem, ExternalLink, Loader2, AlertCircle } from "lucide-react";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useAuth } from "@/hooks/useAuth";
 import { SUBSCRIPTION_PLANS, type SubscriptionPlanId } from "@/lib/subscriptionPlans";
@@ -7,15 +7,15 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import SubscriptionPlanCards from "@/components/SubscriptionPlanCards";
 
 const planStyles: Record<SubscriptionPlanId, {
   icon: typeof Rocket;
-  checkColor: string;
   dotColor: string;
 }> = {
-  bas: { icon: Rocket, checkColor: "text-[#A1A1A6]", dotColor: "bg-[#A1A1A6]" },
-  pro: { icon: Gem, checkColor: "text-[#F5F5F7]", dotColor: "bg-[#F5F5F7]" },
-  premium: { icon: Crown, checkColor: "text-[#F5F5F7]", dotColor: "bg-[#F5F5F7]" },
+  bas: { icon: Rocket, dotColor: "bg-[#A1A1A6]" },
+  pro: { icon: Gem, dotColor: "bg-[#F5F5F7]" },
+  premium: { icon: Crown, dotColor: "bg-[#F5F5F7]" },
 };
 
 const SubscriptionTab = () => {
@@ -54,45 +54,7 @@ const SubscriptionTab = () => {
           <h3 className="text-xl font-semibold mb-1 text-[#F5F5F7]">Välj ditt abonnemang</h3>
           <p className="text-sm text-[#A1A1A6]">Välj den plan som passar dig bäst för att börja ta emot uppdrag.</p>
         </div>
-        <div className="grid sm:grid-cols-3 gap-4">
-          {planOrder.map((id) => {
-            const p = SUBSCRIPTION_PLANS[id];
-            const style = planStyles[id];
-            const Icon = style.icon;
-            const isPro = id === "pro";
-            const isPremium = id === "premium";
-            return (
-              <div key={id} className={cn("relative rounded-2xl border transition-all", isPro || isPremium ? "border-white/20" : "border-[#2A2A2E]")}>
-                {isPro && <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-white text-black text-[11px] font-bold px-3 py-0.5 rounded-full z-10">POPULÄRAST</div>}
-                {isPremium && <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-white text-black text-[11px] font-bold px-3 py-0.5 rounded-full z-10">BÄSTA VALET</div>}
-                <div className={cn("p-5 h-full flex flex-col rounded-2xl", id === "bas" ? "metal-silver" : id === "pro" ? "metal-dark" : "metal-gold")}>
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center">
-                      <Icon className="w-5 h-5 text-[#A1A1A6]" />
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-lg text-[#F5F5F7]">{p.name}</h4>
-                      <p className="text-sm text-[#A1A1A6]">{p.price} kr/mån</p>
-                    </div>
-                  </div>
-                  <ul className="space-y-2 flex-1 mb-5">
-                    {p.features.map((f, i) => (
-                      <li key={i} className="flex items-start gap-2 text-sm">
-                        <Check className={cn("w-4 h-4 mt-0.5 flex-shrink-0", style.checkColor)} />
-                        <span className="text-[#A1A1A6]">{f}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  {p.trialDays > 0 && <p className="text-xs text-[#A1A1A6] font-medium mb-2 text-center">🎉 {p.trialDays} dagars gratis provperiod</p>}
-                  <Button onClick={() => handleSelectPlan(id)} disabled={!!loadingPlan}
-                    className={cn("w-full h-11 rounded-xl font-semibold", isPro || isPremium ? "bg-white text-black hover:bg-white/90" : "bg-[#2A2A2E] text-[#F5F5F7] hover:bg-[#3A3A3E]")}>
-                    {loadingPlan === id ? <Loader2 className="w-4 h-4 animate-spin" /> : p.trialDays > 0 ? `Prova gratis i ${p.trialDays} dagar` : `Välj ${p.name}`}
-                  </Button>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        <SubscriptionPlanCards onSelectPlan={handleSelectPlan} />
       </div>
     );
   }
