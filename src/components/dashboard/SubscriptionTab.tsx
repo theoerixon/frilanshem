@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CreditCard, Crown, Zap, Gem, ExternalLink, Loader2, AlertCircle, Check } from "lucide-react";
+import { CreditCard, Crown, Rocket, Gem, ExternalLink, Loader2, AlertCircle, Check } from "lucide-react";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useAuth } from "@/hooks/useAuth";
 import { SUBSCRIPTION_PLANS, type SubscriptionPlanId } from "@/lib/subscriptionPlans";
@@ -9,11 +9,11 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
 const planStyles: Record<SubscriptionPlanId, {
-  icon: typeof Zap;
+  icon: typeof Rocket;
   checkColor: string;
   dotColor: string;
 }> = {
-  bas: { icon: Zap, checkColor: "text-[#A1A1A6]", dotColor: "bg-[#A1A1A6]" },
+  bas: { icon: Rocket, checkColor: "text-[#A1A1A6]", dotColor: "bg-[#A1A1A6]" },
   pro: { icon: Gem, checkColor: "text-[#F5F5F7]", dotColor: "bg-[#F5F5F7]" },
   premium: { icon: Crown, checkColor: "text-[#F5F5F7]", dotColor: "bg-[#F5F5F7]" },
 };
@@ -175,8 +175,8 @@ const SubscriptionTab = () => {
               <ExternalLink className="w-3 h-3" />
             </Button>
             {plan !== "premium" && (
-              <Button onClick={handleManageSubscription} disabled={isOpeningPortal} className="gap-2 bg-white text-black hover:bg-white/90">
-                <Crown className="w-4 h-4" />
+              <Button onClick={() => handleSelectPlan("premium")} disabled={!!loadingPlan} className="gap-2 bg-white text-black hover:bg-white/90">
+                {loadingPlan === "premium" ? <Loader2 className="w-4 h-4 animate-spin" /> : <Crown className="w-4 h-4" />}
                 Uppgradera till Premium
               </Button>
             )}

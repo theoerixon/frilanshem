@@ -174,6 +174,18 @@ const Dashboard = () => {
       return;
     }
 
+    // Server-side double-check before accepting
+    const { data: canAccept } = await supabase.rpc("can_accept_assignment", { p_freelancer_id: profile.id });
+    if (!canAccept) {
+      toast({
+        title: "Månadsgräns nådd",
+        description: "Servern bekräftar att du har nått din månadsgräns. Uppgradera för fler uppdrag.",
+        variant: "destructive",
+      });
+      handleTabChange("subscription");
+      return;
+    }
+
     const { data, error } = await supabase
       .from("assignments")
       .update({

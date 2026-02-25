@@ -40,19 +40,34 @@ const ForFreelancersPage = () => {
       }
     };
 
-    const onCanPlay = () => {
+    const onReady = () => {
       setVideoLoaded(true);
       playVideo();
     };
 
-    video.addEventListener("canplay", onCanPlay);
+    const onError = () => {
+      setVideoLoaded(true);
+    };
+
+    video.addEventListener("canplay", onReady);
+    video.addEventListener("loadeddata", onReady);
+    video.addEventListener("error", onError);
     video.load();
 
     if (video.readyState >= 3) {
-      onCanPlay();
+      onReady();
     }
 
-    return () => video.removeEventListener("canplay", onCanPlay);
+    const timeout = setTimeout(() => {
+      if (!videoLoaded) setVideoLoaded(true);
+    }, 5000);
+
+    return () => {
+      video.removeEventListener("canplay", onReady);
+      video.removeEventListener("loadeddata", onReady);
+      video.removeEventListener("error", onError);
+      clearTimeout(timeout);
+    };
   }, []);
 
   return (
@@ -65,6 +80,7 @@ const ForFreelancersPage = () => {
           <section className="relative w-full h-[65vh] md:h-[75vh] overflow-hidden bg-[#0F0F10]">
             <video
               ref={videoRef}
+              key="freelancer-hero"
               poster="/images/freelancer-hero-poster.webp"
               loop
               muted

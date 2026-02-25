@@ -80,19 +80,19 @@ export default function PremiumMapDashboard({
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white dark:bg-card border border-primary/10 rounded-2xl p-5 shadow-sm"
+        className="bg-[#1C1C1E] border border-[#2A2A2E] rounded-2xl p-5"
       >
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
-              <Filter className="w-4 h-4 text-primary" />
+            <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center">
+              <Filter className="w-4 h-4 text-[#F5F5F7]" />
             </div>
-            <h3 className="font-semibold text-sm text-foreground">Filtrera uppdrag</h3>
+            <h3 className="font-semibold text-sm text-[#F5F5F7]">Filtrera uppdrag</h3>
           </div>
           {hasActiveFilter && (
             <button
               onClick={handleReset}
-              className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors px-3 py-1.5 rounded-full bg-muted/50 hover:bg-muted"
+              className="flex items-center gap-1.5 text-xs font-medium text-[#A1A1A6] hover:text-[#F5F5F7] transition-colors px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10"
             >
               <X className="w-3.5 h-3.5" />
               Rensa filter
@@ -109,7 +109,7 @@ export default function PremiumMapDashboard({
               setSelectedCity(null);
             }}
           >
-            <SelectTrigger className="w-full sm:flex-1 bg-background">
+            <SelectTrigger className="w-full sm:flex-1 bg-[#1C1C1E] border-[#2A2A2E] text-[#F5F5F7]">
               <SelectValue placeholder="Välj län" />
             </SelectTrigger>
             <SelectContent className="bg-popover z-50">
@@ -127,7 +127,7 @@ export default function PremiumMapDashboard({
                 setSelectedCity(null);
               }}
             >
-              <SelectTrigger className="w-full sm:flex-1 bg-background">
+              <SelectTrigger className="w-full sm:flex-1 bg-[#1C1C1E] border-[#2A2A2E] text-[#F5F5F7]">
                 <SelectValue placeholder="Välj kommun" />
               </SelectTrigger>
               <SelectContent className="bg-popover z-50">
@@ -143,7 +143,7 @@ export default function PremiumMapDashboard({
               value={selectedCity || ""}
               onValueChange={(value) => setSelectedCity(value || null)}
             >
-              <SelectTrigger className="w-full sm:flex-1 bg-background">
+              <SelectTrigger className="w-full sm:flex-1 bg-[#1C1C1E] border-[#2A2A2E] text-[#F5F5F7]">
                 <SelectValue placeholder="Välj stad" />
               </SelectTrigger>
               <SelectContent className="bg-popover z-50">
@@ -160,11 +160,11 @@ export default function PremiumMapDashboard({
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white dark:bg-card border border-primary/10 rounded-2xl p-5 shadow-sm"
+        className="bg-[#1C1C1E] border border-[#2A2A2E] rounded-2xl p-5"
       >
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-semibold text-foreground">Tillgängliga uppdrag</h2>
-          <span className="text-sm text-muted-foreground bg-primary/5 px-3 py-1 rounded-full">
+          <h2 className="text-lg font-semibold text-[#F5F5F7]">Tillgängliga uppdrag</h2>
+          <span className="text-sm text-[#A1A1A6] bg-white/5 px-3 py-1 rounded-full">
             {filteredAssignments.length} st
           </span>
         </div>
