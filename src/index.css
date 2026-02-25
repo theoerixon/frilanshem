@@ -252,42 +252,37 @@ select:focus-visible {
 /* Brushed metal textures */
 .metal-silver {
   background:
-    /* Sharp specular highlight — bright diagonal gleam */
-    linear-gradient(115deg,
-      rgba(255,255,255,0) 0%,
-      rgba(255,255,255,0.06) 18%,
-      rgba(255,255,255,0.55) 36%,
-      rgba(255,255,255,0.75) 42%,
-      rgba(255,255,255,0.55) 48%,
-      rgba(255,255,255,0.06) 62%,
-      rgba(255,255,255,0) 100%),
-    /* Broad ambient sheen */
-    linear-gradient(105deg,
-      rgba(255,255,255,0.1) 0%,
-      rgba(255,255,255,0.25) 12%,
-      rgba(200,200,210,0.08) 28%,
-      rgba(255,255,255,0.3) 45%,
-      rgba(180,180,190,0.1) 62%,
-      rgba(255,255,255,0.2) 82%,
-      rgba(200,200,210,0.08) 100%),
-    /* Dense horizontal brushed grain */
+    /* Broad soft specular — top-left to center diffuse glow */
+    radial-gradient(ellipse 120% 80% at 30% 20%,
+      rgba(255,255,255,0.45) 0%,
+      rgba(255,255,255,0.15) 40%,
+      rgba(255,255,255,0) 70%),
+    /* Secondary edge reflection — bottom-right */
+    radial-gradient(ellipse 100% 60% at 80% 90%,
+      rgba(255,255,255,0.12) 0%,
+      rgba(255,255,255,0) 60%),
+    /* Very dense horizontal brushed grain — high contrast */
     repeating-linear-gradient(
       90deg,
-      rgba(255,255,255,0.04) 0px,
-      rgba(140,140,155,0.18) 1px,
-      rgba(220,220,230,0.06) 2px,
-      rgba(170,170,185,0.14) 3px,
-      rgba(210,210,220,0.04) 4px,
-      rgba(180,180,195,0.12) 5px,
-      rgba(200,200,215,0.06) 6px),
-    /* Secondary diagonal grain for depth */
-    repeating-linear-gradient(
-      120deg,
-      rgba(255,255,255,0.02) 0px,
-      rgba(160,160,175,0.08) 2px,
-      rgba(200,200,210,0.03) 4px),
-    /* Base silver plate — more contrast */
-    linear-gradient(180deg, #D0D0D6 0%, #B8B8BE 15%, #C8C8CE 30%, #A8A8AE 45%, #BCBCC2 60%, #A0A0A6 75%, #B4B4BA 90%, #ACACB2 100%);
+      rgba(190,190,200,0.55) 0px,
+      rgba(230,230,235,0.3) 1px,
+      rgba(160,160,170,0.6) 2px,
+      rgba(210,210,218,0.35) 3px,
+      rgba(175,175,185,0.55) 4px,
+      rgba(225,225,232,0.3) 5px,
+      rgba(155,155,165,0.5) 6px,
+      rgba(200,200,210,0.4) 7px,
+      rgba(185,185,195,0.55) 8px,
+      rgba(220,220,228,0.3) 9px),
+    /* Subtle vertical variation for realism */
+    linear-gradient(180deg,
+      rgba(255,255,255,0.08) 0%,
+      rgba(0,0,0,0.02) 30%,
+      rgba(255,255,255,0.05) 50%,
+      rgba(0,0,0,0.04) 70%,
+      rgba(255,255,255,0.03) 100%),
+    /* Base silver plate */
+    linear-gradient(180deg, #C0C0C6 0%, #B4B4BA 25%, #BCBCC2 50%, #ACACB2 75%, #B8B8BE 100%);
   position: relative;
   overflow: hidden;
 }
@@ -339,40 +334,37 @@ select:focus-visible {
 
 .metal-dark {
   background:
-    /* Specular highlight — subtle diagonal gleam */
-    linear-gradient(115deg,
-      rgba(255,255,255,0) 0%,
-      rgba(255,255,255,0.03) 20%,
-      rgba(255,255,255,0.12) 38%,
-      rgba(255,255,255,0.18) 42%,
-      rgba(255,255,255,0.12) 46%,
-      rgba(255,255,255,0.03) 60%,
-      rgba(255,255,255,0) 100%),
-    /* Broad ambient sheen */
-    linear-gradient(105deg,
-      rgba(255,255,255,0.04) 0%,
-      rgba(255,255,255,0.08) 15%,
-      rgba(255,255,255,0.02) 30%,
-      rgba(255,255,255,0.1) 50%,
-      rgba(255,255,255,0.03) 70%,
-      rgba(255,255,255,0.06) 100%),
+    /* Soft specular glow — top-left */
+    radial-gradient(ellipse 120% 80% at 30% 20%,
+      rgba(255,255,255,0.08) 0%,
+      rgba(255,255,255,0.03) 40%,
+      rgba(255,255,255,0) 70%),
+    /* Edge reflection — bottom-right */
+    radial-gradient(ellipse 100% 60% at 80% 90%,
+      rgba(255,255,255,0.03) 0%,
+      rgba(255,255,255,0) 60%),
     /* Dense horizontal brushed grain */
     repeating-linear-gradient(
       90deg,
-      rgba(255,255,255,0.01) 0px,
-      rgba(255,255,255,0.06) 1px,
-      rgba(0,0,0,0.12) 2px,
-      rgba(255,255,255,0.04) 3px,
-      rgba(0,0,0,0.08) 4px,
-      rgba(255,255,255,0.03) 5px),
-    /* Secondary diagonal grain */
-    repeating-linear-gradient(
-      120deg,
-      rgba(255,255,255,0.01) 0px,
-      rgba(255,255,255,0.04) 2px,
-      rgba(0,0,0,0.06) 4px),
-    /* Base dark plate — more tonal variation */
-    linear-gradient(180deg, #161618 0%, #0C0C0E 20%, #131315 40%, #080809 55%, #101012 70%, #0A0A0C 85%, #0E0E10 100%);
+      rgba(255,255,255,0.04) 0px,
+      rgba(0,0,0,0.3) 1px,
+      rgba(255,255,255,0.06) 2px,
+      rgba(0,0,0,0.25) 3px,
+      rgba(255,255,255,0.03) 4px,
+      rgba(0,0,0,0.2) 5px,
+      rgba(255,255,255,0.05) 6px,
+      rgba(0,0,0,0.28) 7px,
+      rgba(255,255,255,0.04) 8px,
+      rgba(0,0,0,0.22) 9px),
+    /* Vertical variation */
+    linear-gradient(180deg,
+      rgba(255,255,255,0.04) 0%,
+      rgba(0,0,0,0.05) 30%,
+      rgba(255,255,255,0.02) 50%,
+      rgba(0,0,0,0.06) 70%,
+      rgba(255,255,255,0.02) 100%),
+    /* Base dark plate */
+    linear-gradient(180deg, #1A1A1C 0%, #0E0E10 25%, #151517 50%, #0A0A0C 75%, #121214 100%);
   position: relative;
   overflow: hidden;
 }
@@ -411,42 +403,37 @@ select:focus-visible {
 
 .metal-gold {
   background:
-    /* Sharp specular highlight — bright diagonal golden gleam */
-    linear-gradient(115deg,
-      rgba(232,212,139,0) 0%,
-      rgba(232,212,139,0.1) 18%,
-      rgba(255,240,170,0.6) 36%,
-      rgba(255,245,185,0.8) 42%,
-      rgba(255,240,170,0.6) 48%,
-      rgba(232,212,139,0.1) 62%,
-      rgba(232,212,139,0) 100%),
-    /* Broad ambient golden sheen */
-    linear-gradient(105deg,
-      rgba(201,168,76,0.12) 0%,
-      rgba(232,212,139,0.35) 12%,
-      rgba(180,150,60,0.1) 28%,
-      rgba(220,200,120,0.4) 45%,
-      rgba(190,160,70,0.12) 62%,
-      rgba(232,212,139,0.3) 82%,
-      rgba(201,168,76,0.1) 100%),
-    /* Dense horizontal brushed grain */
+    /* Broad soft specular — top-left to center diffuse glow */
+    radial-gradient(ellipse 120% 80% at 30% 20%,
+      rgba(255,240,180,0.4) 0%,
+      rgba(255,235,160,0.15) 40%,
+      rgba(255,235,160,0) 70%),
+    /* Secondary edge reflection — bottom-right */
+    radial-gradient(ellipse 100% 60% at 80% 90%,
+      rgba(232,212,139,0.1) 0%,
+      rgba(232,212,139,0) 60%),
+    /* Very dense horizontal brushed grain — high contrast gold */
     repeating-linear-gradient(
       90deg,
-      rgba(201,168,76,0.05) 0px,
-      rgba(160,130,40,0.16) 1px,
-      rgba(220,200,120,0.06) 2px,
-      rgba(180,150,60,0.14) 3px,
-      rgba(210,190,100,0.05) 4px,
-      rgba(190,160,70,0.1) 5px,
-      rgba(200,175,80,0.06) 6px),
-    /* Secondary diagonal grain for depth */
-    repeating-linear-gradient(
-      120deg,
-      rgba(201,168,76,0.03) 0px,
-      rgba(160,130,40,0.08) 2px,
-      rgba(200,175,80,0.03) 4px),
-    /* Base gold plate — richer tonal variation */
-    linear-gradient(180deg, #D4B45E 0%, #C4A248 12%, #DABC66 25%, #B89638 38%, #CEAE56 50%, #A88830 62%, #C6A44C 75%, #B49240 88%, #C0A046 100%);
+      rgba(180,150,60,0.5) 0px,
+      rgba(220,195,110,0.3) 1px,
+      rgba(160,130,45,0.55) 2px,
+      rgba(210,185,100,0.35) 3px,
+      rgba(170,140,50,0.5) 4px,
+      rgba(215,190,105,0.3) 5px,
+      rgba(150,125,40,0.5) 6px,
+      rgba(200,175,90,0.4) 7px,
+      rgba(175,145,55,0.5) 8px,
+      rgba(210,188,100,0.3) 9px),
+    /* Subtle vertical variation */
+    linear-gradient(180deg,
+      rgba(255,240,180,0.08) 0%,
+      rgba(0,0,0,0.02) 30%,
+      rgba(255,235,160,0.05) 50%,
+      rgba(0,0,0,0.04) 70%,
+      rgba(255,240,180,0.03) 100%),
+    /* Base gold plate */
+    linear-gradient(180deg, #C9A84C 0%, #B89638 20%, #D0AE52 40%, #A88830 60%, #C4A248 80%, #B49240 100%);
   position: relative;
   overflow: hidden;
 }
