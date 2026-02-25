@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import heroVideoMobile from "@/assets/hero-video-mobile-new.mp4";
+import heroVideoMobileWebm from "@/assets/hero-video-mobile.webm";
 import heroVideoDesktop from "@/assets/hero-video-desktop.mp4";
 import heroVideoDesktopWebm from "@/assets/hero-video-desktop.webm";
 import ScrollIndicator from "@/components/ScrollIndicator";
@@ -53,19 +54,36 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
       }
     };
 
-    const onCanPlay = () => {
+    const onReady = () => {
       setVideoLoaded(true);
       playVideo();
     };
 
-    video.addEventListener("canplay", onCanPlay);
+    const onError = () => {
+      // Gracefully fall back to poster
+      setVideoLoaded(true);
+    };
+
+    video.addEventListener("canplay", onReady);
+    video.addEventListener("loadeddata", onReady);
+    video.addEventListener("error", onError);
     video.load();
 
     if (video.readyState >= 3) {
-      onCanPlay();
+      onReady();
     }
 
-    return () => video.removeEventListener("canplay", onCanPlay);
+    // Timeout fallback — show poster if video never loads
+    const timeout = setTimeout(() => {
+      if (!videoLoaded) setVideoLoaded(true);
+    }, 5000);
+
+    return () => {
+      video.removeEventListener("canplay", onReady);
+      video.removeEventListener("loadeddata", onReady);
+      video.removeEventListener("error", onError);
+      clearTimeout(timeout);
+    };
   }, [isMobile]);
 
   return (
@@ -90,6 +108,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
         >
           {isMobile ? (
             <>
+              <source src={heroVideoMobileWebm} type="video/webm" />
               <source src={heroVideoMobile} type="video/mp4" />
             </>
           ) : (

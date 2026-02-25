@@ -276,7 +276,7 @@ select:focus-visible {
   content: '';
   position: absolute;
   top: -50%;
-  left: -60%;
+  left: 0;
   width: 40%;
   height: 200%;
   background: linear-gradient(
@@ -289,18 +289,19 @@ select:focus-visible {
     rgba(255,255,255,0.08) 65%,
     rgba(255,255,255,0) 100%
   );
-  transform: rotate(25deg);
+  transform: translateX(-150%) rotate(25deg);
   animation: silver-gloss 4s ease-in-out infinite;
   pointer-events: none;
   z-index: 1;
+  will-change: transform, opacity;
 }
 
 @keyframes silver-gloss {
-  0% { left: -60%; opacity: 0; }
+  0% { transform: translateX(-150%) rotate(25deg); opacity: 0; }
   10% { opacity: 1; }
-  50% { left: 120%; opacity: 1; }
+  50% { transform: translateX(250%) rotate(25deg); opacity: 1; }
   60% { opacity: 0; }
-  100% { left: 120%; opacity: 0; }
+  100% { transform: translateX(250%) rotate(25deg); opacity: 0; }
 }
 
 @keyframes gem-glow {
@@ -342,7 +343,7 @@ select:focus-visible {
   content: '';
   position: absolute;
   top: -50%;
-  left: -60%;
+  left: 0;
   width: 40%;
   height: 200%;
   background: linear-gradient(
@@ -355,18 +356,19 @@ select:focus-visible {
     rgba(255,255,255,0.03) 65%,
     rgba(255,255,255,0) 100%
   );
-  transform: rotate(25deg);
+  transform: translateX(-150%) rotate(25deg);
   animation: dark-gloss 5s ease-in-out infinite;
   pointer-events: none;
   z-index: 1;
+  will-change: transform, opacity;
 }
 
 @keyframes dark-gloss {
-  0% { left: -60%; opacity: 0; }
+  0% { transform: translateX(-150%) rotate(25deg); opacity: 0; }
   10% { opacity: 1; }
-  50% { left: 120%; opacity: 1; }
+  50% { transform: translateX(250%) rotate(25deg); opacity: 1; }
   60% { opacity: 0; }
-  100% { left: 120%; opacity: 0; }
+  100% { transform: translateX(250%) rotate(25deg); opacity: 0; }
 }
 
 .metal-gold {
@@ -395,7 +397,7 @@ select:focus-visible {
   content: '';
   position: absolute;
   top: -50%;
-  left: -60%;
+  left: 0;
   width: 40%;
   height: 200%;
   background: linear-gradient(
@@ -408,16 +410,17 @@ select:focus-visible {
     rgba(255,235,160,0.1) 65%,
     rgba(255,235,160,0) 100%
   );
-  transform: rotate(25deg);
+  transform: translateX(-150%) rotate(25deg);
   animation: gold-gloss 4.5s ease-in-out infinite;
   pointer-events: none;
   z-index: 1;
+  will-change: transform, opacity;
 }
 
 @keyframes gold-gloss {
-  0% { left: -60%; opacity: 0; }
+  0% { transform: translateX(-150%) rotate(25deg); opacity: 0; }
   10% { opacity: 1; }
-  50% { left: 120%; opacity: 1; }
+  50% { transform: translateX(250%) rotate(25deg); opacity: 1; }
   60% { opacity: 0; }
-  100% { left: 120%; opacity: 0; }
+  100% { transform: translateX(250%) rotate(25deg); opacity: 0; }
 }
