@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Check, Crown, Rocket, Gem, Loader2, AlertCircle } from "lucide-react";
+import { Check, Crown, Rocket, Gem, Loader2, AlertCircle, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 import { SUBSCRIPTION_PLANS, SubscriptionPlanId } from "@/lib/subscriptionPlans";
 import { supabase } from "@/integrations/supabase/client";
@@ -61,7 +61,8 @@ const PlanSelectionStep = ({ userEmail, userName }: PlanSelectionStepProps) => {
 
       {/* Plan cards */}
       <div className="grid gap-3">
-        {/* Standard */}
+
+        {/* ── Standard ── Silver metal ── */}
         <motion.button
           type="button"
           initial={{ opacity: 0, y: 10 }}
@@ -69,14 +70,24 @@ const PlanSelectionStep = ({ userEmail, userName }: PlanSelectionStepProps) => {
           transition={{ duration: 0.3 }}
           onClick={() => setSelectedPlan("bas")}
           className={cn(
-            "relative overflow-hidden rounded-xl border border-[#2A2A2E] text-left transition-all",
-            selectedPlan === "bas" ? "ring-2 ring-white" : "hover:ring-1 hover:ring-zinc-600"
+            "relative rounded-xl p-[1px] text-left transition-all",
+            selectedPlan === "bas" ? "ring-2 ring-white/60" : "hover:ring-1 hover:ring-zinc-600"
           )}
         >
-          <div className="relative metal-silver rounded-xl p-5">
-            <div className="flex items-center justify-between">
+          {/* Silver shimmer border */}
+          <div
+            className="absolute inset-0 rounded-xl animate-shimmer-white opacity-70"
+            style={{
+              background: "linear-gradient(90deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.2) 25%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0.2) 75%, rgba(255,255,255,0.08) 100%)",
+              backgroundSize: "200% 100%",
+            }}
+          />
+          <div className="relative metal-silver rounded-xl p-5 overflow-hidden">
+            {/* Top light line */}
+            <div className="absolute top-0 left-[5%] right-[5%] h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+            <div className="flex items-center justify-between relative z-10">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-black/[0.08] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-full bg-black/[0.08] border border-black/[0.06] flex items-center justify-center shadow-[0_2px_8px_rgba(0,0,0,0.1)]">
                   <Rocket className="w-5 h-5 text-[#333]" />
                 </div>
                 <div>
@@ -89,7 +100,7 @@ const PlanSelectionStep = ({ userEmail, userName }: PlanSelectionStepProps) => {
                 <span className="text-sm ml-1 text-[#555]">kr/mån</span>
               </div>
             </div>
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-4 flex flex-wrap gap-2 relative z-10">
               {SUBSCRIPTION_PLANS.bas.features.slice(0, 2).map((feature, i) => (
                 <span key={i} className="text-xs px-2 py-1 rounded-full flex items-center gap-1 bg-black/[0.06] text-[#444]">
                   <Check className="w-3 h-3" />
@@ -98,7 +109,7 @@ const PlanSelectionStep = ({ userEmail, userName }: PlanSelectionStepProps) => {
               ))}
             </div>
             {selectedPlan === "bas" && (
-              <div className="absolute top-3 right-3">
+              <div className="absolute top-3 right-3 z-10">
                 <div className="w-5 h-5 rounded-full bg-[#1A1A1A] flex items-center justify-center">
                   <Check className="w-3 h-3 text-white" />
                 </div>
@@ -107,7 +118,7 @@ const PlanSelectionStep = ({ userEmail, userName }: PlanSelectionStepProps) => {
           </div>
         </motion.button>
 
-        {/* Pro — Black Premium with shimmer */}
+        {/* ── Pro ── Deep Black Premium ── */}
         <motion.button
           type="button"
           initial={{ opacity: 0, y: 10 }}
@@ -123,18 +134,21 @@ const PlanSelectionStep = ({ userEmail, userName }: PlanSelectionStepProps) => {
           <div
             className="absolute inset-0 rounded-xl animate-shimmer-white"
             style={{
-              background: "linear-gradient(90deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.15) 25%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0.15) 75%, rgba(255,255,255,0.05) 100%)",
+              background: "linear-gradient(90deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.12) 20%, rgba(255,255,255,0.28) 50%, rgba(255,255,255,0.12) 80%, rgba(255,255,255,0.04) 100%)",
               backgroundSize: "200% 100%",
             }}
           />
           <div className="relative metal-dark rounded-xl p-5 overflow-hidden">
-            <div className="absolute -top-20 -right-20 w-40 h-40 bg-white/[0.04] rounded-full blur-3xl" />
-            <div className="absolute -top-0 right-4 bg-white text-black text-[10px] font-bold px-2 py-1 rounded-b-md z-10">
+            {/* Top light line */}
+            <div className="absolute top-0 left-[5%] right-[5%] h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+            <div className="absolute -top-20 -right-20 w-40 h-40 bg-white/[0.03] rounded-full blur-3xl" />
+            <div className="absolute -top-0 right-4 bg-white text-black text-[10px] font-bold px-3 py-1 rounded-b-md z-20 tracking-[0.1em] flex items-center gap-1 shadow-[0_4px_12px_rgba(255,255,255,0.1)]">
+              <Sparkles className="w-3 h-3" />
               POPULÄRAST
             </div>
             <div className="flex items-center justify-between relative z-10">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-full bg-white/[0.06] border border-white/[0.1] flex items-center justify-center shadow-[0_2px_8px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.05)]">
                   <Gem className="w-5 h-5 text-white" />
                 </div>
                 <div>
@@ -165,7 +179,7 @@ const PlanSelectionStep = ({ userEmail, userName }: PlanSelectionStepProps) => {
           </div>
         </motion.button>
 
-        {/* Premium — Golden Exclusive with shimmer */}
+        {/* ── Premium ── Golden Exclusive ── */}
         <motion.button
           type="button"
           initial={{ opacity: 0, y: 10 }}
@@ -181,34 +195,37 @@ const PlanSelectionStep = ({ userEmail, userName }: PlanSelectionStepProps) => {
           <div
             className="absolute inset-0 rounded-xl animate-shimmer-gold"
             style={{
-              background: "linear-gradient(90deg, rgba(201,168,76,0.1) 0%, rgba(201,168,76,0.3) 25%, rgba(232,212,139,0.5) 50%, rgba(201,168,76,0.3) 75%, rgba(201,168,76,0.1) 100%)",
+              background: "linear-gradient(90deg, rgba(201,168,76,0.08) 0%, rgba(201,168,76,0.25) 20%, rgba(232,212,139,0.45) 50%, rgba(201,168,76,0.25) 80%, rgba(201,168,76,0.08) 100%)",
               backgroundSize: "200% 100%",
             }}
           />
           <div className="relative metal-gold rounded-xl p-5 overflow-hidden">
-            <div className="absolute -top-20 -right-20 w-40 h-40 bg-[#C9A84C]/[0.07] rounded-full blur-3xl" />
-            <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-[#C9A84C]/[0.05] rounded-full blur-3xl" />
-            <div className="absolute -top-0 right-4 bg-gradient-to-r from-[#C9A84C] to-[#E8D48B] text-black text-[10px] font-bold px-2 py-1 rounded-b-md z-10">
+            {/* Top light line */}
+            <div className="absolute top-0 left-[5%] right-[5%] h-px bg-gradient-to-r from-transparent via-[#C9A84C]/50 to-transparent" />
+            <div className="absolute -top-20 -right-20 w-40 h-40 bg-[#C9A84C]/[0.06] rounded-full blur-3xl" />
+            <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-[#C9A84C]/[0.04] rounded-full blur-3xl" />
+            <div className="absolute -top-0 right-4 bg-gradient-to-r from-[#F5E6B0] to-[#E8D48B] text-[#2A2010] text-[10px] font-bold px-3 py-1 rounded-b-md z-20 tracking-[0.1em] flex items-center gap-1 shadow-[0_4px_12px_rgba(0,0,0,0.15)]">
+              <Crown className="w-3 h-3" />
               BÄSTA VALET
             </div>
             <div className="flex items-center justify-between relative z-10">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#C9A84C]/10 border border-[#C9A84C]/20 flex items-center justify-center">
-                  <Crown className="w-5 h-5 text-[#C9A84C]" />
+                <div className="w-10 h-10 rounded-full bg-black/[0.08] border border-black/[0.06] flex items-center justify-center shadow-[0_2px_8px_rgba(0,0,0,0.1)]">
+                  <Crown className="w-5 h-5 text-[#3D2E0A]" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold bg-gradient-to-r from-[#C9A84C] to-[#E8D48B] bg-clip-text text-transparent">Premium</h3>
-                  <p className="text-sm text-[#C9A84C]/40">Obegränsat + Dedikerad kontaktperson</p>
+                  <h3 className="text-lg font-bold text-[#1A1A1A]">Premium</h3>
+                  <p className="text-sm text-[#4A3B12]">Obegränsat + Dedikerad kontaktperson</p>
                 </div>
               </div>
               <div className="text-right">
-                <span className="text-2xl font-bold bg-gradient-to-r from-[#C9A84C] to-[#E8D48B] bg-clip-text text-transparent">{SUBSCRIPTION_PLANS.premium.price}</span>
-                <span className="text-sm ml-1 text-[#C9A84C]/50">kr/mån</span>
+                <span className="text-2xl font-bold text-[#1A1A1A]">{SUBSCRIPTION_PLANS.premium.price}</span>
+                <span className="text-sm ml-1 text-[#4A3B12]">kr/mån</span>
               </div>
             </div>
             <div className="mt-4 flex flex-wrap gap-2 relative z-10">
               {SUBSCRIPTION_PLANS.premium.features.slice(0, 2).map((feature, i) => (
-                <span key={i} className="text-xs px-2 py-1 rounded-full flex items-center gap-1 bg-[#C9A84C]/10 text-[#C9A84C]/70 border border-[#C9A84C]/20">
+                <span key={i} className="text-xs px-2 py-1 rounded-full flex items-center gap-1 bg-black/[0.08] text-[#3D2E0A] border border-black/[0.06]">
                   <Check className="w-3 h-3" />
                   {feature}
                 </span>
