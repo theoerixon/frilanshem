@@ -252,24 +252,69 @@ select:focus-visible {
 /* Brushed metal textures */
 .metal-silver {
   background:
+    /* Specular highlight — bright diagonal gleam */
+    linear-gradient(115deg,
+      rgba(255,255,255,0) 0%,
+      rgba(255,255,255,0.05) 20%,
+      rgba(255,255,255,0.45) 38%,
+      rgba(255,255,255,0.6) 42%,
+      rgba(255,255,255,0.45) 46%,
+      rgba(255,255,255,0.05) 60%,
+      rgba(255,255,255,0) 100%),
+    /* Broad ambient sheen */
     linear-gradient(105deg,
-      rgba(255,255,255,0.12) 0%,
-      rgba(255,255,255,0.25) 12%,
-      rgba(200,200,210,0.08) 25%,
-      rgba(255,255,255,0.3) 38%,
-      rgba(180,180,190,0.1) 50%,
-      rgba(255,255,255,0.22) 62%,
-      rgba(200,200,210,0.08) 75%,
-      rgba(255,255,255,0.18) 88%,
-      rgba(200,200,210,0.1) 100%),
+      rgba(255,255,255,0.08) 0%,
+      rgba(255,255,255,0.2) 15%,
+      rgba(200,200,210,0.06) 30%,
+      rgba(255,255,255,0.25) 45%,
+      rgba(180,180,190,0.08) 60%,
+      rgba(255,255,255,0.15) 80%,
+      rgba(200,200,210,0.06) 100%),
+    /* Fine horizontal brushed grain */
     repeating-linear-gradient(
       90deg,
-      rgba(255,255,255,0.04) 0px,
-      rgba(180,180,190,0.1) 1px,
-      rgba(220,220,230,0.06) 2px,
-      rgba(190,190,200,0.08) 3px,
-      rgba(210,210,220,0.04) 4px),
-    linear-gradient(180deg, #B8B8BE 0%, #9A9AA0 25%, #A8A8AE 50%, #929298 75%, #A0A0A6 100%);
+      rgba(255,255,255,0.03) 0px,
+      rgba(160,160,170,0.12) 1px,
+      rgba(220,220,230,0.05) 2px,
+      rgba(180,180,190,0.1) 3px,
+      rgba(210,210,220,0.03) 4px,
+      rgba(190,190,200,0.08) 5px),
+    /* Base silver plate */
+    linear-gradient(180deg, #C4C4CA 0%, #AEAEB4 20%, #BABAC0 40%, #A2A2A8 60%, #B0B0B6 80%, #A6A6AC 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated gloss sweep on silver card */
+.metal-silver::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 40%;
+  height: 200%;
+  background: linear-gradient(
+    105deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0.08) 35%,
+    rgba(255,255,255,0.28) 48%,
+    rgba(255,255,255,0.35) 50%,
+    rgba(255,255,255,0.28) 52%,
+    rgba(255,255,255,0.08) 65%,
+    rgba(255,255,255,0) 100%
+  );
+  transform: rotate(25deg);
+  animation: silver-gloss 4s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes silver-gloss {
+  0% { left: -60%; opacity: 0; }
+  10% { opacity: 1; }
+  50% { left: 120%; opacity: 1; }
+  60% { opacity: 0; }
+  100% { left: 120%; opacity: 0; }
 }
 
 .metal-dark {
