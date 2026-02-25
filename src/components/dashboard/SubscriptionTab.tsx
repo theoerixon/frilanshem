@@ -65,7 +65,7 @@ const SubscriptionTab = () => {
               <div key={id} className={cn("relative rounded-2xl border transition-all", isPro || isPremium ? "border-white/20" : "border-[#2A2A2E]")}>
                 {isPro && <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-white text-black text-[11px] font-bold px-3 py-0.5 rounded-full z-10">POPULÄRAST</div>}
                 {isPremium && <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-white text-black text-[11px] font-bold px-3 py-0.5 rounded-full z-10">BÄSTA VALET</div>}
-                <div className="bg-[#1C1C1E] rounded-2xl p-5 h-full flex flex-col">
+                <div className={cn("p-5 h-full flex flex-col rounded-2xl", id === "bas" ? "metal-silver" : id === "pro" ? "metal-dark" : "metal-gold")}>
                   <div className="flex items-center gap-3 mb-3">
                     <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center">
                       <Icon className="w-5 h-5 text-[#A1A1A6]" />

@@ -73,7 +73,7 @@ const PlanSelectionStep = ({ userEmail, userName }: PlanSelectionStepProps) => {
             selectedPlan === "bas" ? "ring-2 ring-white" : "hover:ring-1 hover:ring-zinc-600"
           )}
         >
-          <div className="relative bg-[#1C1C1E] rounded-xl p-5">
+          <div className="relative metal-silver rounded-xl p-5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center">
@@ -127,8 +127,8 @@ const PlanSelectionStep = ({ userEmail, userName }: PlanSelectionStepProps) => {
               backgroundSize: "200% 100%",
             }}
           />
-          <div className="relative bg-[#0A0A0A] rounded-xl p-5 overflow-hidden">
-            <div className="absolute -top-20 -right-20 w-40 h-40 bg-white/[0.03] rounded-full blur-3xl" />
+          <div className="relative metal-dark rounded-xl p-5 overflow-hidden">
+            <div className="absolute -top-20 -right-20 w-40 h-40 bg-white/[0.04] rounded-full blur-3xl" />
             <div className="absolute -top-0 right-4 bg-white text-black text-[10px] font-bold px-2 py-1 rounded-b-md z-10">
               POPULÄRAST
             </div>
@@ -185,9 +185,9 @@ const PlanSelectionStep = ({ userEmail, userName }: PlanSelectionStepProps) => {
               backgroundSize: "200% 100%",
             }}
           />
-          <div className="relative bg-gradient-to-b from-[#1A1708] to-[#0F0D06] rounded-xl p-5 overflow-hidden">
-            <div className="absolute -top-20 -right-20 w-40 h-40 bg-[#C9A84C]/[0.06] rounded-full blur-3xl" />
-            <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-[#C9A84C]/[0.04] rounded-full blur-3xl" />
+          <div className="relative metal-gold rounded-xl p-5 overflow-hidden">
+            <div className="absolute -top-20 -right-20 w-40 h-40 bg-[#C9A84C]/[0.07] rounded-full blur-3xl" />
+            <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-[#C9A84C]/[0.05] rounded-full blur-3xl" />
             <div className="absolute -top-0 right-4 bg-gradient-to-r from-[#C9A84C] to-[#E8D48B] text-black text-[10px] font-bold px-2 py-1 rounded-b-md z-10">
               BÄSTA VALET
             </div>
