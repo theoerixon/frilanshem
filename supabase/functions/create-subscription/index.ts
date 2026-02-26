@@ -9,16 +9,16 @@ const corsHeaders = {
 
 const PLANS = {
   bas: {
-    price_id: "price_1Suiu1GTPyPoFjJBjlox4Dam",
-    product_id: "prod_TsTrtu0z6HcHjg",
+    price_id: "price_1T0VTlGzrFFVywTFpMsWKPKk",
+    product_id: "prod_TySOrdOtI6mpGN",
   },
   pro: {
-    price_id: "price_1SzQLWGTPyPoFjJBTpxbpXJM",
-    product_id: "prod_TxL1jTOt0YOLo6",
+    price_id: "price_1T0VUuGzrFFVywTFqJkYvJZ1",
+    product_id: "prod_TySPW7625PPM2Q",
   },
   premium: {
-    price_id: "price_1SuiuAGTPyPoFjJBXKEZ1f3G",
-    product_id: "prod_TsTrfo3exPZuxi",
+    price_id: "price_1T0VWhGzrFFVywTFggg2DC5M",
+    product_id: "prod_TySRYatqXgVa4E",
   },
 };
 
