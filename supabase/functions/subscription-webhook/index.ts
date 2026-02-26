@@ -9,9 +9,9 @@ const corsHeaders = {
 };
 
 const PRODUCTS = {
-  "prod_TsTrtu0z6HcHjg": "bas",
-  "prod_TxL1jTOt0YOLo6": "pro",
-  "prod_TsTrfo3exPZuxi": "premium",
+  "prod_TySOrdOtI6mpGN": "bas",
+  "prod_TySPW7625PPM2Q": "pro",
+  "prod_TySRYatqXgVa4E": "premium",
 };
 
 const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/logo.png";

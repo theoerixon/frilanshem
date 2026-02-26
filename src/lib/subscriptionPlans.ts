@@ -4,8 +4,8 @@ export const SUBSCRIPTION_PLANS = {
     id: "bas",
     name: "Standard",
     price: 99,
-    priceId: "price_1Suiu1GTPyPoFjJBjlox4Dam",
-    productId: "prod_TsTrtu0z6HcHjg",
+    priceId: "price_1T0VTlGzrFFVywTFpMsWKPKk",
+    productId: "prod_TySOrdOtI6mpGN",
     monthlyLimit: 3,
     trialDays: 30,
     features: [
@@ -19,8 +19,8 @@ export const SUBSCRIPTION_PLANS = {
     id: "pro",
     name: "Pro",
     price: 149,
-    priceId: "price_1SzQLWGTPyPoFjJBTpxbpXJM",
-    productId: "prod_TxL1jTOt0YOLo6",
+    priceId: "price_1T0VUuGzrFFVywTFqJkYvJZ1",
+    productId: "prod_TySPW7625PPM2Q",
     monthlyLimit: 5,
     trialDays: 30,
     features: [
@@ -35,8 +35,8 @@ export const SUBSCRIPTION_PLANS = {
     id: "premium",
     name: "Premium",
     price: 249,
-    priceId: "price_1SuiuAGTPyPoFjJBXKEZ1f3G",
-    productId: "prod_TsTrfo3exPZuxi",
+    priceId: "price_1T0VWhGzrFFVywTFggg2DC5M",
+    productId: "prod_TySRYatqXgVa4E",
     monthlyLimit: -1, // Unlimited
     trialDays: 0,
     features: [
