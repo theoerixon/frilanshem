@@ -80,9 +80,15 @@ const AboutUs = () => {
           <div className="container-custom">
             <div className="max-w-4xl mx-auto">
               <ScrollReveal variant="fadeUp">
-                <h2 className="text-2xl md:text-3xl font-semibold text-[#F5F5F7] text-center mb-6 tracking-tight">
+                <motion.h2
+                  className="text-2xl md:text-3xl font-semibold text-[#F5F5F7] text-center mb-6 tracking-tight"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.7, ease: "easeOut" }}
+                >
                   Vår vision
-                </h2>
+                </motion.h2>
                 <p className="text-lg md:text-xl text-[#A1A1A6] leading-relaxed text-center">
                   Vi grundade Frilanshem för att vi själva upplevde hur tidskrävande och osäkert det var att hitta rätt kompetens. Oändliga sökningar, oseriösa anbud och oklara villkor – det var vardag. Därför byggde vi en plattform där matchningen sker åt dig och där varje uppdrag är utformat så att både kunden och frilansaren går ut som vinnare. Det är hela vår vision: en rättvis frilansmarknad där kvalitet och trygghet alltid kommer först.
                 </p>
@@ -98,7 +104,15 @@ const AboutUs = () => {
               <div className="grid md:grid-cols-2 gap-12 lg:gap-16">
                 <ScrollReveal variant="fadeLeft" delay={0.1}>
                   <div className="space-y-6 text-center">
-                    <h2 className="text-2xl md:text-3xl font-semibold text-[#F5F5F7]">För uppdragsgivare</h2>
+                    <motion.h2
+                      className="text-2xl md:text-3xl font-semibold text-[#F5F5F7]"
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.7, ease: "easeOut" }}
+                    >
+                      För uppdragsgivare
+                    </motion.h2>
                      <p className="text-[#A1A1A6] leading-relaxed">
                       Slipp timmar av sökande och jämförande. Berätta vad du behöver – vi matchar dig direkt med handplockade, verifierade frilansare som passar just ditt projekt.
                     </p>
@@ -127,7 +141,15 @@ const AboutUs = () => {
 
                 <ScrollReveal variant="fadeRight" delay={0.2}>
                   <div className="space-y-6 text-center">
-                    <h2 className="text-2xl md:text-3xl font-semibold text-[#F5F5F7]">För frilansare</h2>
+                    <motion.h2
+                      className="text-2xl md:text-3xl font-semibold text-[#F5F5F7]"
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.7, ease: "easeOut" }}
+                    >
+                      För frilansare
+                    </motion.h2>
                      <p className="text-[#A1A1A6] leading-relaxed">
                       Hos oss får du seriösa, välbetalda uppdrag där din kompetens verkligen värderas. Inga budkrig, inga osäkra villkor – bara rätt matchning med kunder som förstår värdet av kvalitet.
                     </p>
@@ -151,9 +173,15 @@ const AboutUs = () => {
           <div className="container-custom">
             <div className="max-w-4xl mx-auto">
               <ScrollReveal variant="fadeUp">
-                <h2 className="text-2xl md:text-3xl font-semibold text-[#F5F5F7] text-center mb-4">
+                <motion.h2
+                  className="text-2xl md:text-3xl font-semibold text-[#F5F5F7] text-center mb-4"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.7, ease: "easeOut" }}
+                >
                   Det vi står för
-                </h2>
+                </motion.h2>
                 <p className="text-[#A1A1A6] text-center mb-12">
                   Fyra principer som genomsyrar allt vi gör
                 </p>
@@ -205,9 +233,15 @@ const AboutUs = () => {
           <div className="container-custom">
             <div className="max-w-2xl mx-auto text-center">
               <ScrollReveal variant="slideUp">
-                <h2 className="text-3xl md:text-4xl font-semibold mb-6">
+                <motion.h2
+                  className="text-3xl md:text-4xl font-semibold mb-6"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.7, ease: "easeOut" }}
+                >
                   Redo att komma igång?
-                </h2>
+                </motion.h2>
                 <p className="text-lg text-[#A1A1A6] mb-8">
                   Oavsett om du söker en frilansare eller vill bli en del av vårt nätverk – 
                   vi finns här för att hjälpa dig.
