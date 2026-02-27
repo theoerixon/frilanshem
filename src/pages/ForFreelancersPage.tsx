@@ -4,7 +4,7 @@ import Header from "@/components/Header";
 import { CheckCircle, AlertTriangle } from "lucide-react";
 import { motion } from "framer-motion";
 import SubscriptionPlanCards from "@/components/SubscriptionPlanCards";
-import TypewriterText from "@/components/TypewriterText";
+
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Footer from "@/components/Footer";
@@ -173,12 +173,15 @@ const ForFreelancersPage = () => {
             <div className="container-custom px-5 md:px-8">
               <div className="max-w-2xl mx-auto">
                 <div className="text-center mb-8 md:mb-10">
-                  <TypewriterText
-                    text="Gällande fakturering"
-                    as="h2"
-                    className="text-2xl md:text-4xl lg:text-5xl font-semibold tracking-tight"
-                    characterDelay={0.04}
-                  />
+                  <motion.h2
+                    className="text-2xl md:text-4xl lg:text-5xl font-semibold tracking-tight text-[#F5F5F7]"
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.7, ease: "easeOut" }}
+                  >
+                    Gällande fakturering
+                  </motion.h2>
                 </div>
 
                 <motion.div 
@@ -205,12 +208,15 @@ const ForFreelancersPage = () => {
                 </motion.div>
 
                 <div className="text-center mb-8 md:mb-10">
-                  <TypewriterText
-                    text="Det här får du som frilansare"
-                    as="h2"
-                    className="text-2xl md:text-4xl font-semibold tracking-tight"
-                    characterDelay={0.03}
-                  />
+                  <motion.h2
+                    className="text-2xl md:text-4xl font-semibold tracking-tight text-[#F5F5F7]"
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.7, ease: "easeOut" }}
+                  >
+                    Det här får du som frilansare
+                  </motion.h2>
                 </div>
                 <ul className="space-y-2.5 md:space-y-3">
                   {benefits.map((benefit, index) => (
