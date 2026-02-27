@@ -80,7 +80,7 @@ const AboutUs = () => {
           <div className="container-custom">
             <div className="max-w-4xl mx-auto">
               <ScrollReveal variant="fadeUp">
-                <p className="text-lg md:text-xl text-[#A1A1A6] leading-relaxed">
+                <p className="text-lg md:text-xl text-[#A1A1A6] leading-relaxed text-center">
                   Vi grundade Frilanshem för att vi själva upplevde hur tidskrävande och osäkert det var att hitta rätt kompetens. Oändliga sökningar, oseriösa anbud och oklara villkor – det var vardag. Därför byggde vi en plattform där matchningen sker åt dig och där varje uppdrag är utformat så att både kunden och frilansaren går ut som vinnare. Det är hela vår vision: en rättvis frilansmarknad där kvalitet och trygghet alltid kommer först.
                 </p>
               </ScrollReveal>
@@ -94,7 +94,7 @@ const AboutUs = () => {
             <div className="max-w-4xl mx-auto">
               <div className="grid md:grid-cols-2 gap-12 lg:gap-16">
                 <ScrollReveal variant="fadeLeft" delay={0.1}>
-                  <div className="space-y-6">
+                  <div className="space-y-6 text-center">
                     <h2 className="text-2xl md:text-3xl font-semibold text-[#F5F5F7]">För uppdragsgivare</h2>
                      <p className="text-[#A1A1A6] leading-relaxed">
                       Slipp timmar av sökande och jämförande. Berätta vad du behöver – vi matchar dig direkt med handplockade, verifierade frilansare som passar just ditt projekt.
@@ -123,7 +123,7 @@ const AboutUs = () => {
                 </ScrollReveal>
 
                 <ScrollReveal variant="fadeRight" delay={0.2}>
-                  <div className="space-y-6">
+                  <div className="space-y-6 text-center">
                     <h2 className="text-2xl md:text-3xl font-semibold text-[#F5F5F7]">För frilansare</h2>
                      <p className="text-[#A1A1A6] leading-relaxed">
                       Hos oss får du seriösa, välbetalda uppdrag där din kompetens verkligen värderas. Inga budkrig, inga osäkra villkor – bara rätt matchning med kunder som förstår värdet av kvalitet.
