@@ -183,7 +183,7 @@ const AboutUs = () => {
                   Våra kärnpunkter
                 </motion.h2>
                 <p className="text-lg text-[#A1A1A6] text-center mb-12 tracking-wide">
-                  Fyra principer som genomsyrar allt vi gör
+                  Fyra principer som genomsyrar allt vi gör – från hur vi matchar uppdrag till hur vi bygger långsiktiga relationer
                 </p>
               </ScrollReveal>
               
