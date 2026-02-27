@@ -44,7 +44,7 @@ const AboutUs = () => {
       
       <main>
         {/* Hero Section */}
-        <section className="pt-32 pb-20">
+        <section className="pt-32 pb-24">
           <div className="container-custom">
             <div className="max-w-4xl mx-auto text-center">
                 <motion.span
@@ -180,9 +180,9 @@ const AboutUs = () => {
                   viewport={{ once: true }}
                   transition={{ duration: 0.7, ease: "easeOut" }}
                 >
-                  Det vi står för
+                  Våra kärnpunkter
                 </motion.h2>
-                <p className="text-[#A1A1A6] text-center mb-12">
+                <p className="text-lg text-[#A1A1A6] text-center mb-12 tracking-wide">
                   Fyra principer som genomsyrar allt vi gör
                 </p>
               </ScrollReveal>
@@ -221,7 +221,7 @@ const AboutUs = () => {
               </ScrollReveal>
               <ScrollReveal variant="fadeUp" delay={0.2}>
                 <p className="text-2xl md:text-3xl font-semibold text-[#F5F5F7]">
-                  Välkommen hem.
+                  Välkommen till Frilanshem.
                 </p>
               </ScrollReveal>
             </div>
