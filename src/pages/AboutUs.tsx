@@ -97,70 +97,75 @@ const AboutUs = () => {
           </div>
         </section>
 
-        {/* For Companies / Freelancers Section */}
+        {/* For Companies Section */}
         <section className="section-padding">
           <div className="container-custom">
-            <div className="max-w-4xl mx-auto">
-              <div className="grid md:grid-cols-2 gap-12 lg:gap-16">
-                <ScrollReveal variant="fadeLeft" delay={0.1}>
-                  <div className="space-y-6 text-center">
-                    <motion.h2
-                      className="text-2xl md:text-3xl font-semibold text-[#F5F5F7]"
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.7, ease: "easeOut" }}
-                    >
-                      För uppdragsgivare
-                    </motion.h2>
-                     <p className="text-[#A1A1A6] leading-relaxed">
-                      Slipp timmar av sökande och jämförande. Berätta vad du behöver – vi matchar dig direkt med handplockade, verifierade frilansare som passar just ditt projekt.
-                    </p>
-                    <div className="bg-[#1C1C1E] border border-[#2A2A2E] rounded-2xl p-6 space-y-3">
-                      <p className="font-medium text-[#F5F5F7]">Så enkelt fungerar det:</p>
-                      <ol className="space-y-2 text-[#A1A1A6]">
-                        <li className="flex items-start gap-3">
-                          <span className="flex-shrink-0 w-6 h-6 rounded-full bg-white text-black flex items-center justify-center text-sm font-medium">1</span>
-                          <span>Du beskriver ditt projekt – vi lyssnar</span>
-                        </li>
-                        <li className="flex items-start gap-3">
-                          <span className="flex-shrink-0 w-6 h-6 rounded-full bg-white text-black flex items-center justify-center text-sm font-medium">2</span>
-                          <span>Vi matchar dig med de bästa kandidaterna</span>
-                        </li>
-                        <li className="flex items-start gap-3">
-                          <span className="flex-shrink-0 w-6 h-6 rounded-full bg-white text-black flex items-center justify-center text-sm font-medium">3</span>
-                          <span>Du väljer – projektet levereras tryggt och smidigt</span>
-                        </li>
-                      </ol>
-                    </div>
+            <div className="max-w-3xl mx-auto">
+              <ScrollReveal variant="fadeUp" delay={0.1}>
+                <div className="space-y-6 text-center">
+                  <motion.h2
+                    className="text-2xl md:text-3xl font-semibold text-[#F5F5F7]"
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.7, ease: "easeOut" }}
+                  >
+                    För uppdragsgivare
+                  </motion.h2>
+                   <p className="text-[#A1A1A6] leading-relaxed">
+                    Slipp timmar av sökande och jämförande. Berätta vad du behöver – vi matchar dig direkt med handplockade, verifierade frilansare som passar just ditt projekt.
+                  </p>
+                  <div className="bg-[#1C1C1E] border border-[#2A2A2E] rounded-2xl p-6 space-y-3 max-w-lg mx-auto">
+                    <p className="font-medium text-[#F5F5F7]">Så enkelt fungerar det:</p>
+                    <ol className="space-y-2 text-[#A1A1A6]">
+                      <li className="flex items-start gap-3">
+                        <span className="flex-shrink-0 w-6 h-6 rounded-full bg-white text-black flex items-center justify-center text-sm font-medium">1</span>
+                        <span>Du beskriver ditt projekt – vi lyssnar</span>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <span className="flex-shrink-0 w-6 h-6 rounded-full bg-white text-black flex items-center justify-center text-sm font-medium">2</span>
+                        <span>Vi matchar dig med de bästa kandidaterna</span>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <span className="flex-shrink-0 w-6 h-6 rounded-full bg-white text-black flex items-center justify-center text-sm font-medium">3</span>
+                        <span>Du väljer – projektet levereras tryggt och smidigt</span>
+                      </li>
+                    </ol>
                   </div>
-                </ScrollReveal>
+                </div>
+              </ScrollReveal>
+            </div>
+          </div>
+        </section>
 
-                <ScrollReveal variant="fadeRight" delay={0.2}>
-                  <div className="space-y-6 text-center">
-                    <motion.h2
-                      className="text-2xl md:text-3xl font-semibold text-[#F5F5F7]"
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.7, ease: "easeOut" }}
-                    >
-                      För frilansare
-                    </motion.h2>
-                     <p className="text-[#A1A1A6] leading-relaxed">
-                      Hos oss får du seriösa, välbetalda uppdrag där din kompetens verkligen värderas. Inga budkrig, inga osäkra villkor – bara rätt matchning med kunder som förstår värdet av kvalitet.
+        {/* For Freelancers Section */}
+        <section className="section-padding bg-[#0F0F10]">
+          <div className="container-custom">
+            <div className="max-w-3xl mx-auto">
+              <ScrollReveal variant="fadeUp" delay={0.1}>
+                <div className="space-y-6 text-center">
+                  <motion.h2
+                    className="text-2xl md:text-3xl font-semibold text-[#F5F5F7]"
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.7, ease: "easeOut" }}
+                  >
+                    För frilansare
+                  </motion.h2>
+                   <p className="text-[#A1A1A6] leading-relaxed">
+                    Hos oss får du seriösa, välbetalda uppdrag där din kompetens verkligen värderas. Inga budkrig, inga osäkra villkor – bara rätt matchning med kunder som förstår värdet av kvalitet.
+                  </p>
+                  <p className="text-[#A1A1A6] leading-relaxed">
+                    Vi vill att du ska gå ut som vinnare efter varje uppdrag – med rättvis ersättning, tydliga avtal och nöjda kunder som kommer tillbaka.
+                  </p>
+                  <div className="bg-[#1C1C1E] border border-[#2A2A2E] text-[#F5F5F7] rounded-2xl p-6 max-w-lg mx-auto">
+                    <p className="font-medium">
+                      Rätt matchning = bättre uppdrag, rättvis betalning och långsiktiga relationer.
                     </p>
-                    <p className="text-[#A1A1A6] leading-relaxed">
-                      Vi vill att du ska gå ut som vinnare efter varje uppdrag – med rättvis ersättning, tydliga avtal och nöjda kunder som kommer tillbaka.
-                    </p>
-                    <div className="bg-[#1C1C1E] border border-[#2A2A2E] text-[#F5F5F7] rounded-2xl p-6">
-                      <p className="font-medium">
-                        Rätt matchning = bättre uppdrag, rättvis betalning och långsiktiga relationer.
-                      </p>
-                    </div>
                   </div>
-                </ScrollReveal>
-              </div>
+                </div>
+              </ScrollReveal>
             </div>
           </div>
         </section>
