@@ -133,9 +133,6 @@ const AboutUs = () => {
                         </li>
                       </ol>
                     </div>
-                     <p className="text-[#A1A1A6] leading-relaxed">
-                      Du behöver aldrig leta igen. Vi ser till att du får rätt kompetens, varje gång.
-                    </p>
                   </div>
                 </ScrollReveal>
 
