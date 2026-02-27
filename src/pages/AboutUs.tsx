@@ -80,6 +80,9 @@ const AboutUs = () => {
           <div className="container-custom">
             <div className="max-w-4xl mx-auto">
               <ScrollReveal variant="fadeUp">
+                <h2 className="text-2xl md:text-3xl font-semibold text-[#F5F5F7] text-center mb-6 tracking-tight">
+                  Vår vision
+                </h2>
                 <p className="text-lg md:text-xl text-[#A1A1A6] leading-relaxed text-center">
                   Vi grundade Frilanshem för att vi själva upplevde hur tidskrävande och osäkert det var att hitta rätt kompetens. Oändliga sökningar, oseriösa anbud och oklara villkor – det var vardag. Därför byggde vi en plattform där matchningen sker åt dig och där varje uppdrag är utformat så att både kunden och frilansaren går ut som vinnare. Det är hela vår vision: en rättvis frilansmarknad där kvalitet och trygghet alltid kommer först.
                 </p>
