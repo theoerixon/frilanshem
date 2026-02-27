@@ -221,7 +221,7 @@ const AboutUs = () => {
               </ScrollReveal>
               <ScrollReveal variant="fadeUp" delay={0.2}>
                 <p className="text-2xl md:text-3xl font-semibold text-[#F5F5F7]">
-                  Välkommen till Frilanshem.
+                  Välkommen till Frilanshem
                 </p>
               </ScrollReveal>
             </div>
