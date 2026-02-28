@@ -5,6 +5,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { memo, useEffect, useState, useRef, forwardRef } from "react";
+import { Helmet } from "react-helmet-async";
 import TypewriterText from "./TypewriterText";
 import SectionHeader from "./SectionHeader";
 
@@ -169,8 +170,26 @@ FadeInOnView.displayName = "FadeInOnView";
 const FAQ = memo(() => {
   const [activeCategory, setActiveCategory] = useState(0);
 
+  // Build FAQ structured data for Google rich results
+  const allFaqs = faqCategories.flatMap(cat => cat.faqs);
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": allFaqs.map(faq => ({
+      "@type": "Question",
+      "name": faq.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.answer
+      }
+    }))
+  };
+
   return (
     <section id="faq" className="section-padding bg-background">
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
+      </Helmet>
       <div className="container-custom">
         <div className="max-w-4xl mx-auto">
           <SectionHeader

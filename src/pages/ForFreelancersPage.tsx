@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import { CheckCircle, AlertTriangle } from "lucide-react";
 import { motion } from "framer-motion";
 import SubscriptionPlanCards from "@/components/SubscriptionPlanCards";
+import SEO from "@/components/SEO";
 
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -73,6 +74,11 @@ const ForFreelancersPage = () => {
   return (
     <PageTransition>
       <div className="min-h-screen bg-[#0F0F10]">
+        <SEO
+          title="För frilansare – Bli en del av Frilanshem"
+          description="Bygg din karriär som frilansare med Frilanshem. Få tillgång till kvalitetsuppdrag, rättvis ersättning och trygg matchning. 30 dagars gratis provperiod."
+          canonical="/for-frilansare"
+        />
         <Header onRequestFreelancer={() => setIsRequestModalOpen(true)} />
 
         <main>

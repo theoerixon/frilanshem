@@ -7,6 +7,7 @@ import { Handshake, Search, Shield, Star } from "lucide-react";
 import Footer from "@/components/Footer";
 import FreelancerSignupModal from "@/components/FreelancerSignupModal";
 import RequestFreelancerModal from "@/components/RequestFreelancerModal";
+import SEO from "@/components/SEO";
 
 const coreValues = [
   {
@@ -38,6 +39,11 @@ const AboutUs = () => {
   return (
     <PageTransition>
       <div className="min-h-screen">
+        <SEO
+          title="Om oss – Frilanshem"
+          description="Frilanshem kopplar ihop företag och privatpersoner med kvalitetsgranskade frilansare i Sverige. Läs om vår vision och kärnvärden."
+          canonical="/om-oss"
+        />
         <Header
           onRequestFreelancer={() => setIsRequestModalOpen(true)} 
         />
