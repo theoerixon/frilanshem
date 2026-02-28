@@ -94,17 +94,25 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
     >
       {/* Video backdrop */}
       <div className="absolute inset-0 z-0 bg-[#0F0F10]">
+        {/* Always-visible poster fallback */}
+        <img
+          src="/images/hero-poster.webp"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover"
+          style={isMobile ? { objectPosition: 'center 60%' } : undefined}
+        />
+        {/* Video overlays poster when loaded */}
         <video
           ref={videoRef}
           key={isMobile ? "mobile" : "desktop"}
-          poster="/images/hero-poster.webp"
           loop
           muted
           playsInline
           // @ts-ignore webkit-playsinline for iOS
           webkit-playsinline=""
           preload="auto"
-          className={`w-full h-full object-cover transition-opacity duration-1000 ${videoLoaded ? 'opacity-100' : 'opacity-0'}`}
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${videoLoaded ? 'opacity-100' : 'opacity-0'}`}
         >
           {isMobile ? (
             <>
