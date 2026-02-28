@@ -44,7 +44,7 @@ const AboutUs = () => {
       
       <main>
         {/* Hero Section */}
-        <section className="pt-28 pb-14">
+        <section className="pt-24 pb-10">
           <div className="container-custom">
             <div className="max-w-4xl mx-auto text-center">
                 <motion.span
@@ -184,7 +184,7 @@ const AboutUs = () => {
                 >
                   Våra kärnpunkter
                 </motion.h2>
-                <p className="text-lg text-[#A1A1A6] text-center mb-12 tracking-wide">
+                <p className="text-lg text-[#A1A1A6] text-center mb-8 tracking-wide">
                   Fyra principer som genomsyrar allt vi gör – från hur vi matchar uppdrag till hur vi bygger långsiktiga relationer
                 </p>
               </ScrollReveal>
