@@ -21,6 +21,9 @@ export type Database = {
           budget_range: string | null
           city: string | null
           company_name: string
+          confirmation_sent_at: string | null
+          confirmation_token: string | null
+          confirmed_at: string | null
           contact_email: string
           contact_phone: string | null
           county: string | null
@@ -30,6 +33,7 @@ export type Database = {
           deadline: string | null
           declined_at: string | null
           description: string
+          expires_at: string | null
           id: string
           municipality: string | null
           required_category: Database["public"]["Enums"]["freelancer_category"]
@@ -43,6 +47,9 @@ export type Database = {
           budget_range?: string | null
           city?: string | null
           company_name: string
+          confirmation_sent_at?: string | null
+          confirmation_token?: string | null
+          confirmed_at?: string | null
           contact_email: string
           contact_phone?: string | null
           county?: string | null
@@ -52,6 +59,7 @@ export type Database = {
           deadline?: string | null
           declined_at?: string | null
           description: string
+          expires_at?: string | null
           id?: string
           municipality?: string | null
           required_category: Database["public"]["Enums"]["freelancer_category"]
@@ -65,6 +73,9 @@ export type Database = {
           budget_range?: string | null
           city?: string | null
           company_name?: string
+          confirmation_sent_at?: string | null
+          confirmation_token?: string | null
+          confirmed_at?: string | null
           contact_email?: string
           contact_phone?: string | null
           county?: string | null
@@ -74,6 +85,7 @@ export type Database = {
           deadline?: string | null
           declined_at?: string | null
           description?: string
+          expires_at?: string | null
           id?: string
           municipality?: string | null
           required_category?: Database["public"]["Enums"]["freelancer_category"]
@@ -1370,7 +1382,12 @@ export type Database = {
     }
     Enums: {
       app_role: "admin" | "freelancer"
-      assignment_status: "pending" | "accepted" | "declined" | "completed"
+      assignment_status:
+        | "pending"
+        | "accepted"
+        | "declined"
+        | "completed"
+        | "expired"
       freelancer_category:
         | "grafisk_designer"
         | "webbutvecklare"
@@ -1529,7 +1546,13 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin", "freelancer"],
-      assignment_status: ["pending", "accepted", "declined", "completed"],
+      assignment_status: [
+        "pending",
+        "accepted",
+        "declined",
+        "completed",
+        "expired",
+      ],
       freelancer_category: [
         "grafisk_designer",
         "webbutvecklare",
