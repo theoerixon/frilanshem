@@ -2,6 +2,7 @@ import { useState, lazy, Suspense } from "react";
 import PageTransition from "@/components/PageTransition";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import SEO from "@/components/SEO";
 
 import Footer from "@/components/Footer";
 import RequestFreelancerModal from "@/components/RequestFreelancerModal";
@@ -31,6 +32,11 @@ const Index = () => {
 
   return (
     <PageTransition>
+      <SEO
+        title="Frilanshem – Hitta Kvalitetsgranskade Frilansare i Sverige"
+        description="Vi matchar dig med kvalitetsgranskade frilansare – snabbt, enkelt och tryggt. Helt utan kostnad för uppdragsgivare."
+        canonical="/"
+      />
       <div className="min-h-screen relative z-10">
         <Header
           onRequestFreelancer={handleOpenRequestModal} 
