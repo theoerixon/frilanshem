@@ -143,10 +143,16 @@ const Dashboard = () => {
     const { data, error } = await supabase
       .from("assignments_public")
       .select("*")
+      .neq("status", "expired")
       .order("created_at", { ascending: false });
 
     if (!error && data) {
-      setAssignments(data.map((d: any) => ({ ...d, expires_at: d.expires_at ?? null })));
+      // Also filter out assignments whose expires_at has passed (cron may not have run yet)
+      const now = new Date().toISOString();
+      const filtered = data.filter((d: any) =>
+        d.status !== "pending" || !d.expires_at || d.expires_at > now
+      );
+      setAssignments(filtered.map((d: any) => ({ ...d, expires_at: d.expires_at ?? null })));
     }
     setLoadingAssignments(false);
   };

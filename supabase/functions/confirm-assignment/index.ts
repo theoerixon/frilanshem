@@ -45,31 +45,17 @@ serve(async (req) => {
       });
     }
 
-    // Confirm: reset expiration for another 7 days
+    // Confirm: reset expiration for another 7 days, clear sent flags so cycle can repeat
     const newExpiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
 
     const { error: updateError } = await supabase
       .from("assignments")
       .update({
-        confirmed_at: new Date().toISOString(),
+        confirmed_at: null,
         confirmation_sent_at: null,
         confirmation_token: null,
         expires_at: newExpiresAt,
       })
-      .eq("id", assignment.id);
-
-    if (updateError) {
-      console.error("Error confirming assignment:", updateError);
-      return new Response(renderPage("Något gick fel", "Kunde inte bekräfta uppdraget. Försök igen senare.", false), {
-        status: 500,
-        headers: { "Content-Type": "text/html; charset=utf-8" },
-      });
-    }
-
-    // Reset confirmed_at to null so the cycle can repeat
-    await supabase
-      .from("assignments")
-      .update({ confirmed_at: null })
       .eq("id", assignment.id);
 
     return new Response(renderPage("Bekräftat!", `Ditt uppdrag "${assignment.title}" är nu aktivt i ytterligare 7 dagar.`, true), {
