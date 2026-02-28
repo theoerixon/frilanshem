@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { Briefcase, MapPin, Calendar, Building2, Clock } from "lucide-react";
+import { Briefcase, MapPin, Calendar, Building2, Clock, Info } from "lucide-react";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { getCountyName, getMunicipalityName } from "@/data/swedenGeoData";
 
 function getDaysRemaining(expiresAt: string | null): number | null {
@@ -18,18 +19,28 @@ function ExpiryBadge({ expiresAt }: { expiresAt: string | null }) {
   const isWarning = days <= 4;
 
   return (
-    <span
-      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium ${
-        isUrgent
-          ? "bg-destructive/15 text-destructive"
-          : isWarning
-          ? "bg-amber-500/15 text-amber-500"
-          : "bg-muted text-muted-foreground"
-      }`}
-    >
-      <Clock className="w-3 h-3" />
-      {days === 0 ? "Utgår idag" : days === 1 ? "1 dag kvar" : `${days} dagar kvar`}
-    </span>
+    <TooltipProvider delayDuration={300}>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <span
+            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium cursor-help ${
+              isUrgent
+                ? "bg-destructive/15 text-destructive"
+                : isWarning
+                ? "bg-amber-500/15 text-amber-500"
+                : "bg-muted text-muted-foreground"
+            }`}
+          >
+            <Clock className="w-3 h-3" />
+            {days === 0 ? "Utgår idag" : days === 1 ? "1 dag kvar" : `${days} dagar kvar`}
+          </span>
+        </TooltipTrigger>
+        <TooltipContent side="bottom" className="max-w-[260px] text-xs leading-relaxed">
+          <p className="font-semibold mb-1">Uppdrag utgår efter 7 dagar</p>
+          <p>Uppdragsgivaren får ett mejl att bekräfta att uppdraget fortfarande är aktuellt. Om ingen bekräftelse sker inom 24 timmar tas uppdraget bort automatiskt.</p>
+        </TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
   );
 }
 
