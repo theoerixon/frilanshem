@@ -47,6 +47,7 @@ interface Assignment {
   county: string | null;
   municipality: string | null;
   city: string | null;
+  expires_at: string | null;
 }
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -145,7 +146,7 @@ const Dashboard = () => {
       .order("created_at", { ascending: false });
 
     if (!error && data) {
-      setAssignments(data);
+      setAssignments(data.map((d: any) => ({ ...d, expires_at: d.expires_at ?? null })));
     }
     setLoadingAssignments(false);
   };

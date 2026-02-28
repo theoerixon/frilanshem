@@ -19,6 +19,7 @@ interface Assignment {
   county: string | null;
   municipality: string | null;
   city: string | null;
+  expires_at: string | null;
 }
 
 interface PremiumMapDashboardProps {
