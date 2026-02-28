@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import heroVideoMobile from "@/assets/hero-video-mobile-new.mp4";
-import heroVideoMobileWebm from "@/assets/hero-video-mobile.webm";
+import heroVideoMobileWebm from "@/assets/hero-video-mobile-new.webm";
 import heroVideoDesktop from "@/assets/hero-video-desktop.mp4";
 import heroVideoDesktopWebm from "@/assets/hero-video-desktop.webm";
 import ScrollIndicator from "@/components/ScrollIndicator";
