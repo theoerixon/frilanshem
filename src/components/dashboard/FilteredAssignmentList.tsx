@@ -1,6 +1,37 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { Briefcase, MapPin, Calendar, Building2 } from "lucide-react";
+import { Briefcase, MapPin, Calendar, Building2, Clock } from "lucide-react";
 import { getCountyName, getMunicipalityName } from "@/data/swedenGeoData";
+
+function getDaysRemaining(expiresAt: string | null): number | null {
+  if (!expiresAt) return null;
+  const now = new Date();
+  const expires = new Date(expiresAt);
+  const diff = expires.getTime() - now.getTime();
+  return Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));
+}
+
+function ExpiryBadge({ expiresAt }: { expiresAt: string | null }) {
+  const days = getDaysRemaining(expiresAt);
+  if (days === null) return null;
+
+  const isUrgent = days <= 2;
+  const isWarning = days <= 4;
+
+  return (
+    <span
+      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium ${
+        isUrgent
+          ? "bg-destructive/15 text-destructive"
+          : isWarning
+          ? "bg-amber-500/15 text-amber-500"
+          : "bg-muted text-muted-foreground"
+      }`}
+    >
+      <Clock className="w-3 h-3" />
+      {days === 0 ? "Utgår idag" : days === 1 ? "1 dag kvar" : `${days} dagar kvar`}
+    </span>
+  );
+}
 
 interface Assignment {
   id: string;
@@ -15,6 +46,7 @@ interface Assignment {
   county: string | null;
   municipality: string | null;
   city: string | null;
+  expires_at: string | null;
 }
 
 interface FilteredAssignmentListProps {
@@ -86,9 +118,14 @@ export default function FilteredAssignmentList({
                   <span>{assignment.company_name}</span>
                 </div>
               </div>
-              <span className="px-2.5 py-1 bg-primary/10 text-primary text-xs font-medium rounded-full whitespace-nowrap">
-                {categoryLabels[assignment.required_category] || assignment.required_category}
-              </span>
+              <div className="flex flex-col items-end gap-1.5">
+                <span className="px-2.5 py-1 bg-primary/10 text-primary text-xs font-medium rounded-full whitespace-nowrap">
+                  {categoryLabels[assignment.required_category] || assignment.required_category}
+                </span>
+                {assignment.status === "pending" && (
+                  <ExpiryBadge expiresAt={assignment.expires_at} />
+                )}
+              </div>
             </div>
 
             <p className="text-sm text-muted-foreground line-clamp-2 mb-4">

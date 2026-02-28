@@ -1078,6 +1078,7 @@ export type Database = {
           deadline: string | null
           declined_at: string | null
           description: string | null
+          expires_at: string | null
           id: string | null
           municipality: string | null
           required_category:
@@ -1100,6 +1101,7 @@ export type Database = {
           deadline?: string | null
           declined_at?: string | null
           description?: string | null
+          expires_at?: string | null
           id?: string | null
           municipality?: string | null
           required_category?:
@@ -1122,6 +1124,7 @@ export type Database = {
           deadline?: string | null
           declined_at?: string | null
           description?: string | null
+          expires_at?: string | null
           id?: string | null
           municipality?: string | null
           required_category?:
