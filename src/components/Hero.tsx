@@ -94,14 +94,6 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
     >
       {/* Video backdrop */}
       <div className="absolute inset-0 z-0 bg-[#0F0F10]">
-        {/* Always-visible poster fallback */}
-        <img
-          src="/images/hero-poster.webp"
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover"
-          style={isMobile ? { objectPosition: 'center 60%' } : undefined}
-        />
         {/* Video overlays poster when loaded */}
         <video
           ref={videoRef}
