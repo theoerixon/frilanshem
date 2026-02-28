@@ -44,7 +44,7 @@ const AboutUs = () => {
       
       <main>
         {/* Hero Section */}
-        <section className="pt-32 pb-24">
+        <section className="pt-28 pb-14">
           <div className="container-custom">
             <div className="max-w-4xl mx-auto text-center">
                 <motion.span

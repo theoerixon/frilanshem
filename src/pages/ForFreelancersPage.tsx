@@ -148,14 +148,14 @@ const ForFreelancersPage = () => {
           </section>
 
           {/* Trial Banner */}
-          <section className="py-6 md:py-8 bg-[#0F0F10]">
+          <section className="py-4 md:py-6 bg-[#0F0F10]">
             <div className="container-custom px-5 md:px-8">
               <TrialBanner />
             </div>
           </section>
 
           {/* Subscription Plans */}
-          <section className="py-10 md:py-16 bg-[#0F0F10]">
+          <section className="py-6 md:py-10 bg-[#0F0F10]">
             <div className="container-custom px-5 md:px-8">
               <motion.div
                 initial={{ opacity: 0, y: 40 }}
@@ -169,7 +169,7 @@ const ForFreelancersPage = () => {
           </section>
 
           {/* Billing Info */}
-          <section className="py-16 md:py-24 bg-[#0F0F10] border-t border-[#2A2A2E]">
+          <section className="py-10 md:py-16 bg-[#0F0F10] border-t border-[#2A2A2E]">
             <div className="container-custom px-5 md:px-8">
               <div className="max-w-2xl mx-auto">
                 <div className="text-center mb-8 md:mb-10">
