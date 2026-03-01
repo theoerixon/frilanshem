@@ -66,7 +66,7 @@ const Index = () => {
         
         <Suspense fallback={null}>
           <StickyCTA onRequestFreelancer={handleOpenRequestModal} />
-          <GoogleReviewButton googleBusinessUrl="https://g.page/r/YOUR_GOOGLE_BUSINESS_ID/review" />
+          <GoogleReviewButton googleBusinessUrl="https://g.page/r/CZ6wAokXuFgWEAE/review" />
           <ChatWidget onOpenRequestForm={handleOpenRequestModal} />
         </Suspense>
         
