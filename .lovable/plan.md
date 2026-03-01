@@ -1,37 +1,33 @@
 
-# Flytande Google-recensionsknapp
+
+# Ta bort Google-recensionsknappen och lagg till Google-recensionslank i slutfort-mejlet
 
 ## Oversikt
-En sofistikerad, flytande knapp som alltid ar synlig i nedre hogra hornet pa sidan och leder besokare till er Google Business-profil for att lamna en recension.
+Tar bort den flytande Google-recensionsknappen fran startsidan och lagger istallet till en Google-recensionslank i mejlet som skickas till kunden nar ett uppdrag markeras som slutfort. Mejlet far ocksa ett tackmeddelande.
 
-## Design
-- Placeras i nedre hogra hornet (fixed position, `bottom-6 right-6`)
-- Syns efter att besokaren scrollat forbi hero-sektionen (samma logik som StickyCTA)
-- Rund, glassmorfism-stil med Google-ikon (femuddig stjarna) och subtil glod
-- Vid hovring: expanderar mjukt fran ikon-only till ikon + text "Lamna en recension"
-- Smooth framer-motion-animationer: fade in/out, scale, width-expansion
-- Monokrom premium-estetik som matchar ovriga CTA-knappar
-- Responsiv: pa mobil visas bara ikonen, pa desktop expanderar den vid hover
+## Andringar
+
+### 1. Ta bort GoogleReviewButton fran Index.tsx
+- Ta bort lazy-importen av `GoogleReviewButton`
+- Ta bort renderingen av `<GoogleReviewButton ... />` fran JSX
+
+### 2. Ta bort komponentfilen
+- Radera `src/components/GoogleReviewButton.tsx`
+
+### 3. Uppdatera slutfort-mejlet (Edge Function)
+Uppdatera `supabase/functions/notify-assignment-completed/index.ts`:
+- Lagg till ett tackmeddelande: "Tack for att du har valt att anvanda dig av Frilanshem"
+- Lagg till en sektion med Google-recensionslank (`https://g.page/r/CZ6wAokXuFgWEAE/review`) under det befintliga omdome-blocket, med text som "Betygsatt oss garna pa Google" och en knapp som lankar dit
+- Behall befintlig reviewUrl for intern Frilanshem-omdome
 
 ## Tekniska detaljer
 
-### Ny komponent: `src/components/GoogleReviewButton.tsx`
-- Flytande knapp med `position: fixed`, `bottom-6 right-6`, `z-40` (under StickyCTA som ar z-50)
-- Anvander samma scroll-synlighetslogik som `StickyCTA` (visa efter hero, dolj vid footer)
-- Klick oppnar Google Business-recensionslank i ny flik (`window.open(url, '_blank')`)
-- Lucide `Star`-ikon som huvudikon
-- Framer Motion for:
-  - Entry/exit-animation (fade + slide up)
-  - Hover-expansion fran cirkel till pill-form med text
-  - whileHover scale och skugga
-- Glassmorfism-bakgrund: `bg-white/10 backdrop-blur-md border border-white/20`
+### Index.tsx
+- Rad 21: Ta bort `const GoogleReviewButton = lazy(...)` 
+- Rad 69: Ta bort `<GoogleReviewButton googleBusinessUrl="..." />`
 
-### Andring i `src/pages/Index.tsx`
-- Lazy-importera `GoogleReviewButton`
-- Rendera inuti befintliga `Suspense`-blocket langst ner
-- Google Business URL skickas som prop
+### notify-assignment-completed/index.ts
+- Lagg till tacksektionen efter omdome-blocket (rad ~118-122)
+- Ny Google-recensionssektion med samma monokroma dark-theme-stil
+- Uppdatera SMS-texten med tackmeddelande
 
-### Positionering relativt till StickyCTA
-- StickyCTA: `bottom-6 left-1/2` (centrerad)
-- GoogleReviewButton: `bottom-6 right-6` (hogra hornet)
-- Ingen visuell konflikt
