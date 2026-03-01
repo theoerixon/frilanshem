@@ -119,8 +119,8 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
           )}
         </video>
         {/* Gradient overlays for readability */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0F0F10] via-[#0F0F10]/60 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0F0F10]/80 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0F0F10] via-[#0F0F10]/50 to-[#0F0F10]/20" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0F0F10]/70 via-[#0F0F10]/30 to-transparent" />
       </div>
 
       {/* Content — left-aligned, bottom-anchored */}
