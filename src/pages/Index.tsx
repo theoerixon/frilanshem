@@ -16,6 +16,7 @@ const FAQ = lazy(() => import("@/components/FAQ"));
 const Contact = lazy(() => import("@/components/Contact"));
 const StickyCTA = lazy(() => import("@/components/StickyCTA"));
 const ChatWidget = lazy(() => import("@/components/ChatWidget"));
+const GoogleReviewButton = lazy(() => import("@/components/GoogleReviewButton"));
 
 const Index = () => {
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
@@ -65,6 +66,7 @@ const Index = () => {
         
         <Suspense fallback={null}>
           <StickyCTA onRequestFreelancer={handleOpenRequestModal} />
+          <GoogleReviewButton googleBusinessUrl="https://g.page/r/YOUR_GOOGLE_BUSINESS_ID/review" />
           <ChatWidget onOpenRequestForm={handleOpenRequestModal} />
         </Suspense>
         
