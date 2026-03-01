@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Bell, Plus, Trash2, Loader2, Mail, Smartphone } from "lucide-react";
+import { Bell, Plus, Trash2, Loader2, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
@@ -15,7 +15,6 @@ interface NotificationPref {
   city: string | null;
   category: string | null;
   notify_email: boolean;
-  notify_sms: boolean;
 }
 
 const CATEGORY_OPTIONS = [
@@ -39,7 +38,6 @@ const NotificationPreferences = () => {
   const [newCity, setNewCity] = useState("");
   const [newCategory, setNewCategory] = useState("");
   const [newEmail, setNewEmail] = useState(true);
-  const [newSms, setNewSms] = useState(false);
 
   useEffect(() => {
     if (profile) fetchPrefs();
@@ -71,7 +69,7 @@ const NotificationPreferences = () => {
       city: newCity || null,
       category: newCategory || null,
       notify_email: newEmail,
-      notify_sms: newSms,
+      notify_sms: false,
     } as any);
     if (error) {
       toast.error("Kunde inte spara bevakning.");
@@ -82,7 +80,6 @@ const NotificationPreferences = () => {
       setNewCity("");
       setNewCategory("");
       setNewEmail(true);
-      setNewSms(false);
       fetchPrefs();
     }
     setSaving(false);
@@ -120,7 +117,7 @@ const NotificationPreferences = () => {
         <div>
           <h3 className="font-semibold text-base">Uppdragsbevakning</h3>
           <p className="text-xs text-muted-foreground">
-            Få notis när nya uppdrag publiceras inom ditt valda område.
+            Få e-postnotis när nya uppdrag publiceras inom ditt valda område.
           </p>
         </div>
       </div>
@@ -146,11 +143,6 @@ const NotificationPreferences = () => {
                   {p.notify_email && (
                     <span className="flex items-center gap-1">
                       <Mail className="w-3 h-3" /> E-post
-                    </span>
-                  )}
-                  {p.notify_sms && (
-                    <span className="flex items-center gap-1">
-                      <Smartphone className="w-3 h-3" /> SMS
                     </span>
                   )}
                 </div>
@@ -237,19 +229,11 @@ const NotificationPreferences = () => {
           </select>
         </div>
 
-        <div className="flex items-center gap-6">
-          <div className="flex items-center gap-2">
-            <Switch checked={newEmail} onCheckedChange={setNewEmail} id="notify-email" />
-            <Label htmlFor="notify-email" className="text-sm flex items-center gap-1">
-              <Mail className="w-3.5 h-3.5" /> E-post
-            </Label>
-          </div>
-          <div className="flex items-center gap-2">
-            <Switch checked={newSms} onCheckedChange={setNewSms} id="notify-sms" />
-            <Label htmlFor="notify-sms" className="text-sm flex items-center gap-1">
-              <Smartphone className="w-3.5 h-3.5" /> SMS
-            </Label>
-          </div>
+        <div className="flex items-center gap-2">
+          <Switch checked={newEmail} onCheckedChange={setNewEmail} id="notify-email" />
+          <Label htmlFor="notify-email" className="text-sm flex items-center gap-1">
+            <Mail className="w-3.5 h-3.5" /> E-postnotis
+          </Label>
         </div>
 
         <Button onClick={handleAdd} disabled={saving} className="gap-2" size="sm">

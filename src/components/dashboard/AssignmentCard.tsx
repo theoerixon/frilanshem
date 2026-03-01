@@ -188,6 +188,7 @@ const AssignmentCard = ({
                 customerName: assignment.company_name,
                 customerEmail: assignment.contact_email,
                 freelancerName: freelancerName || "Frilansare",
+                freelancerEmail: freelancerEmail || null,
                 assignmentTitle: assignment.title,
                 conversationCode: conversation.unique_code,
               },
