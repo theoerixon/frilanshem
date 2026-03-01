@@ -120,6 +120,14 @@ const handler = async (req: Request): Promise<Response> => {
                   <p style="margin: 0 0 16px; color: #a0a0a0; font-size: 14px;">Din feedback hjälper andra kunder och hjälper ${safeFreelancerName} att förbättras.</p>
                   <a href="${reviewUrl}" style="display: inline-block; background: #ffffff; color: #000000; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px;">Lämna omdöme →</a>
                 </div>
+                <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 24px; text-align: center; margin-bottom: 24px;">
+                  <p style="margin: 0 0 8px; color: #ffffff; font-size: 16px; font-weight: 600;">⭐ Betygsätt oss på Google</p>
+                  <p style="margin: 0 0 16px; color: #a0a0a0; font-size: 14px;">Vi uppskattar din feedback – hjälp oss att bli ännu bättre!</p>
+                  <a href="https://g.page/r/CZ6wAokXuFgWEAE/review" style="display: inline-block; background: #ffffff; color: #000000; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px;">Recensera på Google →</a>
+                </div>
+                <div style="text-align: center; margin-bottom: 24px;">
+                  <p style="margin: 0; color: #a0a0a0; font-size: 15px; line-height: 1.7;">Tack för att du har valt att använda dig av <strong style="color: #ffffff;">Frilanshem</strong> – vi ser fram emot att hjälpa dig igen! 🙏</p>
+                </div>
               </td></tr>
               <tr><td style="background: #000000; border-radius: 0 0 16px 16px; padding: 24px 32px; text-align: center; border-top: 1px solid #222;">
                 <p style="margin: 0 0 4px; color: #ffffff; font-size: 14px; font-weight: 600;">Frilanshem</p>
@@ -157,7 +165,7 @@ const handler = async (req: Request): Promise<Response> => {
 
     // Send SMS to customer if phone available
     if (data.customerPhone) {
-      const smsMsg = `Hej ${data.customerName}! Ditt uppdrag "${data.assignmentTitle.slice(0, 60)}" är nu slutfört. Lämna ett omdöme: https://frilanshem.lovable.app/?chat=${data.conversationCode}`;
+      const smsMsg = `Hej ${data.customerName}! Ditt uppdrag "${data.assignmentTitle.slice(0, 60)}" är nu slutfört. Tack för att du valt Frilanshem! Lämna omdöme: https://frilanshem.lovable.app/?chat=${data.conversationCode} | Google: https://g.page/r/CZ6wAokXuFgWEAE/review`;
       await sendSms(data.customerPhone, smsMsg);
     }
 
