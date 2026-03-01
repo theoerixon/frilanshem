@@ -1,38 +1,37 @@
 
+# Flytande Google-recensionsknapp
 
-# Sakerstall att besokare alltid ser senaste versionen
+## Oversikt
+En sofistikerad, flytande knapp som alltid ar synlig i nedre hogra hornet pa sidan och leder besokare till er Google Business-profil for att lamna en recension.
 
-## Problem
-PWA:ns service worker cachar sidan och kan visa en gammal version for besokare, aven efter en ny deploy. Nuvarande konfiguration (`registerType: "autoUpdate"`) uppdaterar service workern i bakgrunden, men besokaren ser den gamla versionen tills de laddar om sidan manuellt.
-
-## Losning
-Tre andringar som tillsammans garanterar att besokare alltid far den senaste versionen:
-
-### 1. Tvinga omedelbar aktivering av ny service worker
-Lagg till `skipWaiting: true` och `clientsClaim: true` i Workbox-konfigurationen sa att den nya service workern tar over direkt utan att vanta pa att gamla flikar stangs.
-
-### 2. Automatisk omladdning vid uppdatering
-Registrera en lyssnare i `src/main.tsx` som upptacker nar en ny service worker har aktiverats och automatiskt laddar om sidan, sa besokaren aldrig sitter kvar pa en gammal version.
-
-### 3. Cache-busting meta-taggar
-Lagg till `<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">` i `index.html` for att forhindra att webblasar-cachen (utanfor service workern) sparar gamla HTML-sidor.
-
----
+## Design
+- Placeras i nedre hogra hornet (fixed position, `bottom-6 right-6`)
+- Syns efter att besokaren scrollat forbi hero-sektionen (samma logik som StickyCTA)
+- Rund, glassmorfism-stil med Google-ikon (femuddig stjarna) och subtil glod
+- Vid hovring: expanderar mjukt fran ikon-only till ikon + text "Lamna en recension"
+- Smooth framer-motion-animationer: fade in/out, scale, width-expansion
+- Monokrom premium-estetik som matchar ovriga CTA-knappar
+- Responsiv: pa mobil visas bara ikonen, pa desktop expanderar den vid hover
 
 ## Tekniska detaljer
 
-### Fil 1: `vite.config.ts`
-Lagg till i `workbox`-blocket:
-- `skipWaiting: true` - Ny SW tar over direkt
-- `clientsClaim: true` - Tar kontroll over alla oppna flikar
+### Ny komponent: `src/components/GoogleReviewButton.tsx`
+- Flytande knapp med `position: fixed`, `bottom-6 right-6`, `z-40` (under StickyCTA som ar z-50)
+- Anvander samma scroll-synlighetslogik som `StickyCTA` (visa efter hero, dolj vid footer)
+- Klick oppnar Google Business-recensionslank i ny flik (`window.open(url, '_blank')`)
+- Lucide `Star`-ikon som huvudikon
+- Framer Motion for:
+  - Entry/exit-animation (fade + slide up)
+  - Hover-expansion fran cirkel till pill-form med text
+  - whileHover scale och skugga
+- Glassmorfism-bakgrund: `bg-white/10 backdrop-blur-md border border-white/20`
 
-### Fil 2: `src/main.tsx`
-Lagg till kod som lyssnar pa `controllerchange`-eventet fran service workern och gor `window.location.reload()` nar en ny version ar tillganglig.
+### Andring i `src/pages/Index.tsx`
+- Lazy-importera `GoogleReviewButton`
+- Rendera inuti befintliga `Suspense`-blocket langst ner
+- Google Business URL skickas som prop
 
-### Fil 3: `index.html`
-Lagg till tre meta-taggar i `<head>`:
-- `Cache-Control: no-cache, no-store, must-revalidate`
-- `Pragma: no-cache`
-- `Expires: 0`
-
-Detta sakerstaller att HTML-dokumentet aldrig cachas av webblasaren, medan JS/CSS/bilder fortfarande cachas effektivt med hash-baserade filnamn fran Vite.
+### Positionering relativt till StickyCTA
+- StickyCTA: `bottom-6 left-1/2` (centrerad)
+- GoogleReviewButton: `bottom-6 right-6` (hogra hornet)
+- Ingen visuell konflikt
