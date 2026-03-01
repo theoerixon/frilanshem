@@ -1,28 +1,6 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
-const ELKS_API_USERNAME = Deno.env.get("ELKS_API_USERNAME");
-const ELKS_API_PASSWORD = Deno.env.get("ELKS_API_PASSWORD");
-const ELKS_SENDER = Deno.env.get("ELKS_SENDER") || "Frilanshem";
-
-async function sendSms(to: string, message: string) {
-  if (!ELKS_API_USERNAME || !ELKS_API_PASSWORD) return;
-  try {
-    const res = await fetch("https://api.46elks.com/a1/sms", {
-      method: "POST",
-      headers: {
-        Authorization: "Basic " + btoa(`${ELKS_API_USERNAME}:${ELKS_API_PASSWORD}`),
-        "Content-Type": "application/x-www-form-urlencoded",
-      },
-      body: new URLSearchParams({ from: ELKS_SENDER, to, message }),
-    });
-    if (!res.ok) console.error("46elks SMS error:", await res.text());
-    else console.log("SMS sent to", to);
-  } catch (e) {
-    console.error("SMS send error:", e);
-  }
-}
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -34,13 +12,12 @@ interface CompletionNotification {
   assignmentId: string;
   customerName: string;
   customerEmail: string;
-  customerPhone?: string;
   freelancerName: string;
+  freelancerEmail: string;
   assignmentTitle: string;
   conversationCode: string;
 }
 
-// HTML escape function to prevent XSS
 function escapeHtml(text: string): string {
   return text
     .replace(/&/g, '&amp;')
@@ -50,7 +27,6 @@ function escapeHtml(text: string): string {
     .replace(/'/g, '&#039;');
 }
 
-// Validate email format
 function isValidEmail(email: string): boolean {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   return emailRegex.test(email) && !email.includes('\n') && !email.includes('\r') && email.length <= 255;
@@ -89,7 +65,9 @@ const handler = async (req: Request): Promise<Response> => {
     const reviewUrl = `https://frilanshem.lovable.app/?chat=${data.conversationCode}`;
 
     const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/logo.png";
-    const emailHtml = `
+    
+    // Email to customer
+    const customerEmailHtml = `
       <!DOCTYPE html>
       <html>
       <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
@@ -140,6 +118,7 @@ const handler = async (req: Request): Promise<Response> => {
       </html>
     `;
 
+    // Send email to customer
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
@@ -150,7 +129,7 @@ const handler = async (req: Request): Promise<Response> => {
         from: "Frilanshem <noreply@frilanshem.se>",
         to: [data.customerEmail],
         subject: `✓ Ditt uppdrag "${safeTitle}" är slutfört – Lämna ett omdöme`,
-        html: emailHtml,
+        html: customerEmailHtml,
       }),
     });
 
@@ -161,12 +140,66 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     const emailResponse = await res.json();
-    console.log("Completion notification email sent successfully:", emailResponse);
+    console.log("Completion notification email sent to customer:", emailResponse);
 
-    // Send SMS to customer if phone available
-    if (data.customerPhone) {
-      const smsMsg = `Hej ${data.customerName}! Ditt uppdrag "${data.assignmentTitle.slice(0, 60)}" är nu slutfört. Tack för att du valt Frilanshem! Lämna omdöme: https://frilanshem.lovable.app/?chat=${data.conversationCode} | Google: https://g.page/r/CZ6wAokXuFgWEAE/review`;
-      await sendSms(data.customerPhone, smsMsg);
+    // Send email to freelancer about completion
+    if (data.freelancerEmail && isValidEmail(data.freelancerEmail)) {
+      const freelancerEmailHtml = `
+        <!DOCTYPE html>
+        <html>
+        <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
+        <body style="margin: 0; padding: 0; background-color: #000000; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+          <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #000000; padding: 40px 16px;">
+            <tr><td align="center">
+              <table width="560" cellpadding="0" cellspacing="0" style="max-width: 560px; width: 100%;">
+                <tr><td style="background: #000000; border-radius: 16px 16px 0 0; padding: 40px 32px; text-align: center; border-bottom: 1px solid #222;">
+                  <img src="${logoUrl}" alt="Frilanshem" style="height: 48px; margin-bottom: 12px;" />
+                  <p style="color: #ffffff; font-size: 16px; font-weight: 700; margin: 0 0 8px;">Frilanshem</p>
+                  <p style="color: #999999; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; margin: 0; font-weight: 500;">Din väg till rätt frilansare</p>
+                </td></tr>
+                <tr><td style="background: #0a0a0a; padding: 40px 32px;">
+                  <h1 style="font-size: 24px; color: #ffffff; margin: 0 0 8px; font-weight: 700;">✓ Uppdraget har markerats som slutfört</h1>
+                  <p style="color: #a0a0a0; font-size: 15px; line-height: 1.7; margin: 0 0 28px;">
+                    Hej <strong style="color: #ffffff;">${safeFreelancerName}</strong>, uppdraget nedan är nu markerat som slutfört. Bra jobbat!
+                  </p>
+                  <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
+                    <p style="margin: 0 0 4px; color: #888888; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Uppdrag</p>
+                    <p style="margin: 0 0 12px; color: #ffffff; font-size: 16px; font-weight: 600;">${safeTitle}</p>
+                    <p style="margin: 0; color: #a0a0a0; font-size: 14px;">Kund: ${safeCustomerName}</p>
+                  </div>
+                  <div style="text-align: center;">
+                    <a href="https://frilanshem.lovable.app/dashboard" style="display: inline-block; background: #ffffff; color: #000000; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px;">Gå till Dashboard →</a>
+                  </div>
+                </td></tr>
+                <tr><td style="background: #000000; border-radius: 0 0 16px 16px; padding: 24px 32px; text-align: center; border-top: 1px solid #222;">
+                  <p style="margin: 0 0 4px; color: #ffffff; font-size: 14px; font-weight: 600;">Frilanshem</p>
+                  <p style="margin: 0; color: #666666; font-size: 12px; letter-spacing: 1px; text-transform: uppercase;">Din väg till rätt frilansare</p>
+                </td></tr>
+              </table>
+            </td></tr>
+          </table>
+        </body>
+        </html>
+      `;
+
+      try {
+        await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${RESEND_API_KEY}`,
+          },
+          body: JSON.stringify({
+            from: "Frilanshem <noreply@frilanshem.se>",
+            to: [data.freelancerEmail],
+            subject: `✓ Uppdraget "${safeTitle}" är nu slutfört`,
+            html: freelancerEmailHtml,
+          }),
+        });
+        console.log("Completion notification email sent to freelancer");
+      } catch (e) {
+        console.error("Error sending freelancer completion email:", e);
+      }
     }
 
     return new Response(JSON.stringify({ success: true, data: emailResponse }), {

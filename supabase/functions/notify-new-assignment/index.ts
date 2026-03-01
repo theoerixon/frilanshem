@@ -2,9 +2,6 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
-const ELKS_API_USERNAME = Deno.env.get("ELKS_API_USERNAME");
-const ELKS_API_PASSWORD = Deno.env.get("ELKS_API_PASSWORD");
-const ELKS_SENDER = Deno.env.get("ELKS_SENDER") || "Frilanshem";
 
 const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/logo.png";
 
@@ -32,27 +29,6 @@ function escapeHtml(text: string): string {
     .replace(/'/g, "&#039;");
 }
 
-async function sendSms(to: string, message: string) {
-  if (!ELKS_API_USERNAME || !ELKS_API_PASSWORD) {
-    console.log("46elks not configured, skipping SMS");
-    return;
-  }
-  try {
-    const res = await fetch("https://api.46elks.com/a1/sms", {
-      method: "POST",
-      headers: {
-        Authorization: "Basic " + btoa(`${ELKS_API_USERNAME}:${ELKS_API_PASSWORD}`),
-        "Content-Type": "application/x-www-form-urlencoded",
-      },
-      body: new URLSearchParams({ from: ELKS_SENDER, to, message }),
-    });
-    if (!res.ok) console.error("46elks SMS error:", await res.text());
-    else console.log("SMS sent to", to);
-  } catch (e) {
-    console.error("SMS send error:", e);
-  }
-}
-
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -69,7 +45,7 @@ serve(async (req) => {
 
     let query = supabase
       .from("freelancer_notification_preferences")
-      .select("*, freelancer_profiles!inner(email, phone, full_name)")
+      .select("*, freelancer_profiles!inner(email, full_name)")
 
     const { data: prefs, error } = await query;
 
@@ -159,12 +135,6 @@ serve(async (req) => {
         } catch (e) {
           console.error("Email error:", e);
         }
-      }
-
-      if (pref.notify_sms && profile.phone) {
-        const smsMsg = `Nytt uppdrag på Frilanshem: "${data.title.slice(0, 80)}"${location ? ` i ${location}` : ""}. Se mer: https://frilanshem.lovable.app/dashboard`;
-        await sendSms(profile.phone, smsMsg);
-        sentCount++;
       }
     }
 
