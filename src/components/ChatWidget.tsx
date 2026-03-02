@@ -66,7 +66,7 @@ const MessageSkeleton = () => (
     className="flex gap-3"
   >
     <div className="w-9 h-9 rounded-xl overflow-hidden flex-shrink-0 ring-1 ring-white/10 shadow-lg">
-      <video src={chatbotAvatarVideo} autoPlay loop muted playsInline className="w-full h-full object-cover scale-125" />
+      <video src={chatbotAvatarVideo} autoPlay loop muted playsInline webkit-playsinline="" className="w-full h-full object-cover scale-125" />
     </div>
     <div className="bg-[#141416] border border-white/[0.06] px-4 py-4 rounded-2xl rounded-tl-md shadow-[0_2px_8px_rgba(0,0,0,0.3)] space-y-2.5 min-w-[220px]">
       <Skeleton className="h-4 w-[180px] bg-white/10" />
@@ -389,6 +389,8 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                 loop 
                 muted 
                 playsInline
+                // @ts-ignore webkit-playsinline for iOS Safari
+                webkit-playsinline=""
                 className="w-full h-full object-cover scale-125"
               />
             </div>
@@ -418,6 +420,8 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                     loop 
                     muted 
                     playsInline
+                    // @ts-ignore webkit-playsinline for iOS Safari
+                    webkit-playsinline=""
                     className="w-full h-full object-cover scale-125" 
                   />
                 </div>
