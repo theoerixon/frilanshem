@@ -1,0 +1,1 @@
+ALTER FUNCTION public.claim_trial_spot() SET search_path = public;

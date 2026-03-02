@@ -1226,6 +1226,7 @@ export type Database = {
         Args: { p_assignment_id: string }
         Returns: boolean
       }
+      claim_trial_spot: { Args: never; Returns: boolean }
       create_conversation_for_assignment: {
         Args: {
           p_assignment_id: string

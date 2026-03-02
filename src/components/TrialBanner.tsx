@@ -1,11 +1,13 @@
 import { motion } from "framer-motion";
-import { Sparkles, Clock } from "lucide-react";
+import { Sparkles, Clock, Users } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { useTrialStatus } from "@/hooks/useTrialStatus";
 
 const TrialBanner = () => {
   const [hoursLeft, setHoursLeft] = useState(0);
   const [minutesLeft, setMinutesLeft] = useState(0);
+  const { available, remaining, loading } = useTrialStatus();
 
   useEffect(() => {
     const update = () => {
@@ -20,6 +22,9 @@ const TrialBanner = () => {
     const interval = setInterval(update, 60000);
     return () => clearInterval(interval);
   }, []);
+
+  // Don't render if trial is no longer available or still loading
+  if (loading || !available) return null;
 
   return (
     <motion.div
@@ -37,11 +42,19 @@ const TrialBanner = () => {
               <span className="text-white font-semibold">30 dagars gratis provperiod</span>
               {" "}— Testa Standard eller Pro utan kostnad. Ingen bindningstid.
             </p>
-            <div className="flex items-center justify-center md:justify-start gap-1.5 mt-1.5">
-              <Clock className="w-3.5 h-3.5 text-[#A1A1A6]" />
-              <span className="text-xs text-[#A1A1A6] font-medium">
-                Erbjudandet gäller idag — {hoursLeft}h {minutesLeft}m kvar
-              </span>
+            <div className="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3 mt-1.5">
+              <div className="flex items-center gap-1.5">
+                <Users className="w-3.5 h-3.5 text-[#C9A84C]" />
+                <span className="text-xs text-[#C9A84C] font-semibold">
+                  {remaining} av 500 platser kvar
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 text-[#A1A1A6]" />
+                <span className="text-xs text-[#A1A1A6] font-medium">
+                  Erbjudandet gäller idag — {hoursLeft}h {minutesLeft}m kvar
+                </span>
+              </div>
             </div>
           </div>
         </div>
