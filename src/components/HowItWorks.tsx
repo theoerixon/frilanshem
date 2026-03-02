@@ -132,13 +132,29 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
+    // Safari requires muted to be set programmatically for autoplay
+    video.muted = true;
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
     video.load();
     const tryPlay = () => {
-      video.play().catch(() => {});
+      if (video.paused) {
+        video.play().catch(() => {});
+      }
     };
     tryPlay();
+    // Fallback: retry on user interaction (iOS Safari)
     document.addEventListener("touchstart", tryPlay, { once: true });
-    return () => document.removeEventListener("touchstart", tryPlay);
+    // Fallback: retry when video becomes visible
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) tryPlay(); },
+      { threshold: 0.1 }
+    );
+    observer.observe(video);
+    return () => {
+      document.removeEventListener("touchstart", tryPlay);
+      observer.disconnect();
+    };
   }, []);
 
   return (
@@ -173,6 +189,8 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
             loop
             muted
             playsInline
+            // @ts-ignore webkit-playsinline for iOS Safari
+            webkit-playsinline=""
             preload="auto"
             className="w-full h-full object-cover scale-125"
           >
