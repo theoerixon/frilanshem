@@ -32,6 +32,12 @@ serve(async (req) => {
     Deno.env.get("SUPABASE_ANON_KEY") ?? ""
   );
 
+  const supabaseAdmin = createClient(
+    Deno.env.get("SUPABASE_URL") ?? "",
+    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
+    { auth: { persistSession: false } }
+  );
+
   try {
     const { plan, freelancerEmail, freelancerName } = await req.json();
 
@@ -57,22 +63,20 @@ serve(async (req) => {
       throw new Error("Email is required");
     }
 
-    const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") || "", {
-      apiVersion: "2025-08-27.basil",
-    });
-
-    // Check if Stripe customer exists
-    const customers = await stripe.customers.list({ email: userEmail, limit: 1 });
-    let customerId: string | undefined;
-    
-    if (customers.data.length > 0) {
-      customerId = customers.data[0].id;
+    // Determine trial period - only if spots remain (bas/pro only)
+    let trialDays: number | undefined;
+    if (plan === "bas" || plan === "pro") {
+      const { data: claimed, error: claimErr } = await supabaseAdmin.rpc("claim_trial_spot");
+      if (claimErr) {
+        console.error("Error claiming trial spot:", claimErr);
+      }
+      if (claimed) {
+        trialDays = 30;
+        console.log("Trial spot claimed successfully");
+      } else {
+        console.log("No trial spots remaining, proceeding without trial");
+      }
     }
-
-    const origin = req.headers.get("origin") || "https://frilanshem.lovable.app";
-
-    // Determine trial period (30 days for bas and pro, none for premium)
-    const trialDays = (plan === "bas" || plan === "pro") ? 30 : undefined;
 
     // Create checkout session for subscription
     const sessionParams: any = {

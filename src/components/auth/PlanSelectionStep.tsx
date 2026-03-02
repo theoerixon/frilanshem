@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { SUBSCRIPTION_PLANS, SubscriptionPlanId } from "@/lib/subscriptionPlans";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
+import { useTrialStatus } from "@/hooks/useTrialStatus";
 
 interface PlanSelectionStepProps {
   userEmail: string;
@@ -14,6 +15,7 @@ const PlanSelectionStep = ({ userEmail, userName }: PlanSelectionStepProps) => {
   const [selectedPlan, setSelectedPlan] = useState<SubscriptionPlanId | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { available: trialAvailable, remaining: trialRemaining } = useTrialStatus();
 
   const handleContinueToPayment = async () => {
     if (!selectedPlan) return;
