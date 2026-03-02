@@ -123,6 +123,7 @@ const AboutUs = () => {
             // @ts-ignore webkit-playsinline for iOS Safari
             webkit-playsinline=""
             preload="auto"
+            poster="/images/about-hero-poster.webp"
             className={`w-full h-full object-cover transition-opacity duration-1000 ${videoLoaded ? 'opacity-100' : 'opacity-0'}`}
           >
             <source src={aboutHeroVideoWebm} type="video/webm" />
