@@ -268,6 +268,74 @@ serve(async (req) => {
         break;
       }
 
+      case "invoice.paid": {
+        const invoice = event.data.object as Stripe.Invoice;
+        const customerId = invoice.customer as string;
+        const customer = await stripe.customers.retrieve(customerId) as Stripe.Customer;
+        const email = customer.email;
+
+        if (email && invoice.lines?.data?.length > 0) {
+          const lineItem = invoice.lines.data[0];
+          const productId = lineItem.price?.product as string;
+          const plan = PRODUCTS[productId as keyof typeof PRODUCTS] || "bas";
+          const planLabel = plan === "premium" ? "Premium" : plan === "pro" ? "Pro" : "Standard";
+          const amountPaid = (invoice.amount_paid / 100).toFixed(2).replace(".", ",");
+          const currency = (invoice.currency || "sek").toUpperCase();
+          const invoiceDate = new Date((invoice.created || 0) * 1000);
+          const formattedDate = invoiceDate.toLocaleDateString("sv-SE", { year: "numeric", month: "long", day: "numeric" });
+          const periodEnd = lineItem.period?.end ? new Date(lineItem.period.end * 1000).toLocaleDateString("sv-SE", { year: "numeric", month: "long", day: "numeric" }) : null;
+          const invoiceNumber = invoice.number || invoice.id;
+
+          await resend.emails.send({
+            from: "Frilanshem <noreply@frilanshem.se>",
+            to: [email],
+            subject: `Kvitto – ${planLabel}-abonnemanget | Frilanshem`,
+            html: darkEmailWrapper(
+              "Kvitto",
+              `Tack för din betalning! Här är ditt kvitto för ${planLabel}-abonnemanget.`,
+              `
+              <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
+                <table cellpadding="0" cellspacing="0" style="width: 100%;">
+                  <tr>
+                    <td style="padding: 10px 0; color: #888888; font-size: 13px; border-bottom: 1px solid #222;">Kvittonummer</td>
+                    <td style="padding: 10px 0; color: #ffffff; font-size: 13px; text-align: right; border-bottom: 1px solid #222; font-family: 'SF Mono', monospace;">${invoiceNumber}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 10px 0; color: #888888; font-size: 13px; border-bottom: 1px solid #222;">Datum</td>
+                    <td style="padding: 10px 0; color: #ffffff; font-size: 13px; text-align: right; border-bottom: 1px solid #222;">${formattedDate}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 10px 0; color: #888888; font-size: 13px; border-bottom: 1px solid #222;">Produkt</td>
+                    <td style="padding: 10px 0; color: #ffffff; font-size: 13px; text-align: right; border-bottom: 1px solid #222; font-weight: 600;">${planLabel}-abonnemang</td>
+                  </tr>
+                  ${periodEnd ? `<tr>
+                    <td style="padding: 10px 0; color: #888888; font-size: 13px; border-bottom: 1px solid #222;">Nästa fakturadatum</td>
+                    <td style="padding: 10px 0; color: #ffffff; font-size: 13px; text-align: right; border-bottom: 1px solid #222;">${periodEnd}</td>
+                  </tr>` : ""}
+                </table>
+              </div>
+
+              <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 28px; text-align: center; margin-bottom: 24px;">
+                <p style="margin: 0 0 4px; color: #888888; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Betalt belopp</p>
+                <p style="margin: 0; color: #ffffff; font-size: 32px; font-weight: 800;">${amountPaid} ${currency}</p>
+              </div>
+
+              <div style="text-align: center; margin-bottom: 24px;">
+                <a href="https://frilanshem.lovable.app/dashboard" style="display: inline-block; background: #ffffff; color: #000000; padding: 14px 36px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px;">Gå till din dashboard →</a>
+              </div>
+
+              <p style="color: #666666; font-size: 12px; line-height: 1.6; margin: 0; text-align: center;">
+                Om du har frågor om denna betalning, kontakta oss på
+                <a href="mailto:support@frilanshem.se" style="color: #ffffff; text-decoration: none; font-weight: 600;">support@frilanshem.se</a>
+              </p>
+              `
+            ),
+          });
+          logStep("Receipt email sent", { email, plan: planLabel, amount: amountPaid });
+        }
+        break;
+      }
+
       case "invoice.payment_failed": {
         const invoice = event.data.object as Stripe.Invoice;
         const customerId = invoice.customer as string;
@@ -278,7 +346,7 @@ serve(async (req) => {
           await resend.emails.send({
             from: "Frilanshem <noreply@frilanshem.se>",
             to: [email],
-            subject: "Betalning misslyckades - Frilanshem",
+            subject: "Betalning misslyckades – Frilanshem",
             html: darkEmailWrapper(
               "Betalning misslyckades",
               "Vi kunde tyvärr inte genomföra betalningen för ditt Frilanshem-abonnemang.",
