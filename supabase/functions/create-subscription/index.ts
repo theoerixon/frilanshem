@@ -63,6 +63,18 @@ serve(async (req) => {
       throw new Error("Email is required");
     }
 
+    // Initialize Stripe
+    const stripeKey = Deno.env.get("STRIPE_SECRET_KEY");
+    if (!stripeKey) throw new Error("STRIPE_SECRET_KEY is not set");
+    const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
+
+    // Check if customer already exists in Stripe
+    const customers = await stripe.customers.list({ email: userEmail, limit: 1 });
+    let customerId: string | undefined;
+    if (customers.data.length > 0) {
+      customerId = customers.data[0].id;
+    }
+
     // Determine trial period - only if spots remain (bas/pro only)
     let trialDays: number | undefined;
     if (plan === "bas" || plan === "pro") {
@@ -77,6 +89,8 @@ serve(async (req) => {
         console.log("No trial spots remaining, proceeding without trial");
       }
     }
+
+    const origin = req.headers.get("origin") || "https://frilanshem.lovable.app";
 
     // Create checkout session for subscription
     const sessionParams: any = {
