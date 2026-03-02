@@ -163,7 +163,7 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
             muted
             playsInline
             preload="auto"
-            className="w-8 h-8 md:w-9 md:h-9 object-contain rounded-full"
+            className="w-full h-full object-cover scale-125"
           />
           
           <AnimatePresence>
