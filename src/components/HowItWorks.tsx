@@ -1,11 +1,12 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import TypewriterText from "./TypewriterText";
-import { FileText, Users, MessageSquare, CheckCircle } from "lucide-react";
+import { Users, MessageSquare, CheckCircle } from "lucide-react";
+import step1Video from "@/assets/step1-icon.webm";
 
 const steps = [
   {
-    icon: FileText,
+    video: step1Video,
     title: "Ansökan",
     description: "Fyll i vårt enkla projektformulär där du tydligt anger:",
     bullets: [
@@ -112,7 +113,7 @@ interface StepCardProps {
 }
 
 const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, onHoverEnd }: StepCardProps) => {
-  const IconComponent = step.icon;
+  const IconComponent = 'icon' in step ? step.icon : null;
 
   return (
     <div className="relative group">
@@ -140,15 +141,26 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
                 : "bg-secondary border border-border"
           }`}
         >
-          <motion.div
-            initial="initial"
-            animate={isHovered ? "hover" : "initial"}
-            whileTap="tap"
-            variants={iconAnimations}
-            transition={{ duration: 0.5 }}
-          >
-            <IconComponent className="w-6 h-6 md:w-7 md:h-7 text-foreground" strokeWidth={1.5} />
-          </motion.div>
+          {'video' in step && step.video ? (
+            <video
+              src={step.video}
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="w-8 h-8 md:w-9 md:h-9 object-contain"
+            />
+          ) : IconComponent ? (
+            <motion.div
+              initial="initial"
+              animate={isHovered ? "hover" : "initial"}
+              whileTap="tap"
+              variants={iconAnimations}
+              transition={{ duration: 0.5 }}
+            >
+              <IconComponent className="w-6 h-6 md:w-7 md:h-7 text-foreground" strokeWidth={1.5} />
+            </motion.div>
+          ) : null}
           
           <AnimatePresence>
             {(isActive || isCurrent || isHovered) && (
