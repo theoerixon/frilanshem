@@ -15,8 +15,8 @@ function ExpiryBadge({ expiresAt }: { expiresAt: string | null }) {
   const days = getDaysRemaining(expiresAt);
   if (days === null) return null;
 
-  const isUrgent = days <= 2;
-  const isWarning = days <= 4;
+  const isUrgent = days <= 3;
+  const isWarning = days <= 7;
 
   return (
     <TooltipProvider delayDuration={300}>
@@ -36,8 +36,8 @@ function ExpiryBadge({ expiresAt }: { expiresAt: string | null }) {
           </span>
         </TooltipTrigger>
         <TooltipContent side="bottom" className="max-w-[260px] text-xs leading-relaxed">
-          <p className="font-semibold mb-1">Uppdrag utgår efter 7 dagar</p>
-          <p>Uppdragsgivaren får ett mejl att bekräfta att uppdraget fortfarande är aktuellt. Om ingen bekräftelse sker inom 24 timmar tas uppdraget bort automatiskt.</p>
+          <p className="font-semibold mb-1">Uppdrag utgår efter 30 dagar</p>
+          <p>3 dagar innan utgång skickas ett mejl till uppdragsgivaren med möjlighet att förlänga annonsen ytterligare 30 dagar. Om ingen bekräftelse sker tas uppdraget bort automatiskt.</p>
         </TooltipContent>
       </Tooltip>
     </TooltipProvider>
