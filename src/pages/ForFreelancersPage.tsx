@@ -115,9 +115,9 @@ const ForFreelancersPage = () => {
               <source src={freelancerHeroVideo} type="video/mp4" />
             </video>
             {/* Dark overlay for contrast */}
-            <div className="absolute inset-0 bg-black/30" />
+            <div className="absolute inset-0 bg-black/45" />
             {/* Bottom fade into content */}
-            <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#0F0F10] via-[#0F0F10]/60 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[#0F0F10] via-[#0F0F10]/70 to-transparent" />
           </section>
 
           {/* Text Content */}
@@ -125,7 +125,7 @@ const ForFreelancersPage = () => {
             <div className="container-custom px-5 md:px-8">
               <div className="max-w-3xl mx-auto text-center">
                 <motion.span
-                  className="inline-block text-[11px] md:text-xs font-semibold uppercase tracking-[0.25em] text-[#86868B] mb-4 md:mb-6"
+                  className="inline-block text-[11px] md:text-xs font-semibold uppercase tracking-[0.25em] text-[#A1A1A6] mb-4 md:mb-6"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7, ease: "easeOut" }}
@@ -141,7 +141,7 @@ const ForFreelancersPage = () => {
                   Bygg din karriär med Frilanshem
                 </motion.h1>
                 <motion.p
-                  className="text-[15px] md:text-lg font-normal text-[#A1A1A6] leading-[1.6] max-w-xl mx-auto"
+                  className="text-[15px] md:text-lg font-normal text-[#BCBCC4] leading-[1.6] max-w-xl mx-auto"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7, delay: 0.4 }}
