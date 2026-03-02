@@ -69,7 +69,7 @@
         "@type": "ContactPoint",
         "contactType": "customer service",
         "availableLanguage": "Swedish",
-        "email": "kontakt@frilanshem.se"
+        "email": "support@frilanshem.se"
       }
     }
     </script>
@@ -94,11 +94,68 @@
       "name": "Frilanshem",
       "description": "Förmedling av kvalitetsgranskade frilansare till företag och privatpersoner",
       "url": "https://frilanshem.se",
+      "email": "support@frilanshem.se",
       "areaServed": {
         "@type": "Country",
         "name": "Sverige"
       },
       "serviceType": ["Frilansförmedling", "Rekrytering", "Konsulttjänster"]
+    }
+    </script>
+
+    <!-- Structured Data: SiteNavigationElement for Google sitelinks -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "itemListElement": [
+        {
+          "@type": "SiteNavigationElement",
+          "position": 1,
+          "name": "Hem",
+          "url": "https://frilanshem.se/"
+        },
+        {
+          "@type": "SiteNavigationElement",
+          "position": 2,
+          "name": "För frilansare",
+          "url": "https://frilanshem.se/for-frilansare"
+        },
+        {
+          "@type": "SiteNavigationElement",
+          "position": 3,
+          "name": "Om oss",
+          "url": "https://frilanshem.se/om-oss"
+        },
+        {
+          "@type": "SiteNavigationElement",
+          "position": 4,
+          "name": "Kontakta oss",
+          "url": "https://frilanshem.se/kontakt"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Structured Data: ContactPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ContactPage",
+      "name": "Kontakta Frilanshem",
+      "url": "https://frilanshem.se/kontakt",
+      "description": "Kontakta oss via formuläret eller mejla support@frilanshem.se",
+      "mainEntity": {
+        "@type": "Organization",
+        "name": "Frilanshem",
+        "email": "support@frilanshem.se",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer service",
+          "email": "support@frilanshem.se",
+          "availableLanguage": "Swedish"
+        }
+      }
     }
     </script>
 </head>
