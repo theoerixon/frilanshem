@@ -115,6 +115,20 @@ interface StepCardProps {
 }
 
 const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, onHoverEnd }: StepCardProps) => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.load();
+    const tryPlay = () => {
+      video.play().catch(() => {});
+    };
+    tryPlay();
+    document.addEventListener("touchstart", tryPlay, { once: true });
+    return () => document.removeEventListener("touchstart", tryPlay);
+  }, []);
+
   return (
     <div className="relative group">
       <motion.div 
@@ -142,11 +156,13 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
           }`}
         >
           <video
+            ref={videoRef}
             src={step.video}
             autoPlay
             loop
             muted
             playsInline
+            preload="auto"
             className="w-12 h-12 md:w-14 md:h-14 object-contain"
           />
           
