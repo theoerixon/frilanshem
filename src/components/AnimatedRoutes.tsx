@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import useSmoothScroll from "@/hooks/useSmoothScroll";
 
@@ -47,6 +47,7 @@ export default function AnimatedRoutes() {
           <Route path="/prenumeration/tack" element={<SubscriptionSuccess />} />
           <Route path="/logga-ut" element={<Logout />} />
           <Route path="/verifierad" element={<VerificationSuccess />} />
+          <Route path="/kontakt" element={<Navigate to="/#kontakt" replace />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
