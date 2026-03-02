@@ -3,6 +3,7 @@ import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import TypewriterText from "./TypewriterText";
 import { Users, MessageSquare, CheckCircle } from "lucide-react";
 import step1Video from "@/assets/step1-icon.webm";
+import step2Video from "@/assets/step2-icon.webm";
 
 const steps = [
   {
@@ -17,7 +18,7 @@ const steps = [
     descriptionAfter: "Ditt uppdrag publiceras direkt och blir tillgängligt för relevanta konsulter och frilansare. Du notifieras i realtid när någon accepterar ditt uppdrag.",
   },
   {
-    icon: Users,
+    video: step2Video,
     title: "Matchning",
     description: "Efter frilansarens acceptans möjliggörs professionell dialog via chatt eller telefon. Ni godkänner eller avböjer – vid ömsesidig bekräftelse etableras ett bindande uppdragsavtal med omedelbar verkan.",
   },
