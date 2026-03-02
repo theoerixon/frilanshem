@@ -133,7 +133,7 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
         transition={{ delay: index * 0.1, duration: 0.5 }}
       >
         <div 
-          className={`w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center mb-4 md:mb-6 relative overflow-visible transition-all duration-300 ${
+          className={`w-20 h-20 md:w-24 md:h-24 rounded-full flex items-center justify-center mb-4 md:mb-6 relative overflow-hidden transition-all duration-300 ${
             isActive || isCurrent
               ? "bg-foreground/15 border border-foreground/25"
               : isHovered 
@@ -147,7 +147,7 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
             loop
             muted
             playsInline
-            className="w-8 h-8 md:w-9 md:h-9 object-contain"
+            className="w-12 h-12 md:w-14 md:h-14 object-contain"
           />
           
           <AnimatePresence>
