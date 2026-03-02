@@ -1,9 +1,10 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import TypewriterText from "./TypewriterText";
-import { Users, MessageSquare, CheckCircle } from "lucide-react";
+import { CheckCircle } from "lucide-react";
 import step1Video from "@/assets/step1-icon.webm";
 import step2Video from "@/assets/step2-icon.webm";
+import step3Video from "@/assets/step3-icon.webm";
 
 const steps = [
   {
@@ -23,7 +24,7 @@ const steps = [
     description: "Efter frilansarens acceptans möjliggörs professionell dialog via chatt eller telefon. Ni godkänner eller avböjer – vid ömsesidig bekräftelse etableras ett bindande uppdragsavtal med omedelbar verkan.",
   },
   {
-    icon: MessageSquare,
+    video: step3Video,
     title: "Utförande",
     description: "Samarbeta sömlöst via chatt, video- eller telefonmöten – alltid med er i centrum. Full kontroll över uppdragets alla faser ligger i era händer. Vid minsta behov av stöd når ni Frilanshems prioriterade support inom kortast möjliga tid – vi finns där för att ni ska kunna fokusera på resultatet.",
   },
