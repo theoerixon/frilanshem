@@ -18,7 +18,6 @@ serve(async (req) => {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
     );
 
-    // Find assignment by token
     const { data: assignment, error: findError } = await supabase
       .from("assignments")
       .select("id, title, status, confirmed_at")
@@ -45,8 +44,8 @@ serve(async (req) => {
       });
     }
 
-    // Confirm: reset expiration for another 7 days, clear sent flags so cycle can repeat
-    const newExpiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
+    // Confirm: reset expiration for another 30 days, clear sent flags so cycle can repeat
+    const newExpiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
 
     const { error: updateError } = await supabase
       .from("assignments")
@@ -58,7 +57,7 @@ serve(async (req) => {
       })
       .eq("id", assignment.id);
 
-    return new Response(renderPage("Bekräftat!", `Ditt uppdrag "${assignment.title}" är nu aktivt i ytterligare 7 dagar.`, true), {
+    return new Response(renderPage("Bekräftat!", `Ditt uppdrag "${assignment.title}" är nu aktivt i ytterligare 30 dagar.`, true), {
       headers: { "Content-Type": "text/html; charset=utf-8" },
     });
   } catch (error: any) {

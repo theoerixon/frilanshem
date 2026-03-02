@@ -1,0 +1,1 @@
+ALTER TABLE public.assignments ALTER COLUMN expires_at SET DEFAULT (now() + '30 days'::interval);
