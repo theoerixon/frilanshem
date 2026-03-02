@@ -164,26 +164,77 @@ serve(async (req) => {
           // Send welcome email for new subscriptions
           if (event.type === "customer.subscription.created") {
             const planLabel = plan === "premium" ? "Premium" : plan === "pro" ? "Pro" : "Standard";
+            const isPriorityPlan = plan === "pro" || plan === "premium";
+
+            const prioritySupportBlock = isPriorityPlan ? `
+                <div style="background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%); border: 1px solid #C9A84C; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
+                  <div style="display: flex; align-items: center; margin-bottom: 12px;">
+                    <span style="font-size: 18px; margin-right: 8px;">⭐</span>
+                    <p style="margin: 0; color: #C9A84C; font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700;">Prioriterad support ingår</p>
+                  </div>
+                  <p style="color: #a0a0a0; font-size: 14px; line-height: 1.7; margin: 0 0 16px;">
+                    Som ${planLabel}-medlem har du tillgång till vår prioriterade support. Kontakta oss direkt för snabbare hjälp:
+                  </p>
+                  <table cellpadding="0" cellspacing="0" style="width: 100%;">
+                    <tr><td style="padding: 6px 0;">
+                      <a href="mailto:theoerixon@frilanshem.se" style="color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none;">📧 theoerixon@frilanshem.se</a>
+                    </td></tr>
+                    <tr><td style="padding: 6px 0;">
+                      <a href="mailto:jonasenglund@frilanshem.se" style="color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none;">📧 jonasenglund@frilanshem.se</a>
+                    </td></tr>
+                  </table>
+                </div>
+            ` : '';
+
             await resend.emails.send({
               from: "Frilanshem <noreply@frilanshem.se>",
               to: [email],
-              subject: "Välkommen till Frilanshem!",
+              subject: `Välkommen till Frilanshem – ${planLabel}-abonnemanget är aktiverat! 🎉`,
               html: darkEmailWrapper(
-                "Välkommen till Frilanshem!",
-                "Tack för att du valt att bli en del av Frilanshem. Du har nu tillgång till vår plattform och kan börja ta emot uppdrag.",
+                `Välkommen till Frilanshem! 🎉`,
+                `Vad kul att du har valt Frilanshem som din plattform – vi är glada att ha dig ombord!`,
                 `
-                <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 24px; margin-bottom: 28px;">
-                  <p style="margin: 0 0 4px; color: #888888; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Din plan</p>
-                  <p style="margin: 0; color: #ffffff; font-size: 20px; font-weight: 700;">${planLabel}</p>
+                <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
+                  <p style="margin: 0 0 4px; color: #888888; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Ditt abonnemang</p>
+                  <p style="margin: 0; color: #ffffff; font-size: 22px; font-weight: 700;">${planLabel}</p>
                 </div>
-                <p style="color: #a0a0a0; font-size: 15px; line-height: 1.7; margin: 0 0 16px;">
-                  Vi ser fram emot att hjälpa dig växa och hitta spännande uppdrag. Om du har några frågor, tveka inte att kontakta oss på
-                  <a href="mailto:support@frilanshem.se" style="color: #ffffff; font-weight: 600; text-decoration: none;">support@frilanshem.se</a>.
-                </p>
+
+                <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
+                  <p style="margin: 0 0 12px; color: #888888; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Så fungerar din dashboard</p>
+                  <table cellpadding="0" cellspacing="0" style="width: 100%;">
+                    <tr><td style="padding: 10px 0; color: #a0a0a0; font-size: 14px; line-height: 1.6; border-bottom: 1px solid #222;">
+                      <strong style="color: #ffffff;">📋 Uppdrag</strong><br/>Se tillgängliga uppdrag som matchar dina kategorier och acceptera dem direkt i dashboarden.
+                    </td></tr>
+                    <tr><td style="padding: 10px 0; color: #a0a0a0; font-size: 14px; line-height: 1.6; border-bottom: 1px solid #222;">
+                      <strong style="color: #ffffff;">💬 Kundkontakt</strong><br/>Kommunicera med kunder via vår inbyggda chatt för att diskutera uppdragsdetaljer och priser.
+                    </td></tr>
+                    <tr><td style="padding: 10px 0; color: #a0a0a0; font-size: 14px; line-height: 1.6; border-bottom: 1px solid #222;">
+                      <strong style="color: #ffffff;">👤 Profil</strong><br/>Komplettera din profil med bio, profilbild och portfolio för att göra ett starkt intryck på potentiella kunder.
+                    </td></tr>
+                    <tr><td style="padding: 10px 0; color: #a0a0a0; font-size: 14px; line-height: 1.6;">
+                      <strong style="color: #ffffff;">📊 Prenumeration</strong><br/>Hantera ditt abonnemang, se användningsstatistik och uppgradera din plan när du behöver.
+                    </td></tr>
+                  </table>
+                </div>
+
+                ${prioritySupportBlock}
+
+                <div style="text-align: center; margin-bottom: 28px;">
+                  <a href="https://frilanshem.lovable.app/dashboard" style="display: inline-block; background: #ffffff; color: #000000; padding: 14px 36px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px;">Gå till din dashboard →</a>
+                </div>
+
+                <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 20px; margin-bottom: 16px; text-align: center;">
+                  <p style="color: #a0a0a0; font-size: 14px; line-height: 1.7; margin: 0;">
+                    Har du frågor? Kontakta oss på
+                    <a href="mailto:support@frilanshem.se" style="color: #ffffff; font-weight: 600; text-decoration: none;">support@frilanshem.se</a>
+                    eller chatta direkt med vår AI-assistent på
+                    <a href="https://frilanshem.lovable.app" style="color: #ffffff; font-weight: 600; text-decoration: none;">frilanshem.lovable.app</a> 💬
+                  </p>
+                </div>
                 `
               ),
             });
-            logStep("Welcome email sent", { email });
+            logStep("Welcome email sent", { email, plan: planLabel });
           }
         }
         break;
