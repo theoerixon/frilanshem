@@ -104,10 +104,19 @@ const loadMessages = (): Message[] => {
 
 export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<Message[]>(loadMessages);
+  const [messages, setMessages] = useState<Message[]>([DEFAULT_MESSAGE]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [showQuickReplies, setShowQuickReplies] = useState(() => loadMessages().length === 1);
+  const [showQuickReplies, setShowQuickReplies] = useState(true);
+
+  // Reset conversation every time the chat is opened
+  useEffect(() => {
+    if (isOpen) {
+      setMessages([DEFAULT_MESSAGE]);
+      setInput("");
+      setShowQuickReplies(true);
+    }
+  }, [isOpen]);
   
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -188,14 +197,7 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
     triggerHapticFeedback();
   }, [playNotificationSound, triggerHapticFeedback]);
 
-  // Save messages to localStorage
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
-    } catch {
-      // Ignore storage errors
-    }
-  }, [messages]);
+  // No longer persisting chat history - fresh conversation on every open
 
 
   // Scroll to bottom when messages change with smooth animation
