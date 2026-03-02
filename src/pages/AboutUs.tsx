@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import PageTransition from "@/components/PageTransition";
 import Header from "@/components/Header";
 import ScrollReveal from "@/components/ScrollReveal";
@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import FreelancerSignupModal from "@/components/FreelancerSignupModal";
 import RequestFreelancerModal from "@/components/RequestFreelancerModal";
 import SEO from "@/components/SEO";
+import aboutHeroVideoWebm from "@/assets/about-hero-video.webm";
 
 const coreValues = [
   {
@@ -35,10 +36,72 @@ const coreValues = [
 const AboutUs = () => {
   const [isSignupModalOpen, setIsSignupModalOpen] = useState(false);
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
+  const [videoLoaded, setVideoLoaded] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    setVideoLoaded(false);
+
+    const playVideo = async () => {
+      try {
+        video.muted = true;
+        await video.play();
+      } catch (err) {
+        console.log("Autoplay blocked, video will show as background");
+      }
+    };
+
+    const onReady = () => {
+      setVideoLoaded(true);
+      playVideo();
+    };
+
+    const onError = () => {
+      setVideoLoaded(true);
+    };
+
+    video.addEventListener("canplay", onReady);
+    video.addEventListener("loadeddata", onReady);
+    video.addEventListener("error", onError);
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
+    video.load();
+
+    if (video.readyState >= 3) {
+      onReady();
+    }
+
+    // Fallback: retry on user interaction (iOS Safari)
+    const tryPlay = () => { if (video.paused) video.play().catch(() => {}); };
+    document.addEventListener("touchstart", tryPlay, { once: true });
+
+    // Fallback: retry when video becomes visible
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) tryPlay(); },
+      { threshold: 0.1 }
+    );
+    observer.observe(video);
+
+    const timeout = setTimeout(() => {
+      if (!videoLoaded) setVideoLoaded(true);
+    }, 5000);
+
+    return () => {
+      video.removeEventListener("canplay", onReady);
+      video.removeEventListener("loadeddata", onReady);
+      video.removeEventListener("error", onError);
+      document.removeEventListener("touchstart", tryPlay);
+      observer.disconnect();
+      clearTimeout(timeout);
+    };
+  }, []);
 
   return (
     <PageTransition>
-      <div className="min-h-screen">
+      <div className="min-h-screen bg-[#0F0F10]">
         <SEO
           title="Om oss – Frilanshem"
           description="Frilanshem kopplar ihop företag och privatpersoner med kvalitetsgranskade frilansare i Sverige. Läs om vår vision och kärnvärden."
@@ -49,31 +112,52 @@ const AboutUs = () => {
         />
       
       <main>
-        {/* Hero Section */}
-        <section className="pt-24 pb-10">
-          <div className="container-custom">
-            <div className="max-w-4xl mx-auto text-center">
-                <motion.span
-                className="text-sm font-medium text-[#A1A1A6] uppercase tracking-wider"
+        {/* Cinematic Video Header */}
+        <section className="relative w-full h-[65vh] md:h-[75vh] overflow-hidden bg-[#0F0F10]">
+          <video
+            ref={videoRef}
+            key="about-hero"
+            loop
+            muted
+            playsInline
+            // @ts-ignore webkit-playsinline for iOS Safari
+            webkit-playsinline=""
+            preload="auto"
+            className={`w-full h-full object-cover transition-opacity duration-1000 ${videoLoaded ? 'opacity-100' : 'opacity-0'}`}
+          >
+            <source src={aboutHeroVideoWebm} type="video/webm" />
+          </video>
+          {/* Dark overlay for contrast */}
+          <div className="absolute inset-0 bg-black/30" />
+          {/* Bottom fade into content */}
+          <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#0F0F10] via-[#0F0F10]/60 to-transparent" />
+        </section>
+
+        {/* Text Content overlapping video */}
+        <section className="relative z-10 -mt-36 md:-mt-44 pb-16 md:pb-20">
+          <div className="container-custom px-5 md:px-8">
+            <div className="max-w-3xl mx-auto text-center">
+              <motion.span
+                className="inline-block text-[11px] md:text-xs font-semibold uppercase tracking-[0.25em] text-[#86868B] mb-4 md:mb-6"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
+                transition={{ duration: 0.7, ease: "easeOut" }}
               >
                 Om oss
               </motion.span>
               <motion.h1 
-                className="text-4xl md:text-5xl lg:text-6xl font-semibold text-[#F5F5F7] mt-4"
-                initial={{ opacity: 0, y: 20 }}
+                className="text-[2rem] leading-[1.1] md:text-5xl lg:text-[3.5rem] font-semibold tracking-[-0.03em] text-white mb-5 md:mb-7"
+                initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
+                transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
               >
                 Frilanshem
               </motion.h1>
               <motion.p 
-                className="text-lg md:text-xl text-[#A1A1A6] mt-6 leading-relaxed"
+                className="text-[15px] md:text-lg font-normal text-[#A1A1A6] leading-[1.6] max-w-xl mx-auto"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
+                transition={{ duration: 0.7, delay: 0.4 }}
               >
                 Vi skapade Frilanshem med ett enda mål: att du aldrig ska behöva lägga tid på att leta efter rätt frilansare igen. Vi matchar dig med verifierade proffs – snabbt, tryggt och med fokus på att alla parter går ut som vinnare.
               </motion.p>

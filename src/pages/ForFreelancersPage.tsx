@@ -53,11 +53,24 @@ const ForFreelancersPage = () => {
     video.addEventListener("canplay", onReady);
     video.addEventListener("loadeddata", onReady);
     video.addEventListener("error", onError);
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
     video.load();
 
     if (video.readyState >= 3) {
       onReady();
     }
+
+    // Fallback: retry on user interaction (iOS Safari)
+    const tryPlay = () => { if (video.paused) video.play().catch(() => {}); };
+    document.addEventListener("touchstart", tryPlay, { once: true });
+
+    // Fallback: retry when video becomes visible
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) tryPlay(); },
+      { threshold: 0.1 }
+    );
+    observer.observe(video);
 
     const timeout = setTimeout(() => {
       if (!videoLoaded) setVideoLoaded(true);
@@ -67,6 +80,8 @@ const ForFreelancersPage = () => {
       video.removeEventListener("canplay", onReady);
       video.removeEventListener("loadeddata", onReady);
       video.removeEventListener("error", onError);
+      document.removeEventListener("touchstart", tryPlay);
+      observer.disconnect();
       clearTimeout(timeout);
     };
   }, []);
