@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CreditCard, Crown, Rocket, Gem, ExternalLink, Loader2, AlertCircle } from "lucide-react";
+import { CreditCard, Crown, Rocket, Gem, ExternalLink, Loader2, AlertCircle, XCircle } from "lucide-react";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useAuth } from "@/hooks/useAuth";
 import { SUBSCRIPTION_PLANS, type SubscriptionPlanId } from "@/lib/subscriptionPlans";
@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import SubscriptionPlanCards from "@/components/SubscriptionPlanCards";
+import CancelSubscriptionDialog from "@/components/dashboard/CancelSubscriptionDialog";
 
 const planStyles: Record<SubscriptionPlanId, {
   icon: typeof Rocket;
@@ -23,6 +24,7 @@ const SubscriptionTab = () => {
   const { user } = useAuth();
   const [isOpeningPortal, setIsOpeningPortal] = useState(false);
   const [loadingPlan, setLoadingPlan] = useState<string | null>(null);
+  const [showCancelDialog, setShowCancelDialog] = useState(false);
 
   const handleManageSubscription = async () => {
     setIsOpeningPortal(true);
@@ -142,7 +144,21 @@ const SubscriptionTab = () => {
                 Uppgradera till Premium
               </Button>
             )}
+            <Button
+              onClick={() => setShowCancelDialog(true)}
+              variant="ghost"
+              className="gap-2 text-red-400 hover:text-red-300 hover:bg-red-500/10"
+            >
+              <XCircle className="w-4 h-4" />
+              Avsluta abonnemang
+            </Button>
           </div>
+
+          <CancelSubscriptionDialog
+            open={showCancelDialog}
+            onOpenChange={setShowCancelDialog}
+            onConfirm={openPortal}
+          />
         </div>
       </div>
 
