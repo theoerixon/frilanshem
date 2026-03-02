@@ -1,10 +1,10 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import TypewriterText from "./TypewriterText";
-import { CheckCircle } from "lucide-react";
 import step1Video from "@/assets/step1-icon.webm";
 import step2Video from "@/assets/step2-icon.webm";
 import step3Video from "@/assets/step3-icon.webm";
+import step4Video from "@/assets/step4-icon.webm";
 
 const steps = [
   {
@@ -29,7 +29,7 @@ const steps = [
     description: "Samarbeta sömlöst via chatt, video- eller telefonmöten – alltid med er i centrum. Full kontroll över uppdragets alla faser ligger i era händer. Vid minsta behov av stöd når ni Frilanshems prioriterade support inom kortast möjliga tid – vi finns där för att ni ska kunna fokusera på resultatet.",
   },
   {
-    icon: CheckCircle,
+    video: step4Video,
     title: "Leverans",
     description: "Leverans sker enligt avtalad tidsplan. Ni kvalitetssäkrar och godkänner resultatet. Fakturering och utbetalning aktiveras uteslutande efter ert godkännande – ingen förskottsbetalning förekommer.",
     descriptionAfter: "Trygghet och transparens i varje steg.",
@@ -115,8 +115,6 @@ interface StepCardProps {
 }
 
 const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, onHoverEnd }: StepCardProps) => {
-  const IconComponent = 'icon' in step ? step.icon : null;
-
   return (
     <div className="relative group">
       <motion.div 
@@ -143,26 +141,14 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
                 : "bg-secondary border border-border"
           }`}
         >
-          {'video' in step && step.video ? (
-            <video
-              src={step.video}
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="w-8 h-8 md:w-9 md:h-9 object-contain"
-            />
-          ) : IconComponent ? (
-            <motion.div
-              initial="initial"
-              animate={isHovered ? "hover" : "initial"}
-              whileTap="tap"
-              variants={iconAnimations}
-              transition={{ duration: 0.5 }}
-            >
-              <IconComponent className="w-6 h-6 md:w-7 md:h-7 text-foreground" strokeWidth={1.5} />
-            </motion.div>
-          ) : null}
+          <video
+            src={step.video}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-8 h-8 md:w-9 md:h-9 object-contain"
+          />
           
           <AnimatePresence>
             {(isActive || isCurrent || isHovered) && (
