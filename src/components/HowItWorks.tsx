@@ -1,15 +1,11 @@
-import { useState, useRef, useEffect, forwardRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import TypewriterText from "./TypewriterText";
-import step1Video from "@/assets/step1-icon.mp4";
-import step2Video from "@/assets/step2-icon.mov";
-import step3Video from "@/assets/step3-icon.mov";
-import step4Video from "@/assets/step4-icon.mov";
+import { FileText, Users, MessageSquare, CheckCircle } from "lucide-react";
 
 const steps = [
   {
-    icon: null,
-    video: step1Video,
+    icon: FileText,
     title: "Ansökan",
     description: "Fyll i vårt enkla projektformulär där du tydligt anger:",
     bullets: [
@@ -20,20 +16,17 @@ const steps = [
     descriptionAfter: "Ditt uppdrag publiceras direkt och blir tillgängligt för relevanta konsulter och frilansare. Du notifieras i realtid när någon accepterar ditt uppdrag.",
   },
   {
-    icon: null,
-    video: step2Video,
+    icon: Users,
     title: "Matchning",
     description: "Efter frilansarens acceptans möjliggörs professionell dialog via chatt eller telefon. Ni godkänner eller avböjer – vid ömsesidig bekräftelse etableras ett bindande uppdragsavtal med omedelbar verkan.",
   },
   {
-    icon: null,
-    video: step3Video,
+    icon: MessageSquare,
     title: "Utförande",
     description: "Samarbeta sömlöst via chatt, video- eller telefonmöten – alltid med er i centrum. Full kontroll över uppdragets alla faser ligger i era händer. Vid minsta behov av stöd når ni Frilanshems prioriterade support inom kortast möjliga tid – vi finns där för att ni ska kunna fokusera på resultatet.",
   },
   {
-    icon: null,
-    video: step4Video,
+    icon: CheckCircle,
     title: "Leverans",
     description: "Leverans sker enligt avtalad tidsplan. Ni kvalitetssäkrar och godkänner resultatet. Fakturering och utbetalning aktiveras uteslutande efter ert godkännande – ingen förskottsbetalning förekommer.",
     descriptionAfter: "Trygghet och transparens i varje steg.",
@@ -118,74 +111,13 @@ interface StepCardProps {
   onHoverEnd: () => void;
 }
 
-const LazyVideo = forwardRef<HTMLDivElement, { src: string; fallbackIndex: number }>(({ src, fallbackIndex }, ref) => {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [failed, setFailed] = useState(false);
-  const hasLoaded = useRef(false);
-
-  useEffect(() => {
-    const el = containerRef.current;
-    const video = videoRef.current;
-    if (!el || !video || failed) return;
-
-    video.src = src;
-
-    const onError = () => setFailed(true);
-    video.addEventListener("error", onError);
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!videoRef.current) return;
-        if (entry.isIntersecting) {
-          videoRef.current.play().catch(() => setFailed(true));
-        } else if (hasLoaded.current) {
-          videoRef.current.pause();
-        }
-      },
-      { rootMargin: "400px" }
-    );
-    observer.observe(el);
-
-    video.addEventListener("loadeddata", () => { hasLoaded.current = true; }, { once: true });
-
-    return () => {
-      observer.disconnect();
-      video.removeEventListener("error", onError);
-    };
-  }, [src, failed]);
-
-  if (failed) {
-    return (
-      <div className="w-full h-full flex items-center justify-center">
-        <span className="text-lg font-bold text-foreground">{fallbackIndex}</span>
-      </div>
-    );
-  }
-
-  return (
-    <div ref={containerRef} className="w-full h-full">
-      <video
-        ref={videoRef}
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="auto"
-        className="w-full h-full rounded-full object-cover"
-      />
-    </div>
-  );
-});
-LazyVideo.displayName = "LazyVideo";
-
 const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, onHoverEnd }: StepCardProps) => {
-  const IconComponent = step.icon as React.ComponentType<any> | null;
+  const IconComponent = step.icon;
 
   return (
     <div className="relative group">
       <motion.div 
-        className={`relative bg-card/80 backdrop-blur-xl rounded-2xl p-6 md:p-8 border cursor-pointer transition-all duration-500 ${
+        className={`relative bg-card/80 rounded-2xl p-6 md:p-8 border cursor-pointer transition-all duration-500 ${
           isActive || isCurrent
             ? "border-border shadow-[0_0_40px_rgba(255,255,255,0.04)]"
             : isHovered 
@@ -208,19 +140,15 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
                 : "bg-secondary border border-border"
           }`}
         >
-          {IconComponent ? (
-            <motion.div
-              initial="initial"
-              animate={isHovered ? "hover" : "initial"}
-              whileTap="tap"
-              variants={iconAnimations}
-              transition={{ duration: 0.5 }}
-            >
-              <IconComponent className="w-6 h-6 md:w-7 md:h-7 text-foreground" strokeWidth={1.5} />
-            </motion.div>
-          ) : step.video ? (
-            <LazyVideo src={step.video} fallbackIndex={index + 1} />
-          ) : null}
+          <motion.div
+            initial="initial"
+            animate={isHovered ? "hover" : "initial"}
+            whileTap="tap"
+            variants={iconAnimations}
+            transition={{ duration: 0.5 }}
+          >
+            <IconComponent className="w-6 h-6 md:w-7 md:h-7 text-foreground" strokeWidth={1.5} />
+          </motion.div>
           
           <AnimatePresence>
             {(isActive || isCurrent || isHovered) && (
