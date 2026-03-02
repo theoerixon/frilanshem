@@ -1,14 +1,20 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import TypewriterText from "./TypewriterText";
-import step1Video from "@/assets/step1-icon.webm";
-import step2Video from "@/assets/step2-icon.webm";
-import step3Video from "@/assets/step3-icon.webm";
-import step4Video from "@/assets/step4-icon.webm";
+import step1Webm from "@/assets/step1-icon.webm";
+import step2Webm from "@/assets/step2-icon.webm";
+import step3Webm from "@/assets/step3-icon.webm";
+import step4Webm from "@/assets/step4-icon.webm";
+import step1Mp4 from "@/assets/step1-icon.mp4";
+import step2Mov from "@/assets/step2-icon.mov";
+import step3Mov from "@/assets/step3-icon.mov";
+import step4Mov from "@/assets/step4-icon.mov";
 
 const steps = [
   {
-    video: step1Video,
+    videoWebm: step1Webm,
+    videoFallback: step1Mp4,
+    fallbackType: "video/mp4" as const,
     title: "Ansökan",
     description: "Fyll i vårt enkla projektformulär där du tydligt anger:",
     bullets: [
@@ -19,17 +25,23 @@ const steps = [
     descriptionAfter: "Ditt uppdrag publiceras direkt och blir tillgängligt för relevanta konsulter och frilansare. Du notifieras i realtid när någon accepterar ditt uppdrag.",
   },
   {
-    video: step2Video,
+    videoWebm: step2Webm,
+    videoFallback: step2Mov,
+    fallbackType: "video/quicktime" as const,
     title: "Matchning",
     description: "Efter frilansarens acceptans möjliggörs professionell dialog via chatt eller telefon. Ni godkänner eller avböjer – vid ömsesidig bekräftelse etableras ett bindande uppdragsavtal med omedelbar verkan.",
   },
   {
-    video: step3Video,
+    videoWebm: step3Webm,
+    videoFallback: step3Mov,
+    fallbackType: "video/quicktime" as const,
     title: "Utförande",
     description: "Samarbeta sömlöst via chatt, video- eller telefonmöten – alltid med er i centrum. Full kontroll över uppdragets alla faser ligger i era händer. Vid minsta behov av stöd når ni Frilanshems prioriterade support inom kortast möjliga tid – vi finns där för att ni ska kunna fokusera på resultatet.",
   },
   {
-    video: step4Video,
+    videoWebm: step4Webm,
+    videoFallback: step4Mov,
+    fallbackType: "video/quicktime" as const,
     title: "Leverans",
     description: "Leverans sker enligt avtalad tidsplan. Ni kvalitetssäkrar och godkänner resultatet. Fakturering och utbetalning aktiveras uteslutande efter ert godkännande – ingen förskottsbetalning förekommer.",
     descriptionAfter: "Trygghet och transparens i varje steg.",
@@ -157,14 +169,16 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
         >
           <video
             ref={videoRef}
-            src={step.video}
             autoPlay
             loop
             muted
             playsInline
             preload="auto"
             className="w-full h-full object-cover scale-125"
-          />
+          >
+            <source src={step.videoWebm} type="video/webm" />
+            <source src={step.videoFallback} type={step.fallbackType} />
+          </video>
           
           <AnimatePresence>
             {(isActive || isCurrent || isHovered) && (
