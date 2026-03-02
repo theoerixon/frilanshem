@@ -10,6 +10,7 @@ interface SubscriptionStatus {
   monthlyUsage: number;
   monthlyLimit: number;
   isTrialing: boolean;
+  cancelAtPeriodEnd: boolean;
   loading: boolean;
   error: string | null;
 }
@@ -24,6 +25,7 @@ export function useSubscription() {
     monthlyUsage: 0,
     monthlyLimit: 0,
     isTrialing: false,
+    cancelAtPeriodEnd: false,
     loading: true,
     error: null,
   });
@@ -49,6 +51,7 @@ export function useSubscription() {
         monthlyUsage: data.monthly_usage,
         monthlyLimit: data.monthly_limit,
         isTrialing: data.is_trialing || false,
+        cancelAtPeriodEnd: data.cancel_at_period_end || false,
         loading: false,
         error: null,
       });

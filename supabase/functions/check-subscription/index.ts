@@ -35,7 +35,7 @@ function toISO(value: unknown): string | null {
 const UNSUBSCRIBED = {
   subscribed: false, plan: null, subscription_end: null,
   can_accept_assignments: false, monthly_usage: 0, monthly_limit: 0,
-  is_trialing: false,
+  is_trialing: false, cancel_at_period_end: false,
 };
 
 serve(async (req) => {
@@ -184,6 +184,7 @@ serve(async (req) => {
         monthly_usage: monthlyUsage,
         monthly_limit: monthlyLimit,
         is_trialing: isTrialing,
+        cancel_at_period_end: activeSub.cancel_at_period_end || false,
       }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 200,
       });
@@ -198,6 +199,7 @@ serve(async (req) => {
       monthly_usage: 0,
       monthly_limit: 0,
       is_trialing: isTrialing,
+      cancel_at_period_end: activeSub.cancel_at_period_end || false,
     }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 200,
     });

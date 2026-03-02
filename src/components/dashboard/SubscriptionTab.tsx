@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CreditCard, Crown, Rocket, Gem, ExternalLink, Loader2, AlertCircle, XCircle } from "lucide-react";
+import { CreditCard, Crown, Rocket, Gem, ExternalLink, Loader2, AlertCircle, XCircle, RotateCcw } from "lucide-react";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useAuth } from "@/hooks/useAuth";
 import { SUBSCRIPTION_PLANS, type SubscriptionPlanId } from "@/lib/subscriptionPlans";
@@ -20,11 +20,26 @@ const planStyles: Record<SubscriptionPlanId, {
 };
 
 const SubscriptionTab = () => {
-  const { subscribed, plan, subscriptionEnd, monthlyUsage, monthlyLimit, isTrialing, loading, openPortal, refresh } = useSubscription();
+  const { subscribed, plan, subscriptionEnd, monthlyUsage, monthlyLimit, isTrialing, cancelAtPeriodEnd, loading, openPortal, refresh } = useSubscription();
   const { user } = useAuth();
   const [isOpeningPortal, setIsOpeningPortal] = useState(false);
   const [loadingPlan, setLoadingPlan] = useState<string | null>(null);
   const [showCancelDialog, setShowCancelDialog] = useState(false);
+  const [isReactivating, setIsReactivating] = useState(false);
+
+  const handleReactivate = async () => {
+    setIsReactivating(true);
+    try {
+      const { error } = await supabase.functions.invoke("reactivate-subscription");
+      if (error) throw error;
+      toast.success("Ditt abonnemang har återaktiverats!");
+      await refresh();
+    } catch {
+      toast.error("Kunde inte återaktivera abonnemanget. Försök igen.");
+    } finally {
+      setIsReactivating(false);
+    }
+  };
 
   const handleManageSubscription = async () => {
     setIsOpeningPortal(true);
@@ -79,8 +94,13 @@ const SubscriptionTab = () => {
               </div>
             </div>
             <div className="flex flex-col items-end gap-1">
-              <span className="text-xs font-medium px-3 py-1.5 rounded-full bg-white/10 text-[#F5F5F7] border border-[#2A2A2E]">
-                {isTrialing ? "Provperiod" : "Aktiv"}
+              <span className={cn(
+                "text-xs font-medium px-3 py-1.5 rounded-full border",
+                cancelAtPeriodEnd
+                  ? "bg-red-500/10 text-red-400 border-red-500/30"
+                  : "bg-white/10 text-[#F5F5F7] border-[#2A2A2E]"
+              )}>
+                {cancelAtPeriodEnd ? "Avslutas" : isTrialing ? "Provperiod" : "Aktiv"}
               </span>
               {isTrialing && subscriptionEnd && (() => {
                 const daysLeft = Math.max(0, Math.ceil((new Date(subscriptionEnd).getTime() - Date.now()) / (1000 * 60 * 60 * 24)));
@@ -91,7 +111,7 @@ const SubscriptionTab = () => {
 
           <div className="grid sm:grid-cols-2 gap-4 mb-6">
             <div className="bg-[#2A2A2E]/50 rounded-xl p-4">
-              <p className="text-sm text-[#A1A1A6] mb-1">{isTrialing ? "Provperiod slutar" : "Nästa betalning"}</p>
+              <p className="text-sm text-[#A1A1A6] mb-1">{cancelAtPeriodEnd ? "Abonnemang avslutas" : isTrialing ? "Provperiod slutar" : "Nästa betalning"}</p>
               <p className="font-medium text-[#F5F5F7]">{formattedEndDate}</p>
             </div>
             <div className="bg-[#2A2A2E]/50 rounded-xl p-4">
@@ -100,7 +120,30 @@ const SubscriptionTab = () => {
             </div>
           </div>
 
-          {plan === "bas" && monthlyUsage >= 3 && (
+          {cancelAtPeriodEnd && (
+            <div className="bg-gradient-to-r from-amber-500/10 to-orange-500/10 border border-amber-500/20 rounded-xl p-4 mb-6">
+              <div className="flex items-start gap-3">
+                <RotateCcw className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
+                <div className="flex-1">
+                  <p className="font-medium text-[#F5F5F7]">Ditt abonnemang avslutas snart</p>
+                  <p className="text-sm text-[#A1A1A6] mt-1 mb-3">
+                    Du har tillgång till alla funktioner fram till {formattedEndDate}. Ångra uppsägningen för att behålla ditt abonnemang.
+                  </p>
+                  <Button
+                    onClick={handleReactivate}
+                    disabled={isReactivating}
+                    size="sm"
+                    className="gap-2 bg-white text-black hover:bg-white/90"
+                  >
+                    {isReactivating ? <Loader2 className="w-4 h-4 animate-spin" /> : <RotateCcw className="w-4 h-4" />}
+                    Återaktivera abonnemang
+                  </Button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {!cancelAtPeriodEnd && plan === "bas" && monthlyUsage >= 3 && (
             <div className="bg-white/5 border border-[#2A2A2E] rounded-xl p-4 mb-6 flex items-start gap-3">
               <AlertCircle className="w-5 h-5 text-[#A1A1A6] flex-shrink-0 mt-0.5" />
               <div>
@@ -110,7 +153,7 @@ const SubscriptionTab = () => {
             </div>
           )}
 
-          {plan === "pro" && monthlyUsage >= 5 && (
+          {!cancelAtPeriodEnd && plan === "pro" && monthlyUsage >= 5 && (
             <div className="bg-white/5 border border-[#2A2A2E] rounded-xl p-4 mb-6 flex items-start gap-3">
               <AlertCircle className="w-5 h-5 text-[#A1A1A6] flex-shrink-0 mt-0.5" />
               <div>
@@ -138,20 +181,22 @@ const SubscriptionTab = () => {
               Hantera abonnemang
               <ExternalLink className="w-3 h-3" />
             </Button>
-            {plan !== "premium" && (
+            {!cancelAtPeriodEnd && plan !== "premium" && (
               <Button onClick={() => handleSelectPlan("premium")} disabled={!!loadingPlan} className="gap-2 bg-white text-black hover:bg-white/90">
                 {loadingPlan === "premium" ? <Loader2 className="w-4 h-4 animate-spin" /> : <Crown className="w-4 h-4" />}
                 Uppgradera till Premium
               </Button>
             )}
-            <Button
-              onClick={() => setShowCancelDialog(true)}
-              variant="ghost"
-              className="gap-2 text-red-400 hover:text-red-300 hover:bg-red-500/10"
-            >
-              <XCircle className="w-4 h-4" />
-              Avsluta abonnemang
-            </Button>
+            {!cancelAtPeriodEnd && (
+              <Button
+                onClick={() => setShowCancelDialog(true)}
+                variant="ghost"
+                className="gap-2 text-red-400 hover:text-red-300 hover:bg-red-500/10"
+              >
+                <XCircle className="w-4 h-4" />
+                Avsluta abonnemang
+              </Button>
+            )}
           </div>
 
           <CancelSubscriptionDialog
