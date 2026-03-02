@@ -147,12 +147,12 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
         transition={{ delay: index * 0.1, duration: 0.5 }}
       >
         <div 
-          className={`w-20 h-20 md:w-24 md:h-24 rounded-full flex items-center justify-center mb-4 md:mb-6 relative overflow-hidden transition-all duration-300 ${
+          className={`w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center mb-4 md:mb-6 relative overflow-hidden transition-all duration-500 ring-1 ${
             isActive || isCurrent
-              ? "bg-foreground/15 border border-foreground/25"
+              ? "bg-foreground/10 ring-foreground/20 shadow-[0_0_20px_rgba(255,255,255,0.06)]"
               : isHovered 
-                ? "bg-foreground/10 border border-foreground/15" 
-                : "bg-secondary border border-border"
+                ? "bg-foreground/8 ring-foreground/15" 
+                : "bg-secondary/80 ring-border/60"
           }`}
         >
           <video
@@ -163,7 +163,7 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
             muted
             playsInline
             preload="auto"
-            className="w-12 h-12 md:w-14 md:h-14 object-contain"
+            className="w-8 h-8 md:w-9 md:h-9 object-contain rounded-full"
           />
           
           <AnimatePresence>
