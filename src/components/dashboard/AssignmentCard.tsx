@@ -1,4 +1,4 @@
-import { Calendar, Building2, Mail, Phone, DollarSign, CheckCircle2, XCircle, AlertTriangle, MessageCircle, Copy, CheckCircle, Clock, Truck } from "lucide-react";
+import { Calendar, Building2, Mail, Phone, DollarSign, CheckCircle2, XCircle, AlertTriangle, MessageCircle, Copy, CheckCircle, Clock, Truck, Info } from "lucide-react";
 import { useState, useEffect } from "react";
 import {
   Dialog,
@@ -273,6 +273,14 @@ const AssignmentCard = ({
             </div>
           )}
         </div>
+
+        {/* Info about contact details for pending assignments */}
+        {!isAccepted && assignment.status === "pending" && (
+          <div className="flex items-center gap-2 p-3 rounded-lg bg-muted/50 border border-border text-xs text-muted-foreground mb-4">
+            <Info className="w-4 h-4 flex-shrink-0" />
+            <span>Kontaktuppgifter delas med dig när du accepterat uppdraget.</span>
+          </div>
+        )}
 
         {/* Conversation section for accepted assignments */}
         {isAccepted && conversation && (
