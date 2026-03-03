@@ -244,13 +244,15 @@ const AssignmentCard = ({
             <Building2 className="w-4 h-4 text-muted-foreground" />
             <span>{assignment.company_name}</span>
           </div>
-          <div className="flex items-center gap-2 text-sm">
-            <Mail className="w-4 h-4 text-muted-foreground" />
-            <a href={`mailto:${assignment.contact_email}`} className="hover:underline">
-              {assignment.contact_email}
-            </a>
-          </div>
-          {assignment.contact_phone && (
+          {isAccepted && (
+            <div className="flex items-center gap-2 text-sm">
+              <Mail className="w-4 h-4 text-muted-foreground" />
+              <a href={`mailto:${assignment.contact_email}`} className="hover:underline">
+                {assignment.contact_email}
+              </a>
+            </div>
+          )}
+          {isAccepted && assignment.contact_phone && (
             <div className="flex items-center gap-2 text-sm">
               <Phone className="w-4 h-4 text-muted-foreground" />
               <a href={`tel:${assignment.contact_phone}`} className="hover:underline">
