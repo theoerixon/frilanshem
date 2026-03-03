@@ -14,7 +14,7 @@ import {
   DollarSign,
   CheckCircle2,
   AlertTriangle,
-  Sparkles,
+  Info,
 } from "lucide-react";
 import { getCountyName, getMunicipalityName } from "@/data/swedenGeoData";
 
@@ -150,6 +150,14 @@ export default function AssignmentDetailModal({
               </div>
             </div>
           </div>
+
+          {/* Info about contact details */}
+          {assignment.status === "pending" && (
+            <div className="flex items-center gap-2 p-3 rounded-xl bg-muted/50 border border-border text-xs text-muted-foreground">
+              <Info className="w-4 h-4 flex-shrink-0" />
+              <span>Kontaktuppgifter delas med dig när du accepterat uppdraget.</span>
+            </div>
+          )}
 
           {/* Warning if can't accept */}
           {cantAcceptReason && (
