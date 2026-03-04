@@ -65,8 +65,12 @@ export default defineConfig(({ mode }) => ({
       workbox: {
         skipWaiting: true,
         clientsClaim: true,
-        navigateFallbackDenylist: [/^\/~oauth/],
-        globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2,jpeg,jpg,webp}"],
+        // Do NOT precache HTML – it must always come fresh from the server
+        navigateFallback: null,
+        navigateFallbackDenylist: [/^\/~oauth/, /./],
+        globPatterns: ["**/*.{js,css,ico,png,svg,woff2,jpeg,jpg,webp}"],
+        // Clean up old caches from previous SW versions
+        cleanupOutdatedCaches: true,
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
