@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { Eye, EyeOff, ArrowLeft, Loader2, CheckCircle, Mail, RefreshCw } from "lucide-react";
+import { Eye, EyeOff, ArrowLeft, Loader2, CheckCircle, Mail, RefreshCw, ExternalLink, ChevronDown, ChevronUp, AlertCircle } from "lucide-react";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import { z } from "zod";
 import { useAuth } from "@/hooks/useAuth";
@@ -54,6 +54,8 @@ const FreelancerAuth = () => {
   const [isResending, setIsResending] = useState(false);
   const [resendCooldown, setResendCooldown] = useState(0);
   
+  const [showTroubleshooting, setShowTroubleshooting] = useState(false);
+
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -436,9 +438,30 @@ const FreelancerAuth = () => {
                 </button>
 
                 <div className="text-center space-y-2">
-                  <p className="text-sm text-muted-foreground">
-                    Fick du ingen kod? Kolla inkorgen och skräpposten. Du kan också skicka en ny kod manuellt direkt.
-                  </p>
+                  {/* Open mail app button */}
+                  <a
+                    href={`mailto:${formData.email}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      const domain = formData.email.split("@")[1]?.toLowerCase();
+                      const mailUrls: Record<string, string> = {
+                        "gmail.com": "https://mail.google.com",
+                        "googlemail.com": "https://mail.google.com",
+                        "outlook.com": "https://outlook.live.com",
+                        "hotmail.com": "https://outlook.live.com",
+                        "live.com": "https://outlook.live.com",
+                        "yahoo.com": "https://mail.yahoo.com",
+                        "icloud.com": "https://www.icloud.com/mail",
+                      };
+                      const url = mailUrls[domain] || `https://mail.${domain}`;
+                      window.open(url, "_blank");
+                    }}
+                    className="inline-flex items-center justify-center gap-2 w-full h-11 rounded-full border border-border text-sm font-medium text-foreground hover:bg-accent/50 transition-colors"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    Öppna mailappen
+                  </a>
+
                   <button
                     type="button"
                     onClick={handleResendCode}
@@ -456,6 +479,44 @@ const FreelancerAuth = () => {
                     <p className="text-xs text-muted-foreground">
                       Senaste kod skickades för {60 - resendCooldown}s sedan.
                     </p>
+                  )}
+                </div>
+
+                {/* Troubleshooting accordion */}
+                <div className="border border-border rounded-xl overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => setShowTroubleshooting(!showTroubleshooting)}
+                    className="w-full flex items-center justify-between px-4 py-3 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    <span className="flex items-center gap-2">
+                      <AlertCircle className="w-4 h-4" />
+                      Fick du inget mejl?
+                    </span>
+                    {showTroubleshooting ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                  </button>
+                  {showTroubleshooting && (
+                    <div className="px-4 pb-4 space-y-3 text-xs text-muted-foreground">
+                      <div className="flex items-start gap-2">
+                        <span className="text-foreground font-bold mt-0.5">1.</span>
+                        <p>Kolla <strong className="text-foreground">skräppost/spam</strong>-mappen – ibland hamnar koden där.</p>
+                      </div>
+                      <div className="flex items-start gap-2">
+                        <span className="text-foreground font-bold mt-0.5">2.</span>
+                        <p>Dubbelkolla att <strong className="text-foreground">{formData.email}</strong> är rätt stavat.</p>
+                      </div>
+                      <div className="flex items-start gap-2">
+                        <span className="text-foreground font-bold mt-0.5">3.</span>
+                        <p>Vänta några minuter – ibland kan mejlet dröja lite.</p>
+                      </div>
+                      <div className="flex items-start gap-2">
+                        <span className="text-foreground font-bold mt-0.5">4.</span>
+                        <p>Tryck <strong className="text-foreground">"Skicka ny kod nu"</strong> ovan för att få en helt ny kod.</p>
+                      </div>
+                      <div className="pt-2 border-t border-border">
+                        <p>Fungerar det fortfarande inte? Kontakta oss på <a href="mailto:support@frilanshem.se" className="text-foreground underline">support@frilanshem.se</a></p>
+                      </div>
+                    </div>
                   )}
                 </div>
               </div>
