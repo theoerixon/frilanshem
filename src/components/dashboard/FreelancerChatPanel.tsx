@@ -67,7 +67,7 @@ export default function FreelancerChatPanel({
   const [signatureData, setSignatureData] = useState<string | null>(null);
   const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const pollIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const pollIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   // Real-time subscription for new messages
   const handleNewMessage = useCallback(() => {
