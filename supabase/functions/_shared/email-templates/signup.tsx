@@ -4,7 +4,6 @@ import * as React from 'npm:react@18.3.1'
 
 import {
   Body,
-  Button,
   Container,
   Head,
   Heading,
@@ -19,6 +18,7 @@ interface SignupEmailProps {
   siteUrl: string
   recipient: string
   confirmationUrl: string
+  token: string
 }
 
 const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/logo.png"
@@ -28,20 +28,22 @@ export const SignupEmail = ({
   siteUrl,
   recipient,
   confirmationUrl,
+  token,
 }: SignupEmailProps) => (
   <Html lang="sv" dir="ltr">
     <Head />
-    <Preview>Verifiera din e-postadress – Frilanshem</Preview>
+    <Preview>Din verifieringskod: {token} – Frilanshem</Preview>
     <Body style={main}>
       <Container style={container}>
         <Img src={logoUrl} alt="Frilanshem" style={logo} />
         <Heading style={h1}>Verifiera din e-postadress</Heading>
         <Text style={text}>
-          Tack för att du registrerade dig hos Frilanshem! Klicka på knappen nedan för att verifiera din e-postadress och komma igång.
+          Tack för att du registrerade dig hos Frilanshem! Ange koden nedan i appen för att verifiera din e-postadress och komma igång.
         </Text>
-        <Button style={button} href={confirmationUrl}>
-          Verifiera e-post →
-        </Button>
+        <Text style={codeStyle}>{token}</Text>
+        <Text style={helperText}>
+          Koden är giltig i 60 minuter. Ange den i registreringsformuläret för att slutföra din verifiering.
+        </Text>
         <Text style={footer}>
           Om du inte skapade ett konto kan du ignorera detta mejl.
         </Text>
@@ -71,13 +73,22 @@ const text = {
   lineHeight: '1.6',
   margin: '0 0 28px',
 }
-const button = {
-  backgroundColor: 'hsl(240, 6%, 10%)',
-  color: 'hsl(240, 6%, 97%)',
-  fontSize: '15px',
-  fontWeight: '600' as const,
+const codeStyle = {
+  fontFamily: 'Courier, monospace',
+  fontSize: '32px',
+  fontWeight: 'bold' as const,
+  color: 'hsl(240, 6%, 10%)',
+  margin: '0 0 24px',
+  letterSpacing: '0.2em',
+  textAlign: 'center' as const,
+  padding: '16px 0',
+  backgroundColor: '#f5f5f5',
   borderRadius: '10px',
-  padding: '14px 28px',
-  textDecoration: 'none',
+}
+const helperText = {
+  fontSize: '13px',
+  color: 'hsl(240, 4%, 46%)',
+  lineHeight: '1.5',
+  margin: '0 0 24px',
 }
 const footer = { fontSize: '12px', color: '#999999', margin: '32px 0 0' }

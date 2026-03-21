@@ -16,7 +16,7 @@ const corsHeaders = {
 }
 
 const EMAIL_SUBJECTS: Record<string, string> = {
-  signup: 'Verifiera din e-postadress – Frilanshem',
+  signup: 'Din verifieringskod – Frilanshem',
   invite: 'Du har blivit inbjuden till Frilanshem',
   magiclink: 'Din inloggningslänk – Frilanshem',
   recovery: 'Återställ ditt lösenord – Frilanshem',
