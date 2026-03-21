@@ -272,7 +272,7 @@ const FreelancerAuth = () => {
   };
 
   const handleResendCode = async () => {
-    if (resendCooldown > 0) return;
+    if (!formData.email || isResending) return;
     setIsResending(true);
     try {
       const { error } = await supabase.auth.resend({
@@ -290,7 +290,7 @@ const FreelancerAuth = () => {
         setOtpCode("");
         toast({
           title: "Ny kod skickad!",
-          description: `Vi har skickat en ny verifieringskod till ${formData.email}.`,
+          description: `Vi har skickat en ny verifieringskod till ${formData.email}. Kontrollera gärna även skräpposten.`,
         });
       }
     } finally {
@@ -437,12 +437,12 @@ const FreelancerAuth = () => {
 
                 <div className="text-center space-y-2">
                   <p className="text-sm text-muted-foreground">
-                    Fick du ingen kod? Kolla även skräpposten.
+                    Fick du ingen kod? Kolla inkorgen och skräpposten. Du kan också skicka en ny kod manuellt direkt.
                   </p>
                   <button
                     type="button"
                     onClick={handleResendCode}
-                    disabled={resendCooldown > 0 || isResending}
+                    disabled={isResending}
                     className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:underline disabled:opacity-50 disabled:no-underline"
                   >
                     {isResending ? (
@@ -450,10 +450,13 @@ const FreelancerAuth = () => {
                     ) : (
                       <RefreshCw className="w-4 h-4" />
                     )}
-                    {resendCooldown > 0
-                      ? `Skicka igen om ${resendCooldown}s`
-                      : "Skicka ny kod"}
+                    {isResending ? "Skickar ny kod..." : "Skicka ny kod nu"}
                   </button>
+                  {resendCooldown > 0 && (
+                    <p className="text-xs text-muted-foreground">
+                      Senaste kod skickades för {60 - resendCooldown}s sedan.
+                    </p>
+                  )}
                 </div>
               </div>
             )}

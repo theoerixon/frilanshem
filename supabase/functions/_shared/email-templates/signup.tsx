@@ -25,9 +25,7 @@ const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/publ
 
 export const SignupEmail = ({
   siteName,
-  siteUrl,
   recipient,
-  confirmationUrl,
   token,
 }: SignupEmailProps) => (
   <Html lang="sv" dir="ltr">
@@ -38,11 +36,11 @@ export const SignupEmail = ({
         <Img src={logoUrl} alt="Frilanshem" style={logo} />
         <Heading style={h1}>Verifiera din e-postadress</Heading>
         <Text style={text}>
-          Tack för att du registrerade dig hos Frilanshem! Ange koden nedan i appen för att verifiera din e-postadress och komma igång.
+          Tack för att du registrerade dig hos {siteName}! Ange koden nedan i appen för att verifiera din e-postadress för <strong>{recipient}</strong> och komma igång.
         </Text>
         <Text style={codeStyle}>{token}</Text>
         <Text style={helperText}>
-          Koden är giltig i 60 minuter. Ange den i registreringsformuläret för att slutföra din verifiering.
+          Koden är giltig i 60 minuter. Om du inte ser något mejl i inkorgen, kontrollera skräpposten eller begär en ny kod direkt i registreringsflödet.
         </Text>
         <Text style={footer}>
           Om du inte skapade ett konto kan du ignorera detta mejl.
