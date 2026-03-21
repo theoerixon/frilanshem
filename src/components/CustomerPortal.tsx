@@ -124,7 +124,7 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
     const [review, setReview] = useState<ReviewData | null>(null);
     const [portalMode, setPortalMode] = useState<PortalMode>("request");
     const messagesEndRef = useRef<HTMLDivElement>(null);
-    const pollIntervalRef = useRef<NodeJS.Timeout | null>(null);
+    const pollIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
     // Real-time subscriptions
     const handleFreelancerAssigned = useCallback((freelancerName: string) => {
