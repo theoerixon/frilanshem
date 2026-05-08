@@ -208,6 +208,17 @@ async function handleWebhook(req: Request): Promise<Response> {
   const emailType = payload.data.action_type
   console.log('Received auth event', { emailType, email: payload.data.email, run_id })
 
+  // Suppress signup confirmation emails - we send our own custom 4-digit code
+  // via the `send-verification-code` edge function. This prevents Supabase's
+  // default 6/7-digit token from being delivered alongside our custom email.
+  if (emailType === 'signup') {
+    console.log('Suppressing default signup email - using custom 4-digit code instead', { run_id })
+    return new Response(JSON.stringify({ success: true, suppressed: true }), {
+      status: 200,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    })
+  }
+
   const EmailTemplate = EMAIL_TEMPLATES[emailType]
   if (!EmailTemplate) {
     console.error('Unknown email type', { emailType, run_id })
