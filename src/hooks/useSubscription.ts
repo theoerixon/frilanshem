@@ -76,23 +76,31 @@ export function useSubscription() {
   const openPortal = async () => {
     try {
       const { data, error } = await supabase.functions.invoke("subscription-portal");
-
-      if (error) {
-        throw error;
-      }
-
-      if (data?.url) {
-        window.open(data.url, "_blank");
-      }
+      if (error) throw error;
+      if (data?.url) window.open(data.url, "_blank");
     } catch (err) {
       console.error("Error opening portal:", err);
       throw err;
     }
   };
 
+  const cancelSubscription = async () => {
+    const { error } = await supabase.functions.invoke("cancel-subscription");
+    if (error) throw error;
+    await checkSubscription();
+  };
+
+  const reactivateSubscription = async () => {
+    const { error } = await supabase.functions.invoke("reactivate-subscription");
+    if (error) throw error;
+    await checkSubscription();
+  };
+
   return {
     ...status,
     refresh: checkSubscription,
     openPortal,
+    cancelSubscription,
+    reactivateSubscription,
   };
 }
