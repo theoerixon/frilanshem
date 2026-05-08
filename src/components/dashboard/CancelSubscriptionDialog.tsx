@@ -31,7 +31,7 @@ interface CancelSubscriptionDialogProps {
   endDate?: string | null;
 }
 
-const CancelSubscriptionDialog = ({ open, onOpenChange, onConfirm }: CancelSubscriptionDialogProps) => {
+const CancelSubscriptionDialog = ({ open, onOpenChange, onConfirm, endDate }: CancelSubscriptionDialogProps) => {
   const [step, setStep] = useState<"confirm" | "feedback">("confirm");
   const [selectedReasons, setSelectedReasons] = useState<string[]>([]);
   const [feedbackText, setFeedbackText] = useState("");
