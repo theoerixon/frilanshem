@@ -20,9 +20,8 @@ const planStyles: Record<SubscriptionPlanId, {
 };
 
 const SubscriptionTab = () => {
-  const { subscribed, plan, subscriptionEnd, monthlyUsage, monthlyLimit, isTrialing, cancelAtPeriodEnd, loading, openPortal, refresh } = useSubscription();
+  const { subscribed, plan, subscriptionEnd, monthlyUsage, monthlyLimit, isTrialing, cancelAtPeriodEnd, loading, cancelSubscription, reactivateSubscription, refresh } = useSubscription();
   const { user } = useAuth();
-  const [isOpeningPortal, setIsOpeningPortal] = useState(false);
   const [loadingPlan, setLoadingPlan] = useState<string | null>(null);
   const [showCancelDialog, setShowCancelDialog] = useState(false);
   const [isReactivating, setIsReactivating] = useState(false);
@@ -30,10 +29,8 @@ const SubscriptionTab = () => {
   const handleReactivate = async () => {
     setIsReactivating(true);
     try {
-      const { error } = await supabase.functions.invoke("reactivate-subscription");
-      if (error) throw error;
+      await reactivateSubscription();
       toast.success("Ditt abonnemang har återaktiverats!");
-      await refresh();
     } catch {
       toast.error("Kunde inte återaktivera abonnemanget. Försök igen.");
     } finally {
@@ -41,9 +38,9 @@ const SubscriptionTab = () => {
     }
   };
 
-  const handleManageSubscription = async () => {
-    setIsOpeningPortal(true);
-    try { await openPortal(); } catch { toast.error("Kunde inte öppna abonnemangsportalen. Försök igen."); } finally { setIsOpeningPortal(false); }
+  const handleCancel = async () => {
+    await cancelSubscription();
+    await refresh();
   };
 
   const handleSelectPlan = async (planId: SubscriptionPlanId) => {
