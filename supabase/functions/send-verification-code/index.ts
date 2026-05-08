@@ -1,5 +1,9 @@
 import { createClient } from 'npm:@supabase/supabase-js@2'
-import { corsHeaders } from '@supabase/supabase-js/cors'
+
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+}
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -60,14 +64,7 @@ Deno.serve(async (req) => {
 </body>
 </html>`
 
-    const text = `Tack för att du registrerade dig hos Frilanshem!
-
-Din verifieringskod: ${code}
-
-Ange koden i appen för att verifiera din e-postadress för ${email}.
-Koden är giltig i 60 minuter.
-
-Om du inte skapade ett konto kan du ignorera detta mejl.`
+    const text = `Tack för att du registrerade dig hos Frilanshem!\n\nDin verifieringskod: ${code}\n\nAnge koden i appen för att verifiera din e-postadress för ${email}.\nKoden är giltig i 60 minuter.\n\nOm du inte skapade ett konto kan du ignorera detta mejl.`
 
     const messageId = crypto.randomUUID()
 
