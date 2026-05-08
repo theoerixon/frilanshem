@@ -354,7 +354,7 @@ const FreelancerAuth = () => {
       case "signup": return "Registrera dig för att börja ta emot uppdrag.";
       case "forgot-password": return "Ange din e-postadress så skickar vi en återställningslänk.";
       case "reset-sent": return `Vi har skickat en återställningslänk till ${formData.email}. Kontrollera din inkorg.`;
-      case "email-verification": return `Vi har skickat en 6-siffrig verifieringskod till ${formData.email}. Ange koden nedan.`;
+      case "email-verification": return `Vi har skickat en 4-siffrig verifieringskod till ${formData.email}. Ange koden nedan.`;
       case "plan-selection": return "Välj den plan som passar dig bäst för att slutföra din registrering.";
       case "subscription-success": return `Din ${subscriptionPlan === "premium" ? "Premium" : "Standard"}-prenumeration är nu aktiv. Du omdirigeras till din dashboard...`;
     }
