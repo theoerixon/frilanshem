@@ -435,7 +435,7 @@ const FreelancerAuth = () => {
 
                 <div className="flex justify-center">
                   <InputOTP
-                    maxLength={6}
+                    maxLength={4}
                     value={otpCode}
                     onChange={setOtpCode}
                   >
@@ -444,15 +444,13 @@ const FreelancerAuth = () => {
                       <InputOTPSlot index={1} />
                       <InputOTPSlot index={2} />
                       <InputOTPSlot index={3} />
-                      <InputOTPSlot index={4} />
-                      <InputOTPSlot index={5} />
                     </InputOTPGroup>
                   </InputOTP>
                 </div>
 
                 <button
                   onClick={handleVerifyOtp}
-                  disabled={otpCode.length !== 6 || isVerifyingOtp}
+                  disabled={otpCode.length !== 4 || isVerifyingOtp}
                   className="w-full h-12 bg-white text-black rounded-full font-medium hover:bg-white/95 transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(255,255,255,0.15)]"
                 >
                   {isVerifyingOtp && <Loader2 className="w-4 h-4 animate-spin" />}
