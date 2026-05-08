@@ -1,0 +1,113 @@
+import { createClient } from 'npm:@supabase/supabase-js@2'
+
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+}
+
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') {
+    return new Response('ok', { headers: corsHeaders })
+  }
+
+  try {
+    const { email, user_id, full_name } = await req.json()
+
+    if (!email || !user_id) {
+      return new Response(JSON.stringify({ error: 'Email and user_id required' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
+
+    const supabase = createClient(
+      Deno.env.get('SUPABASE_URL')!,
+      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
+    )
+
+    // Generate 4-digit code
+    const code = Math.floor(1000 + Math.random() * 9000).toString()
+
+    // Expire in 60 minutes
+    const expiresAt = new Date(Date.now() + 60 * 60 * 1000).toISOString()
+
+    // Save code
+    await supabase.from('custom_email_verifications').insert({
+      user_id,
+      email,
+      code,
+      type: 'signup',
+      expires_at: expiresAt,
+    })
+
+    // Send email via queue
+    const html = `<!DOCTYPE html>
+<html lang="sv">
+<head><meta charset="UTF-8"><title>Verifiera din e-postadress</title></head>
+<body style="background-color:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;margin:0;padding:0;">
+  <div style="max-width:480px;margin:0 auto;padding:40px 32px;">
+    <img src="https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/logo.png" alt="Frilanshem" style="height:40px;margin-bottom:24px;">
+    <h1 style="font-size:22px;font-weight:bold;color:hsl(240,6%,10%);margin:0 0 16px;letter-spacing:-0.02em;">Verifiera din e-postadress</h1>
+    <p style="font-size:15px;color:hsl(240,4%,46%);line-height:1.6;margin:0 0 28px;">
+      Tack för att du registrerade dig hos Frilanshem! Ange koden nedan i appen för att verifiera din e-postadress för <strong>${email}</strong> och komma igång.
+    </p>
+    <div style="font-family:Courier,monospace;font-size:32px;font-weight:bold;color:hsl(240,6%,10%);margin:0 0 24px;letter-spacing:0.2em;text-align:center;padding:16px 0;background-color:#f5f5f5;border-radius:10px;">
+      ${code}
+    </div>
+    <p style="font-size:13px;color:hsl(240,4%,46%);line-height:1.5;margin:0 0 24px;">
+      Koden är giltig i 60 minuter. Om du inte ser något mejl i inkorgen, kontrollera skräpposten eller begär en ny kod direkt i registreringsflödet.
+    </p>
+    <p style="font-size:12px;color:#999999;margin:32px 0 0;">
+      Om du inte skapade ett konto kan du ignorera detta mejl.
+    </p>
+  </div>
+</body>
+</html>`
+
+    const text = `Tack för att du registrerade dig hos Frilanshem!\n\nDin verifieringskod: ${code}\n\nAnge koden i appen för att verifiera din e-postadress för ${email}.\nKoden är giltig i 60 minuter.\n\nOm du inte skapade ett konto kan du ignorera detta mejl.`
+
+    const messageId = crypto.randomUUID()
+
+    await supabase.from('email_send_log').insert({
+      message_id: messageId,
+      template_name: 'signup_custom',
+      recipient_email: email,
+      status: 'pending',
+    })
+
+    const { error: enqueueError } = await supabase.rpc('enqueue_email', {
+      queue_name: 'auth_emails',
+      payload: {
+        message_id: messageId,
+        to: email,
+        from: 'Frilanshem <noreply@frilanshem.se>',
+        sender_domain: 'notify.frilanshem.se',
+        subject: 'Din verifieringskod – Frilanshem',
+        html,
+        text,
+        purpose: 'transactional',
+        label: 'signup_custom',
+        queued_at: new Date().toISOString(),
+      },
+    })
+
+    if (enqueueError) {
+      console.error('Failed to enqueue verification email', enqueueError)
+      return new Response(JSON.stringify({ error: 'Failed to send email' }), {
+        status: 500,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
+
+    return new Response(JSON.stringify({ success: true }), {
+      status: 200,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    })
+  } catch (error) {
+    console.error('Error:', error)
+    return new Response(JSON.stringify({ error: 'Internal server error' }), {
+      status: 500,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    })
+  }
+})
