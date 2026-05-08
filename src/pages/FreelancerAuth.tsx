@@ -196,12 +196,21 @@ const FreelancerAuth = () => {
             variant: "destructive",
           });
         } else {
-          // Move to email verification
+          // Send custom 4-digit verification code
+          const userId = signUpData?.user?.id;
+          if (userId) {
+            localStorage.setItem("pending_verification_user_id", userId);
+            localStorage.setItem("pending_verification_email", formData.email);
+            localStorage.setItem("pending_verification_password", formData.password);
+            await supabase.functions.invoke("send-verification-code", {
+              body: { email: formData.email, user_id: userId, full_name: formData.fullName },
+            });
+          }
           setViewMode("email-verification");
           setResendCooldown(60);
           toast({
             title: "Verifieringskod skickad!",
-            description: `Vi har skickat en verifieringskod till ${formData.email}.`,
+            description: `Vi har skickat en 4-siffrig verifieringskod till ${formData.email}.`,
           });
 
         }
@@ -239,27 +248,32 @@ const FreelancerAuth = () => {
   };
 
   const handleVerifyOtp = async () => {
-    if (otpCode.length !== 6) return;
+    if (otpCode.length !== 4) return;
     setIsVerifyingOtp(true);
     try {
-      const { error } = await supabase.auth.verifyOtp({
-        email: formData.email,
-        token: otpCode,
-        type: "signup",
+      const { data, error } = await supabase.functions.invoke("verify-custom-code", {
+        body: { email: formData.email, code: otpCode },
       });
-      if (error) {
+      if (error || !data?.success) {
         toast({
           title: "Felaktig kod",
           description: "Koden är ogiltig eller har gått ut. Försök igen eller begär en ny kod.",
           variant: "destructive",
         });
       } else {
+        // Sign in user with stored password
+        const password = localStorage.getItem("pending_verification_password") || formData.password;
+        await supabase.auth.signInWithPassword({ email: formData.email, password });
+
+        localStorage.removeItem("pending_verification_user_id");
+        localStorage.removeItem("pending_verification_email");
+        localStorage.removeItem("pending_verification_password");
+
         // Send welcome email (fire and forget)
         supabase.functions.invoke("send-welcome-email", {
           body: { name: formData.fullName, email: formData.email },
         }).catch((err) => console.error("Welcome email error:", err));
         
-        // Navigate to celebration page
         navigate(`/verifierad?name=${encodeURIComponent(formData.fullName)}`);
       }
     } catch (err) {
@@ -277,9 +291,17 @@ const FreelancerAuth = () => {
     if (!formData.email || isResending) return;
     setIsResending(true);
     try {
-      const { error } = await supabase.auth.resend({
-        type: "signup",
-        email: formData.email,
+      const userId = localStorage.getItem("pending_verification_user_id");
+      if (!userId) {
+        toast({
+          title: "Kunde inte skicka kod",
+          description: "Sessionsdata saknas. Vänligen registrera dig på nytt.",
+          variant: "destructive",
+        });
+        return;
+      }
+      const { error } = await supabase.functions.invoke("send-verification-code", {
+        body: { email: formData.email, user_id: userId, full_name: formData.fullName },
       });
       if (error) {
         toast({
