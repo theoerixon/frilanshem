@@ -101,7 +101,7 @@ const CancelSubscriptionDialog = ({ open, onOpenChange, onConfirm, endDate }: Ca
                 </AlertDialogTitle>
               </div>
               <AlertDialogDescription className="text-[#A1A1A6] text-sm leading-relaxed">
-                Är du säker på att du vill avsluta ditt abonnemang? Du kommer fortfarande ha tillgång till alla funktioner fram till slutet av din nuvarande betalningsperiod.
+                Du behåller full tillgång till alla funktioner{endDate ? ` fram till ${endDate}` : " fram till slutet av din nuvarande betalningsperiod"}. Inga fler debiteringar görs efter det.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter className="mt-4">
