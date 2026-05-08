@@ -9,6 +9,8 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import SubscriptionPlanCards from "@/components/SubscriptionPlanCards";
 import CancelSubscriptionDialog from "@/components/dashboard/CancelSubscriptionDialog";
+import InvoicesList from "@/components/dashboard/InvoicesList";
+import { Receipt } from "lucide-react";
 
 const planStyles: Record<SubscriptionPlanId, {
   icon: typeof Rocket;
@@ -198,6 +200,14 @@ const SubscriptionTab = () => {
             endDate={formattedEndDate}
           />
         </div>
+      </div>
+
+      <div className="bg-[#1C1C1E] border border-[#2A2A2E] rounded-2xl p-6">
+        <div className="flex items-center gap-3 mb-4">
+          <Receipt className="w-5 h-5 text-[#F5F5F7]" />
+          <h4 className="font-semibold text-[#F5F5F7]">Fakturor & kvitton</h4>
+        </div>
+        <InvoicesList />
       </div>
 
       {plan !== "premium" && (
