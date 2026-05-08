@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CreditCard, Crown, Rocket, Gem, ExternalLink, Loader2, AlertCircle, XCircle, RotateCcw } from "lucide-react";
+import { Crown, Rocket, Gem, Loader2, AlertCircle, XCircle, RotateCcw } from "lucide-react";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useAuth } from "@/hooks/useAuth";
 import { SUBSCRIPTION_PLANS, type SubscriptionPlanId } from "@/lib/subscriptionPlans";
