@@ -20,6 +20,14 @@ Deno.serve(async (req) => {
       })
     }
 
+    // Enforce exactly 4 numeric digits
+    if (!/^\d{4}$/.test(String(code))) {
+      return new Response(JSON.stringify({ error: 'Code must be exactly 4 digits' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
+
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL')!,
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
