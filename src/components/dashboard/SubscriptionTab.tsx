@@ -173,11 +173,6 @@ const SubscriptionTab = () => {
           </div>
 
           <div className="flex flex-wrap gap-3">
-            <Button onClick={handleManageSubscription} disabled={isOpeningPortal} variant="outline" className="gap-2 border-[#2A2A2E] text-[#F5F5F7] hover:bg-[#2A2A2E]">
-              {isOpeningPortal ? <Loader2 className="w-4 h-4 animate-spin" /> : <CreditCard className="w-4 h-4" />}
-              Hantera abonnemang
-              <ExternalLink className="w-3 h-3" />
-            </Button>
             {!cancelAtPeriodEnd && plan !== "premium" && (
               <Button onClick={() => handleSelectPlan("premium")} disabled={!!loadingPlan} className="gap-2 bg-white text-black hover:bg-white/90">
                 {loadingPlan === "premium" ? <Loader2 className="w-4 h-4 animate-spin" /> : <Crown className="w-4 h-4" />}
@@ -199,7 +194,8 @@ const SubscriptionTab = () => {
           <CancelSubscriptionDialog
             open={showCancelDialog}
             onOpenChange={setShowCancelDialog}
-            onConfirm={openPortal}
+            onConfirm={handleCancel}
+            endDate={formattedEndDate}
           />
         </div>
       </div>
