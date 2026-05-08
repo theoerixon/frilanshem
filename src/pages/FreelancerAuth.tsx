@@ -173,7 +173,7 @@ const FreelancerAuth = () => {
           return;
         }
 
-        const { error } = await signUp(formData.email, formData.password, formData.fullName);
+        const { error, data: signUpData } = await signUp(formData.email, formData.password, formData.fullName);
         if (error) {
           const signupErrorMap: Record<string, string> = {
             "already registered": "Det finns redan ett konto med denna e-postadress",
