@@ -28,6 +28,7 @@ interface CancelSubscriptionDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onConfirm: () => Promise<void>;
+  endDate?: string | null;
 }
 
 const CancelSubscriptionDialog = ({ open, onOpenChange, onConfirm }: CancelSubscriptionDialogProps) => {
