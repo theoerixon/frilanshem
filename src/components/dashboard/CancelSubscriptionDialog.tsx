@@ -28,9 +28,10 @@ interface CancelSubscriptionDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onConfirm: () => Promise<void>;
+  endDate?: string | null;
 }
 
-const CancelSubscriptionDialog = ({ open, onOpenChange, onConfirm }: CancelSubscriptionDialogProps) => {
+const CancelSubscriptionDialog = ({ open, onOpenChange, onConfirm, endDate }: CancelSubscriptionDialogProps) => {
   const [step, setStep] = useState<"confirm" | "feedback">("confirm");
   const [selectedReasons, setSelectedReasons] = useState<string[]>([]);
   const [feedbackText, setFeedbackText] = useState("");
@@ -100,7 +101,7 @@ const CancelSubscriptionDialog = ({ open, onOpenChange, onConfirm }: CancelSubsc
                 </AlertDialogTitle>
               </div>
               <AlertDialogDescription className="text-[#A1A1A6] text-sm leading-relaxed">
-                Är du säker på att du vill avsluta ditt abonnemang? Du kommer fortfarande ha tillgång till alla funktioner fram till slutet av din nuvarande betalningsperiod.
+                Du behåller full tillgång till alla funktioner{endDate ? ` fram till ${endDate}` : " fram till slutet av din nuvarande betalningsperiod"}. Inga fler debiteringar görs efter det.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter className="mt-4">
