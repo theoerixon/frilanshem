@@ -249,6 +249,37 @@ select:focus-visible {
   display: none;
 }
 
+/* Premium themed scrollbar — matches Apple monochrome dark palette */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 245, 247, 0.18) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(245, 245, 247, 0.18), rgba(245, 245, 247, 0.10));
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 9999px;
+  transition: background 0.2s ease;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(245, 245, 247, 0.35), rgba(245, 245, 247, 0.22));
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(180deg, rgba(245, 245, 247, 0.5), rgba(245, 245, 247, 0.35));
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
 /* Brushed metal textures */
 .metal-silver {
   background:
