@@ -8,6 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import PageTransition from "@/components/PageTransition";
+import SEO from "@/components/SEO";
 import PlanSelectionStep from "@/components/auth/PlanSelectionStep";
 import logo from "@/assets/logo.png";
 
