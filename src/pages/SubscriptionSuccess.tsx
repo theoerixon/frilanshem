@@ -43,6 +43,12 @@ const SubscriptionSuccess = () => {
 
   return (
     <PageTransition>
+      <SEO
+        title="Tack för din prenumeration"
+        description="Bekräftelse på din prenumeration på Frilanshem. Kom igång med att ta emot uppdrag direkt."
+        canonical="/prenumeration/tack"
+        noindex
+      />
       <div className="min-h-screen flex items-center justify-center bg-background p-4">
         <div className="max-w-md w-full text-center space-y-6">
           {refreshing && !subscribed ? (
