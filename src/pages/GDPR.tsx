@@ -1,10 +1,16 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import PageTransition from "@/components/PageTransition";
+import SEO from "@/components/SEO";
 
 const GDPR = () => {
   return (
     <PageTransition>
+      <SEO
+        title="GDPR – Dataskyddsförordningen"
+        description="Frilanshems efterlevnad av GDPR. Läs om dina rättigheter, hur vi skyddar personuppgifter och hur du utövar dina dataskyddsrättigheter."
+        canonical="/gdpr"
+      />
       <div className="min-h-screen bg-background">
         <div className="container-custom py-12 md:py-20">
           <div>

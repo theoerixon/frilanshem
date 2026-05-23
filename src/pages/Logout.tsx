@@ -5,6 +5,7 @@ import { LogOut, Undo2 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/logo-small.png";
+import SEO from "@/components/SEO";
 
 const COUNTDOWN_SECONDS = 6;
 
@@ -45,7 +46,14 @@ const Logout = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#0F0F10] px-4">
+    <>
+      <SEO
+        title="Loggar ut"
+        description="Du loggas ut från din Frilanshem-dashboard."
+        canonical="/logga-ut"
+        noindex
+      />
+      <div className="min-h-screen flex items-center justify-center bg-[#0F0F10] px-4">
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -97,6 +105,7 @@ const Logout = () => {
         </div>
       </motion.div>
     </div>
+    </>
   );
 };
 

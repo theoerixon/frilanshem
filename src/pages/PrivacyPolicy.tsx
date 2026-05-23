@@ -1,10 +1,16 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import PageTransition from "@/components/PageTransition";
+import SEO from "@/components/SEO";
 
 const PrivacyPolicy = () => {
   return (
     <PageTransition>
+      <SEO
+        title="Integritetspolicy"
+        description="Så hanterar Frilanshem dina personuppgifter enligt GDPR. Läs om vilka uppgifter vi samlar in, varför, och dina rättigheter som registrerad."
+        canonical="/integritetspolicy"
+      />
       <div className="min-h-screen bg-background">
         <div className="container-custom py-12 md:py-20">
           <div>

@@ -8,6 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import PageTransition from "@/components/PageTransition";
+import SEO from "@/components/SEO";
 import PlanSelectionStep from "@/components/auth/PlanSelectionStep";
 import logo from "@/assets/logo.png";
 
@@ -362,6 +363,11 @@ const FreelancerAuth = () => {
 
   return (
     <PageTransition>
+      <SEO
+        title="Logga in för frilansare"
+        description="Logga in eller registrera ditt frilansarkonto på Frilanshem. Få uppdrag, hantera profil och prenumeration på ett ställe."
+        canonical="/frilansare/logga-in"
+      />
       <div className="min-h-screen bg-background flex flex-col">
         {/* Header */}
         <header className="py-6 px-6 md:px-12">

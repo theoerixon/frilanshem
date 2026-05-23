@@ -1,20 +1,15 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import PageTransition from "@/components/PageTransition";
+import SEO from "@/components/SEO";
 
 const NotFound = () => {
-  useEffect(() => {
-    const meta = document.createElement("meta");
-    meta.name = "robots";
-    meta.content = "noindex, nofollow";
-    document.head.appendChild(meta);
-    return () => {
-      document.head.removeChild(meta);
-    };
-  }, []);
-
   return (
     <PageTransition>
+      <SEO
+        title="Sidan hittades inte"
+        description="Sidan du letar efter finns inte. Gå tillbaka till Frilanshems startsida för att hitta kvalitetsgranskade frilansare."
+        noindex
+      />
       <div className="flex min-h-screen items-center justify-center bg-[#0F0F10]">
         <div className="text-center">
           <h1 className="mb-4 text-4xl font-semibold text-[#F5F5F7]">404</h1>
