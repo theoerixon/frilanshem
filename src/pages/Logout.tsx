@@ -5,6 +5,7 @@ import { LogOut, Undo2 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/logo-small.png";
+import SEO from "@/components/SEO";
 
 const COUNTDOWN_SECONDS = 6;
 
