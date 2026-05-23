@@ -5,6 +5,7 @@ import { CheckCircle, Sparkles, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/logo-small.png";
 import PageTransition from "@/components/PageTransition";
+import SEO from "@/components/SEO";
 
 interface ConfettiPiece {
   id: number;
