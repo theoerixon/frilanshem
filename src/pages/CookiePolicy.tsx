@@ -1,10 +1,16 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import PageTransition from "@/components/PageTransition";
+import SEO from "@/components/SEO";
 
 const CookiePolicy = () => {
   return (
     <PageTransition>
+      <SEO
+        title="Cookiepolicy"
+        description="Information om hur Frilanshem använder cookies, vilka typer av cookies vi sätter och hur du kan hantera dina cookie-inställningar."
+        canonical="/cookiepolicy"
+      />
       <div className="min-h-screen bg-background">
         <div className="container-custom py-12 md:py-20">
           <div>
