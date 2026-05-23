@@ -60,6 +60,12 @@ const VerificationSuccess = () => {
 
   return (
     <PageTransition>
+      <SEO
+        title="Konto verifierat"
+        description="Ditt frilansarkonto på Frilanshem är verifierat. Du kan nu börja ta emot uppdrag."
+        canonical="/verifierad"
+        noindex
+      />
       <div className="min-h-screen bg-background flex items-center justify-center relative overflow-hidden px-4">
         {/* Confetti layer */}
         <div className="fixed inset-0 pointer-events-none z-50">
