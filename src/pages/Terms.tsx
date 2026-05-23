@@ -1,10 +1,16 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import PageTransition from "@/components/PageTransition";
+import SEO from "@/components/SEO";
 
 const Terms = () => {
   return (
     <PageTransition>
+      <SEO
+        title="Allmänna villkor"
+        description="Läs Frilanshems allmänna villkor – villkor för användning av plattformen, ansvar och avtalsförhållanden mellan användare och Frilanshem."
+        canonical="/villkor"
+      />
       <div className="min-h-screen bg-background">
         <div className="container-custom py-12 md:py-20">
           <div>
