@@ -46,7 +46,14 @@ const Logout = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#0F0F10] px-4">
+    <>
+      <SEO
+        title="Loggar ut"
+        description="Du loggas ut från din Frilanshem-dashboard."
+        canonical="/logga-ut"
+        noindex
+      />
+      <div className="min-h-screen flex items-center justify-center bg-[#0F0F10] px-4">
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
