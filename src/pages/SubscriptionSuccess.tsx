@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { useSubscription } from "@/hooks/useSubscription";
 import { SUBSCRIPTION_PLANS } from "@/lib/subscriptionPlans";
 import PageTransition from "@/components/PageTransition";
+import SEO from "@/components/SEO";
 
 const SubscriptionSuccess = () => {
   const [searchParams] = useSearchParams();
