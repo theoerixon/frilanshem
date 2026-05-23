@@ -105,6 +105,7 @@ const Logout = () => {
         </div>
       </motion.div>
     </div>
+    </>
   );
 };
 
