@@ -284,6 +284,12 @@ const Dashboard = () => {
 
   return (
     <PageTransition>
+      <SEO
+        title="Min dashboard"
+        description="Hantera ditt frilansarkonto, uppdrag, profil och prenumeration på Frilanshem."
+        canonical="/dashboard"
+        noindex
+      />
       <div className="min-h-screen bg-[#0F0F10]">
         {/* Premium Header */}
         <header className="sticky top-0 z-50 bg-[#0F0F10]/80 backdrop-blur-xl border-b border-[#2A2A2E]">
