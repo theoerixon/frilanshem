@@ -6,11 +6,12 @@ interface SEOProps {
   canonical?: string;
   type?: string;
   jsonLd?: object | object[];
+  noindex?: boolean;
 }
 
 const BASE_URL = "https://frilanshem.se";
 
-const SEO = ({ title, description, canonical, type = "website", jsonLd }: SEOProps) => {
+const SEO = ({ title, description, canonical, type = "website", jsonLd, noindex }: SEOProps) => {
   const fullTitle = title.includes("Frilanshem") ? title : `${title} | Frilanshem`;
   const url = canonical ? `${BASE_URL}${canonical}` : BASE_URL;
 
@@ -20,6 +21,7 @@ const SEO = ({ title, description, canonical, type = "website", jsonLd }: SEOPro
       <meta name="title" content={fullTitle} />
       <meta name="description" content={description} />
       <link rel="canonical" href={url} />
+      {noindex && <meta name="robots" content="noindex, nofollow" />}
 
       <meta property="og:type" content={type} />
       <meta property="og:url" content={url} />
