@@ -161,6 +161,52 @@
 </head>
 
   <body>
+    <script>
+      (function () {
+        var reloadKey = "__frilanshem_entry_reload_at__";
+        var chunkMessages = [
+          "Importing a module script failed",
+          "Failed to fetch dynamically imported module",
+          "error loading dynamically imported module",
+          "ChunkLoadError"
+        ];
+
+        function isChunkError(value) {
+          var message = value && value.message ? value.message : String(value || "");
+          return chunkMessages.some(function (text) { return message.indexOf(text) !== -1; });
+        }
+
+        function recover() {
+          var previous = Number(sessionStorage.getItem(reloadKey) || 0);
+          if (Date.now() - previous < 30000) return;
+          sessionStorage.setItem(reloadKey, String(Date.now()));
+
+          var clearCaches = "caches" in window
+            ? caches.keys().then(function (names) {
+                return Promise.all(names.map(function (name) { return caches.delete(name); }));
+              })
+            : Promise.resolve();
+
+          clearCaches.finally(function () { window.location.reload(); });
+        }
+
+        window.addEventListener("error", function (event) {
+          var target = event.target;
+          var failedModuleScript = target instanceof HTMLScriptElement && target.type === "module";
+          if (failedModuleScript || isChunkError(event.error || event.message)) {
+            event.preventDefault();
+            recover();
+          }
+        }, true);
+
+        window.addEventListener("unhandledrejection", function (event) {
+          if (isChunkError(event.reason)) {
+            event.preventDefault();
+            recover();
+          }
+        });
+      })();
+    </script>
     <style id="critical-css">
       /* Critical CSS for above-the-fold content */
       *,*::before,*::after{box-sizing:border-box;border:0 solid hsl(240 3% 18%)}
