@@ -23,7 +23,7 @@ const CookiePolicy = () => {
           </Link>
 
           <h1 className="heading-1 mb-4">Cookiepolicy</h1>
-          <p className="text-muted-foreground mb-12">Senast uppdaterad: 2026-01-05</p>
+          <p className="text-muted-foreground mb-12">Senast uppdaterad: 2026-05-31</p>
 
           <div className="prose prose-lg max-w-none space-y-10">
             <section>
@@ -129,6 +129,9 @@ const CookiePolicy = () => {
                     support@frilanshem.se
                   </a>
                 </li>
+                <li>Frilanshem, enskild firma</li>
+                <li>Innehavare: Theo Åke Erik Kjellström</li>
+                <li>Vilkmansgatan 40, 549 66 Skövde, Sverige</li>
               </ul>
             </section>
           </div>
