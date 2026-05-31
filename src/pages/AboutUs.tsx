@@ -188,6 +188,62 @@ const AboutUs = () => {
           </div>
         </section>
 
+        {/* Företagsinformation */}
+        <section className="section-padding bg-[#0F0F10]">
+          <div className="container-custom">
+            <div className="max-w-2xl mx-auto">
+              <ScrollReveal variant="fadeUp">
+                <motion.h2
+                  className="text-2xl md:text-3xl font-semibold text-[#F5F5F7] text-center mb-8 tracking-tight"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.7, ease: "easeOut" }}
+                >
+                  Företagsinformation
+                </motion.h2>
+                <div className="bg-[#1C1C1E] border border-[#2A2A2E] rounded-2xl p-6 md:p-8">
+                  <dl className="space-y-4 text-[15px]">
+                    <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-4">
+                      <dt className="text-[#A1A1A6]">Företagsnamn</dt>
+                      <dd className="text-[#F5F5F7]">Frilanshem</dd>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-4">
+                      <dt className="text-[#A1A1A6]">Företagsform</dt>
+                      <dd className="text-[#F5F5F7]">Enskild firma (EF)</dd>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-4">
+                      <dt className="text-[#A1A1A6]">Innehavare</dt>
+                      <dd className="text-[#F5F5F7]">Theo Åke Erik Kjellström</dd>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-4">
+                      <dt className="text-[#A1A1A6]">Adress</dt>
+                      <dd className="text-[#F5F5F7]">Vilkmansgatan 40, 549 66 Skövde, Sverige</dd>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-4">
+                      <dt className="text-[#A1A1A6]">Kontakt</dt>
+                      <dd>
+                        <a href="mailto:support@frilanshem.se" className="text-[#F5F5F7] hover:underline">
+                          support@frilanshem.se
+                        </a>
+                      </dd>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-4">
+                      <dt className="text-[#A1A1A6]">Moms</dt>
+                      <dd className="text-[#F5F5F7]">Momsregistrerad i Sverige</dd>
+                    </div>
+                  </dl>
+                  <p className="text-[13px] text-[#A1A1A6] leading-relaxed mt-6 pt-6 border-t border-[#2A2A2E]">
+                    Theo Åke Erik Kjellström är personuppgiftsansvarig och ansvarig för efterlevnad av GDPR,
+                    integritetspolicy, användarvillkor och cookiepolicy. Organisationsnummer (personnummer för enskild
+                    firma) lämnas ut på begäran till parter med rättsligt behov via support@frilanshem.se.
+                  </p>
+                </div>
+              </ScrollReveal>
+            </div>
+          </div>
+        </section>
+
         {/* For Companies Section */}
         <section className="section-padding">
           <div className="container-custom">

@@ -23,7 +23,7 @@ const GDPR = () => {
           </Link>
 
           <h1 className="heading-1 mb-4">GDPR – Dataskyddsförordningen</h1>
-          <p className="text-muted-foreground mb-12">Senast uppdaterad: 2026-01-26</p>
+          <p className="text-muted-foreground mb-12">Senast uppdaterad: 2026-05-31</p>
 
           <div className="prose prose-lg max-w-none space-y-10">
             <section>
@@ -36,15 +36,21 @@ const GDPR = () => {
             <section>
               <h2 className="heading-3 mb-4">2. Personuppgiftsansvarig</h2>
               <p className="body-text text-muted-foreground mb-4">
-                Frilanshem är personuppgiftsansvarig för behandlingen av dina personuppgifter på vår plattform. Du kan kontakta oss via:
+                Personuppgiftsansvarig för behandlingen av dina personuppgifter är:
               </p>
               <ul className="space-y-1 text-muted-foreground body-text">
+                <li>Frilanshem, enskild firma</li>
+                <li>Innehavare: Theo Åke Erik Kjellström</li>
+                <li>Vilkmansgatan 40, 549 66 Skövde, Sverige</li>
                 <li>
                   <a href="mailto:support@frilanshem.se" className="text-primary hover:underline">
                     support@frilanshem.se
                   </a>
                 </li>
               </ul>
+              <p className="body-text text-muted-foreground mt-4">
+                Theo Åke Erik Kjellström är personligen ansvarig för efterlevnad av GDPR, integritetspolicy, användarvillkor och cookiepolicy hos Frilanshem.
+              </p>
             </section>
 
             <section>

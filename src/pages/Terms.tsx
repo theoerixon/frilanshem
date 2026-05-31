@@ -23,13 +23,16 @@ const Terms = () => {
           </Link>
 
           <h1 className="heading-1 mb-4">Allmänna villkor för Frilanshem</h1>
-          <p className="text-muted-foreground mb-12">Senast uppdaterad: 2026-01-05</p>
+          <p className="text-muted-foreground mb-12">Senast uppdaterad: 2026-05-31</p>
 
           <div className="prose prose-lg max-w-none space-y-10">
             <section>
               <h2 className="heading-3 mb-4">1. Om tjänsten</h2>
               <p className="body-text text-muted-foreground">
                 Frilanshem tillhandahåller en digital plattform vars syfte är att förmedla kontakt mellan uppdragsgivare (företag eller privatpersoner) och frilansare. Frilanshem är inte part i det avtal som ingås mellan uppdragsgivare och frilansare, om inget annat uttryckligen anges skriftligen.
+              </p>
+              <p className="body-text text-muted-foreground mt-4">
+                Tjänsten drivs av Frilanshem, enskild firma, innehavare Theo Åke Erik Kjellström, Vilkmansgatan 40, 549 66 Skövde, Sverige. Verksamheten är momsregistrerad i Sverige.
               </p>
             </section>
 
@@ -72,30 +75,23 @@ const Terms = () => {
             <section>
               <h2 className="heading-3 mb-4">5. Avgifter</h2>
               <p className="body-text text-muted-foreground mb-4">
-                Frilanshem tar ut en förmedlingsavgift om 10 % av uppdragets totala värde.
-                Avgiften avser tillhandahållandet av plattformen och förmedling av kontakt mellan uppdragsgivare och frilansare.
+                Frilanshem är kostnadsfritt för uppdragsgivare. Frilansare betalar en prenumeration (Standard, Pro eller Premium) för åtkomst till uppdrag via plattformen. Aktuella priser och vad som ingår i respektive nivå visas på hemsidan.
               </p>
               <p className="body-text text-muted-foreground">
-                Samtliga avgifter anges exklusive moms om inget annat uttryckligen anges.
-                Frilanshem förbehåller sig rätten att ändra avgiftsstrukturen med framtida verkan.
+                Frilanshem är momsregistrerat i Sverige. Priser anges inklusive moms (25 %) där moms är tillämplig; momsspecifikation framgår av faktura/kvitto. Frilanshem förbehåller sig rätten att ändra prenumerationspriser och prisstruktur med framtida verkan. Befintliga prenumerationer fortsätter på sina villkor till nästa förnyelse.
               </p>
             </section>
 
             <section>
               <h2 className="heading-3 mb-4">6. Betalning</h2>
               <p className="body-text text-muted-foreground mb-4">
-                Betalning sker enligt överenskommelse mellan uppdragsgivare och frilansare.
+                Prenumerationsbetalningar hanteras via vår betalleverantör Stripe. Genom att teckna en prenumeration godkänner du Stripes villkor för betalningshantering.
               </p>
-              <p className="body-text text-muted-foreground mb-2">
-                I de fall tjänsten Frilans Finans används ansvarar Frilans Finans för:
+              <p className="body-text text-muted-foreground mb-4">
+                Ersättning för utfört uppdrag avtalas och betalas direkt mellan uppdragsgivare och frilansare. Frilanshem är inte part i denna betalning och hanterar inte klientmedel.
               </p>
-              <ul className="list-disc list-inside space-y-2 text-muted-foreground body-text">
-                <li>Fakturering</li>
-                <li>Skatter och sociala avgifter</li>
-                <li>Försäkringar enligt deras villkor</li>
-              </ul>
-              <p className="body-text text-muted-foreground mt-4">
-                Frilanshem hanterar inte klientmedel.
+              <p className="body-text text-muted-foreground">
+                Frilansare som tar uppdrag via Frilanshem ansvarar själva för att inneha F-skatt eller motsvarande, samt för fakturering, skatt, sociala avgifter och försäkringar gentemot uppdragsgivare i enlighet med svensk lag.
               </p>
             </section>
 
@@ -162,6 +158,9 @@ const Terms = () => {
                     support@frilanshem.se
                   </a>
                 </li>
+                <li>Frilanshem, enskild firma</li>
+                <li>Innehavare: Theo Åke Erik Kjellström</li>
+                <li>Vilkmansgatan 40, 549 66 Skövde, Sverige</li>
               </ul>
             </section>
           </div>

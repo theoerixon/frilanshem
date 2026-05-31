@@ -23,7 +23,7 @@ const PrivacyPolicy = () => {
           </Link>
 
           <h1 className="heading-1 mb-4">Integritetspolicy</h1>
-          <p className="text-muted-foreground mb-12">Senast uppdaterad: 2026-01-05</p>
+          <p className="text-muted-foreground mb-12">Senast uppdaterad: 2026-05-31</p>
 
           <div className="prose prose-lg max-w-none space-y-10">
             <section>
@@ -36,7 +36,10 @@ const PrivacyPolicy = () => {
             <section>
               <h2 className="heading-3 mb-4">2. Personuppgiftsansvarig</h2>
               <p className="body-text text-muted-foreground">
-                Frilanshem är personuppgiftsansvarig för behandlingen av dina personuppgifter. Kontaktuppgifter finns längst ned i denna policy.
+                Personuppgiftsansvarig är Frilanshem, enskild firma, innehavare Theo Åke Erik Kjellström, Vilkmansgatan 40, 549 66 Skövde, Sverige. Kontakt: <a href="mailto:support@frilanshem.se" className="text-primary hover:underline">support@frilanshem.se</a>.
+              </p>
+              <p className="body-text text-muted-foreground mt-4">
+                Theo Åke Erik Kjellström är personligen ansvarig för efterlevnad av GDPR, integritetspolicy, användarvillkor och cookiepolicy hos Frilanshem.
               </p>
             </section>
 
