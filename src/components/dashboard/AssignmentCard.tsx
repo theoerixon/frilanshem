@@ -244,7 +244,7 @@ const AssignmentCard = ({
             <Building2 className="w-4 h-4 text-muted-foreground" />
             <span>{assignment.company_name}</span>
           </div>
-          {isAccepted && (
+          {isAccepted && assignment.contact_email && (
             <div className="flex items-center gap-2 text-sm">
               <Mail className="w-4 h-4 text-muted-foreground" />
               <a href={`mailto:${assignment.contact_email}`} className="hover:underline">
