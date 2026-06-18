@@ -15,8 +15,6 @@ import {
   Filter,
   Sparkles,
   Archive,
-  ChevronDown,
-  BadgeCheck,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useSubscription } from "@/hooks/useSubscription";
@@ -99,7 +97,6 @@ const Dashboard = () => {
   const isMobile = useIsMobile();
 
   const [activeTab, setActiveTab] = useState<TabType>("assignments");
-  const [profileExpanded, setProfileExpanded] = useState(false);
   const [tabDirection, setTabDirection] = useState(0);
   const prevTabRef = useRef<TabType>("assignments");
   const [assignments, setAssignments] = useState<Assignment[]>([]);
@@ -379,65 +376,6 @@ const Dashboard = () => {
             );
           })()}
 
-          {/* Desktop: Collapsible profile - compact pill by default, click to expand */}
-          {!isMobile && (
-            <div className="mb-6">
-              <button
-                onClick={() => setProfileExpanded((v) => !v)}
-                className="w-full flex items-center gap-3 p-2 pr-4 bg-[#161618] hover:bg-[#1C1C1E] border border-[#2A2A2E] rounded-2xl transition-all group"
-                aria-expanded={profileExpanded}
-              >
-                <div className="relative">
-                  {profile.avatar_url ? (
-                    <img
-                      src={profile.avatar_url}
-                      alt={profile.full_name}
-                      className="w-11 h-11 rounded-xl object-cover"
-                    />
-                  ) : (
-                    <div className="w-11 h-11 rounded-xl bg-[#2A2A2E] flex items-center justify-center">
-                      <User className="w-5 h-5 text-[#A1A1A6]" />
-                    </div>
-                  )}
-                  <BadgeCheck className="absolute -bottom-1 -right-1 w-4 h-4 text-[#0F0F10] bg-[#F5F5F7] rounded-full" />
-                </div>
-                <div className="flex-1 text-left min-w-0">
-                  <div className="text-[15px] font-semibold text-[#F5F5F7] truncate">
-                    {profile.full_name}
-                  </div>
-                  <div className="text-xs text-[#A1A1A6] truncate">
-                    {profileExpanded ? "Dölj profilkort" : "Visa min profil"}
-                  </div>
-                </div>
-                <ChevronDown
-                  className={`w-5 h-5 text-[#A1A1A6] transition-transform duration-300 ${
-                    profileExpanded ? "rotate-180" : ""
-                  }`}
-                />
-              </button>
-              <AnimatePresence initial={false}>
-                {profileExpanded && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                    className="overflow-hidden"
-                  >
-                    <div className="pt-4">
-                      <EditableProfileCard
-                        profile={profile}
-                        verifiedCategories={verifiedCategories}
-                        pendingCategories={pendingCategories}
-                        categoryLabels={CATEGORY_LABELS}
-                        onProfileUpdate={refreshProfile}
-                      />
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          )}
 
           {/* Warnings - only show if subscribed */}
           {subscribed && hasIncompleteAssignment && (
