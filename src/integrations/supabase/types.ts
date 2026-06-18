@@ -35,8 +35,9 @@ export type Database = {
           description: string
           expires_at: string | null
           id: string
+          is_custom_category: boolean
           municipality: string | null
-          required_category: Database["public"]["Enums"]["freelancer_category"]
+          required_category: string
           status: Database["public"]["Enums"]["assignment_status"]
           title: string
           updated_at: string
@@ -61,8 +62,9 @@ export type Database = {
           description: string
           expires_at?: string | null
           id?: string
+          is_custom_category?: boolean
           municipality?: string | null
-          required_category: Database["public"]["Enums"]["freelancer_category"]
+          required_category: string
           status?: Database["public"]["Enums"]["assignment_status"]
           title: string
           updated_at?: string
@@ -87,8 +89,9 @@ export type Database = {
           description?: string
           expires_at?: string | null
           id?: string
+          is_custom_category?: boolean
           municipality?: string | null
-          required_category?: Database["public"]["Enums"]["freelancer_category"]
+          required_category?: string
           status?: Database["public"]["Enums"]["assignment_status"]
           title?: string
           updated_at?: string
@@ -492,7 +495,7 @@ export type Database = {
       }
       freelancer_categories: {
         Row: {
-          category: Database["public"]["Enums"]["freelancer_category"]
+          category: string
           created_at: string
           freelancer_id: string
           id: string
@@ -500,7 +503,7 @@ export type Database = {
           verified_at: string | null
         }
         Insert: {
-          category: Database["public"]["Enums"]["freelancer_category"]
+          category: string
           created_at?: string
           freelancer_id: string
           id?: string
@@ -508,7 +511,7 @@ export type Database = {
           verified_at?: string | null
         }
         Update: {
-          category?: Database["public"]["Enums"]["freelancer_category"]
+          category?: string
           created_at?: string
           freelancer_id?: string
           id?: string
@@ -1224,10 +1227,9 @@ export type Database = {
           description: string | null
           expires_at: string | null
           id: string | null
+          is_custom_category: boolean | null
           municipality: string | null
-          required_category:
-            | Database["public"]["Enums"]["freelancer_category"]
-            | null
+          required_category: string | null
           status: Database["public"]["Enums"]["assignment_status"] | null
           title: string | null
           updated_at: string | null
@@ -1247,10 +1249,9 @@ export type Database = {
           description?: string | null
           expires_at?: string | null
           id?: string | null
+          is_custom_category?: boolean | null
           municipality?: string | null
-          required_category?:
-            | Database["public"]["Enums"]["freelancer_category"]
-            | null
+          required_category?: string | null
           status?: Database["public"]["Enums"]["assignment_status"] | null
           title?: string | null
           updated_at?: string | null
@@ -1270,10 +1271,9 @@ export type Database = {
           description?: string | null
           expires_at?: string | null
           id?: string | null
+          is_custom_category?: boolean | null
           municipality?: string | null
-          required_category?:
-            | Database["public"]["Enums"]["freelancer_category"]
-            | null
+          required_category?: string | null
           status?: Database["public"]["Enums"]["assignment_status"] | null
           title?: string | null
           updated_at?: string | null
@@ -1434,6 +1434,13 @@ export type Database = {
           status: string
         }[]
       }
+      get_custom_categories: {
+        Args: never
+        Returns: {
+          category: string
+          usage_count: number
+        }[]
+      }
       get_freelancer_rating: {
         Args: { p_freelancer_id: string }
         Returns: {
@@ -1517,10 +1524,7 @@ export type Database = {
         Returns: undefined
       }
       is_verified_for_category: {
-        Args: {
-          _category: Database["public"]["Enums"]["freelancer_category"]
-          _freelancer_id: string
-        }
+        Args: { _category: string; _freelancer_id: string }
         Returns: boolean
       }
       move_to_dlq: {
@@ -1547,6 +1551,10 @@ export type Database = {
           p_review_id: string
         }
         Returns: Json
+      }
+      set_my_categories: {
+        Args: { p_categories: string[] }
+        Returns: undefined
       }
       submit_review: {
         Args: { p_code: string; p_rating: number; p_review_text?: string }
