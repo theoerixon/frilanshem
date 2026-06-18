@@ -187,10 +187,32 @@ const EditableProfileCard = ({
     setIsEditing(false);
   };
 
+  const handleDeleteAccount = async () => {
+    setIsDeleting(true);
+    try {
+      const { data: session } = await supabase.auth.getSession();
+      const token = session.session?.access_token;
+      if (!token) throw new Error("Inte inloggad");
+      const { data, error } = await supabase.functions.invoke("delete-account", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (error) throw error;
+      if (!data?.success) throw new Error(data?.error || "Kunde inte radera kontot");
+      await supabase.auth.signOut();
+      toast.success("Ditt konto har raderats permanent");
+      navigate("/", { replace: true });
+    } catch (err: any) {
+      console.error("Delete account error:", err);
+      toast.error(err.message || "Kunde inte radera kontot");
+      setIsDeleting(false);
+    }
+  };
+
   return (
     <div className="bg-[#1C1C1E] rounded-2xl border border-[#2A2A2E] overflow-hidden">
       {/* Header with subtle gradient */}
       <div className="relative h-24 bg-gradient-to-br from-white/5 via-white/[0.02] to-transparent">
+
         <div className="absolute -bottom-12 left-6">
           <div 
             className="relative w-24 h-24 rounded-2xl bg-[#2A2A2E] shadow-lg border-4 border-[#1C1C1E] flex items-center justify-center cursor-pointer group overflow-hidden"
