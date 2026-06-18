@@ -360,82 +360,48 @@ const Dashboard = () => {
           )}
 
 
-          {/* Desktop Tabs - hidden on mobile */}
-          <div className="hidden md:flex gap-1 mb-6 p-1 bg-[#1C1C1E] rounded-xl overflow-x-auto border border-[#2A2A2E]">
-            <button
-              onClick={() => handleTabChange("map")}
-              className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg transition-all whitespace-nowrap ${
-                activeTab === "map"
-                  ? "bg-[#2A2A2E] text-[#F5F5F7] shadow-sm"
-                  : "text-[#A1A1A6] hover:text-[#F5F5F7] hover:bg-[#2A2A2E]/50"
-              }`}
-            >
-              <Filter className="w-4 h-4" />
-              Sök uppdrag
-            </button>
-            <button
-              onClick={() => handleTabChange("assignments")}
-              className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg transition-all whitespace-nowrap ${
-                activeTab === "assignments"
-                  ? "bg-[#2A2A2E] text-[#F5F5F7] shadow-sm"
-                  : "text-[#A1A1A6] hover:text-[#F5F5F7] hover:bg-[#2A2A2E]/50"
-              }`}
-            >
-              <Briefcase className="w-4 h-4" />
-              Mina uppdrag
-              {acceptedAssignments.length > 0 && (
-                <span className="ml-1 w-5 h-5 bg-white/10 text-[#F5F5F7] text-xs font-bold rounded-full flex items-center justify-center">
-                  {acceptedAssignments.length}
-                </span>
-              )}
-            </button>
-            <button
-              onClick={() => handleTabChange("archive")}
-              className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg transition-all whitespace-nowrap ${
-                activeTab === "archive"
-                  ? "bg-[#2A2A2E] text-[#F5F5F7] shadow-sm"
-                  : "text-[#A1A1A6] hover:text-[#F5F5F7] hover:bg-[#2A2A2E]/50"
-              }`}
-            >
-              <Archive className="w-4 h-4" />
-              Arkiv
-            </button>
-            <button
-              onClick={() => handleTabChange("profile")}
-              className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg transition-all whitespace-nowrap ${
-                activeTab === "profile"
-                  ? "bg-[#2A2A2E] text-[#F5F5F7] shadow-sm"
-                  : "text-[#A1A1A6] hover:text-[#F5F5F7] hover:bg-[#2A2A2E]/50"
-              }`}
-            >
-              <User className="w-4 h-4" />
-              Profil
-            </button>
-            <button
-              onClick={() => handleTabChange("subscription")}
-              className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg transition-all whitespace-nowrap ${
-                activeTab === "subscription"
-                  ? "bg-[#2A2A2E] text-[#F5F5F7] shadow-sm"
-                  : "text-[#A1A1A6] hover:text-[#F5F5F7] hover:bg-[#2A2A2E]/50"
-              }`}
-            >
-              <CreditCard className="w-4 h-4" />
-              Abonnemang
-            </button>
-            {plan === "premium" && (
-              <button
-                onClick={() => handleTabChange("community")}
-                className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg transition-all whitespace-nowrap ${
-                  activeTab === "community"
-                    ? "bg-[#2A2A2E] text-[#F5F5F7] shadow-sm"
-                    : "text-[#A1A1A6] hover:text-[#F5F5F7] hover:bg-[#2A2A2E]/50"
-                }`}
-              >
-                <MessageSquare className="w-4 h-4" />
-                Gemenskap
-              </button>
-            )}
-          </div>
+          {/* Desktop Tabs - hidden on mobile. Premium segmented control. */}
+          {(() => {
+            const tabs: Array<{ id: string; label: string; icon: any; badge?: number; show?: boolean }> = [
+              { id: "map", label: "Sök uppdrag", icon: Filter },
+              { id: "assignments", label: "Mina uppdrag", icon: Briefcase, badge: acceptedAssignments.length },
+              { id: "archive", label: "Arkiv", icon: Archive },
+              { id: "profile", label: "Profil", icon: User },
+              { id: "subscription", label: "Abonnemang", icon: CreditCard },
+              ...(plan === "premium" ? [{ id: "community", label: "Gemenskap", icon: MessageSquare }] : []),
+            ];
+            return (
+              <div className="hidden md:flex gap-1.5 mb-8 p-1.5 bg-[#161618] rounded-2xl border border-[#2A2A2E] shadow-[0_1px_0_rgba(255,255,255,0.04)_inset,0_8px_24px_-12px_rgba(0,0,0,0.6)]">
+                {tabs.map((t) => {
+                  const Icon = t.icon;
+                  const active = activeTab === t.id;
+                  return (
+                    <button
+                      key={t.id}
+                      onClick={() => handleTabChange(t.id)}
+                      className={`relative flex items-center gap-2 px-5 py-3 text-[15px] font-semibold rounded-xl transition-all whitespace-nowrap flex-1 justify-center ${
+                        active
+                          ? "bg-[#F5F5F7] text-[#0F0F10] shadow-[0_2px_8px_-2px_rgba(0,0,0,0.5),0_0_0_1px_rgba(255,255,255,0.08)]"
+                          : "text-[#A1A1A6] hover:text-[#F5F5F7] hover:bg-[#1F1F22]"
+                      }`}
+                    >
+                      <Icon className={`w-[18px] h-[18px] ${active ? "text-[#0F0F10]" : ""}`} />
+                      {t.label}
+                      {t.badge && t.badge > 0 ? (
+                        <span
+                          className={`ml-1 min-w-5 h-5 px-1.5 text-xs font-bold rounded-full flex items-center justify-center ${
+                            active ? "bg-[#0F0F10] text-[#F5F5F7]" : "bg-[#F5F5F7]/10 text-[#F5F5F7]"
+                          }`}
+                        >
+                          {t.badge}
+                        </span>
+                      ) : null}
+                    </button>
+                  );
+                })}
+              </div>
+            );
+          })()}
 
           {/* Tab content with animated transitions */}
           <AnimatePresence mode="wait" custom={tabDirection}>
