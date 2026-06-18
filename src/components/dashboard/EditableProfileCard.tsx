@@ -52,9 +52,12 @@ const EditableProfileCard = ({
   categoryLabels,
   onProfileUpdate,
 }: EditableProfileCardProps) => {
+  const navigate = useNavigate();
   const [isUploading, setIsUploading] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [deleteConfirm, setDeleteConfirm] = useState("");
   const [averageRating, setAverageRating] = useState<number | null>(null);
   const [totalReviews, setTotalReviews] = useState(0);
   const [isLoadingRating, setIsLoadingRating] = useState(true);
