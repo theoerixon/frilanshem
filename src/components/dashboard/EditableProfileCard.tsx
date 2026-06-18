@@ -399,6 +399,59 @@ const EditableProfileCard = ({
             </div>
           )}
         </div>
+
+        {/* Säkerhet & integritet */}
+        <div className="mt-6 pt-6 border-t border-[#2A2A2E]">
+          <h3 className="text-sm font-medium text-[#A1A1A6] mb-3">Säkerhet & integritet</h3>
+          <div className="space-y-2 mb-5">
+            <div className="flex items-start gap-3 text-sm text-[#F5F5F7]">
+              <Lock className="w-4 h-4 text-[#A1A1A6] mt-0.5 shrink-0" />
+              <span>All trafik och data krypteras med TLS 1.3 — uppgifter lämnar aldrig databasen okrypterade.</span>
+            </div>
+            <div className="flex items-start gap-3 text-sm text-[#F5F5F7]">
+              <ShieldCheck className="w-4 h-4 text-[#A1A1A6] mt-0.5 shrink-0" />
+              <span>Vi följer GDPR. Ändringar i din profil skrivs över direkt och tidigare värden behålls inte.</span>
+            </div>
+          </div>
+
+          <AlertDialog onOpenChange={(open) => !open && setDeleteConfirm("")}>
+            <AlertDialogTrigger asChild>
+              <Button
+                variant="outline"
+                className="w-full gap-2 bg-transparent border-red-900/50 text-red-400 hover:bg-red-950/30 hover:text-red-300"
+              >
+                <Trash2 className="w-4 h-4" />
+                Radera mitt konto permanent
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent className="bg-[#1C1C1E] border-[#2A2A2E]">
+              <AlertDialogHeader>
+                <AlertDialogTitle className="text-[#F5F5F7]">Radera konto permanent?</AlertDialogTitle>
+                <AlertDialogDescription className="text-[#A1A1A6] space-y-2">
+                  <span className="block">Detta tar bort all din persondata permanent — profil, kategorier, bilder, recensioner och prenumeration avslutas. Åtgärden går inte att ångra.</span>
+                  <span className="block pt-2">Skriv <strong className="text-[#F5F5F7]">RADERA</strong> nedan för att bekräfta:</span>
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <Input
+                value={deleteConfirm}
+                onChange={(e) => setDeleteConfirm(e.target.value)}
+                placeholder="RADERA"
+                className="bg-[#2A2A2E] border-[#3A3A3E] text-[#F5F5F7]"
+              />
+              <AlertDialogFooter>
+                <AlertDialogCancel disabled={isDeleting} className="bg-[#2A2A2E] text-[#F5F5F7] border-[#3A3A3E] hover:bg-[#3A3A3E]">Avbryt</AlertDialogCancel>
+                <AlertDialogAction
+                  onClick={(e) => { e.preventDefault(); handleDeleteAccount(); }}
+                  disabled={isDeleting || deleteConfirm !== "RADERA"}
+                  className="bg-red-600 text-white hover:bg-red-500 disabled:opacity-50"
+                >
+                  {isDeleting ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Trash2 className="w-4 h-4 mr-2" />}
+                  Radera permanent
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        </div>
       </div>
     </div>
   );
