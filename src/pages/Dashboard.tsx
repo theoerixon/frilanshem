@@ -362,7 +362,7 @@ const Dashboard = () => {
 
           {/* Desktop Tabs - hidden on mobile. Premium segmented control. */}
           {(() => {
-            const tabs: Array<{ id: string; label: string; icon: any; badge?: number; show?: boolean }> = [
+            const tabs: Array<{ id: TabType; label: string; icon: any; badge?: number }> = [
               { id: "map", label: "Sök uppdrag", icon: Filter },
               { id: "assignments", label: "Mina uppdrag", icon: Briefcase, badge: acceptedAssignments.length },
               { id: "archive", label: "Arkiv", icon: Archive },
