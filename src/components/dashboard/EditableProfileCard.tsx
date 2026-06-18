@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
-import { User, Mail, Phone, CheckCircle2, Clock, Camera, Loader2, Pencil, Save, X, Star, Trash2 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { User, Mail, Phone, CheckCircle2, Clock, Camera, Loader2, Pencil, Save, X, Star, Trash2, ShieldCheck, Lock } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
