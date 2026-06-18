@@ -321,6 +321,15 @@ const EditableProfileCard = ({
           </div>
         )}
 
+        {/* My Categories */}
+        <div className="mt-6 pt-6 border-t border-[#2A2A2E]">
+          <MyCategoriesPicker
+            freelancerId={profile.id}
+            initialCategories={[...verifiedCategories, ...pendingCategories].map((c) => c.category)}
+            onSaved={() => onProfileUpdate?.()}
+          />
+        </div>
+
         {/* Average Rating */}
         <div className="mt-6 pt-6 border-t border-[#2A2A2E]">
           <h3 className="text-sm font-medium text-[#A1A1A6] mb-3">Mitt snittbetyg</h3>
