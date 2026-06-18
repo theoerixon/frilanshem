@@ -1,49 +1,36 @@
 ## Mål
-Visa tydligt att Frilanshem drivs som enskild firma av Theo Åke Erik Kjellström och att han är ansvarig för GDPR/policyer. Samtidigt rätta motstridig juridisk text så hemsidan följer det vi faktiskt gör.
 
-## 1. Om oss-sidan (`src/pages/AboutUs.tsx`)
-Lägg till ett nytt avsnitt "Företagsinformation" (efter "Vår vision", före CTA) med:
-- Företagsnamn: Frilanshem
-- Företagsform: Enskild firma
-- Ansvarig: Theo Åke Erik Kjellström
-- Adress: Vilkmansgatan 40, 549 66 Skövde, Sverige
-- Kontakt: support@frilanshem.se
-- Notering: "Theo Åke Erik Kjellström är ansvarig för GDPR, integritetspolicy, användarvillkor och cookiepolicy."
+Gör så att inloggade frilansare själva kan välja sina kategorier (samma lista som kunder ser när de söker frilansare). Eventuella egna kategorier som kunder skrivit in samlas under "Övriga kategorier". På fliken "Sök uppdrag" filtreras uppdrag automatiskt till frilansarens valda kategorier — men man kan enkelt byta filter för att leta efter andra kategorier.
 
-(Personnummer/org.nr publiceras inte enligt önskemål — lämnas ut på begäran via e-post för dem som har rättsligt behov.)
+## Vad som byggs
 
-Stil: samma kortlayout som befintliga `bg-[#1C1C1E] border border-[#2A2A2E] rounded-2xl` block, vänsterställd definition list.
+### 1. Profilen — "Mina kategorier" blir interaktiv
+- I fliken **Profil** ersätts den nuvarande statiska rutan med en premium-väljare.
+- Två sektioner:
+  - **Standardkategorier** — grupperade (Bygg & Renovering, Städning, m.fl.) precis som i kundens ansökningsformulär.
+  - **Övriga kategorier** — visar unika "fria" kategorier som kunder skrivit in själva. Frilansaren kan välja vilka av dessa hen vill bevaka.
+- Val sparas direkt med en mjuk "Sparad ✓"-bekräftelse. Premium look: piller-knappar, dark mode, subtila hover/active states.
 
-## 2. Allmänna villkor (`src/pages/Terms.tsx`)
-- **§1 Om tjänsten**: Lägg till att tjänsten drivs av "Frilanshem, enskild firma, innehavare Theo Åke Erik Kjellström, Vilkmansgatan 40, 549 66 Skövde".
-- **§5 Avgifter** – skriv om helt:
-  - Ta bort "10 % förmedlingsavgift".
-  - Skriv: Frilanshem är gratis för uppdragsgivare. Frilansare betalar prenumeration (Standard, Pro eller Premium) för åtkomst till uppdrag. Aktuella priser visas på hemsidan.
-  - Priser anges inkl. moms där det är tillämpligt (25 %); momsspecifikation framgår av faktura/kvitto.
-  - Frilanshem är momsregistrerat.
-- **§6 Betalning** – skriv om:
-  - Ta bort hela Frilans Finans-stycket.
-  - Skriv: Prenumerationsbetalning hanteras via Stripe. Frilansare är egna företagare/innehar F-skatt och ansvarar själva för fakturering, skatt och sociala avgifter gentemot uppdragsgivare. Frilanshem hanterar inte klientmedel mellan parter.
-- **§14 Kontakt**: lägg till postadress under e-posten.
-- Uppdatera "Senast uppdaterad" till dagens datum (2026-05-31).
+### 2. Sök uppdrag — smartare standardfilter
+- Filterraden får ett nytt **kategorifilter** (alla kategorier inkl. "Övriga").
+- När man öppnar fliken: filtret är förvalt till **"Mina kategorier"** (alla kategorier som freelancern valt).
+- Ett klick byter till "Alla kategorier" eller en specifik kategori — så man enkelt kan söka utanför sin egen lista.
+- Länsfiltret finns kvar.
 
-## 3. Integritetspolicy (`src/pages/PrivacyPolicy.tsx`)
-- **§2 Personuppgiftsansvarig**: ersätt med:
-  > Personuppgiftsansvarig är Frilanshem, enskild firma, innehavare Theo Åke Erik Kjellström, Vilkmansgatan 40, 549 66 Skövde. Kontakt: support@frilanshem.se. Theo Åke Erik Kjellström är ansvarig för efterlevnad av GDPR, integritetspolicy, användarvillkor och cookiepolicy.
-- Uppdatera datum.
+### 3. Kundflödet får stöd för "Övrigt"
+- När en kund väljer "Övrigt" och skriver en egen kategori sparas den med en flagga `is_custom_category=true` så den dyker upp under "Övriga kategorier" hos frilansare.
 
-## 4. GDPR-sidan (`src/pages/GDPR.tsx`)
-- **§2 Personuppgiftsansvarig**: samma utökade text som ovan (namn + företagsform + adress + ansvarsperson).
-- Uppdatera datum.
+## Teknisk sammanfattning
 
-## 5. Cookiepolicy (`src/pages/CookiePolicy.tsx`)
-- Lägg till företagsinfo i §8 Kontakt (namn + adress).
-- Uppdatera datum.
+- **Databasmigrering**: Kolumnerna `freelancer_categories.category` och `assignments.required_category` byts från enum (endast 6 värden) till `TEXT` för att rymma hela katalogen + fria värden. Funktionen `is_verified_for_category`, vyn `assignments_public` och berörda funktioner skrivs om med `text`-parameter.
+- **Nytt fält**: `assignments.is_custom_category BOOLEAN DEFAULT false`.
+- **Ny RPC**: `set_my_categories(text[])` så frilansaren kan uppdatera sina egna kategorier säkert (SECURITY DEFINER, kontrollerar `auth.uid()`).
+- **Frontend**: `ProfileCard` får en ny `CategoryPicker`-sektion; `PremiumMapDashboard` får kategorifilter; `Dashboard.tsx` skickar in frilansarens kategorier; `RequestFreelancerModal` markerar custom-kategori vid insert.
 
-## Vad som inte ändras
-- Befintlig RLS/backend, prenumerationsmodell, e-postflöden — ingen kodlogik rörs.
-- Personnummer publiceras inte någonstans.
-- support@frilanshem.se förblir enda publika kontaktkanal (per minne).
+## Påverkan
 
-## Verifiering
-Efter ändringarna: läs igenom de fem sidorna i preview för att säkerställa att inga gamla referenser till "10 %", "Frilans Finans" eller anonym "Frilanshem" som personuppgiftsansvarig finns kvar.
+- Befintliga data bevaras (enum-värden konverteras till text).
+- Ingen funktionalitet tas bort.
+- Designen följer Apple-monochrome-temat (mörk bakgrund, vita accenter, mjuka övergångar).
+
+Säg till om något ska justeras innan jag bygger.
