@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
-import { User, Mail, Phone, CheckCircle2, Clock, Camera, Loader2, Pencil, Save, X, Star, Trash2 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { User, Mail, Phone, CheckCircle2, Clock, Camera, Loader2, Pencil, Save, X, Star, Trash2, ShieldCheck, Lock } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -51,9 +52,12 @@ const EditableProfileCard = ({
   categoryLabels,
   onProfileUpdate,
 }: EditableProfileCardProps) => {
+  const navigate = useNavigate();
   const [isUploading, setIsUploading] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [deleteConfirm, setDeleteConfirm] = useState("");
   const [averageRating, setAverageRating] = useState<number | null>(null);
   const [totalReviews, setTotalReviews] = useState(0);
   const [isLoadingRating, setIsLoadingRating] = useState(true);
@@ -183,10 +187,32 @@ const EditableProfileCard = ({
     setIsEditing(false);
   };
 
+  const handleDeleteAccount = async () => {
+    setIsDeleting(true);
+    try {
+      const { data: session } = await supabase.auth.getSession();
+      const token = session.session?.access_token;
+      if (!token) throw new Error("Inte inloggad");
+      const { data, error } = await supabase.functions.invoke("delete-account", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (error) throw error;
+      if (!data?.success) throw new Error(data?.error || "Kunde inte radera kontot");
+      await supabase.auth.signOut();
+      toast.success("Ditt konto har raderats permanent");
+      navigate("/", { replace: true });
+    } catch (err: any) {
+      console.error("Delete account error:", err);
+      toast.error(err.message || "Kunde inte radera kontot");
+      setIsDeleting(false);
+    }
+  };
+
   return (
     <div className="bg-[#1C1C1E] rounded-2xl border border-[#2A2A2E] overflow-hidden">
       {/* Header with subtle gradient */}
       <div className="relative h-24 bg-gradient-to-br from-white/5 via-white/[0.02] to-transparent">
+
         <div className="absolute -bottom-12 left-6">
           <div 
             className="relative w-24 h-24 rounded-2xl bg-[#2A2A2E] shadow-lg border-4 border-[#1C1C1E] flex items-center justify-center cursor-pointer group overflow-hidden"
@@ -372,6 +398,59 @@ const EditableProfileCard = ({
               <span className="text-sm">Inga recensioner ännu</span>
             </div>
           )}
+        </div>
+
+        {/* Säkerhet & integritet */}
+        <div className="mt-6 pt-6 border-t border-[#2A2A2E]">
+          <h3 className="text-sm font-medium text-[#A1A1A6] mb-3">Säkerhet & integritet</h3>
+          <div className="space-y-2 mb-5">
+            <div className="flex items-start gap-3 text-sm text-[#F5F5F7]">
+              <Lock className="w-4 h-4 text-[#A1A1A6] mt-0.5 shrink-0" />
+              <span>All trafik och data krypteras med TLS 1.3 — uppgifter lämnar aldrig databasen okrypterade.</span>
+            </div>
+            <div className="flex items-start gap-3 text-sm text-[#F5F5F7]">
+              <ShieldCheck className="w-4 h-4 text-[#A1A1A6] mt-0.5 shrink-0" />
+              <span>Vi följer GDPR. Ändringar i din profil skrivs över direkt och tidigare värden behålls inte.</span>
+            </div>
+          </div>
+
+          <AlertDialog onOpenChange={(open) => !open && setDeleteConfirm("")}>
+            <AlertDialogTrigger asChild>
+              <Button
+                variant="outline"
+                className="w-full gap-2 bg-transparent border-red-900/50 text-red-400 hover:bg-red-950/30 hover:text-red-300"
+              >
+                <Trash2 className="w-4 h-4" />
+                Radera mitt konto permanent
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent className="bg-[#1C1C1E] border-[#2A2A2E]">
+              <AlertDialogHeader>
+                <AlertDialogTitle className="text-[#F5F5F7]">Radera konto permanent?</AlertDialogTitle>
+                <AlertDialogDescription className="text-[#A1A1A6] space-y-2">
+                  <span className="block">Detta tar bort all din persondata permanent — profil, kategorier, bilder, recensioner och prenumeration avslutas. Åtgärden går inte att ångra.</span>
+                  <span className="block pt-2">Skriv <strong className="text-[#F5F5F7]">RADERA</strong> nedan för att bekräfta:</span>
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <Input
+                value={deleteConfirm}
+                onChange={(e) => setDeleteConfirm(e.target.value)}
+                placeholder="RADERA"
+                className="bg-[#2A2A2E] border-[#3A3A3E] text-[#F5F5F7]"
+              />
+              <AlertDialogFooter>
+                <AlertDialogCancel disabled={isDeleting} className="bg-[#2A2A2E] text-[#F5F5F7] border-[#3A3A3E] hover:bg-[#3A3A3E]">Avbryt</AlertDialogCancel>
+                <AlertDialogAction
+                  onClick={(e) => { e.preventDefault(); handleDeleteAccount(); }}
+                  disabled={isDeleting || deleteConfirm !== "RADERA"}
+                  className="bg-red-600 text-white hover:bg-red-500 disabled:opacity-50"
+                >
+                  {isDeleting ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Trash2 className="w-4 h-4 mr-2" />}
+                  Radera permanent
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         </div>
       </div>
     </div>

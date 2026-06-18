@@ -3,6 +3,8 @@ project_id = "erepyjwzrwhyvrnttale"
 [functions]
   [functions.auth-email-hook]
     verify_jwt = false
+  [functions.delete-account]
+    verify_jwt = true
   [functions.process-email-queue]
     verify_jwt = true
   [functions.chat]
