@@ -336,34 +336,7 @@ const Dashboard = () => {
             </p>
           </div>
 
-          {/* Desktop: Profile card */}
-          {!isMobile && (
-            <div className="mb-8">
-              <EditableProfileCard
-                profile={profile}
-                verifiedCategories={verifiedCategories}
-                pendingCategories={pendingCategories}
-                categoryLabels={CATEGORY_LABELS}
-                onProfileUpdate={refreshProfile}
-              />
-            </div>
-          )}
-
-          {/* Warnings - only show if subscribed */}
-          {subscribed && hasIncompleteAssignment && (
-            <div className="bg-[#1C1C1E] border border-[#2A2A2E] rounded-2xl p-4 mb-6 flex items-start gap-3">
-              <AlertCircle className="w-5 h-5 text-[#A1A1A6] flex-shrink-0 mt-0.5" />
-              <div>
-                <p className="font-medium text-[#F5F5F7]">Du har ett pågående uppdrag</p>
-                <p className="text-sm text-[#A1A1A6] mt-1">
-                  Du kan inte acceptera nya uppdrag förrän ditt pågående uppdrag är slutfört.
-                </p>
-              </div>
-            </div>
-          )}
-
-
-          {/* Desktop Tabs - hidden on mobile. Premium segmented control. */}
+          {/* Desktop Tabs - moved to top for premium navigation */}
           {(() => {
             const tabs: Array<{ id: TabType; label: string; icon: any; badge?: number }> = [
               { id: "map", label: "Sök uppdrag", icon: Filter },
@@ -374,7 +347,7 @@ const Dashboard = () => {
               ...(plan === "premium" ? [{ id: "community" as TabType, label: "Gemenskap", icon: MessageSquare }] : []),
             ];
             return (
-              <div className="hidden md:flex gap-1.5 mb-8 p-1.5 bg-[#161618] rounded-2xl border border-[#2A2A2E] shadow-[0_1px_0_rgba(255,255,255,0.04)_inset,0_8px_24px_-12px_rgba(0,0,0,0.6)]">
+              <div className="hidden md:flex gap-1.5 mb-6 p-1.5 bg-[#161618] rounded-2xl border border-[#2A2A2E] shadow-[0_1px_0_rgba(255,255,255,0.04)_inset,0_8px_24px_-12px_rgba(0,0,0,0.6)]">
                 {tabs.map((t) => {
                   const Icon = t.icon;
                   const active = activeTab === t.id;
@@ -405,6 +378,79 @@ const Dashboard = () => {
               </div>
             );
           })()}
+
+          {/* Desktop: Collapsible profile - compact pill by default, click to expand */}
+          {!isMobile && (
+            <div className="mb-6">
+              <button
+                onClick={() => setProfileExpanded((v) => !v)}
+                className="w-full flex items-center gap-3 p-2 pr-4 bg-[#161618] hover:bg-[#1C1C1E] border border-[#2A2A2E] rounded-2xl transition-all group"
+                aria-expanded={profileExpanded}
+              >
+                <div className="relative">
+                  {profile.avatar_url ? (
+                    <img
+                      src={profile.avatar_url}
+                      alt={profile.full_name}
+                      className="w-11 h-11 rounded-xl object-cover"
+                    />
+                  ) : (
+                    <div className="w-11 h-11 rounded-xl bg-[#2A2A2E] flex items-center justify-center">
+                      <User className="w-5 h-5 text-[#A1A1A6]" />
+                    </div>
+                  )}
+                  <BadgeCheck className="absolute -bottom-1 -right-1 w-4 h-4 text-[#0F0F10] bg-[#F5F5F7] rounded-full" />
+                </div>
+                <div className="flex-1 text-left min-w-0">
+                  <div className="text-[15px] font-semibold text-[#F5F5F7] truncate">
+                    {profile.full_name}
+                  </div>
+                  <div className="text-xs text-[#A1A1A6] truncate">
+                    {profileExpanded ? "Dölj profilkort" : "Visa min profil"}
+                  </div>
+                </div>
+                <ChevronDown
+                  className={`w-5 h-5 text-[#A1A1A6] transition-transform duration-300 ${
+                    profileExpanded ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+              <AnimatePresence initial={false}>
+                {profileExpanded && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                    className="overflow-hidden"
+                  >
+                    <div className="pt-4">
+                      <EditableProfileCard
+                        profile={profile}
+                        verifiedCategories={verifiedCategories}
+                        pendingCategories={pendingCategories}
+                        categoryLabels={CATEGORY_LABELS}
+                        onProfileUpdate={refreshProfile}
+                      />
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          )}
+
+          {/* Warnings - only show if subscribed */}
+          {subscribed && hasIncompleteAssignment && (
+            <div className="bg-[#1C1C1E] border border-[#2A2A2E] rounded-2xl p-4 mb-6 flex items-start gap-3">
+              <AlertCircle className="w-5 h-5 text-[#A1A1A6] flex-shrink-0 mt-0.5" />
+              <div>
+                <p className="font-medium text-[#F5F5F7]">Du har ett pågående uppdrag</p>
+                <p className="text-sm text-[#A1A1A6] mt-1">
+                  Du kan inte acceptera nya uppdrag förrän ditt pågående uppdrag är slutfört.
+                </p>
+              </div>
+            </div>
+          )}
 
           {/* Tab content with animated transitions */}
           <AnimatePresence mode="wait" custom={tabDirection}>
