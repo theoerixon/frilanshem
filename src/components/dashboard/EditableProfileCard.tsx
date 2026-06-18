@@ -17,6 +17,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import MyCategoriesPicker from "./MyCategoriesPicker";
 
 interface FreelancerProfile {
   id: string;
@@ -320,6 +321,15 @@ const EditableProfileCard = ({
             )}
           </div>
         )}
+
+        {/* My Categories */}
+        <div className="mt-6 pt-6 border-t border-[#2A2A2E]">
+          <MyCategoriesPicker
+            freelancerId={profile.id}
+            initialCategories={[...verifiedCategories, ...pendingCategories].map((c) => c.category)}
+            onSaved={() => onProfileUpdate?.()}
+          />
+        </div>
 
         {/* Average Rating */}
         <div className="mt-6 pt-6 border-t border-[#2A2A2E]">

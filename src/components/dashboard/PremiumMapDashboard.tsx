@@ -1,10 +1,12 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { motion } from "framer-motion";
 import FilteredAssignmentList from "./FilteredAssignmentList";
 import AssignmentDetailModal from "./AssignmentDetailModal";
 import { getCountiesArray, getMunicipalitiesArray, getCitiesArray } from "@/data/swedenGeoData";
+import { serviceCategories } from "@/data/serviceCategories";
+import { supabase } from "@/integrations/supabase/client";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Filter, X } from "lucide-react";
+import { Filter, X, Sparkles } from "lucide-react";
 
 interface Assignment {
   id: string;
@@ -26,16 +28,21 @@ interface PremiumMapDashboardProps {
   assignments: Assignment[];
   loading: boolean;
   categoryLabels: Record<string, string>;
+  myCategories?: string[];
   onAccept?: (id: string) => void;
   canAccept: boolean;
   hasIncompleteAssignment: boolean;
   isSubscribed: boolean;
 }
 
+const CATEGORY_ALL = "__all__";
+const CATEGORY_MINE = "__mine__";
+
 export default function PremiumMapDashboard({
   assignments,
   loading,
   categoryLabels,
+  myCategories = [],
   onAccept,
   canAccept,
   hasIncompleteAssignment,
@@ -44,18 +51,41 @@ export default function PremiumMapDashboard({
   const [selectedCounty, setSelectedCounty] = useState<string | null>(null);
   const [selectedMunicipality, setSelectedMunicipality] = useState<string | null>(null);
   const [selectedCity, setSelectedCity] = useState<string | null>(null);
+  const [categoryFilter, setCategoryFilter] = useState<string>(
+    myCategories.length > 0 ? CATEGORY_MINE : CATEGORY_ALL
+  );
+  const [customCategories, setCustomCategories] = useState<Array<{ category: string; label: string }>>([]);
   const [selectedAssignment, setSelectedAssignment] = useState<Assignment | null>(null);
 
   const counties = useMemo(() => getCountiesArray(), []);
+
+  useEffect(() => {
+    supabase.rpc("get_custom_categories").then(({ data }) => {
+      if (data) setCustomCategories(data as any);
+    });
+  }, []);
+
+  useEffect(() => {
+    if (myCategories.length > 0 && categoryFilter === CATEGORY_ALL) {
+      setCategoryFilter(CATEGORY_MINE);
+    }
+  }, [myCategories.length]);
+
+  const myCategoriesSet = useMemo(() => new Set(myCategories), [myCategories]);
 
   const filteredAssignments = useMemo(() => {
     return assignments.filter((assignment) => {
       if (selectedCity && assignment.city !== selectedCity) return false;
       if (selectedMunicipality && assignment.municipality !== selectedMunicipality) return false;
       if (selectedCounty && assignment.county !== selectedCounty) return false;
+      if (categoryFilter === CATEGORY_MINE) {
+        if (!myCategoriesSet.has(assignment.required_category)) return false;
+      } else if (categoryFilter !== CATEGORY_ALL) {
+        if (assignment.required_category !== categoryFilter) return false;
+      }
       return true;
     });
-  }, [assignments, selectedCounty, selectedMunicipality, selectedCity]);
+  }, [assignments, selectedCounty, selectedMunicipality, selectedCity, categoryFilter, myCategoriesSet]);
 
   const availableMunicipalities = useMemo(() => {
     if (!selectedCounty) return [];
@@ -71,9 +101,14 @@ export default function PremiumMapDashboard({
     setSelectedCounty(null);
     setSelectedMunicipality(null);
     setSelectedCity(null);
+    setCategoryFilter(myCategories.length > 0 ? CATEGORY_MINE : CATEGORY_ALL);
   };
 
-  const hasActiveFilter = selectedCounty || selectedMunicipality || selectedCity;
+  const hasActiveFilter =
+    selectedCounty ||
+    selectedMunicipality ||
+    selectedCity ||
+    (categoryFilter !== CATEGORY_ALL && categoryFilter !== CATEGORY_MINE);
 
   return (
     <div className="space-y-5">
@@ -102,6 +137,48 @@ export default function PremiumMapDashboard({
         </div>
 
         <div className="flex flex-col sm:flex-row gap-3">
+          {/* Category filter */}
+          <Select value={categoryFilter} onValueChange={setCategoryFilter}>
+            <SelectTrigger className="w-full sm:flex-1 bg-[#1C1C1E] border-[#2A2A2E] text-[#F5F5F7]">
+              <SelectValue placeholder="Välj kategori" />
+            </SelectTrigger>
+            <SelectContent className="bg-popover z-50 max-h-[400px]">
+              {myCategories.length > 0 && (
+                <SelectItem value={CATEGORY_MINE}>
+                  <span className="inline-flex items-center gap-2">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    Mina kategorier ({myCategories.length})
+                  </span>
+                </SelectItem>
+              )}
+              <SelectItem value={CATEGORY_ALL}>Alla kategorier</SelectItem>
+              {serviceCategories.map((group) => (
+                <div key={group.id}>
+                  <div className="px-2 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    {group.label}
+                  </div>
+                  {group.subcategories.map((sub) => (
+                    <SelectItem key={sub.value} value={sub.value}>
+                      {sub.emoji ? `${sub.emoji} ${sub.label}` : sub.label}
+                    </SelectItem>
+                  ))}
+                </div>
+              ))}
+              {customCategories.length > 0 && (
+                <>
+                  <div className="px-2 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    Övriga kategorier
+                  </div>
+                  {customCategories.map((c) => (
+                    <SelectItem key={c.category} value={c.category}>
+                      {c.label}
+                    </SelectItem>
+                  ))}
+                </>
+              )}
+            </SelectContent>
+          </Select>
+
           <Select
             value={selectedCounty || ""}
             onValueChange={(value) => {

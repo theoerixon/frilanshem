@@ -407,6 +407,7 @@ const Dashboard = () => {
                     assignments={pendingAssignments}
                     loading={loadingAssignments}
                     categoryLabels={CATEGORY_LABELS}
+                    myCategories={categories.map((c) => c.category)}
                     onAccept={handleAcceptAssignment}
                     canAccept={!hasIncompleteAssignment && subscribed && canAcceptAssignments}
                     hasIncompleteAssignment={hasIncompleteAssignment}
@@ -418,6 +419,7 @@ const Dashboard = () => {
                       assignments={[]}
                       loading={false}
                       categoryLabels={CATEGORY_LABELS}
+                      myCategories={[]}
                       onAccept={() => {}}
                       canAccept={false}
                       hasIncompleteAssignment={false}

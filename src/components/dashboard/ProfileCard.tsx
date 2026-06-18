@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import MyCategoriesPicker from "./MyCategoriesPicker";
 
 interface FreelancerProfile {
   id: string;
@@ -277,51 +278,11 @@ const ProfileCard = ({
 
       {/* Categories */}
       <div className="bg-card rounded-xl p-6 border border-border mt-6">
-        <h3 className="text-lg font-semibold mb-4">Mina kategorier</h3>
-
-        {verifiedCategories.length > 0 && (
-          <div className="mb-4">
-            <label className="block text-sm font-medium text-muted-foreground mb-2">
-              Verifierade kategorier
-            </label>
-            <div className="flex flex-wrap gap-2">
-              {verifiedCategories.map((cat) => (
-                <span
-                  key={cat.id}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-medium bg-primary/10 text-primary"
-                >
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  {categoryLabels[cat.category] || cat.category}
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {pendingCategories.length > 0 && (
-          <div>
-            <label className="block text-sm font-medium text-muted-foreground mb-2">
-              Väntar på verifiering
-            </label>
-            <div className="flex flex-wrap gap-2">
-              {pendingCategories.map((cat) => (
-                <span
-                  key={cat.id}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-medium bg-muted text-muted-foreground"
-                >
-                  <Clock className="w-3.5 h-3.5" />
-                  {categoryLabels[cat.category] || cat.category}
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {verifiedCategories.length === 0 && pendingCategories.length === 0 && (
-          <p className="text-muted-foreground text-sm">
-            Du har inga kategorier ännu. Kontakta en administratör för att lägga till kategorier.
-          </p>
-        )}
+        <MyCategoriesPicker
+          freelancerId={profile.id}
+          initialCategories={[...verifiedCategories, ...pendingCategories].map((c) => c.category)}
+          onSaved={() => onProfileUpdate?.()}
+        />
       </div>
 
       <div className="bg-card rounded-xl p-6 border border-border mt-6">
