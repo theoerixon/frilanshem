@@ -1438,6 +1438,7 @@ export type Database = {
         Args: never
         Returns: {
           category: string
+          label: string
           usage_count: number
         }[]
       }
