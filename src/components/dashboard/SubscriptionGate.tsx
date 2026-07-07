@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useSubscription } from "@/hooks/useSubscription";
+import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -11,13 +12,18 @@ interface SubscriptionGateProps {
 
 export default function SubscriptionGate({ children }: SubscriptionGateProps) {
   const { subscribed, loading } = useSubscription();
+  const { user } = useAuth();
   const [, setIsProcessing] = useState(false);
 
   const handleSubscribe = async (plan: "bas" | "pro" | "premium") => {
+    if (!user?.email) {
+      toast.error("Du måste vara inloggad för att välja abonnemang.");
+      return;
+    }
     setIsProcessing(true);
     try {
       const { data, error } = await supabase.functions.invoke("create-subscription", {
-        body: { plan },
+        body: { plan, freelancerEmail: user.email },
       });
       if (error) throw error;
       if (data?.url) window.open(data.url, "_blank");
