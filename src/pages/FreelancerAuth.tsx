@@ -72,6 +72,19 @@ const FreelancerAuth = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
 
+  const readFunctionPayload = async (data: unknown, error: unknown) => {
+    if (data) return data as any;
+    const context = (error as any)?.context;
+    if (context && typeof context.json === "function") {
+      try {
+        return await context.json();
+      } catch {
+        return null;
+      }
+    }
+    return null;
+  };
+
   // Resend cooldown timer
   useEffect(() => {
     if (resendCooldown > 0) {
@@ -195,12 +208,46 @@ const FreelancerAuth = () => {
           // Send custom 4-digit verification code
           const userId = signUpData?.user?.id;
           if (userId) {
-            localStorage.setItem("pending_verification_user_id", userId);
-            localStorage.setItem("pending_verification_email", formData.email);
-            localStorage.setItem("pending_verification_password", formData.password);
-            await supabase.functions.invoke("send-verification-code", {
+            const { data, error: verificationError } = await supabase.functions.invoke("send-verification-code", {
               body: { email: formData.email, user_id: userId, full_name: formData.fullName },
             });
+
+            const payload = await readFunctionPayload(data, verificationError);
+
+            if (verificationError || payload?.error) {
+              const message =
+                payload?.message ||
+                (payload?.error === "already_verified"
+                  ? "Din e-postadress är redan verifierad. Logga in direkt."
+                  : "Kunde inte skicka verifieringskoden. Försök igen.");
+
+              localStorage.removeItem("pending_verification_user_id");
+              localStorage.removeItem("pending_verification_email");
+              localStorage.removeItem("pending_verification_password");
+
+              toast({
+                title: payload?.error === "already_verified" || payload?.error === "account_not_available" ? "Kontot finns redan" : "Kunde inte skicka kod",
+                description: message,
+                variant: payload?.error === "already_verified" ? "default" : "destructive",
+              });
+
+              if (payload?.error === "already_verified" || payload?.error === "account_not_available") {
+                setViewMode("login");
+              }
+              return;
+            }
+
+            localStorage.setItem("pending_verification_user_id", userId);
+            localStorage.setItem("pending_verification_email", formData.email.trim().toLowerCase());
+            localStorage.setItem("pending_verification_password", formData.password);
+          } else {
+            toast({
+              title: "Kontot finns redan",
+              description: "Logga in istället eller använd återställ lösenord.",
+              variant: "destructive",
+            });
+            setViewMode("login");
+            return;
           }
           setViewMode("email-verification");
           setResendCooldown(60);
@@ -248,17 +295,28 @@ const FreelancerAuth = () => {
     setIsVerifyingOtp(true);
     setOtpError(null);
     try {
+      const verificationEmail = (formData.email || localStorage.getItem("pending_verification_email") || "").trim().toLowerCase();
+      const verificationUserId = localStorage.getItem("pending_verification_user_id");
+
+      if (!verificationEmail || !verificationUserId) {
+        setOtpError({
+          reason: "verification_session_missing",
+          message: "Verifieringssessionen saknas. Registrera dig på nytt för att få en ny kod.",
+        });
+        toast({
+          title: "Session saknas",
+          description: "Registrera dig på nytt för att få en ny kod.",
+          variant: "destructive",
+        });
+        return;
+      }
+
       const { data, error } = await supabase.functions.invoke("verify-custom-code", {
-        body: { email: formData.email, code: otpCode },
+        body: { email: verificationEmail, code: otpCode, user_id: verificationUserId },
       });
 
       // Parse structured error body from FunctionsHttpError
-      let payload: any = data ?? null;
-      if (!payload && (error as any)?.context && typeof (error as any).context.json === "function") {
-        try {
-          payload = await (error as any).context.json();
-        } catch { /* ignore */ }
-      }
+      const payload: any = await readFunctionPayload(data, error);
 
       if (payload?.error) {
         const reason: string = payload.error;
@@ -272,6 +330,10 @@ const FreelancerAuth = () => {
             ? "Den här koden har redan använts. Begär en ny kod."
             : reason === "already_verified"
             ? "Din e-postadress är redan verifierad. Logga in direkt."
+            : reason === "verification_session_missing"
+            ? "Verifieringssessionen saknas. Registrera dig på nytt för att få en ny kod."
+            : reason === "account_not_available"
+            ? "Kontot kunde inte verifieras. Logga in eller återställ lösenordet."
             : "Kunde inte verifiera koden. Försök igen.");
 
         setOtpError({ reason, message });
@@ -291,6 +353,10 @@ const FreelancerAuth = () => {
               ? "Koden har gått ut"
               : reason === "code_used"
               ? "Koden är redan använd"
+              : reason === "verification_session_missing"
+              ? "Session saknas"
+              : reason === "account_not_available"
+              ? "Kontot kunde inte verifieras"
               : "Verifiering misslyckades",
           description: message,
           variant: "destructive",
@@ -313,7 +379,7 @@ const FreelancerAuth = () => {
 
       // Sign in user with stored password
       const password = localStorage.getItem("pending_verification_password") || formData.password;
-      await supabase.auth.signInWithPassword({ email: formData.email, password });
+      await supabase.auth.signInWithPassword({ email: verificationEmail, password });
 
       localStorage.removeItem("pending_verification_user_id");
       localStorage.removeItem("pending_verification_email");
@@ -321,7 +387,7 @@ const FreelancerAuth = () => {
 
       // Send welcome email (fire and forget)
       supabase.functions.invoke("send-welcome-email", {
-        body: { name: formData.fullName, email: formData.email },
+        body: { name: formData.fullName, email: verificationEmail },
       }).catch((err) => console.error("Welcome email error:", err));
 
       navigate(`/verifierad?name=${encodeURIComponent(formData.fullName)}`);
@@ -367,17 +433,13 @@ const FreelancerAuth = () => {
         });
         return;
       }
+      const verificationEmail = (formData.email || localStorage.getItem("pending_verification_email") || "").trim().toLowerCase();
       const { data, error } = await supabase.functions.invoke("send-verification-code", {
-        body: { email: formData.email, user_id: userId, full_name: formData.fullName },
+        body: { email: verificationEmail, user_id: userId, full_name: formData.fullName },
       });
 
       // supabase-js wraps non-2xx as FunctionsHttpError; parse the body when available
-      let payload: any = data ?? null;
-      if (!payload && (error as any)?.context && typeof (error as any).context.json === "function") {
-        try {
-          payload = await (error as any).context.json();
-        } catch { /* ignore */ }
-      }
+      const payload: any = await readFunctionPayload(data, error);
 
 
       if (payload?.error === "rate_limited") {
@@ -402,7 +464,7 @@ const FreelancerAuth = () => {
       if (error) {
         toast({
           title: "Kunde inte skicka kod",
-          description: "Försök igen om en stund.",
+          description: payload?.message || "Försök igen om en stund.",
           variant: "destructive",
         });
       } else {
