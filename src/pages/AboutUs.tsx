@@ -189,7 +189,6 @@ const AboutUs = () => {
           </div>
         </section>
 
-
         {/* For Companies Section */}
         <section className="section-padding">
           <div className="container-custom">
