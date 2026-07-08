@@ -2,8 +2,8 @@ import { useState, useRef, useEffect } from "react";
 import PageTransition from "@/components/PageTransition";
 import Header from "@/components/Header";
 import ScrollReveal from "@/components/ScrollReveal";
-import { motion, AnimatePresence } from "framer-motion";
-import { Handshake, Search, Shield, Star, ChevronDown } from "lucide-react";
+import { motion } from "framer-motion";
+import { Handshake, Search, Shield, Star } from "lucide-react";
 import Footer from "@/components/Footer";
 import FreelancerSignupModal from "@/components/FreelancerSignupModal";
 import RequestFreelancerModal from "@/components/RequestFreelancerModal";
@@ -37,7 +37,6 @@ const AboutUs = () => {
   const [isSignupModalOpen, setIsSignupModalOpen] = useState(false);
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
   const [videoLoaded, setVideoLoaded] = useState(false);
-  const [companyInfoOpen, setCompanyInfoOpen] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
