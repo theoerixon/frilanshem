@@ -79,6 +79,24 @@ const FreelancerAuth = () => {
     }
   }, [resendCooldown]);
 
+  // Blocked timer (ticks every second while blocked)
+  useEffect(() => {
+    if (resendBlockedUntil <= 0) {
+      setBlockedRemaining(0);
+      return;
+    }
+    const tick = () => {
+      const remaining = Math.max(0, Math.ceil((resendBlockedUntil - Date.now()) / 1000));
+      setBlockedRemaining(remaining);
+      if (remaining === 0) setResendBlockedUntil(0);
+    };
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
+  }, [resendBlockedUntil]);
+
+
+
   useEffect(() => {
     // If user is logged in and subscription is successful, redirect to dashboard
     if (!loading && user && subscriptionSuccess) {
