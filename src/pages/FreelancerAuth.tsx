@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Eye, EyeOff, ArrowLeft, Loader2, CheckCircle, Mail, RefreshCw, ExternalLink, ChevronDown, ChevronUp, AlertCircle } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import { z } from "zod";
 import { useAuth } from "@/hooks/useAuth";
@@ -359,9 +360,19 @@ const FreelancerAuth = () => {
             </div>
 
             {/* Title */}
-            <div className="text-center mb-8">
-              <h1 className="heading-md mb-2">{getTitle()}</h1>
-              <p className="text-muted-foreground">{getDescription()}</p>
+            <div className="text-center mb-8 min-h-[72px]">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={viewMode + "-title"}
+                  initial={{ opacity: 0, y: 6, filter: "blur(6px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, y: -6, filter: "blur(6px)" }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <h1 className="heading-md mb-2">{getTitle()}</h1>
+                  <p className="text-muted-foreground">{getDescription()}</p>
+                </motion.div>
+              </AnimatePresence>
             </div>
 
             {/* Subscription Success View */}
@@ -523,7 +534,14 @@ const FreelancerAuth = () => {
 
             {/* Login/Signup/Forgot Password Forms */}
             {(viewMode === "login" || viewMode === "signup" || viewMode === "forgot-password") && (
-              <>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={viewMode}
+                  initial={{ opacity: 0, y: 8, filter: "blur(6px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, y: -8, filter: "blur(6px)" }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                >
                 {/* Form */}
                 <form onSubmit={handleSubmit} className="space-y-4">
                   {viewMode === "signup" && (
@@ -680,7 +698,8 @@ const FreelancerAuth = () => {
                     </p>
                   )}
                 </div>
-              </>
+                </motion.div>
+              </AnimatePresence>
             )}
           </div>
         </div>
