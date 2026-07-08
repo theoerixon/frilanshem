@@ -124,7 +124,7 @@ const CompanyInfo = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.7, delay: 0.35 }}
-              className="text-[13px] text-[#A1A1A6] leading-relaxed mt-8 text-center max-w-lg mx-auto"
+              className="text-[13px] text-[#A1A1A6] leading-relaxed mt-12 md:mt-16 mb-12 md:mb-16 text-center max-w-lg mx-auto"
             >
               Theo Åke Erik Kjellström är personuppgiftsansvarig och ansvarig för efterlevnad av GDPR,
               integritetspolicy, användarvillkor och cookiepolicy. Organisationsnummer (personnummer för enskild
