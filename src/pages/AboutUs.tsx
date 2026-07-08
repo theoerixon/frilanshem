@@ -189,100 +189,6 @@ const AboutUs = () => {
           </div>
         </section>
 
-        {/* Företagsinformation */}
-        <section className="section-padding bg-[#0F0F10]">
-          <div className="container-custom">
-            <div className="max-w-2xl mx-auto">
-              <ScrollReveal variant="fadeUp">
-                <motion.h2
-                  className="text-2xl md:text-3xl font-semibold text-[#F5F5F7] text-center mb-8 tracking-tight"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.7, ease: "easeOut" }}
-                >
-                  Företagsinformation
-                </motion.h2>
-                <div className="bg-[#1C1C1E] border border-[#2A2A2E] rounded-2xl overflow-hidden">
-                  <button
-                    type="button"
-                    onClick={() => setCompanyInfoOpen((v) => !v)}
-                    aria-expanded={companyInfoOpen}
-                    aria-controls="company-info-panel"
-                    className="w-full flex items-center justify-between gap-4 px-6 md:px-8 py-5 text-left hover:bg-white/[0.02] transition-colors duration-300"
-                  >
-                    <span className="flex flex-col">
-                      <span className="text-[15px] font-medium text-[#F5F5F7]">Företagsuppgifter</span>
-                      <span className="text-[13px] text-[#A1A1A6]">Frilanshem · Enskild firma</span>
-                    </span>
-                    <motion.span
-                      animate={{ rotate: companyInfoOpen ? 180 : 0 }}
-                      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                      className="text-[#A1A1A6] shrink-0"
-                    >
-                      <ChevronDown className="w-5 h-5" />
-                    </motion.span>
-                  </button>
-                  <AnimatePresence initial={false}>
-                    {companyInfoOpen && (
-                      <motion.div
-                        id="company-info-panel"
-                        key="company-info-panel"
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{
-                          height: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-                          opacity: { duration: 0.35, ease: "easeOut" },
-                        }}
-                        style={{ overflow: "hidden" }}
-                      >
-                        <div className="px-6 md:px-8 pb-6 md:pb-8 pt-2 border-t border-[#2A2A2E]">
-                          <dl className="space-y-4 text-[15px] pt-6">
-                            <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-4">
-                              <dt className="text-[#A1A1A6]">Företagsnamn</dt>
-                              <dd className="text-[#F5F5F7]">Frilanshem</dd>
-                            </div>
-                            <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-4">
-                              <dt className="text-[#A1A1A6]">Företagsform</dt>
-                              <dd className="text-[#F5F5F7]">Enskild firma (EF)</dd>
-                            </div>
-                            <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-4">
-                              <dt className="text-[#A1A1A6]">Innehavare</dt>
-                              <dd className="text-[#F5F5F7]">Theo Åke Erik Kjellström</dd>
-                            </div>
-                            <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-4">
-                              <dt className="text-[#A1A1A6]">Adress</dt>
-                              <dd className="text-[#F5F5F7]">Vilkmansgatan 40, 549 66 Skövde, Sverige</dd>
-                            </div>
-                            <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-4">
-                              <dt className="text-[#A1A1A6]">Kontakt</dt>
-                              <dd>
-                                <a href="mailto:support@frilanshem.se" className="text-[#F5F5F7] hover:underline">
-                                  support@frilanshem.se
-                                </a>
-                              </dd>
-                            </div>
-                            <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-4">
-                              <dt className="text-[#A1A1A6]">Moms</dt>
-                              <dd className="text-[#F5F5F7]">Momsregistrerad i Sverige</dd>
-                            </div>
-                          </dl>
-                          <p className="text-[13px] text-[#A1A1A6] leading-relaxed mt-6 pt-6 border-t border-[#2A2A2E]">
-                            Theo Åke Erik Kjellström är personuppgiftsansvarig och ansvarig för efterlevnad av GDPR,
-                            integritetspolicy, användarvillkor och cookiepolicy. Organisationsnummer (personnummer för enskild
-                            firma) lämnas ut på begäran till parter med rättsligt behov via support@frilanshem.se.
-                          </p>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              </ScrollReveal>
-            </div>
-          </div>
-        </section>
-
         {/* For Companies Section */}
         <section className="section-padding">
           <div className="container-custom">
@@ -443,6 +349,100 @@ const AboutUs = () => {
                   >
                     Ansök gratis
                   </motion.button>
+                </div>
+              </ScrollReveal>
+            </div>
+          </div>
+        </section>
+
+        {/* Företagsinformation */}
+        <section className="section-padding bg-[#0F0F10] border-t border-[#2A2A2E]">
+          <div className="container-custom">
+            <div className="max-w-2xl mx-auto">
+              <ScrollReveal variant="fadeUp">
+                <motion.h2
+                  className="text-2xl md:text-3xl font-semibold text-[#F5F5F7] text-center mb-8 tracking-tight"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.7, ease: "easeOut" }}
+                >
+                  Företagsinformation
+                </motion.h2>
+                <div className="bg-[#1C1C1E] border border-[#2A2A2E] rounded-2xl overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => setCompanyInfoOpen((v) => !v)}
+                    aria-expanded={companyInfoOpen}
+                    aria-controls="company-info-panel"
+                    className="w-full flex items-center justify-between gap-4 px-6 md:px-8 py-5 text-left hover:bg-white/[0.02] transition-colors duration-300"
+                  >
+                    <span className="flex flex-col">
+                      <span className="text-[15px] font-medium text-[#F5F5F7]">Företagsuppgifter</span>
+                      <span className="text-[13px] text-[#A1A1A6]">Frilanshem · Enskild firma</span>
+                    </span>
+                    <motion.span
+                      animate={{ rotate: companyInfoOpen ? 180 : 0 }}
+                      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                      className="text-[#A1A1A6] shrink-0"
+                    >
+                      <ChevronDown className="w-5 h-5" />
+                    </motion.span>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {companyInfoOpen && (
+                      <motion.div
+                        id="company-info-panel"
+                        key="company-info-panel"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{
+                          height: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+                          opacity: { duration: 0.35, ease: "easeOut" },
+                        }}
+                        style={{ overflow: "hidden" }}
+                      >
+                        <div className="px-6 md:px-8 pb-6 md:pb-8 pt-2 border-t border-[#2A2A2E]">
+                          <dl className="space-y-4 text-[15px] pt-6">
+                            <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-4">
+                              <dt className="text-[#A1A1A6]">Företagsnamn</dt>
+                              <dd className="text-[#F5F5F7]">Frilanshem</dd>
+                            </div>
+                            <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-4">
+                              <dt className="text-[#A1A1A6]">Företagsform</dt>
+                              <dd className="text-[#F5F5F7]">Enskild firma (EF)</dd>
+                            </div>
+                            <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-4">
+                              <dt className="text-[#A1A1A6]">Innehavare</dt>
+                              <dd className="text-[#F5F5F7]">Theo Åke Erik Kjellström</dd>
+                            </div>
+                            <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-4">
+                              <dt className="text-[#A1A1A6]">Adress</dt>
+                              <dd className="text-[#F5F5F7]">Vilkmansgatan 40, 549 66 Skövde, Sverige</dd>
+                            </div>
+                            <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-4">
+                              <dt className="text-[#A1A1A6]">Kontakt</dt>
+                              <dd>
+                                <a href="mailto:support@frilanshem.se" className="text-[#F5F5F7] hover:underline">
+                                  support@frilanshem.se
+                                </a>
+                              </dd>
+                            </div>
+                            <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-4">
+                              <dt className="text-[#A1A1A6]">Moms</dt>
+                              <dd className="text-[#F5F5F7]">Momsregistrerad i Sverige</dd>
+                            </div>
+                          </dl>
+                          <p className="text-[13px] text-[#A1A1A6] leading-relaxed mt-6 pt-6 border-t border-[#2A2A2E]">
+                            Theo Åke Erik Kjellström är personuppgiftsansvarig och ansvarig för efterlevnad av GDPR,
+                            integritetspolicy, användarvillkor och cookiepolicy. Organisationsnummer (personnummer för enskild
+                            firma) lämnas ut på begäran till parter med rättsligt behov via support@frilanshem.se.
+                          </p>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               </ScrollReveal>
             </div>
