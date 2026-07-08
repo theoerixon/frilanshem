@@ -876,6 +876,7 @@ const FreelancerAuth = () => {
                 </div>
                 </motion.div>
               </AnimatePresence>
+              </motion.div>
             )}
           </div>
         </div>
