@@ -20,17 +20,59 @@ Deno.serve(async (req) => {
       })
     }
 
+    const normalizedEmail = String(email).trim().toLowerCase()
+    const userId = String(user_id).trim()
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+      return new Response(JSON.stringify({ error: 'Invalid email' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
+
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL')!,
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
     )
+
+    const { data: authUser, error: authUserError } = await supabase.auth.admin.getUserById(userId)
+    const realUser = authUser?.user
+
+    if (authUserError || !realUser) {
+      console.warn('Blocked verification code for non-existing auth user', { user_id: userId })
+      return new Response(
+        JSON.stringify({
+          error: 'account_not_available',
+          message: 'Det finns redan ett konto med denna e-postadress. Logga in istället eller använd återställ lösenord.',
+        }),
+        { status: 409, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
+      )
+    }
+
+    if (realUser.email?.toLowerCase() !== normalizedEmail) {
+      console.warn('Blocked verification code for mismatched auth user email', { user_id: userId })
+      return new Response(JSON.stringify({ error: 'Invalid verification session' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
+
+    if (realUser.email_confirmed_at) {
+      return new Response(
+        JSON.stringify({
+          error: 'already_verified',
+          message: 'Din e-postadress är redan verifierad. Logga in direkt.',
+        }),
+        { status: 409, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
+      )
+    }
 
     // Rate-limit: block if too many codes sent recently
     const now = Date.now()
     const { data: recent } = await supabase
       .from('custom_email_verifications')
       .select('created_at')
-      .eq('user_id', user_id)
+      .eq('user_id', userId)
       .eq('type', 'signup')
       .gte('created_at', new Date(now - 15 * 60 * 1000).toISOString())
       .order('created_at', { ascending: false })
@@ -73,8 +115,8 @@ Deno.serve(async (req) => {
 
     // Save code
     await supabase.from('custom_email_verifications').insert({
-      user_id,
-      email,
+      user_id: userId,
+      email: normalizedEmail,
       code,
       type: 'signup',
       expires_at: expiresAt,
@@ -85,7 +127,7 @@ Deno.serve(async (req) => {
     const { data: existingUnsubscribeToken, error: unsubscribeTokenReadError } = await supabase
       .from('email_unsubscribe_tokens')
       .select('token')
-      .eq('email', email)
+      .eq('email', normalizedEmail)
       .maybeSingle()
 
     if (unsubscribeTokenReadError) {
@@ -101,14 +143,14 @@ Deno.serve(async (req) => {
       const newToken = crypto.randomUUID()
       const { error: unsubscribeTokenInsertError } = await supabase
         .from('email_unsubscribe_tokens')
-        .insert({ email, token: newToken })
+        .insert({ email: normalizedEmail, token: newToken })
 
       if (unsubscribeTokenInsertError) {
         if (unsubscribeTokenInsertError.code === '23505') {
           const { data: racedToken, error: racedTokenError } = await supabase
             .from('email_unsubscribe_tokens')
             .select('token')
-            .eq('email', email)
+            .eq('email', normalizedEmail)
             .maybeSingle()
 
           if (racedTokenError || !racedToken?.token) {
@@ -141,7 +183,7 @@ Deno.serve(async (req) => {
     <img src="https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/logo.png" alt="Frilanshem" style="height:40px;margin-bottom:24px;">
     <h1 style="font-size:22px;font-weight:bold;color:hsl(240,6%,10%);margin:0 0 16px;letter-spacing:-0.02em;">Verifiera din e-postadress</h1>
     <p style="font-size:15px;color:hsl(240,4%,46%);line-height:1.6;margin:0 0 28px;">
-      Tack för att du registrerade dig hos Frilanshem! Ange koden nedan i appen för att verifiera din e-postadress för <strong>${email}</strong> och komma igång.
+      Tack för att du registrerade dig hos Frilanshem! Ange koden nedan i appen för att verifiera din e-postadress för <strong>${normalizedEmail}</strong> och komma igång.
     </p>
     <div style="font-family:Courier,monospace;font-size:32px;font-weight:bold;color:hsl(240,6%,10%);margin:0 0 24px;letter-spacing:0.2em;text-align:center;padding:16px 0;background-color:#f5f5f5;border-radius:10px;">
       ${code}
@@ -156,14 +198,14 @@ Deno.serve(async (req) => {
 </body>
 </html>`
 
-    const text = `Tack för att du registrerade dig hos Frilanshem!\n\nDin verifieringskod: ${code}\n\nAnge koden i appen för att verifiera din e-postadress för ${email}.\nKoden är giltig i 60 minuter.\n\nOm du inte skapade ett konto kan du ignorera detta mejl.`
+    const text = `Tack för att du registrerade dig hos Frilanshem!\n\nDin verifieringskod: ${code}\n\nAnge koden i appen för att verifiera din e-postadress för ${normalizedEmail}.\nKoden är giltig i 60 minuter.\n\nOm du inte skapade ett konto kan du ignorera detta mejl.`
 
     const messageId = crypto.randomUUID()
 
     await supabase.from('email_send_log').insert({
       message_id: messageId,
       template_name: 'signup_custom',
-      recipient_email: email,
+      recipient_email: normalizedEmail,
       status: 'pending',
     })
 
@@ -171,8 +213,8 @@ Deno.serve(async (req) => {
       queue_name: 'transactional_emails',
       payload: {
         message_id: messageId,
-        idempotency_key: `signup-code-${user_id}-${code}`,
-        to: email,
+        idempotency_key: `signup-code-${userId}-${code}`,
+        to: normalizedEmail,
         from: 'Frilanshem <noreply@frilanshem.se>',
         sender_domain: 'notify.frilanshem.se',
         subject: 'Din verifieringskod – Frilanshem',
