@@ -284,6 +284,22 @@ const FreelancerAuth = () => {
 
   const handleResendCode = async () => {
     if (!formData.email || isResending) return;
+    if (resendCooldown > 0) {
+      toast({
+        title: "Vänta lite",
+        description: `Du kan begära en ny kod om ${resendCooldown}s.`,
+      });
+      return;
+    }
+    if (blockedRemaining > 0) {
+      const mins = Math.ceil(blockedRemaining / 60);
+      toast({
+        title: "Tillfälligt spärrad",
+        description: `För många försök. Försök igen om ca ${mins} min.`,
+        variant: "destructive",
+      });
+      return;
+    }
     setIsResending(true);
     try {
       const userId = localStorage.getItem("pending_verification_user_id");
@@ -295,9 +311,38 @@ const FreelancerAuth = () => {
         });
         return;
       }
-      const { error } = await supabase.functions.invoke("send-verification-code", {
+      const { data, error } = await supabase.functions.invoke("send-verification-code", {
         body: { email: formData.email, user_id: userId, full_name: formData.fullName },
       });
+
+      // supabase-js wraps non-2xx as FunctionsHttpError; parse the body when available
+      const payload: any = data ?? (error as any)?.context ? await (async () => {
+        try {
+          const ctx = (error as any)?.context;
+          if (ctx && typeof ctx.json === "function") return await ctx.json();
+        } catch { /* ignore */ }
+        return null;
+      })() : null;
+
+      if (payload?.error === "rate_limited") {
+        const retryAfter = Number(payload.retry_after) || 30;
+        if (payload.reason === "blocked") {
+          setResendBlockedUntil(Date.now() + retryAfter * 1000);
+          toast({
+            title: "Tillfälligt spärrad",
+            description: `Du har begärt för många koder. Försök igen om ca ${Math.ceil(retryAfter / 60)} min.`,
+            variant: "destructive",
+          });
+        } else {
+          setResendCooldown(retryAfter);
+          toast({
+            title: "Vänta lite",
+            description: `Du kan begära en ny kod om ${retryAfter}s.`,
+          });
+        }
+        return;
+      }
+
       if (error) {
         toast({
           title: "Kunde inte skicka kod",
@@ -316,6 +361,7 @@ const FreelancerAuth = () => {
       setIsResending(false);
     }
   };
+
 
   const resetForm = () => {
     setErrors({});
