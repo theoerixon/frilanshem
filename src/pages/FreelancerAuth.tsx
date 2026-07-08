@@ -246,33 +246,87 @@ const FreelancerAuth = () => {
   const handleVerifyOtp = async () => {
     if (otpCode.length !== 4) return;
     setIsVerifyingOtp(true);
+    setOtpError(null);
     try {
       const { data, error } = await supabase.functions.invoke("verify-custom-code", {
         body: { email: formData.email, code: otpCode },
       });
-      if (error || !data?.success) {
+
+      // Parse structured error body from FunctionsHttpError
+      let payload: any = data ?? null;
+      if (!payload && (error as any)?.context && typeof (error as any).context.json === "function") {
+        try {
+          payload = await (error as any).context.json();
+        } catch { /* ignore */ }
+      }
+
+      if (payload?.error) {
+        const reason: string = payload.error;
+        const message: string =
+          payload.message ||
+          (reason === "invalid_code"
+            ? "Koden stämmer inte. Kontrollera siffrorna och försök igen."
+            : reason === "code_expired"
+            ? "Koden har gått ut. Begär en ny kod för att fortsätta."
+            : reason === "code_used"
+            ? "Den här koden har redan använts. Begär en ny kod."
+            : reason === "already_verified"
+            ? "Din e-postadress är redan verifierad. Logga in direkt."
+            : "Kunde inte verifiera koden. Försök igen.");
+
+        setOtpError({ reason, message });
+        setOtpCode("");
+
+        if (reason === "already_verified") {
+          toast({ title: "Redan verifierad", description: message });
+          setViewMode("login");
+          return;
+        }
+
         toast({
-          title: "Felaktig kod",
-          description: "Koden är ogiltig eller har gått ut. Försök igen eller begär en ny kod.",
+          title:
+            reason === "invalid_code"
+              ? "Felaktig kod"
+              : reason === "code_expired"
+              ? "Koden har gått ut"
+              : reason === "code_used"
+              ? "Koden är redan använd"
+              : "Verifiering misslyckades",
+          description: message,
           variant: "destructive",
         });
-      } else {
-        // Sign in user with stored password
-        const password = localStorage.getItem("pending_verification_password") || formData.password;
-        await supabase.auth.signInWithPassword({ email: formData.email, password });
-
-        localStorage.removeItem("pending_verification_user_id");
-        localStorage.removeItem("pending_verification_email");
-        localStorage.removeItem("pending_verification_password");
-
-        // Send welcome email (fire and forget)
-        supabase.functions.invoke("send-welcome-email", {
-          body: { name: formData.fullName, email: formData.email },
-        }).catch((err) => console.error("Welcome email error:", err));
-        
-        navigate(`/verifierad?name=${encodeURIComponent(formData.fullName)}`);
+        return;
       }
+
+      if (error || !data?.success) {
+        setOtpError({
+          reason: "unknown",
+          message: "Kunde inte verifiera koden. Försök igen om en stund.",
+        });
+        toast({
+          title: "Ett fel uppstod",
+          description: "Försök igen om en stund.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      // Sign in user with stored password
+      const password = localStorage.getItem("pending_verification_password") || formData.password;
+      await supabase.auth.signInWithPassword({ email: formData.email, password });
+
+      localStorage.removeItem("pending_verification_user_id");
+      localStorage.removeItem("pending_verification_email");
+      localStorage.removeItem("pending_verification_password");
+
+      // Send welcome email (fire and forget)
+      supabase.functions.invoke("send-welcome-email", {
+        body: { name: formData.fullName, email: formData.email },
+      }).catch((err) => console.error("Welcome email error:", err));
+
+      navigate(`/verifierad?name=${encodeURIComponent(formData.fullName)}`);
     } catch (err) {
+      setOtpError({ reason: "unknown", message: "Ett oväntat fel uppstod. Försök igen." });
       toast({
         title: "Ett fel uppstod",
         description: "Försök igen.",
@@ -282,6 +336,7 @@ const FreelancerAuth = () => {
       setIsVerifyingOtp(false);
     }
   };
+
 
   const handleResendCode = async () => {
     if (!formData.email || isResending) return;
