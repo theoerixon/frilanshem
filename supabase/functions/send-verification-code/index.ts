@@ -25,6 +25,46 @@ Deno.serve(async (req) => {
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
     )
 
+    // Rate-limit: block if too many codes sent recently
+    const now = Date.now()
+    const { data: recent } = await supabase
+      .from('custom_email_verifications')
+      .select('created_at')
+      .eq('user_id', user_id)
+      .eq('type', 'signup')
+      .gte('created_at', new Date(now - 15 * 60 * 1000).toISOString())
+      .order('created_at', { ascending: false })
+      .limit(10)
+
+    if (recent && recent.length > 0) {
+      const lastSent = new Date(recent[0].created_at as string).getTime()
+      const secondsSinceLast = Math.floor((now - lastSent) / 1000)
+      if (secondsSinceLast < 30) {
+        return new Response(
+          JSON.stringify({
+            error: 'rate_limited',
+            reason: 'cooldown',
+            retry_after: 30 - secondsSinceLast,
+            message: `Vänta ${30 - secondsSinceLast}s innan du begär en ny kod.`,
+          }),
+          { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Retry-After': String(30 - secondsSinceLast) } },
+        )
+      }
+      if (recent.length >= 5) {
+        const oldest = new Date(recent[recent.length - 1].created_at as string).getTime()
+        const retryAfter = Math.max(60, Math.ceil((oldest + 15 * 60 * 1000 - now) / 1000))
+        return new Response(
+          JSON.stringify({
+            error: 'rate_limited',
+            reason: 'blocked',
+            retry_after: retryAfter,
+            message: 'Du har begärt för många koder. Försök igen om en stund.',
+          }),
+          { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Retry-After': String(retryAfter) } },
+        )
+      }
+    }
+
     // Generate 4-digit code
     const code = Math.floor(1000 + Math.random() * 9000).toString()
 

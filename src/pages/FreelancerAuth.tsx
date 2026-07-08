@@ -55,6 +55,8 @@ const FreelancerAuth = () => {
   const [isVerifyingOtp, setIsVerifyingOtp] = useState(false);
   const [isResending, setIsResending] = useState(false);
   const [resendCooldown, setResendCooldown] = useState(0);
+  const [resendBlockedUntil, setResendBlockedUntil] = useState(0);
+  const [blockedRemaining, setBlockedRemaining] = useState(0);
   
   const [showTroubleshooting, setShowTroubleshooting] = useState(false);
 
@@ -76,6 +78,24 @@ const FreelancerAuth = () => {
       return () => clearTimeout(timer);
     }
   }, [resendCooldown]);
+
+  // Blocked timer (ticks every second while blocked)
+  useEffect(() => {
+    if (resendBlockedUntil <= 0) {
+      setBlockedRemaining(0);
+      return;
+    }
+    const tick = () => {
+      const remaining = Math.max(0, Math.ceil((resendBlockedUntil - Date.now()) / 1000));
+      setBlockedRemaining(remaining);
+      if (remaining === 0) setResendBlockedUntil(0);
+    };
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
+  }, [resendBlockedUntil]);
+
+
 
   useEffect(() => {
     // If user is logged in and subscription is successful, redirect to dashboard
@@ -264,6 +284,22 @@ const FreelancerAuth = () => {
 
   const handleResendCode = async () => {
     if (!formData.email || isResending) return;
+    if (resendCooldown > 0) {
+      toast({
+        title: "Vänta lite",
+        description: `Du kan begära en ny kod om ${resendCooldown}s.`,
+      });
+      return;
+    }
+    if (blockedRemaining > 0) {
+      const mins = Math.ceil(blockedRemaining / 60);
+      toast({
+        title: "Tillfälligt spärrad",
+        description: `För många försök. Försök igen om ca ${mins} min.`,
+        variant: "destructive",
+      });
+      return;
+    }
     setIsResending(true);
     try {
       const userId = localStorage.getItem("pending_verification_user_id");
@@ -275,9 +311,38 @@ const FreelancerAuth = () => {
         });
         return;
       }
-      const { error } = await supabase.functions.invoke("send-verification-code", {
+      const { data, error } = await supabase.functions.invoke("send-verification-code", {
         body: { email: formData.email, user_id: userId, full_name: formData.fullName },
       });
+
+      // supabase-js wraps non-2xx as FunctionsHttpError; parse the body when available
+      let payload: any = data ?? null;
+      if (!payload && (error as any)?.context && typeof (error as any).context.json === "function") {
+        try {
+          payload = await (error as any).context.json();
+        } catch { /* ignore */ }
+      }
+
+
+      if (payload?.error === "rate_limited") {
+        const retryAfter = Number(payload.retry_after) || 30;
+        if (payload.reason === "blocked") {
+          setResendBlockedUntil(Date.now() + retryAfter * 1000);
+          toast({
+            title: "Tillfälligt spärrad",
+            description: `Du har begärt för många koder. Försök igen om ca ${Math.ceil(retryAfter / 60)} min.`,
+            variant: "destructive",
+          });
+        } else {
+          setResendCooldown(retryAfter);
+          toast({
+            title: "Vänta lite",
+            description: `Du kan begära en ny kod om ${retryAfter}s.`,
+          });
+        }
+        return;
+      }
+
       if (error) {
         toast({
           title: "Kunde inte skicka kod",
@@ -296,6 +361,7 @@ const FreelancerAuth = () => {
       setIsResending(false);
     }
   };
+
 
   const resetForm = () => {
     setErrors({});
@@ -475,22 +541,35 @@ const FreelancerAuth = () => {
                   <button
                     type="button"
                     onClick={handleResendCode}
-                    disabled={isResending}
-                    className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:underline disabled:opacity-50 disabled:no-underline"
+                    disabled={isResending || resendCooldown > 0 || blockedRemaining > 0}
+                    aria-live="polite"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:underline disabled:opacity-50 disabled:no-underline disabled:cursor-not-allowed"
                   >
                     {isResending ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
                     ) : (
                       <RefreshCw className="w-4 h-4" />
                     )}
-                    {isResending ? "Skickar ny kod..." : "Skicka ny kod nu"}
+                    {isResending
+                      ? "Skickar ny kod..."
+                      : blockedRemaining > 0
+                      ? `Spärrad – försök igen om ${Math.ceil(blockedRemaining / 60)} min`
+                      : resendCooldown > 0
+                      ? `Skicka ny kod om ${resendCooldown}s`
+                      : "Skicka ny kod nu"}
                   </button>
-                  {resendCooldown > 0 && (
-                    <p className="text-xs text-muted-foreground">
-                      Senaste kod skickades för {60 - resendCooldown}s sedan.
+                  {blockedRemaining > 0 ? (
+                    <p className="text-xs text-destructive flex items-center justify-center gap-1.5" role="status">
+                      <AlertCircle className="w-3.5 h-3.5" />
+                      För många försök – nya koder är tillfälligt spärrade.
                     </p>
-                  )}
+                  ) : resendCooldown > 0 ? (
+                    <p className="text-xs text-muted-foreground" role="status">
+                      Ny kod skickad. Du kan begära igen om {resendCooldown}s.
+                    </p>
+                  ) : null}
                 </div>
+
 
                 {/* Troubleshooting accordion */}
                 <div className="border border-border rounded-xl overflow-hidden">
