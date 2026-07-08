@@ -549,16 +549,55 @@ const FreelancerAuth = () => {
                   <InputOTP
                     maxLength={4}
                     value={otpCode}
-                    onChange={setOtpCode}
+                    onChange={(v) => {
+                      setOtpCode(v);
+                      if (otpError) setOtpError(null);
+                    }}
                   >
                     <InputOTPGroup>
-                      <InputOTPSlot index={0} />
-                      <InputOTPSlot index={1} />
-                      <InputOTPSlot index={2} />
-                      <InputOTPSlot index={3} />
+                      <InputOTPSlot index={0} className={otpError ? "border-destructive" : undefined} />
+                      <InputOTPSlot index={1} className={otpError ? "border-destructive" : undefined} />
+                      <InputOTPSlot index={2} className={otpError ? "border-destructive" : undefined} />
+                      <InputOTPSlot index={3} className={otpError ? "border-destructive" : undefined} />
                     </InputOTPGroup>
                   </InputOTP>
                 </div>
+
+                {otpError && (
+                  <div
+                    role="alert"
+                    aria-live="assertive"
+                    className="rounded-xl border border-destructive/40 bg-destructive/10 p-3 space-y-2 animate-fade-in"
+                  >
+                    <p className="flex items-start gap-2 text-sm text-destructive">
+                      <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
+                      <span>{otpError.message}</span>
+                    </p>
+                    {(otpError.reason === "code_expired" ||
+                      otpError.reason === "code_used" ||
+                      otpError.reason === "invalid_code") && (
+                      <button
+                        type="button"
+                        onClick={handleResendCode}
+                        disabled={isResending || resendCooldown > 0 || blockedRemaining > 0}
+                        className="inline-flex items-center gap-2 text-xs font-medium text-foreground hover:underline disabled:opacity-50 disabled:no-underline disabled:cursor-not-allowed"
+                      >
+                        {isResending ? (
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        ) : (
+                          <RefreshCw className="w-3.5 h-3.5" />
+                        )}
+                        {isResending
+                          ? "Skickar ny kod..."
+                          : blockedRemaining > 0
+                          ? `Spärrad – ${Math.ceil(blockedRemaining / 60)} min`
+                          : resendCooldown > 0
+                          ? `Ny kod om ${resendCooldown}s`
+                          : "Skicka ny kod nu"}
+                      </button>
+                    )}
+                  </div>
+                )}
 
                 <button
                   onClick={handleVerifyOtp}
@@ -568,6 +607,7 @@ const FreelancerAuth = () => {
                   {isVerifyingOtp && <Loader2 className="w-4 h-4 animate-spin" />}
                   Verifiera e-post
                 </button>
+
 
                 <div className="text-center space-y-2">
                   {/* Open mail app button */}
