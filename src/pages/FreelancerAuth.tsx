@@ -360,9 +360,19 @@ const FreelancerAuth = () => {
             </div>
 
             {/* Title */}
-            <div className="text-center mb-8">
-              <h1 className="heading-md mb-2">{getTitle()}</h1>
-              <p className="text-muted-foreground">{getDescription()}</p>
+            <div className="text-center mb-8 min-h-[72px]">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={viewMode + "-title"}
+                  initial={{ opacity: 0, y: 6, filter: "blur(6px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, y: -6, filter: "blur(6px)" }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <h1 className="heading-md mb-2">{getTitle()}</h1>
+                  <p className="text-muted-foreground">{getDescription()}</p>
+                </motion.div>
+              </AnimatePresence>
             </div>
 
             {/* Subscription Success View */}
