@@ -450,7 +450,6 @@ const AboutUs = () => {
         </section>
       </main>
 
-
       <Footer />
       <FreelancerSignupModal 
         open={isSignupModalOpen} 
