@@ -80,6 +80,58 @@ Deno.serve(async (req) => {
       expires_at: expiresAt,
     })
 
+    // Transactional emails require an unsubscribe token for safe delivery.
+    // Reuse one token per email address so retries and repeated signups remain stable.
+    const { data: existingUnsubscribeToken, error: unsubscribeTokenReadError } = await supabase
+      .from('email_unsubscribe_tokens')
+      .select('token')
+      .eq('email', email)
+      .maybeSingle()
+
+    if (unsubscribeTokenReadError) {
+      console.error('Failed to read unsubscribe token', unsubscribeTokenReadError)
+      return new Response(JSON.stringify({ error: 'Failed to prepare email' }), {
+        status: 500,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
+
+    let unsubscribeToken = existingUnsubscribeToken?.token as string | undefined
+    if (!unsubscribeToken) {
+      const newToken = crypto.randomUUID()
+      const { error: unsubscribeTokenInsertError } = await supabase
+        .from('email_unsubscribe_tokens')
+        .insert({ email, token: newToken })
+
+      if (unsubscribeTokenInsertError) {
+        if (unsubscribeTokenInsertError.code === '23505') {
+          const { data: racedToken, error: racedTokenError } = await supabase
+            .from('email_unsubscribe_tokens')
+            .select('token')
+            .eq('email', email)
+            .maybeSingle()
+
+          if (racedTokenError || !racedToken?.token) {
+            console.error('Failed to recover unsubscribe token after duplicate insert', racedTokenError)
+            return new Response(JSON.stringify({ error: 'Failed to prepare email' }), {
+              status: 500,
+              headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+            })
+          }
+
+          unsubscribeToken = racedToken.token as string
+        } else {
+          console.error('Failed to create unsubscribe token', unsubscribeTokenInsertError)
+          return new Response(JSON.stringify({ error: 'Failed to prepare email' }), {
+            status: 500,
+            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          })
+        }
+      } else {
+        unsubscribeToken = newToken
+      }
+    }
+
     // Send email via queue
     const html = `<!DOCTYPE html>
 <html lang="sv">
@@ -128,6 +180,7 @@ Deno.serve(async (req) => {
         text,
         purpose: 'transactional',
         label: 'signup_custom',
+        unsubscribe_token: unsubscribeToken,
         queued_at: new Date().toISOString(),
       },
     })
