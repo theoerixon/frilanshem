@@ -541,22 +541,35 @@ const FreelancerAuth = () => {
                   <button
                     type="button"
                     onClick={handleResendCode}
-                    disabled={isResending}
-                    className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:underline disabled:opacity-50 disabled:no-underline"
+                    disabled={isResending || resendCooldown > 0 || blockedRemaining > 0}
+                    aria-live="polite"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:underline disabled:opacity-50 disabled:no-underline disabled:cursor-not-allowed"
                   >
                     {isResending ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
                     ) : (
                       <RefreshCw className="w-4 h-4" />
                     )}
-                    {isResending ? "Skickar ny kod..." : "Skicka ny kod nu"}
+                    {isResending
+                      ? "Skickar ny kod..."
+                      : blockedRemaining > 0
+                      ? `Spärrad – försök igen om ${Math.ceil(blockedRemaining / 60)} min`
+                      : resendCooldown > 0
+                      ? `Skicka ny kod om ${resendCooldown}s`
+                      : "Skicka ny kod nu"}
                   </button>
-                  {resendCooldown > 0 && (
-                    <p className="text-xs text-muted-foreground">
-                      Senaste kod skickades för {60 - resendCooldown}s sedan.
+                  {blockedRemaining > 0 ? (
+                    <p className="text-xs text-destructive flex items-center justify-center gap-1.5" role="status">
+                      <AlertCircle className="w-3.5 h-3.5" />
+                      För många försök – nya koder är tillfälligt spärrade.
                     </p>
-                  )}
+                  ) : resendCooldown > 0 ? (
+                    <p className="text-xs text-muted-foreground" role="status">
+                      Ny kod skickad. Du kan begära igen om {resendCooldown}s.
+                    </p>
+                  ) : null}
                 </div>
+
 
                 {/* Troubleshooting accordion */}
                 <div className="border border-border rounded-xl overflow-hidden">
