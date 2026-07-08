@@ -5,10 +5,14 @@ import { installChunkErrorHandlers } from "./lib/chunkRecovery";
 
 installChunkErrorHandlers();
 
-// Auto-reload when a new service worker takes over
+// Auto-reload when a NEW service worker takes over an already-controlled page.
+// Skip the very first install (no previous controller) — otherwise the page
+// double-loads on the user's first visit because clientsClaim fires controllerchange.
 if ("serviceWorker" in navigator) {
+  const hadController = Boolean(navigator.serviceWorker.controller);
   let refreshing = false;
   navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadController) return;
     if (!refreshing) {
       refreshing = true;
       window.location.reload();
