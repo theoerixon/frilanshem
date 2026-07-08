@@ -55,6 +55,8 @@ const FreelancerAuth = () => {
   const [isVerifyingOtp, setIsVerifyingOtp] = useState(false);
   const [isResending, setIsResending] = useState(false);
   const [resendCooldown, setResendCooldown] = useState(0);
+  const [resendBlockedUntil, setResendBlockedUntil] = useState(0);
+  const [blockedRemaining, setBlockedRemaining] = useState(0);
   
   const [showTroubleshooting, setShowTroubleshooting] = useState(false);
 
