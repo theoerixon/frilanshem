@@ -116,9 +116,10 @@ Deno.serve(async (req) => {
     })
 
     const { error: enqueueError } = await supabase.rpc('enqueue_email', {
-      queue_name: 'auth_emails',
+      queue_name: 'transactional_emails',
       payload: {
         message_id: messageId,
+        idempotency_key: `signup-code-${user_id}-${code}`,
         to: email,
         from: 'Frilanshem <noreply@frilanshem.se>',
         sender_domain: 'notify.frilanshem.se',
