@@ -52,6 +52,7 @@ const FreelancerAuth = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [otpCode, setOtpCode] = useState("");
+  const [otpError, setOtpError] = useState<{ reason: string; message: string } | null>(null);
   const [isVerifyingOtp, setIsVerifyingOtp] = useState(false);
   const [isResending, setIsResending] = useState(false);
   const [resendCooldown, setResendCooldown] = useState(0);
@@ -245,33 +246,87 @@ const FreelancerAuth = () => {
   const handleVerifyOtp = async () => {
     if (otpCode.length !== 4) return;
     setIsVerifyingOtp(true);
+    setOtpError(null);
     try {
       const { data, error } = await supabase.functions.invoke("verify-custom-code", {
         body: { email: formData.email, code: otpCode },
       });
-      if (error || !data?.success) {
+
+      // Parse structured error body from FunctionsHttpError
+      let payload: any = data ?? null;
+      if (!payload && (error as any)?.context && typeof (error as any).context.json === "function") {
+        try {
+          payload = await (error as any).context.json();
+        } catch { /* ignore */ }
+      }
+
+      if (payload?.error) {
+        const reason: string = payload.error;
+        const message: string =
+          payload.message ||
+          (reason === "invalid_code"
+            ? "Koden stämmer inte. Kontrollera siffrorna och försök igen."
+            : reason === "code_expired"
+            ? "Koden har gått ut. Begär en ny kod för att fortsätta."
+            : reason === "code_used"
+            ? "Den här koden har redan använts. Begär en ny kod."
+            : reason === "already_verified"
+            ? "Din e-postadress är redan verifierad. Logga in direkt."
+            : "Kunde inte verifiera koden. Försök igen.");
+
+        setOtpError({ reason, message });
+        setOtpCode("");
+
+        if (reason === "already_verified") {
+          toast({ title: "Redan verifierad", description: message });
+          setViewMode("login");
+          return;
+        }
+
         toast({
-          title: "Felaktig kod",
-          description: "Koden är ogiltig eller har gått ut. Försök igen eller begär en ny kod.",
+          title:
+            reason === "invalid_code"
+              ? "Felaktig kod"
+              : reason === "code_expired"
+              ? "Koden har gått ut"
+              : reason === "code_used"
+              ? "Koden är redan använd"
+              : "Verifiering misslyckades",
+          description: message,
           variant: "destructive",
         });
-      } else {
-        // Sign in user with stored password
-        const password = localStorage.getItem("pending_verification_password") || formData.password;
-        await supabase.auth.signInWithPassword({ email: formData.email, password });
-
-        localStorage.removeItem("pending_verification_user_id");
-        localStorage.removeItem("pending_verification_email");
-        localStorage.removeItem("pending_verification_password");
-
-        // Send welcome email (fire and forget)
-        supabase.functions.invoke("send-welcome-email", {
-          body: { name: formData.fullName, email: formData.email },
-        }).catch((err) => console.error("Welcome email error:", err));
-        
-        navigate(`/verifierad?name=${encodeURIComponent(formData.fullName)}`);
+        return;
       }
+
+      if (error || !data?.success) {
+        setOtpError({
+          reason: "unknown",
+          message: "Kunde inte verifiera koden. Försök igen om en stund.",
+        });
+        toast({
+          title: "Ett fel uppstod",
+          description: "Försök igen om en stund.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      // Sign in user with stored password
+      const password = localStorage.getItem("pending_verification_password") || formData.password;
+      await supabase.auth.signInWithPassword({ email: formData.email, password });
+
+      localStorage.removeItem("pending_verification_user_id");
+      localStorage.removeItem("pending_verification_email");
+      localStorage.removeItem("pending_verification_password");
+
+      // Send welcome email (fire and forget)
+      supabase.functions.invoke("send-welcome-email", {
+        body: { name: formData.fullName, email: formData.email },
+      }).catch((err) => console.error("Welcome email error:", err));
+
+      navigate(`/verifierad?name=${encodeURIComponent(formData.fullName)}`);
     } catch (err) {
+      setOtpError({ reason: "unknown", message: "Ett oväntat fel uppstod. Försök igen." });
       toast({
         title: "Ett fel uppstod",
         description: "Försök igen.",
@@ -281,6 +336,7 @@ const FreelancerAuth = () => {
       setIsVerifyingOtp(false);
     }
   };
+
 
   const handleResendCode = async () => {
     if (!formData.email || isResending) return;
@@ -493,16 +549,55 @@ const FreelancerAuth = () => {
                   <InputOTP
                     maxLength={4}
                     value={otpCode}
-                    onChange={setOtpCode}
+                    onChange={(v) => {
+                      setOtpCode(v);
+                      if (otpError) setOtpError(null);
+                    }}
                   >
                     <InputOTPGroup>
-                      <InputOTPSlot index={0} />
-                      <InputOTPSlot index={1} />
-                      <InputOTPSlot index={2} />
-                      <InputOTPSlot index={3} />
+                      <InputOTPSlot index={0} className={otpError ? "border-destructive" : undefined} />
+                      <InputOTPSlot index={1} className={otpError ? "border-destructive" : undefined} />
+                      <InputOTPSlot index={2} className={otpError ? "border-destructive" : undefined} />
+                      <InputOTPSlot index={3} className={otpError ? "border-destructive" : undefined} />
                     </InputOTPGroup>
                   </InputOTP>
                 </div>
+
+                {otpError && (
+                  <div
+                    role="alert"
+                    aria-live="assertive"
+                    className="rounded-xl border border-destructive/40 bg-destructive/10 p-3 space-y-2 animate-fade-in"
+                  >
+                    <p className="flex items-start gap-2 text-sm text-destructive">
+                      <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
+                      <span>{otpError.message}</span>
+                    </p>
+                    {(otpError.reason === "code_expired" ||
+                      otpError.reason === "code_used" ||
+                      otpError.reason === "invalid_code") && (
+                      <button
+                        type="button"
+                        onClick={handleResendCode}
+                        disabled={isResending || resendCooldown > 0 || blockedRemaining > 0}
+                        className="inline-flex items-center gap-2 text-xs font-medium text-foreground hover:underline disabled:opacity-50 disabled:no-underline disabled:cursor-not-allowed"
+                      >
+                        {isResending ? (
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        ) : (
+                          <RefreshCw className="w-3.5 h-3.5" />
+                        )}
+                        {isResending
+                          ? "Skickar ny kod..."
+                          : blockedRemaining > 0
+                          ? `Spärrad – ${Math.ceil(blockedRemaining / 60)} min`
+                          : resendCooldown > 0
+                          ? `Ny kod om ${resendCooldown}s`
+                          : "Skicka ny kod nu"}
+                      </button>
+                    )}
+                  </div>
+                )}
 
                 <button
                   onClick={handleVerifyOtp}
@@ -512,6 +607,7 @@ const FreelancerAuth = () => {
                   {isVerifyingOtp && <Loader2 className="w-4 h-4 animate-spin" />}
                   Verifiera e-post
                 </button>
+
 
                 <div className="text-center space-y-2">
                   {/* Open mail app button */}
