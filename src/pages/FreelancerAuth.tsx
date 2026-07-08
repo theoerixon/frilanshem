@@ -467,10 +467,10 @@ const FreelancerAuth = () => {
       <div className="min-h-screen bg-background flex flex-col">
         {/* Header */}
         <header className="py-6 px-6 md:px-12">
-          <a href="/" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors">
+          <Link to="/" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors">
             <ArrowLeft className="w-4 h-4" />
             <span className="text-sm font-medium">Tillbaka till startsidan</span>
-          </a>
+          </Link>
         </header>
 
         {/* Main content */}
