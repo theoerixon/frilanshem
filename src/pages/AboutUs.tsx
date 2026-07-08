@@ -37,6 +37,7 @@ const AboutUs = () => {
   const [isSignupModalOpen, setIsSignupModalOpen] = useState(false);
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
   const [videoLoaded, setVideoLoaded] = useState(false);
+  const [companyInfoOpen, setCompanyInfoOpen] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
