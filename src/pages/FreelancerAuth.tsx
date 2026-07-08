@@ -67,33 +67,6 @@ const FreelancerAuth = () => {
   const { user, signIn, signUp, loading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
-  const [isSocialLoading, setIsSocialLoading] = useState<"google" | "apple" | null>(null);
-
-  const handleSocialLogin = async (provider: "google" | "apple") => {
-    setIsSocialLoading(provider);
-    try {
-      const { error } = await lovable.auth.signInWithOAuth(provider, {
-        redirect_uri: window.location.origin,
-      });
-      
-      if (error) {
-        toast({
-          title: "Fel vid inloggning",
-          description: `Kunde inte logga in med ${provider === "google" ? "Google" : "Apple"}. Försök igen.`,
-          variant: "destructive",
-        });
-      }
-    } catch (err) {
-      console.error("Social login error:", err);
-      toast({
-        title: "Fel vid inloggning",
-        description: "Ett oväntat fel uppstod. Försök igen.",
-        variant: "destructive",
-      });
-    } finally {
-      setIsSocialLoading(null);
-    }
-  };
 
   // Resend cooldown timer
   useEffect(() => {
