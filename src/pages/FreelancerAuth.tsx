@@ -316,13 +316,13 @@ const FreelancerAuth = () => {
       });
 
       // supabase-js wraps non-2xx as FunctionsHttpError; parse the body when available
-      const payload: any = data ?? (error as any)?.context ? await (async () => {
+      let payload: any = data ?? null;
+      if (!payload && (error as any)?.context && typeof (error as any).context.json === "function") {
         try {
-          const ctx = (error as any)?.context;
-          if (ctx && typeof ctx.json === "function") return await ctx.json();
+          payload = await (error as any).context.json();
         } catch { /* ignore */ }
-        return null;
-      })() : null;
+      }
+
 
       if (payload?.error === "rate_limited") {
         const retryAfter = Number(payload.retry_after) || 30;
