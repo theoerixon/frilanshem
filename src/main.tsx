@@ -5,20 +5,12 @@ import { installChunkErrorHandlers } from "./lib/chunkRecovery";
 
 installChunkErrorHandlers();
 
-// Auto-reload when a NEW service worker takes over an already-controlled page.
-// Skip the very first install (no previous controller) — otherwise the page
-// double-loads on the user's first visit because clientsClaim fires controllerchange.
-if ("serviceWorker" in navigator) {
-  const hadController = Boolean(navigator.serviceWorker.controller);
-  let refreshing = false;
-  navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (!hadController) return;
-    if (!refreshing) {
-      refreshing = true;
-      window.location.reload();
-    }
-  });
-}
+// Note: we intentionally do NOT reload on `controllerchange`.
+// vite-plugin-pwa uses `skipWaiting + clientsClaim`, which fires
+// `controllerchange` whenever a new SW activates. Forcing a reload here
+// caused the page to visibly re-load once after the user entered the site.
+// New assets are picked up naturally on the next navigation, and
+// chunkRecovery.ts handles the rare case where an old chunk 404s.
 
 // Remove loading skeleton after React mounts
 const skeleton = document.getElementById("initial-skeleton");
