@@ -48,6 +48,7 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold mb-4 text-foreground">Juridiskt</h4>
             <ul className="space-y-3 text-sm text-muted-foreground">
+              <li><Link to="/foretagsinformation" className="hover:text-foreground transition-colors duration-200">Företagsinformation</Link></li>
               <li><Link to="/villkor" className="hover:text-foreground transition-colors duration-200">Användarvillkor</Link></li>
               <li><Link to="/integritetspolicy" className="hover:text-foreground transition-colors duration-200">Integritetspolicy</Link></li>
               <li><Link to="/cookiepolicy" className="hover:text-foreground transition-colors duration-200">Cookiepolicy</Link></li>
