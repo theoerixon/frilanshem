@@ -32,7 +32,15 @@ const resetSchema = z.object({
   email: z.string().trim().email("Ogiltig e-postadress"),
 });
 
-type ViewMode = "login" | "signup" | "forgot-password" | "reset-sent" | "email-verification" | "plan-selection" | "subscription-success";
+const resetPasswordSchema = z.object({
+  password: z.string().min(6, "Lösenordet måste vara minst 6 tecken"),
+  confirmPassword: z.string(),
+}).refine((data) => data.password === data.confirmPassword, {
+  message: "Lösenorden matchar inte",
+  path: ["confirmPassword"],
+});
+
+type ViewMode = "login" | "signup" | "forgot-password" | "reset-code" | "reset-success" | "email-verification" | "plan-selection" | "subscription-success";
 
 const FreelancerAuth = () => {
   const [searchParams] = useSearchParams();
@@ -58,7 +66,15 @@ const FreelancerAuth = () => {
   const [resendCooldown, setResendCooldown] = useState(0);
   const [resendBlockedUntil, setResendBlockedUntil] = useState(0);
   const [blockedRemaining, setBlockedRemaining] = useState(0);
-  
+
+  // Password reset OTP flow
+  const [resetOtp, setResetOtp] = useState("");
+  const [resetOtpError, setResetOtpError] = useState<{ reason: string; message: string } | null>(null);
+  const [isResettingPassword, setIsResettingPassword] = useState(false);
+  const [resetNewPassword, setResetNewPassword] = useState("");
+  const [resetConfirmPassword, setResetConfirmPassword] = useState("");
+  const [showResetPassword, setShowResetPassword] = useState(false);
+
   const [showTroubleshooting, setShowTroubleshooting] = useState(false);
 
   const [formData, setFormData] = useState({
@@ -271,18 +287,39 @@ const FreelancerAuth = () => {
           return;
         }
 
-        const { error } = await supabase.auth.resetPasswordForEmail(formData.email, {
-          redirectTo: `${window.location.origin}/frilansare/logga-in?reset=true`,
+        const { data, error } = await supabase.functions.invoke("send-password-reset-code", {
+          body: { email: formData.email.trim().toLowerCase() },
         });
 
-        if (error) {
+        const payload = await readFunctionPayload(data, error);
+
+        if (payload?.error === "rate_limited") {
+          const retryAfter = Number(payload.retry_after) || 30;
+          toast({
+            title: "Vänta lite",
+            description: payload.message || `Försök igen om ${retryAfter}s.`,
+            variant: "destructive",
+          });
+          return;
+        }
+
+        if (error && !payload?.success) {
           toast({
             title: "Fel vid återställning",
-            description: "Kunde inte skicka återställningslänk. Försök igen.",
+            description: payload?.message || "Kunde inte skicka verifieringskoden. Försök igen.",
             variant: "destructive",
           });
         } else {
-          setViewMode("reset-sent");
+          setResetOtp("");
+          setResetOtpError(null);
+          setResetNewPassword("");
+          setResetConfirmPassword("");
+          localStorage.setItem("pending_reset_email", formData.email.trim().toLowerCase());
+          setViewMode("reset-code");
+          toast({
+            title: "Verifieringskod skickad",
+            description: `Om ${formData.email} finns registrerad har vi skickat en 4-siffrig kod dit.`,
+          });
         }
       }
     } finally {
@@ -481,6 +518,73 @@ const FreelancerAuth = () => {
   };
 
 
+  const handleResetPassword = async () => {
+    setResetOtpError(null);
+
+    if (resetOtp.length !== 4) {
+      setResetOtpError({ reason: "invalid_code", message: "Ange den 4-siffriga koden." });
+      return;
+    }
+
+    const passwordCheck = resetPasswordSchema.safeParse({
+      password: resetNewPassword,
+      confirmPassword: resetConfirmPassword,
+    });
+    if (!passwordCheck.success) {
+      const first = passwordCheck.error.errors[0]?.message || "Ogiltigt lösenord";
+      setResetOtpError({ reason: "weak_password", message: first });
+      return;
+    }
+
+    setIsResettingPassword(true);
+    try {
+      const email = (formData.email || localStorage.getItem("pending_reset_email") || "").trim().toLowerCase();
+      if (!email) {
+        setResetOtpError({ reason: "verification_session_missing", message: "Session saknas. Begär en ny kod." });
+        return;
+      }
+
+      const { data, error } = await supabase.functions.invoke("verify-password-reset-code", {
+        body: { email, code: resetOtp, new_password: resetNewPassword },
+      });
+
+      const payload: any = await readFunctionPayload(data, error);
+
+      if (payload?.error) {
+        setResetOtpError({ reason: payload.error, message: payload.message || "Kunde inte återställa lösenordet." });
+        return;
+      }
+
+      if (error || !data?.success) {
+        setResetOtpError({ reason: "unknown", message: "Kunde inte återställa lösenordet. Försök igen." });
+        return;
+      }
+
+      // Sign in with the new password
+      const { error: signInErr } = await supabase.auth.signInWithPassword({
+        email,
+        password: resetNewPassword,
+      });
+
+      localStorage.removeItem("pending_reset_email");
+
+      if (signInErr) {
+        toast({
+          title: "Lösenordet är återställt",
+          description: "Logga in med ditt nya lösenord.",
+        });
+        setViewMode("login");
+        setFormData((prev) => ({ ...prev, email, password: "" }));
+        return;
+      }
+
+      toast({ title: "Lösenordet är återställt", description: "Du är nu inloggad." });
+      navigate("/dashboard");
+    } finally {
+      setIsResettingPassword(false);
+    }
+  };
+
   const resetForm = () => {
     setErrors({});
     setOtpCode("");
@@ -500,7 +604,8 @@ const FreelancerAuth = () => {
       case "login": return "Logga in som frilansare";
       case "signup": return "Skapa frilansarkonto";
       case "forgot-password": return "Återställ lösenord";
-      case "reset-sent": return "E-post skickad";
+      case "reset-code": return "Ange verifieringskod";
+      case "reset-success": return "Lösenordet är återställt";
       case "email-verification": return "Verifiera din e-post";
       case "plan-selection": return "Välj din plan";
       case "subscription-success": return "Välkommen till Frilanshem!";
@@ -511,8 +616,9 @@ const FreelancerAuth = () => {
     switch (viewMode) {
       case "login": return "Välkommen tillbaka! Logga in för att se dina uppdrag.";
       case "signup": return "Registrera dig för att börja ta emot uppdrag.";
-      case "forgot-password": return "Ange din e-postadress så skickar vi en återställningslänk.";
-      case "reset-sent": return `Vi har skickat en återställningslänk till ${formData.email}. Kontrollera din inkorg.`;
+      case "forgot-password": return "Ange din e-postadress så skickar vi en 4-siffrig verifieringskod.";
+      case "reset-code": return `Vi har skickat en 4-siffrig kod till ${formData.email}. Ange koden och välj ett nytt lösenord.`;
+      case "reset-success": return "Du kan nu logga in med ditt nya lösenord.";
       case "email-verification": return `Vi har skickat en 4-siffrig verifieringskod till ${formData.email}. Ange koden nedan.`;
       case "plan-selection": return "Välj den plan som passar dig bäst för att slutföra din registrering.";
       case "subscription-success": return `Din ${subscriptionPlan === "premium" ? "Premium" : "Standard"}-prenumeration är nu aktiv. Du omdirigeras till din dashboard...`;
@@ -582,19 +688,106 @@ const FreelancerAuth = () => {
               />
             )}
 
-            {/* Reset sent confirmation */}
-            {viewMode === "reset-sent" && (
-              <div className="text-center">
+            {/* Password reset: OTP + new password */}
+            {viewMode === "reset-code" && (
+              <div className="space-y-6">
+                <div className="flex justify-center">
+                  <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
+                    <Mail className="w-8 h-8 text-primary" />
+                  </div>
+                </div>
+
+                <div className="flex justify-center">
+                  <InputOTP
+                    maxLength={4}
+                    value={resetOtp}
+                    onChange={(v) => {
+                      setResetOtp(v);
+                      if (resetOtpError) setResetOtpError(null);
+                    }}
+                  >
+                    <InputOTPGroup>
+                      <InputOTPSlot index={0} className={resetOtpError ? "border-destructive" : undefined} />
+                      <InputOTPSlot index={1} className={resetOtpError ? "border-destructive" : undefined} />
+                      <InputOTPSlot index={2} className={resetOtpError ? "border-destructive" : undefined} />
+                      <InputOTPSlot index={3} className={resetOtpError ? "border-destructive" : undefined} />
+                    </InputOTPGroup>
+                  </InputOTP>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium mb-2">Nytt lösenord</label>
+                  <div className="relative">
+                    <input
+                      type={showResetPassword ? "text" : "password"}
+                      value={resetNewPassword}
+                      onChange={(e) => setResetNewPassword(e.target.value)}
+                      className="w-full h-12 px-4 pr-12 rounded-lg border border-input bg-background text-white focus:outline-none focus:ring-2 focus:ring-ring"
+                      placeholder="Minst 6 tecken"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowResetPassword(!showResetPassword)}
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                    >
+                      {showResetPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium mb-2">Bekräfta nytt lösenord</label>
+                  <input
+                    type="password"
+                    value={resetConfirmPassword}
+                    onChange={(e) => setResetConfirmPassword(e.target.value)}
+                    className="w-full h-12 px-4 rounded-lg border border-input bg-background text-white focus:outline-none focus:ring-2 focus:ring-ring"
+                    placeholder="Upprepa lösenordet"
+                  />
+                </div>
+
+                {resetOtpError && (
+                  <div
+                    role="alert"
+                    aria-live="assertive"
+                    className="rounded-xl border border-destructive/40 bg-destructive/10 p-3 animate-fade-in"
+                  >
+                    <p className="flex items-start gap-2 text-sm text-destructive">
+                      <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
+                      <span>{resetOtpError.message}</span>
+                    </p>
+                  </div>
+                )}
+
                 <button
-                  type="button"
-                  onClick={() => {
-                    setViewMode("login");
-                    resetForm();
-                  }}
-                  className="text-foreground font-medium hover:underline"
+                  onClick={handleResetPassword}
+                  disabled={
+                    resetOtp.length !== 4 ||
+                    resetNewPassword.length < 6 ||
+                    resetConfirmPassword.length < 6 ||
+                    isResettingPassword
+                  }
+                  className="w-full h-12 bg-white text-black rounded-full font-medium hover:bg-white/95 transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(255,255,255,0.15)]"
                 >
-                  Tillbaka till inloggning
+                  {isResettingPassword && <Loader2 className="w-4 h-4 animate-spin" />}
+                  Återställ lösenord
                 </button>
+
+                <div className="text-center">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setViewMode("login");
+                      setResetOtp("");
+                      setResetNewPassword("");
+                      setResetConfirmPassword("");
+                      setResetOtpError(null);
+                    }}
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    Tillbaka till inloggning
+                  </button>
+                </div>
               </div>
             )}
 
@@ -873,7 +1066,7 @@ const FreelancerAuth = () => {
                     {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
                     {viewMode === "login" && "Logga in"}
                     {viewMode === "signup" && "Skapa konto"}
-                    {viewMode === "forgot-password" && "Skicka återställningslänk"}
+                    {viewMode === "forgot-password" && "Skicka verifieringskod"}
                   </button>
                 </form>
 
