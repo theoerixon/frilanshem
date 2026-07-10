@@ -287,18 +287,39 @@ const FreelancerAuth = () => {
           return;
         }
 
-        const { error } = await supabase.auth.resetPasswordForEmail(formData.email, {
-          redirectTo: `${window.location.origin}/frilansare/logga-in?reset=true`,
+        const { data, error } = await supabase.functions.invoke("send-password-reset-code", {
+          body: { email: formData.email.trim().toLowerCase() },
         });
 
-        if (error) {
+        const payload = await readFunctionPayload(data, error);
+
+        if (payload?.error === "rate_limited") {
+          const retryAfter = Number(payload.retry_after) || 30;
+          toast({
+            title: "Vänta lite",
+            description: payload.message || `Försök igen om ${retryAfter}s.`,
+            variant: "destructive",
+          });
+          return;
+        }
+
+        if (error && !payload?.success) {
           toast({
             title: "Fel vid återställning",
-            description: "Kunde inte skicka återställningslänk. Försök igen.",
+            description: payload?.message || "Kunde inte skicka verifieringskoden. Försök igen.",
             variant: "destructive",
           });
         } else {
-          setViewMode("reset-sent");
+          setResetOtp("");
+          setResetOtpError(null);
+          setResetNewPassword("");
+          setResetConfirmPassword("");
+          localStorage.setItem("pending_reset_email", formData.email.trim().toLowerCase());
+          setViewMode("reset-code");
+          toast({
+            title: "Verifieringskod skickad",
+            description: `Om ${formData.email} finns registrerad har vi skickat en 4-siffrig kod dit.`,
+          });
         }
       }
     } finally {
