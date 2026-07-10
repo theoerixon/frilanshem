@@ -688,19 +688,106 @@ const FreelancerAuth = () => {
               />
             )}
 
-            {/* Reset sent confirmation */}
-            {viewMode === "reset-sent" && (
-              <div className="text-center">
+            {/* Password reset: OTP + new password */}
+            {viewMode === "reset-code" && (
+              <div className="space-y-6">
+                <div className="flex justify-center">
+                  <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
+                    <Mail className="w-8 h-8 text-primary" />
+                  </div>
+                </div>
+
+                <div className="flex justify-center">
+                  <InputOTP
+                    maxLength={4}
+                    value={resetOtp}
+                    onChange={(v) => {
+                      setResetOtp(v);
+                      if (resetOtpError) setResetOtpError(null);
+                    }}
+                  >
+                    <InputOTPGroup>
+                      <InputOTPSlot index={0} className={resetOtpError ? "border-destructive" : undefined} />
+                      <InputOTPSlot index={1} className={resetOtpError ? "border-destructive" : undefined} />
+                      <InputOTPSlot index={2} className={resetOtpError ? "border-destructive" : undefined} />
+                      <InputOTPSlot index={3} className={resetOtpError ? "border-destructive" : undefined} />
+                    </InputOTPGroup>
+                  </InputOTP>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium mb-2">Nytt lösenord</label>
+                  <div className="relative">
+                    <input
+                      type={showResetPassword ? "text" : "password"}
+                      value={resetNewPassword}
+                      onChange={(e) => setResetNewPassword(e.target.value)}
+                      className="w-full h-12 px-4 pr-12 rounded-lg border border-input bg-background text-white focus:outline-none focus:ring-2 focus:ring-ring"
+                      placeholder="Minst 6 tecken"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowResetPassword(!showResetPassword)}
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                    >
+                      {showResetPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium mb-2">Bekräfta nytt lösenord</label>
+                  <input
+                    type="password"
+                    value={resetConfirmPassword}
+                    onChange={(e) => setResetConfirmPassword(e.target.value)}
+                    className="w-full h-12 px-4 rounded-lg border border-input bg-background text-white focus:outline-none focus:ring-2 focus:ring-ring"
+                    placeholder="Upprepa lösenordet"
+                  />
+                </div>
+
+                {resetOtpError && (
+                  <div
+                    role="alert"
+                    aria-live="assertive"
+                    className="rounded-xl border border-destructive/40 bg-destructive/10 p-3 animate-fade-in"
+                  >
+                    <p className="flex items-start gap-2 text-sm text-destructive">
+                      <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
+                      <span>{resetOtpError.message}</span>
+                    </p>
+                  </div>
+                )}
+
                 <button
-                  type="button"
-                  onClick={() => {
-                    setViewMode("login");
-                    resetForm();
-                  }}
-                  className="text-foreground font-medium hover:underline"
+                  onClick={handleResetPassword}
+                  disabled={
+                    resetOtp.length !== 4 ||
+                    resetNewPassword.length < 6 ||
+                    resetConfirmPassword.length < 6 ||
+                    isResettingPassword
+                  }
+                  className="w-full h-12 bg-white text-black rounded-full font-medium hover:bg-white/95 transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(255,255,255,0.15)]"
                 >
-                  Tillbaka till inloggning
+                  {isResettingPassword && <Loader2 className="w-4 h-4 animate-spin" />}
+                  Återställ lösenord
                 </button>
+
+                <div className="text-center">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setViewMode("login");
+                      setResetOtp("");
+                      setResetNewPassword("");
+                      setResetConfirmPassword("");
+                      setResetOtpError(null);
+                    }}
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    Tillbaka till inloggning
+                  </button>
+                </div>
               </div>
             )}
 
