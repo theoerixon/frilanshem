@@ -518,6 +518,73 @@ const FreelancerAuth = () => {
   };
 
 
+  const handleResetPassword = async () => {
+    setResetOtpError(null);
+
+    if (resetOtp.length !== 4) {
+      setResetOtpError({ reason: "invalid_code", message: "Ange den 4-siffriga koden." });
+      return;
+    }
+
+    const passwordCheck = resetPasswordSchema.safeParse({
+      password: resetNewPassword,
+      confirmPassword: resetConfirmPassword,
+    });
+    if (!passwordCheck.success) {
+      const first = passwordCheck.error.errors[0]?.message || "Ogiltigt lösenord";
+      setResetOtpError({ reason: "weak_password", message: first });
+      return;
+    }
+
+    setIsResettingPassword(true);
+    try {
+      const email = (formData.email || localStorage.getItem("pending_reset_email") || "").trim().toLowerCase();
+      if (!email) {
+        setResetOtpError({ reason: "verification_session_missing", message: "Session saknas. Begär en ny kod." });
+        return;
+      }
+
+      const { data, error } = await supabase.functions.invoke("verify-password-reset-code", {
+        body: { email, code: resetOtp, new_password: resetNewPassword },
+      });
+
+      const payload: any = await readFunctionPayload(data, error);
+
+      if (payload?.error) {
+        setResetOtpError({ reason: payload.error, message: payload.message || "Kunde inte återställa lösenordet." });
+        return;
+      }
+
+      if (error || !data?.success) {
+        setResetOtpError({ reason: "unknown", message: "Kunde inte återställa lösenordet. Försök igen." });
+        return;
+      }
+
+      // Sign in with the new password
+      const { error: signInErr } = await supabase.auth.signInWithPassword({
+        email,
+        password: resetNewPassword,
+      });
+
+      localStorage.removeItem("pending_reset_email");
+
+      if (signInErr) {
+        toast({
+          title: "Lösenordet är återställt",
+          description: "Logga in med ditt nya lösenord.",
+        });
+        setViewMode("login");
+        setFormData((prev) => ({ ...prev, email, password: "" }));
+        return;
+      }
+
+      toast({ title: "Lösenordet är återställt", description: "Du är nu inloggad." });
+      navigate("/dashboard");
+    } finally {
+      setIsResettingPassword(false);
+    }
+  };
+
   const resetForm = () => {
     setErrors({});
     setOtpCode("");
@@ -537,7 +604,8 @@ const FreelancerAuth = () => {
       case "login": return "Logga in som frilansare";
       case "signup": return "Skapa frilansarkonto";
       case "forgot-password": return "Återställ lösenord";
-      case "reset-sent": return "E-post skickad";
+      case "reset-code": return "Ange verifieringskod";
+      case "reset-success": return "Lösenordet är återställt";
       case "email-verification": return "Verifiera din e-post";
       case "plan-selection": return "Välj din plan";
       case "subscription-success": return "Välkommen till Frilanshem!";
@@ -548,8 +616,9 @@ const FreelancerAuth = () => {
     switch (viewMode) {
       case "login": return "Välkommen tillbaka! Logga in för att se dina uppdrag.";
       case "signup": return "Registrera dig för att börja ta emot uppdrag.";
-      case "forgot-password": return "Ange din e-postadress så skickar vi en återställningslänk.";
-      case "reset-sent": return `Vi har skickat en återställningslänk till ${formData.email}. Kontrollera din inkorg.`;
+      case "forgot-password": return "Ange din e-postadress så skickar vi en 4-siffrig verifieringskod.";
+      case "reset-code": return `Vi har skickat en 4-siffrig kod till ${formData.email}. Ange koden och välj ett nytt lösenord.`;
+      case "reset-success": return "Du kan nu logga in med ditt nya lösenord.";
       case "email-verification": return `Vi har skickat en 4-siffrig verifieringskod till ${formData.email}. Ange koden nedan.`;
       case "plan-selection": return "Välj den plan som passar dig bäst för att slutföra din registrering.";
       case "subscription-success": return `Din ${subscriptionPlan === "premium" ? "Premium" : "Standard"}-prenumeration är nu aktiv. Du omdirigeras till din dashboard...`;
