@@ -66,7 +66,15 @@ const FreelancerAuth = () => {
   const [resendCooldown, setResendCooldown] = useState(0);
   const [resendBlockedUntil, setResendBlockedUntil] = useState(0);
   const [blockedRemaining, setBlockedRemaining] = useState(0);
-  
+
+  // Password reset OTP flow
+  const [resetOtp, setResetOtp] = useState("");
+  const [resetOtpError, setResetOtpError] = useState<{ reason: string; message: string } | null>(null);
+  const [isResettingPassword, setIsResettingPassword] = useState(false);
+  const [resetNewPassword, setResetNewPassword] = useState("");
+  const [resetConfirmPassword, setResetConfirmPassword] = useState("");
+  const [showResetPassword, setShowResetPassword] = useState(false);
+
   const [showTroubleshooting, setShowTroubleshooting] = useState(false);
 
   const [formData, setFormData] = useState({
