@@ -32,7 +32,15 @@ const resetSchema = z.object({
   email: z.string().trim().email("Ogiltig e-postadress"),
 });
 
-type ViewMode = "login" | "signup" | "forgot-password" | "reset-sent" | "email-verification" | "plan-selection" | "subscription-success";
+const resetPasswordSchema = z.object({
+  password: z.string().min(6, "Lösenordet måste vara minst 6 tecken"),
+  confirmPassword: z.string(),
+}).refine((data) => data.password === data.confirmPassword, {
+  message: "Lösenorden matchar inte",
+  path: ["confirmPassword"],
+});
+
+type ViewMode = "login" | "signup" | "forgot-password" | "reset-code" | "reset-success" | "email-verification" | "plan-selection" | "subscription-success";
 
 const FreelancerAuth = () => {
   const [searchParams] = useSearchParams();
