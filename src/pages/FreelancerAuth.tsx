@@ -1066,7 +1066,7 @@ const FreelancerAuth = () => {
                     {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
                     {viewMode === "login" && "Logga in"}
                     {viewMode === "signup" && "Skapa konto"}
-                    {viewMode === "forgot-password" && "Skicka återställningslänk"}
+                    {viewMode === "forgot-password" && "Skicka verifieringskod"}
                   </button>
                 </form>
 
