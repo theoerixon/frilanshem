@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Send, User, FileEdit } from "lucide-react";
+import { X, Send, User, FileEdit, ArrowDown } from "lucide-react";
 import chatbotAvatarVideo from "@/assets/chatbot-avatar.mp4";
 import chatbotAvatarImage from "@/assets/chatbot-avatar.png";
 import { Button } from "@/components/ui/button";
@@ -121,6 +121,8 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const audioContextRef = useRef<AudioContext | null>(null);
+  const isAtBottomRef = useRef(true);
+  const [showScrollBtn, setShowScrollBtn] = useState(false);
 
   // Haptic feedback for mobile devices
   const triggerHapticFeedback = useCallback(() => {
@@ -212,13 +214,29 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
     }
   }, []);
 
+  // Track whether the user is near the bottom of the transcript.
+  // Auto-scroll only fires when they are; if they've scrolled up to read,
+  // we leave the viewport alone and surface a "jump to latest" button.
+  const handleScroll = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const distanceFromBottom = el.scrollHeight - el.scrollTop - el.clientHeight;
+    const atBottom = distanceFromBottom < 80;
+    isAtBottomRef.current = atBottom;
+    setShowScrollBtn(!atBottom);
+  }, []);
+
   useEffect(() => {
-    scrollToBottom(messages.length <= 1 ? "instant" : "smooth");
+    if (isAtBottomRef.current) {
+      scrollToBottom(messages.length <= 1 ? "instant" : "smooth");
+    }
   }, [messages, scrollToBottom]);
 
   // Also scroll when chat opens
   useEffect(() => {
     if (isOpen) {
+      isAtBottomRef.current = true;
+      setShowScrollBtn(false);
       scrollToBottom("instant");
     }
   }, [isOpen, scrollToBottom]);
@@ -240,6 +258,9 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
     setInput("");
     setIsLoading(true);
     setShowQuickReplies(false);
+    // User just sent a message — always follow the conversation to the bottom.
+    isAtBottomRef.current = true;
+    setShowScrollBtn(false);
 
     let assistantContent = "";
 
@@ -442,11 +463,13 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
             </div>
 
             {/* Messages */}
-            <div 
-              ref={scrollRef}
-              className="flex-1 overflow-y-auto overscroll-contain scroll-smooth px-5 py-5"
-              style={{ scrollbarGutter: "stable" }}
-            >
+            <div className="relative flex-1 min-h-0">
+              <div 
+                ref={scrollRef}
+                onScroll={handleScroll}
+                className="absolute inset-0 overflow-y-auto overscroll-contain px-5 py-5"
+                style={{ scrollbarGutter: "stable" }}
+              >
               <div className="space-y-5 min-h-full">
                 {messages.map((message, index) => (
                   <motion.div
@@ -536,6 +559,29 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                 {/* Scroll anchor */}
                 <div className="h-1" />
               </div>
+              </div>
+
+              {/* Jump-to-latest button — appears when the user scrolls up */}
+              <AnimatePresence>
+                {showScrollBtn && (
+                  <motion.button
+                    initial={{ opacity: 0, y: 8, scale: 0.9 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 8, scale: 0.9 }}
+                    transition={{ duration: 0.18 }}
+                    onClick={() => {
+                      isAtBottomRef.current = true;
+                      setShowScrollBtn(false);
+                      scrollToBottom("smooth");
+                    }}
+                    className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white text-[#0a0a0c] text-[12px] font-semibold shadow-[0_6px_24px_rgba(0,0,0,0.5)] hover:scale-[1.04] active:scale-[0.96] transition-transform"
+                    aria-label="Hoppa till senaste meddelandet"
+                  >
+                    <ArrowDown className="w-3.5 h-3.5" />
+                    Senaste
+                  </motion.button>
+                )}
+              </AnimatePresence>
             </div>
 
             {/* Input - Clean, spacious design */}
