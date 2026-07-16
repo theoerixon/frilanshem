@@ -612,7 +612,7 @@ const Dashboard = () => {
             )}
           </AnimatePresence>
           {/* Bottom padding for mobile nav */}
-          <div className="h-28 md:hidden" />
+          <div className="pb-mobile-nav md:hidden" aria-hidden="true" />
         </div>
 
         {/* Mobile Bottom Navigation */}
