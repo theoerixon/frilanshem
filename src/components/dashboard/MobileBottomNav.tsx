@@ -25,7 +25,7 @@ const MobileBottomNav = ({ activeTab, onTabChange, showCommunity, pendingCount }
       className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#0F0F10]/95 backdrop-blur-xl border-t border-[#2A2A2E] safe-area-left safe-area-right"
       style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
     >
-      <div className="flex items-center justify-around px-1 pt-1.5 pb-1.5">
+      <div className="flex items-center justify-around px-1 pt-2 pb-1">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
           const Icon = tab.icon;
