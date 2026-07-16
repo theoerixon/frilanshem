@@ -494,20 +494,20 @@ const Dashboard = () => {
               >
                 <div className="space-y-6">
                   {loadingAssignments ? (
-                    <div className="flex items-center justify-center py-12">
+                    <div className="flex items-center justify-center py-16">
                       <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
                     </div>
                   ) : completedAssignments.length === 0 ? (
-                    <div className="text-center py-12 bg-[#1C1C1E] rounded-2xl border border-[#2A2A2E]">
+                    <div className="text-center py-16 px-6 bg-[#1C1C1E] rounded-2xl border border-[#2A2A2E]">
                       <Archive className="w-12 h-12 text-[#A1A1A6] mx-auto mb-4" />
-                      <h3 className="text-lg font-medium mb-2">Inga avklarade uppdrag</h3>
-                      <p className="text-muted-foreground text-sm">
+                      <h3 className="text-lg font-medium mb-2 text-[#F5F5F7]">Inga avklarade uppdrag</h3>
+                      <p className="text-[#A1A1A6] text-sm leading-relaxed max-w-xs mx-auto">
                         Uppdrag du slutfört hamnar här.
                       </p>
                     </div>
                   ) : (
-                    <div className="bg-[#1C1C1E] rounded-2xl p-6 border border-[#2A2A2E]">
-                      <h2 className="text-lg font-semibold mb-4 flex items-center gap-2 text-[#F5F5F7]">
+                    <div className="bg-[#1C1C1E] rounded-2xl p-5 md:p-6 border border-[#2A2A2E]">
+                      <h2 className="text-lg font-semibold mb-5 flex items-center gap-2 text-[#F5F5F7]">
                         <CheckCircle2 className="w-5 h-5 text-[#A1A1A6]" />
                         Avklarade uppdrag
                       </h2>
