@@ -247,7 +247,7 @@ select:focus-visible {
 }
 /* Spacer that reserves room for the fixed bottom nav + device inset */
 .pb-mobile-nav {
-  padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(3.75rem + env(safe-area-inset-bottom, 0px));
 }
 
 /* Hide scrollbar */
