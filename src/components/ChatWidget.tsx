@@ -559,6 +559,29 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                 {/* Scroll anchor */}
                 <div className="h-1" />
               </div>
+              </div>
+
+              {/* Jump-to-latest button — appears when the user scrolls up */}
+              <AnimatePresence>
+                {showScrollBtn && (
+                  <motion.button
+                    initial={{ opacity: 0, y: 8, scale: 0.9 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 8, scale: 0.9 }}
+                    transition={{ duration: 0.18 }}
+                    onClick={() => {
+                      isAtBottomRef.current = true;
+                      setShowScrollBtn(false);
+                      scrollToBottom("smooth");
+                    }}
+                    className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white text-[#0a0a0c] text-[12px] font-semibold shadow-[0_6px_24px_rgba(0,0,0,0.5)] hover:scale-[1.04] active:scale-[0.96] transition-transform"
+                    aria-label="Hoppa till senaste meddelandet"
+                  >
+                    <ArrowDown className="w-3.5 h-3.5" />
+                    Senaste
+                  </motion.button>
+                )}
+              </AnimatePresence>
             </div>
 
             {/* Input - Clean, spacious design */}
