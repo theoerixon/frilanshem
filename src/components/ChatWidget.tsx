@@ -463,11 +463,13 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
             </div>
 
             {/* Messages */}
-            <div 
-              ref={scrollRef}
-              className="flex-1 overflow-y-auto overscroll-contain scroll-smooth px-5 py-5"
-              style={{ scrollbarGutter: "stable" }}
-            >
+            <div className="relative flex-1 min-h-0">
+              <div 
+                ref={scrollRef}
+                onScroll={handleScroll}
+                className="absolute inset-0 overflow-y-auto overscroll-contain px-5 py-5"
+                style={{ scrollbarGutter: "stable" }}
+              >
               <div className="space-y-5 min-h-full">
                 {messages.map((message, index) => (
                   <motion.div
