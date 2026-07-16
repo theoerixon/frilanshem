@@ -558,24 +558,45 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                 {/* Dynamic Follow-up Options - show for last assistant message */}
                 {!isLoading && messages.length > 1 && messages[messages.length - 1]?.role === "assistant" && messages[messages.length - 1]?.followUp && (
                   <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.2 }}
-                    className="ml-12 space-y-3"
+                    initial="hidden"
+                    animate="visible"
+                    variants={{
+                      hidden: {},
+                      visible: {
+                        transition: {
+                          when: "beforeChildren",
+                          staggerChildren: 0.06,
+                          delayChildren: 0.12,
+                        },
+                      },
+                    }}
+                    className="ml-12 space-y-3 transform-gpu"
                   >
-                    <p className="text-xs text-white/40 font-medium tracking-wide uppercase">
+                    <motion.p
+                      variants={{
+                        hidden: { opacity: 0, y: 6 },
+                        visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] } },
+                      }}
+                      className="text-xs text-white/40 font-medium tracking-wide uppercase"
+                    >
                       {messages[messages.length - 1].followUp?.question}
-                    </p>
+                    </motion.p>
                     <div className="flex flex-wrap gap-2">
-                      {messages[messages.length - 1].followUp?.options.map((option, i) => (
+                      {messages[messages.length - 1].followUp?.options.map((option) => (
                         <motion.button
                           key={option}
-                          initial={{ opacity: 0, scale: 0.9 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          transition={{ delay: 0.3 + i * 0.08 }}
+                          variants={{
+                            hidden: { opacity: 0, y: 8 },
+                            visible: {
+                              opacity: 1,
+                              y: 0,
+                              transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
+                            },
+                          }}
                           onClick={() => sendMessage(option)}
                           disabled={isLoading}
-                          className="px-4 py-2.5 text-[13px] font-medium rounded-xl border border-white/20 bg-white/5 text-white/80 hover:bg-white/10 hover:border-white/30 hover:text-white hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 shadow-[0_2px_8px_rgba(0,0,0,0.2)]"
+                          whileTap={{ scale: 0.97 }}
+                          className="px-4 py-2.5 text-[13px] font-medium rounded-xl border border-white/20 bg-white/5 text-white/80 hover:bg-white/10 hover:border-white/30 hover:text-white transition-colors disabled:opacity-50 shadow-[0_2px_8px_rgba(0,0,0,0.2)] transform-gpu"
                         >
                           {option}
                         </motion.button>
