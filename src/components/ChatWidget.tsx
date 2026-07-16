@@ -465,7 +465,12 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                           : "bg-[#18181b] text-white/95 rounded-2xl rounded-tl-sm border border-white/[0.08] shadow-[0_4px_12px_rgba(0,0,0,0.4)]"
                       }`}
                     >
-                      {message.content}
+                      {message.role === "assistant"
+                        ? message.content
+                            .replace(/---OPEN_FORM---/g, "")
+                            .replace(/---FOLLOWUP---[\s\S]*?(?:---END---|$)/g, "")
+                            .trimEnd()
+                        : message.content}
                     </div>
                   </motion.div>
                 ))}
