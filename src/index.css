@@ -114,7 +114,6 @@
     html { scroll-behavior: auto; }
   }
 }
-}
 
 @layer utilities {
   .section-padding {
