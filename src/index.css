@@ -77,32 +77,41 @@
   html {
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: none;
+    /* Let the browser pick the most efficient scroll timing */
+    scroll-padding-top: 0;
   }
 
   body {
     @apply bg-background text-foreground antialiased;
     font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
     -webkit-overflow-scrolling: touch;
-    overscroll-behavior: none;
+    overscroll-behavior-y: none;
     overflow-x: hidden;
     line-height: 1.6;
     font-weight: 400;
+    /* Prevent scroll-anchoring jumps + hint browser to optimize scroll compositing */
+    overflow-anchor: auto;
+    text-rendering: optimizeSpeed;
   }
 
-  html {
-    overscroll-behavior: none;
-  }
-
-  /* GPU-accelerate all animated/transitioning elements */
-  img, video, svg, [class*="animate-"], [class*="transition-"] {
-    will-change: auto;
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
-  }
-
-  /* Ensure smooth momentum scrolling on all scrollable containers */
+  /* Ensure smooth momentum scrolling on nested scrollable containers */
   [class*="overflow-auto"], [class*="overflow-y-auto"], [class*="overflow-scroll"], [class*="overflow-y-scroll"] {
     -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  /* Skip painting off-screen sections until they scroll near the viewport.
+     Massively reduces paint/composite cost while scrolling long landing pages. */
+  main > section,
+  main > div > section {
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 800px;
+  }
+
+  /* Respect reduced motion — disable smooth scroll for those users */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
   }
 }
 
