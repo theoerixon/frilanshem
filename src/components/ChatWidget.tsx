@@ -76,6 +76,29 @@ const MessageSkeleton = () => (
   </motion.div>
 );
 
+// Premium typing indicator shown during streaming
+const TypingIndicator = () => (
+  <motion.div
+    initial={{ opacity: 0, y: 8 }}
+    animate={{ opacity: 1, y: 0 }}
+    exit={{ opacity: 0, y: 4 }}
+    transition={{ duration: 0.2 }}
+    className="flex items-center gap-3"
+  >
+    <div className="w-9 h-9 rounded-xl overflow-hidden flex-shrink-0 ring-1 ring-white/10 shadow-lg">
+      <video src={chatbotAvatarVideo} autoPlay loop muted playsInline webkit-playsinline="" className="w-full h-full object-cover scale-125" />
+    </div>
+    <div className="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl rounded-tl-md bg-[#18181b] border border-white/[0.08] shadow-[0_4px_12px_rgba(0,0,0,0.4)]">
+      <span className="text-[13px] font-medium text-white/60 tracking-tight">Skriver</span>
+      <span className="flex gap-0.5">
+        <span className="w-1 h-1 rounded-full bg-white/50 animate-bounce" style={{ animationDelay: "0ms" }} />
+        <span className="w-1 h-1 rounded-full bg-white/50 animate-bounce" style={{ animationDelay: "120ms" }} />
+        <span className="w-1 h-1 rounded-full bg-white/50 animate-bounce" style={{ animationDelay: "240ms" }} />
+      </span>
+    </div>
+  </motion.div>
+);
+
 const DEFAULT_MESSAGE: Message = {
   role: "assistant",
   content: "Hej! Vad kan jag hjälpa dig med?☺️",
