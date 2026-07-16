@@ -214,13 +214,29 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
     }
   }, []);
 
+  // Track whether the user is near the bottom of the transcript.
+  // Auto-scroll only fires when they are; if they've scrolled up to read,
+  // we leave the viewport alone and surface a "jump to latest" button.
+  const handleScroll = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const distanceFromBottom = el.scrollHeight - el.scrollTop - el.clientHeight;
+    const atBottom = distanceFromBottom < 80;
+    isAtBottomRef.current = atBottom;
+    setShowScrollBtn(!atBottom);
+  }, []);
+
   useEffect(() => {
-    scrollToBottom(messages.length <= 1 ? "instant" : "smooth");
+    if (isAtBottomRef.current) {
+      scrollToBottom(messages.length <= 1 ? "instant" : "smooth");
+    }
   }, [messages, scrollToBottom]);
 
   // Also scroll when chat opens
   useEffect(() => {
     if (isOpen) {
+      isAtBottomRef.current = true;
+      setShowScrollBtn(false);
       scrollToBottom("instant");
     }
   }, [isOpen, scrollToBottom]);
