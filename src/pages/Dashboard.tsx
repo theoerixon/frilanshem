@@ -589,7 +589,7 @@ const Dashboard = () => {
                 exit="exit"
                 transition={tabTransition}
               >
-                <div className="bg-[#1C1C1E] rounded-2xl p-6 border border-[#2A2A2E]">
+                <div className="md:bg-[#1C1C1E] md:rounded-2xl md:p-6 md:border md:border-[#2A2A2E]">
                   <SubscriptionTab />
                 </div>
               </motion.div>
@@ -605,14 +605,14 @@ const Dashboard = () => {
                 exit="exit"
                 transition={tabTransition}
               >
-                <div className="bg-[#1C1C1E] rounded-2xl p-6 border border-[#2A2A2E]">
+                <div className="bg-[#1C1C1E] rounded-2xl p-5 md:p-6 border border-[#2A2A2E]">
                   <CommunityChat />
                 </div>
               </motion.div>
             )}
           </AnimatePresence>
           {/* Bottom padding for mobile nav */}
-          <div className="h-20 md:hidden" />
+          <div className="h-28 md:hidden" />
         </div>
 
         {/* Mobile Bottom Navigation */}
