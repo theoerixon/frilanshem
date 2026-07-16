@@ -526,6 +526,11 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                   <MessageSkeleton />
                 )}
 
+                {/* Streaming Typing Indicator */}
+                {isLoading && messages[messages.length - 1]?.role === "assistant" && (
+                  <TypingIndicator />
+                )}
+
                 {/* Open Form Button - show when AI suggests it */}
                 {!isLoading && messages.length > 0 && messages[messages.length - 1]?.role === "assistant" && messages[messages.length - 1]?.showFormButton && onOpenRequestForm && (
                   <motion.div
