@@ -544,7 +544,7 @@ const Dashboard = () => {
                 transition={tabTransition}
               >
                 {isMobile ? (
-                  <div className="space-y-6">
+                  <div className="space-y-5">
                     <EditableProfileCard
                       profile={profile}
                       verifiedCategories={verifiedCategories}
@@ -553,7 +553,7 @@ const Dashboard = () => {
                       onProfileUpdate={refreshProfile}
                     />
                     {subscribed && (
-                      <div className="bg-[#1C1C1E] rounded-2xl p-6 border border-[#2A2A2E]">
+                      <div className="bg-[#1C1C1E] rounded-2xl p-5 border border-[#2A2A2E]">
                         <NotificationPreferences />
                       </div>
                     )}
