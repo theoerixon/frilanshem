@@ -549,7 +549,12 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                     onKeyDown={handleKeyDown}
                     placeholder="Skriv ett meddelande..."
                     disabled={isLoading}
-                    className="w-full h-14 pl-5 pr-4 bg-[#141416] border-none rounded-full text-[15px] text-white placeholder:text-white/40 focus-visible:ring-0 focus-visible:ring-offset-0 transition-all"
+                    className="w-full h-14 pl-5 pr-4 bg-[#141416] border-none rounded-full text-base text-white placeholder:text-white/40 focus-visible:ring-0 focus-visible:ring-offset-0 transition-all"
+                    style={{ fontSize: "16px" }}
+                    inputMode="text"
+                    autoComplete="off"
+                    autoCorrect="on"
+                    autoCapitalize="sentences"
                   />
                 </div>
                 <Button
