@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Send, User, FileEdit } from "lucide-react";
+import { X, Send, User, FileEdit, ArrowDown } from "lucide-react";
 import chatbotAvatarVideo from "@/assets/chatbot-avatar.mp4";
 import chatbotAvatarImage from "@/assets/chatbot-avatar.png";
 import { Button } from "@/components/ui/button";
