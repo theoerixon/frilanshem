@@ -258,6 +258,9 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
     setInput("");
     setIsLoading(true);
     setShowQuickReplies(false);
+    // User just sent a message — always follow the conversation to the bottom.
+    isAtBottomRef.current = true;
+    setShowScrollBtn(false);
 
     let assistantContent = "";
 
