@@ -465,7 +465,12 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                           : "bg-[#18181b] text-white/95 rounded-2xl rounded-tl-sm border border-white/[0.08] shadow-[0_4px_12px_rgba(0,0,0,0.4)]"
                       }`}
                     >
-                      {message.content}
+                      {message.role === "assistant"
+                        ? message.content
+                            .replace(/---OPEN_FORM---/g, "")
+                            .replace(/---FOLLOWUP---[\s\S]*?(?:---END---|$)/g, "")
+                            .trimEnd()
+                        : message.content}
                     </div>
                   </motion.div>
                 ))}
@@ -544,7 +549,12 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
                     onKeyDown={handleKeyDown}
                     placeholder="Skriv ett meddelande..."
                     disabled={isLoading}
-                    className="w-full h-14 pl-5 pr-4 bg-[#141416] border-none rounded-full text-[15px] text-white placeholder:text-white/40 focus-visible:ring-0 focus-visible:ring-offset-0 transition-all"
+                    className="w-full h-14 pl-5 pr-4 bg-[#141416] border-none rounded-full text-base text-white placeholder:text-white/40 focus-visible:ring-0 focus-visible:ring-offset-0 transition-all"
+                    style={{ fontSize: "16px" }}
+                    inputMode="text"
+                    autoComplete="off"
+                    autoCorrect="on"
+                    autoCapitalize="sentences"
                   />
                 </div>
                 <Button
