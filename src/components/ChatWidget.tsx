@@ -121,6 +121,8 @@ export default function ChatWidget({ onOpenRequestForm }: ChatWidgetProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const audioContextRef = useRef<AudioContext | null>(null);
+  const isAtBottomRef = useRef(true);
+  const [showScrollBtn, setShowScrollBtn] = useState(false);
 
   // Haptic feedback for mobile devices
   const triggerHapticFeedback = useCallback(() => {
