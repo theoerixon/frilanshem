@@ -78,7 +78,7 @@ export default function PremiumMapDashboard({
   const myCategoriesSet = useMemo(() => new Set(myCategories), [myCategories]);
 
   const filteredAssignments = useMemo(() => {
-    return assignments.filter((assignment) => {
+    const filtered = assignments.filter((assignment) => {
       if (selectedCity && assignment.city !== selectedCity) return false;
       if (selectedMunicipality && assignment.municipality !== selectedMunicipality) return false;
       if (selectedCounty && assignment.county !== selectedCounty) return false;
@@ -89,7 +89,21 @@ export default function PremiumMapDashboard({
       }
       return true;
     });
-  }, [assignments, selectedCounty, selectedMunicipality, selectedCity, categoryFilter, myCategoriesSet]);
+
+    // Sort: "new" first, then matches my categories, then newest
+    return filtered.slice().sort((a, b) => {
+      const aNew = newAssignmentIds?.has(a.id) ? 1 : 0;
+      const bNew = newAssignmentIds?.has(b.id) ? 1 : 0;
+      if (aNew !== bNew) return bNew - aNew;
+
+      const aMine = myCategoriesSet.has(a.required_category) ? 1 : 0;
+      const bMine = myCategoriesSet.has(b.required_category) ? 1 : 0;
+      if (aMine !== bMine) return bMine - aMine;
+
+      return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+    });
+  }, [assignments, selectedCounty, selectedMunicipality, selectedCity, categoryFilter, myCategoriesSet, newAssignmentIds]);
+
 
   const availableMunicipalities = useMemo(() => {
     if (!selectedCounty) return [];
