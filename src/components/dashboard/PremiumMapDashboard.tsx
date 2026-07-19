@@ -272,7 +272,10 @@ export default function PremiumMapDashboard({
           selectedCounty={selectedCounty}
           selectedMunicipality={selectedMunicipality}
           onSelect={setSelectedAssignment}
+          newAssignmentIds={newAssignmentIds}
+          myCategories={myCategoriesSet}
         />
+
       </motion.div>
 
       {/* Detail modal */}
