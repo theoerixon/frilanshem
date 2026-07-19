@@ -101,6 +101,10 @@ const Dashboard = () => {
   const prevTabRef = useRef<TabType>("assignments");
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [loadingAssignments, setLoadingAssignments] = useState(true);
+  const [newAssignmentIds, setNewAssignmentIds] = useState<Set<string>>(new Set());
+  const knownAssignmentIdsRef = useRef<Set<string>>(new Set());
+  const notificationSoundRef = useRef<HTMLAudioElement | null>(null);
+
 
   const handleTabChange = (tab: TabType) => {
     const oldIndex = TAB_ORDER.indexOf(prevTabRef.current);
