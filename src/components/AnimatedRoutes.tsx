@@ -28,9 +28,28 @@ const PageLoader = () => (
 
 export default function AnimatedRoutes() {
   const location = useLocation();
-  
+
   // Enable smooth scrolling for anchor links
   useSmoothScroll();
+
+  // Disable browser's native scroll restoration so we control it
+  useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      const previous = window.history.scrollRestoration;
+      window.history.scrollRestoration = "manual";
+      return () => {
+        window.history.scrollRestoration = previous;
+      };
+    }
+  }, []);
+
+  // Always scroll to top on route change (ignore hash — useSmoothScroll handles that)
+  useLayoutEffect(() => {
+    if (location.hash) return;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, [location.pathname, location.hash]);
 
   return (
     <AnimatePresence mode="wait" initial={false}>
