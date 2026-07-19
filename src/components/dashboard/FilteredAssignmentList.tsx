@@ -196,8 +196,10 @@ export default function FilteredAssignmentList({
               )}
             </div>
           </motion.div>
-        ))}
+          );
+        })}
       </AnimatePresence>
+
     </div>
   );
 }
