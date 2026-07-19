@@ -152,7 +152,7 @@ const AboutUs = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
               >
-                Frilanshem
+                Om oss på Frilanshem
               </motion.h1>
               <motion.p 
                 className="text-[15px] md:text-lg font-normal text-[#BCBCC4] leading-[1.6] max-w-xl mx-auto"
