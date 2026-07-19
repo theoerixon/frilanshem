@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { Briefcase, MapPin, Calendar, Building2, Clock, Info } from "lucide-react";
+import { Briefcase, MapPin, Calendar, Building2, Clock, Info, Sparkles } from "lucide-react";
+
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { getCountyName, getMunicipalityName } from "@/data/swedenGeoData";
 
@@ -67,6 +68,8 @@ interface FilteredAssignmentListProps {
   selectedCounty: string | null;
   selectedMunicipality: string | null;
   onSelect?: (assignment: Assignment) => void;
+  newAssignmentIds?: Set<string>;
+  myCategories?: Set<string>;
 }
 
 export default function FilteredAssignmentList({
@@ -76,7 +79,10 @@ export default function FilteredAssignmentList({
   selectedCounty,
   selectedMunicipality,
   onSelect,
+  newAssignmentIds,
+  myCategories,
 }: FilteredAssignmentListProps) {
+
   if (loading) {
     return (
       <div className="flex items-center justify-center py-12">
@@ -111,25 +117,44 @@ export default function FilteredAssignmentList({
       </div>
 
       <AnimatePresence mode="popLayout">
-        {assignments.map((assignment, index) => (
+        {assignments.map((assignment, index) => {
+          const isNew = newAssignmentIds?.has(assignment.id) ?? false;
+          const matchesMine = myCategories?.has(assignment.required_category) ?? false;
+          return (
           <motion.div
             key={assignment.id}
+            layout
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            transition={{ delay: index * 0.05 }}
+            transition={{ delay: Math.min(index, 6) * 0.04 }}
             onClick={() => onSelect?.(assignment)}
-            className="bg-card border border-border rounded-xl p-5 hover:border-primary/30 hover:shadow-md transition-all cursor-pointer group"
+            className={`bg-card border rounded-xl p-5 hover:shadow-md transition-all cursor-pointer group ${
+              isNew ? "border-primary/50 shadow-[0_0_0_1px_hsl(var(--primary)/0.25)]" : "border-border hover:border-primary/30"
+            }`}
           >
             <div className="flex items-start justify-between gap-4 mb-3">
-              <div>
-                <h3 className="font-semibold text-foreground mb-1 group-hover:text-primary transition-colors">{assignment.title}</h3>
+              <div className="min-w-0">
+                <div className="flex items-center gap-2 mb-1 flex-wrap">
+                  {isNew && (
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-wider rounded-full animate-pulse">
+                      Ny
+                    </span>
+                  )}
+                  {matchesMine && !isNew && (
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-primary/15 text-primary text-[10px] font-semibold uppercase tracking-wider rounded-full">
+                      <Sparkles className="w-2.5 h-2.5" />
+                      Din kategori
+                    </span>
+                  )}
+                </div>
+                <h3 className="font-semibold text-foreground mb-1 group-hover:text-primary transition-colors truncate">{assignment.title}</h3>
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Building2 className="w-3.5 h-3.5" />
-                  <span>{assignment.company_name}</span>
+                  <span className="truncate">{assignment.company_name}</span>
                 </div>
               </div>
-              <div className="flex flex-col items-end gap-1.5">
+              <div className="flex flex-col items-end gap-1.5 flex-shrink-0">
                 <span className="px-2.5 py-1 bg-primary/10 text-primary text-xs font-medium rounded-full whitespace-nowrap">
                   {categoryLabels[assignment.required_category] || assignment.required_category}
                 </span>
@@ -138,6 +163,7 @@ export default function FilteredAssignmentList({
                 )}
               </div>
             </div>
+
 
             <p className="text-sm text-muted-foreground line-clamp-2 mb-4">
               {assignment.description}
@@ -170,8 +196,10 @@ export default function FilteredAssignmentList({
               )}
             </div>
           </motion.div>
-        ))}
+          );
+        })}
       </AnimatePresence>
+
     </div>
   );
 }
