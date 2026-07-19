@@ -512,6 +512,8 @@ const Dashboard = () => {
                     canAccept={!hasIncompleteAssignment && subscribed && canAcceptAssignments}
                     hasIncompleteAssignment={hasIncompleteAssignment}
                     isSubscribed={subscribed}
+                    newAssignmentIds={newAssignmentIds}
+
                   />
                 ) : (
                   <SubscriptionGate>
