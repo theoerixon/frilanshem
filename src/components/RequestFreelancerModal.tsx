@@ -179,28 +179,32 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
     try {
-      const { data: insertedData, error } = await supabase
-        .from('freelancer_requests')
-        .insert({
-          name: data.name, email: data.email, phone: data.phone,
-          personnummer: "0000000000", company: null, category: data.category,
-          title: data.title, description: data.description, budget: data.budget,
-          timeline: data.timeline, county: data.county || null,
-          municipality: data.municipality || null, city: data.city || null,
-        })
-        .select('id')
-        .single();
+      const { data: rpcData, error } = await supabase.rpc('submit_freelancer_request', {
+        p_name: data.name,
+        p_email: data.email,
+        p_phone: data.phone,
+        p_category: data.category,
+        p_title: data.title,
+        p_description: data.description,
+        p_budget: data.budget,
+        p_timeline: data.timeline,
+        p_county: data.county || null,
+        p_municipality: data.municipality || null,
+        p_city: data.city || null,
+      });
 
-      if (error) {
+      if (error || !rpcData || rpcData.length === 0) {
         toast({ title: "Något gick fel", description: "Kunde inte skicka din förfrågan. Försök igen.", variant: "destructive" });
         setIsSubmitting(false);
         return;
       }
 
+      const insertedRequestId = rpcData[0].request_id;
       clearDraft();
 
       // Send customer confirmation
-      supabase.functions.invoke('notify-customer-confirmation', { body: { name: data.name, email: data.email, title: data.title, category: data.category, budget: data.budget, timeline: data.timeline, description: data.description, requestId: insertedData.id } });
+      supabase.functions.invoke('notify-customer-confirmation', { body: { name: data.name, email: data.email, title: data.title, category: data.category, budget: data.budget, timeline: data.timeline, description: data.description, requestId: insertedRequestId } });
+
 
       setSubmittedData(data);
       setIsSubmitted(true);
