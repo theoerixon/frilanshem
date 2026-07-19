@@ -33,7 +33,9 @@ interface PremiumMapDashboardProps {
   canAccept: boolean;
   hasIncompleteAssignment: boolean;
   isSubscribed: boolean;
+  newAssignmentIds?: Set<string>;
 }
+
 
 const CATEGORY_ALL = "__all__";
 const CATEGORY_MINE = "__mine__";
