@@ -294,34 +294,50 @@ const Dashboard = () => {
     if (error || !data) {
       const { data: currentAssignment } = await supabase
         .from("assignments")
-        .select("status, assigned_freelancer_id")
+        .select("status, assigned_freelancer_id, title")
         .eq("id", assignmentId)
         .single();
 
+      // Refresh list either way so the stale card disappears
+      fetchAssignments({ silent: true });
+      // Also jump to the map so the freelancer sees the updated listing
+      if (activeTab !== "map") handleTabChange("map");
+
       if (currentAssignment?.status === "accepted" && currentAssignment?.assigned_freelancer_id !== profile.id) {
         toast({
-          title: "Uppdraget är redan taget",
-          description: "En annan frilansare har redan accepterat detta uppdrag.",
+          title: "Redan taget av en annan frilansare",
+          description: currentAssignment?.title
+            ? `"${currentAssignment.title}" hann bli accepterat innan du. Nya uppdrag visas direkt i listan.`
+            : "Uppdraget hann bli accepterat innan du. Nya uppdrag visas direkt i listan.",
+          variant: "destructive",
+        });
+      } else if (currentAssignment?.status === "expired") {
+        toast({
+          title: "Uppdraget har gått ut",
+          description: "Uppdragsgivaren har inte förnyat annonsen. Det visas inte längre i listan.",
           variant: "destructive",
         });
       } else {
         toast({
-          title: "Fel",
-          description: "Kunde inte acceptera uppdraget",
+          title: "Kunde inte acceptera uppdraget",
+          description: "Något gick fel. Försök igen om en stund.",
           variant: "destructive",
         });
       }
     } else {
       await supabase.rpc("increment_assignment_usage", { p_freelancer_id: profile.id });
-      
+
       toast({
         title: "Uppdrag accepterat!",
         description: "Ett bindande avtal har skapats mellan dig och uppdragsgivaren.",
       });
-      fetchAssignments();
+      fetchAssignments({ silent: true });
       refreshSubscription();
+      // Jump to "Mina uppdrag" so freelancer sees the accepted assignment immediately
+      handleTabChange("assignments");
     }
   };
+
 
   const handleDeclineAssignment = async (assignmentId: string) => {
     const { error } = await supabase
