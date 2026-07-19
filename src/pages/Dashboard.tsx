@@ -139,12 +139,16 @@ const Dashboard = () => {
 
   useEffect(() => {
     if (profile) {
-      fetchAssignments();
+      fetchAssignments({ silent: false });
     }
   }, [profile]);
 
-  const fetchAssignments = async () => {
-    setLoadingAssignments(true);
+  const myCategorySet = useMemo(() => new Set(categories.map((c) => c.category)), [categories]);
+  const myCategorySetRef = useRef(myCategorySet);
+  useEffect(() => { myCategorySetRef.current = myCategorySet; }, [myCategorySet]);
+
+  const fetchAssignments = async (opts: { silent?: boolean; markNewIds?: string[] } = {}) => {
+    if (!opts.silent) setLoadingAssignments(true);
     const { data, error } = await supabase
       .from("assignments_public")
       .select("*")
@@ -152,15 +156,91 @@ const Dashboard = () => {
       .order("created_at", { ascending: false });
 
     if (!error && data) {
-      // Also filter out assignments whose expires_at has passed (cron may not have run yet)
       const now = new Date().toISOString();
       const filtered = data.filter((d: any) =>
         d.status !== "pending" || !d.expires_at || d.expires_at > now
       );
-      setAssignments(filtered.map((d: any) => ({ ...d, expires_at: d.expires_at ?? null })));
+      const mapped = filtered.map((d: any) => ({ ...d, expires_at: d.expires_at ?? null }));
+      setAssignments(mapped);
+
+      // Track known ids for realtime "new" detection
+      const idsInList = new Set(mapped.map((a: any) => a.id));
+      if (knownAssignmentIdsRef.current.size === 0) {
+        knownAssignmentIdsRef.current = idsInList;
+      } else {
+        for (const id of idsInList) knownAssignmentIdsRef.current.add(id);
+      }
+
+      if (opts.markNewIds && opts.markNewIds.length > 0) {
+        setNewAssignmentIds((prev) => {
+          const next = new Set(prev);
+          for (const id of opts.markNewIds!) next.add(id);
+          return next;
+        });
+      }
     }
-    setLoadingAssignments(false);
+    if (!opts.silent) setLoadingAssignments(false);
   };
+
+  // Realtime: new/updated assignments push into the dashboard
+  useEffect(() => {
+    if (!profile) return;
+    const channel = supabase
+      .channel(`dashboard-assignments-${profile.id}`)
+      .on(
+        "postgres_changes",
+        { event: "INSERT", schema: "public", table: "assignments" },
+        (payload) => {
+          const row: any = payload.new;
+          if (!row || row.status !== "pending") return;
+          if (knownAssignmentIdsRef.current.has(row.id)) return;
+          knownAssignmentIdsRef.current.add(row.id);
+
+          const matchesCategory = myCategorySetRef.current.has(row.required_category);
+          const title = row.title || "Nytt uppdrag";
+          toast({
+            title: matchesCategory ? "Ny förfrågan i din kategori" : "Nytt uppdrag tillgängligt",
+            description: title,
+          });
+
+          try {
+            if (!notificationSoundRef.current) {
+              notificationSoundRef.current = new Audio(
+                "data:audio/wav;base64,UklGRl4AAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YToAAAA="
+              );
+            }
+            notificationSoundRef.current.volume = 0.15;
+            void notificationSoundRef.current.play().catch(() => {});
+          } catch { /* noop */ }
+
+          fetchAssignments({ silent: true, markNewIds: [row.id] });
+        }
+      )
+      .on(
+        "postgres_changes",
+        { event: "UPDATE", schema: "public", table: "assignments" },
+        (payload) => {
+          const row: any = payload.new;
+          if (!row) return;
+          // Refetch to pick up status changes (accepted by someone else, completed, expired)
+          fetchAssignments({ silent: true });
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [profile, toast]);
+
+  // Clear "new" badges after a short glance window
+  useEffect(() => {
+    if (newAssignmentIds.size === 0) return;
+    const t = setTimeout(() => setNewAssignmentIds(new Set()), 60_000);
+    return () => clearTimeout(t);
+  }, [newAssignmentIds]);
+
+
 
 
   const handleAcceptAssignment = async (assignmentId: string) => {
