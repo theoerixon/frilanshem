@@ -2,8 +2,10 @@ import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
 import { installChunkErrorHandlers } from "./lib/chunkRecovery";
+import { initVersionCheck } from "./lib/versionCheck";
 
 installChunkErrorHandlers();
+initVersionCheck();
 
 // Note: we intentionally do NOT reload on `controllerchange`.
 // vite-plugin-pwa uses `skipWaiting + clientsClaim`, which fires
