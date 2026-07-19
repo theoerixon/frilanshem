@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { Briefcase, MapPin, Calendar, Building2, Clock, Info } from "lucide-react";
+import { Briefcase, MapPin, Calendar, Building2, Clock, Info, Sparkles } from "lucide-react";
+
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { getCountyName, getMunicipalityName } from "@/data/swedenGeoData";
 
