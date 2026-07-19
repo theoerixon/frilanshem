@@ -49,7 +49,9 @@ export default function PremiumMapDashboard({
   canAccept,
   hasIncompleteAssignment,
   isSubscribed,
+  newAssignmentIds,
 }: PremiumMapDashboardProps) {
+
   const [selectedCounty, setSelectedCounty] = useState<string | null>(null);
   const [selectedMunicipality, setSelectedMunicipality] = useState<string | null>(null);
   const [selectedCity, setSelectedCity] = useState<string | null>(null);
