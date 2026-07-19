@@ -68,6 +68,8 @@ interface FilteredAssignmentListProps {
   selectedCounty: string | null;
   selectedMunicipality: string | null;
   onSelect?: (assignment: Assignment) => void;
+  newAssignmentIds?: Set<string>;
+  myCategories?: Set<string>;
 }
 
 export default function FilteredAssignmentList({
@@ -77,7 +79,10 @@ export default function FilteredAssignmentList({
   selectedCounty,
   selectedMunicipality,
   onSelect,
+  newAssignmentIds,
+  myCategories,
 }: FilteredAssignmentListProps) {
+
   if (loading) {
     return (
       <div className="flex items-center justify-center py-12">
