@@ -54,6 +54,28 @@ function currentEntryHash(): string | null {
   return null;
 }
 
+async function clearBrowserCaches(): Promise<void> {
+  if ("caches" in window) {
+    try {
+      const names = await caches.keys();
+      await Promise.all(names.map((n) => caches.delete(n)));
+    } catch {
+      /* ignore */
+    }
+  }
+}
+
+async function unregisterLegacyServiceWorkers(): Promise<void> {
+  if (!("serviceWorker" in navigator)) return;
+
+  try {
+    const registrations = await navigator.serviceWorker.getRegistrations();
+    await Promise.all(registrations.map((registration) => registration.unregister()));
+  } catch {
+    /* ignore */
+  }
+}
+
 async function checkForUpdate(): Promise<void> {
   try {
     const res = await fetch("/?_v=" + Date.now(), {
@@ -73,15 +95,9 @@ async function checkForUpdate(): Promise<void> {
     if (Date.now() - last < MIN_RELOAD_INTERVAL_MS) return;
     sessionStorage.setItem(STORAGE_KEY, String(Date.now()));
 
-    // Clear browser Cache Storage so the next load pulls fresh HTML/JS.
-    if ("caches" in window) {
-      try {
-        const names = await caches.keys();
-        await Promise.all(names.map((n) => caches.delete(n)));
-      } catch {
-        /* ignore */
-      }
-    }
+    // Clear browser Cache Storage + legacy service workers so the next load
+    // pulls fresh HTML/JS and cannot be served by an older cached app shell.
+    await Promise.all([clearBrowserCaches(), unregisterLegacyServiceWorkers()]);
 
     window.location.reload();
   } catch {
@@ -91,6 +107,9 @@ async function checkForUpdate(): Promise<void> {
 
 export function initVersionCheck(): void {
   if (!shouldRun()) return;
+
+  // The app must always prefer the latest live UI over offline/PWA caching.
+  window.setTimeout(unregisterLegacyServiceWorkers, 500);
 
   // Check right after boot (covers cold open of Chrome with restored tab).
   window.setTimeout(checkForUpdate, 1500);
