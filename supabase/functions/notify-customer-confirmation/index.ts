@@ -6,7 +6,7 @@ const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type",
+    "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
 interface CustomerConfirmation {
@@ -75,14 +75,6 @@ const handler = async (req: Request): Promise<Response> => {
     const data: CustomerConfirmation = await req.json();
     console.log("Received confirmation data for:", data.email);
 
-    if (!RESEND_API_KEY) {
-      console.error("RESEND_API_KEY not configured");
-      return new Response(
-        JSON.stringify({ error: "Resend API key not configured" }),
-        { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
-      );
-    }
-
     if (!isValidEmail(data.email)) {
       console.error("Invalid email format:", data.email);
       return new Response(
@@ -131,7 +123,7 @@ const handler = async (req: Request): Promise<Response> => {
 
     const safeName = escapeHtml(data.name.slice(0, 100));
     const safeTitle = escapeHtml(data.title.slice(0, 100));
-    const categoryLabel = CATEGORY_LABELS[data.category] || data.category;
+    const categoryLabel = CATEGORY_LABELS[data.category] || data.category.replace(/^annat:/, "");
     const budgetLabel = BUDGET_LABELS[data.budget] || data.budget;
     const timelineLabel = TIMELINE_LABELS[data.timeline] || data.timeline;
 
@@ -146,7 +138,7 @@ const handler = async (req: Request): Promise<Response> => {
       <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
         <p style="margin: 0 0 12px; color: #ffffff; font-size: 15px; font-weight: 600;">Så använder du din kod:</p>
         <table cellpadding="0" cellspacing="0" style="width: 100%;">
-          <tr><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px;">1. Gå till <a href="https://frilanshem.lovable.app" style="color: #ffffff; text-decoration: none; font-weight: 600;">frilanshem.lovable.app</a></td></tr>
+          <tr><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px;">1. Gå till <a href="https://frilanshem.se" style="color: #ffffff; text-decoration: none; font-weight: 600;">frilanshem.se</a></td></tr>
           <tr><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px;">2. Klicka på "Ange din kod" högst upp</td></tr>
           <tr><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px;">3. Ange din kod för att se status på din förfrågan</td></tr>
           <tr><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px;">4. När en frilansare tar sig an ditt uppdrag kan du chatta direkt!</td></tr>
@@ -195,7 +187,7 @@ const handler = async (req: Request): Promise<Response> => {
                 </div>
                 
                 <div style="text-align: center; margin-bottom: 24px;">
-                  <a href="https://frilanshem.lovable.app" style="display: inline-block; background: #ffffff; color: #000000; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px;">Besök Frilanshem →</a>
+                  <a href="https://frilanshem.se" style="display: inline-block; background: #ffffff; color: #000000; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px;">Besök Frilanshem →</a>
                 </div>
                 
                 <div style="background: #1a1a0a; border: 1px solid #333300; border-radius: 8px; padding: 14px 18px;">
@@ -212,6 +204,14 @@ const handler = async (req: Request): Promise<Response> => {
       </body>
       </html>
     `;
+
+    if (!RESEND_API_KEY) {
+      console.error("RESEND_API_KEY not configured; confirmation email skipped");
+      return new Response(JSON.stringify({ success: true, emailSent: false, code: uniqueCode }), {
+        status: 200,
+        headers: { "Content-Type": "application/json", ...corsHeaders },
+      });
+    }
 
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -230,13 +230,16 @@ const handler = async (req: Request): Promise<Response> => {
     if (!res.ok) {
       const errorText = await res.text();
       console.error("Resend API error:", errorText);
-      throw new Error(`Failed to send email: ${errorText}`);
+      return new Response(JSON.stringify({ success: true, emailSent: false, code: uniqueCode }), {
+        status: 200,
+        headers: { "Content-Type": "application/json", ...corsHeaders },
+      });
     }
 
     const emailResponse = await res.json();
     console.log("Customer confirmation email sent successfully:", emailResponse);
 
-    return new Response(JSON.stringify({ success: true, data: emailResponse, code: uniqueCode }), {
+    return new Response(JSON.stringify({ success: true, emailSent: true, data: emailResponse, code: uniqueCode }), {
       status: 200,
       headers: { "Content-Type": "application/json", ...corsHeaders },
     });

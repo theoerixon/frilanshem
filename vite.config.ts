@@ -24,6 +24,7 @@ export default defineConfig(({ mode }) => ({
     react(),
     mode === "development" && componentTagger(),
     VitePWA({
+      selfDestroying: true,
       registerType: "autoUpdate",
       injectRegister: "script-defer",
       includeAssets: ["favicon.png", "apple-touch-icon.png"],

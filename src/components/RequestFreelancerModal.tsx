@@ -106,6 +106,29 @@ const getLocationLabel = (county: string, municipality?: string, city?: string) 
 
 const STORAGE_KEY = "freelancer_request_draft";
 
+const getSubmitErrorDescription = (error: unknown) => {
+  if (!error || typeof error !== "object") {
+    return "Kunde inte skicka din förfrågan. Försök igen.";
+  }
+
+  const err = error as { code?: string; message?: string; details?: string };
+  const message = `${err.message ?? ""} ${err.details ?? ""}`.toLowerCase();
+
+  if (err.code === "PGRST202" || message.includes("could not find the function")) {
+    return "Formuläret behöver uppdateras. Ladda om sidan och försök igen.";
+  }
+
+  if (err.code === "42501" || message.includes("permission denied")) {
+    return "Förfrågan kunde inte sparas just nu. Ladda om sidan och försök igen.";
+  }
+
+  if (message.includes("invalid input")) {
+    return "Kontrollera att alla fält är korrekt ifyllda och försök igen.";
+  }
+
+  return "Kunde inte skicka din förfrågan. Försök igen.";
+};
+
 // --- Tappable card for budget/timeline ---
 const TappableCard = ({ options, value, onChange }: { options: { value: string; label: string }[]; value: string; onChange: (v: string) => void }) => (
   <div className="grid grid-cols-2 gap-2.5">
@@ -179,23 +202,38 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
     try {
+      const submission: FormData = {
+        ...data,
+        name: data.name.trim(),
+        email: data.email.trim().toLowerCase(),
+        phone: data.phone.trim(),
+        title: data.title.trim(),
+        description: data.description.trim(),
+        municipality: data.municipality?.trim() || "",
+        city: data.city?.trim() || "",
+      };
+
       const { data: rpcData, error } = await supabase.rpc('submit_freelancer_request', {
-        p_name: data.name,
-        p_email: data.email,
-        p_phone: data.phone,
-        p_category: data.category,
-        p_title: data.title,
-        p_description: data.description,
-        p_budget: data.budget,
-        p_timeline: data.timeline,
-        p_county: data.county || null,
-        p_municipality: data.municipality || null,
-        p_city: data.city || null,
+        p_name: submission.name,
+        p_email: submission.email,
+        p_phone: submission.phone,
+        p_category: submission.category,
+        p_title: submission.title,
+        p_description: submission.description,
+        p_budget: submission.budget,
+        p_timeline: submission.timeline,
+        p_county: submission.county || null,
+        p_municipality: submission.municipality || null,
+        p_city: submission.city || null,
       });
 
-      if (error || !rpcData || rpcData.length === 0) {
-        toast({ title: "Något gick fel", description: "Kunde inte skicka din förfrågan. Försök igen.", variant: "destructive" });
-        setIsSubmitting(false);
+      if (error) {
+        toast({ title: "Något gick fel", description: getSubmitErrorDescription(error), variant: "destructive" });
+        return;
+      }
+
+      if (!rpcData || rpcData.length === 0) {
+        toast({ title: "Något gick fel", description: "Förfrågan skickades inte. Kontrollera uppgifterna och försök igen.", variant: "destructive" });
         return;
       }
 
@@ -203,10 +241,21 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
       clearDraft();
 
       // Send customer confirmation
-      supabase.functions.invoke('notify-customer-confirmation', { body: { name: data.name, email: data.email, title: data.title, category: data.category, budget: data.budget, timeline: data.timeline, description: data.description, requestId: insertedRequestId } });
+      void supabase.functions.invoke('notify-customer-confirmation', {
+        body: {
+          name: submission.name,
+          email: submission.email,
+          title: submission.title,
+          category: submission.category,
+          budget: submission.budget,
+          timeline: submission.timeline,
+          description: submission.description,
+          requestId: insertedRequestId,
+        },
+      });
 
 
-      setSubmittedData(data);
+      setSubmittedData(submission);
       setIsSubmitted(true);
     } catch {
       toast({ title: "Något gick fel", description: "Ett oväntat fel uppstod. Försök igen.", variant: "destructive" });
