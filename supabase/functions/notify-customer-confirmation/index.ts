@@ -20,7 +20,6 @@ interface CustomerConfirmation {
   requestId: string;
 }
 
-// HTML escape function to prevent XSS
 function escapeHtml(text: string): string {
   return text
     .replace(/&/g, '&amp;')
@@ -30,7 +29,6 @@ function escapeHtml(text: string): string {
     .replace(/'/g, '&#039;');
 }
 
-// Validate email format
 function isValidEmail(email: string): boolean {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   return emailRegex.test(email) && !email.includes('\n') && !email.includes('\r') && email.length <= 255;
@@ -65,86 +63,45 @@ const TIMELINE_LABELS: Record<string, string> = {
 };
 
 const handler = async (req: Request): Promise<Response> => {
-  console.log("notify-customer-confirmation function called");
-
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
     const data: CustomerConfirmation = await req.json();
-    console.log("Received confirmation data for:", data.email);
 
     if (!isValidEmail(data.email)) {
-      console.error("Invalid email format:", data.email);
       return new Response(
         JSON.stringify({ error: "Invalid email format" }),
         { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
       );
     }
 
-    // Create Supabase client to generate conversation code
+    // Keep conversation record for internal linkage (customer portal fallback still works),
+    // but no code is shown in the email.
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
     const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    
-    if (!supabaseUrl || !supabaseServiceKey) {
-      console.error("Supabase credentials not configured");
-      return new Response(
-        JSON.stringify({ error: "Server configuration error" }),
-        { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
-      );
-    }
-
-    const supabase = createClient(supabaseUrl, supabaseServiceKey);
-
-    // Generate unique conversation code for this request
-    let uniqueCode = "";
-    try {
-      const { data: codeData, error: codeError } = await supabase
-        .rpc("create_request_conversation", {
+    if (supabaseUrl && supabaseServiceKey && data.requestId) {
+      const supabase = createClient(supabaseUrl, supabaseServiceKey);
+      try {
+        await supabase.rpc("create_request_conversation", {
           p_request_id: data.requestId,
           p_customer_email: data.email,
           p_customer_name: data.name,
         });
-
-      if (codeError) {
-        console.error("Error generating conversation code:", codeError);
-        throw codeError;
+      } catch (err) {
+        console.error("create_request_conversation failed (non-fatal):", err);
       }
-
-      if (codeData && codeData.length > 0) {
-        uniqueCode = codeData[0].unique_code;
-        console.log("Generated conversation code:", uniqueCode);
-      }
-    } catch (err) {
-      console.error("Failed to generate conversation code:", err);
-      // Continue without code if it fails
     }
 
     const safeName = escapeHtml(data.name.slice(0, 100));
     const safeTitle = escapeHtml(data.title.slice(0, 100));
+    const safeDescription = escapeHtml(data.description.slice(0, 2000));
     const categoryLabel = CATEGORY_LABELS[data.category] || data.category.replace(/^annat:/, "");
     const budgetLabel = BUDGET_LABELS[data.budget] || data.budget;
     const timelineLabel = TIMELINE_LABELS[data.timeline] || data.timeline;
 
     const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/logo.png";
-    
-    const codeSection = uniqueCode ? `
-      <div style="background: #151515; border: 2px solid #333; border-radius: 12px; padding: 28px; text-align: center; margin-bottom: 24px;">
-        <p style="margin: 0 0 8px; color: #888888; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Din unika uppföljningskod</p>
-        <p style="margin: 0 0 12px; color: #ffffff; font-size: 36px; font-weight: 800; letter-spacing: 6px; font-family: 'SF Mono', 'Monaco', 'Inconsolata', monospace;">${uniqueCode}</p>
-        <p style="margin: 0; color: #666666; font-size: 12px;">Använd denna kod för att följa din förfrågan</p>
-      </div>
-      <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
-        <p style="margin: 0 0 12px; color: #ffffff; font-size: 15px; font-weight: 600;">Så använder du din kod:</p>
-        <table cellpadding="0" cellspacing="0" style="width: 100%;">
-          <tr><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px;">1. Gå till <a href="https://frilanshem.se" style="color: #ffffff; text-decoration: none; font-weight: 600;">frilanshem.se</a></td></tr>
-          <tr><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px;">2. Klicka på "Ange din kod" högst upp</td></tr>
-          <tr><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px;">3. Ange din kod för att se status på din förfrågan</td></tr>
-          <tr><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px;">4. När en frilansare tar sig an ditt uppdrag kan du chatta direkt!</td></tr>
-        </table>
-      </div>
-    ` : '';
 
     const emailHtml = `
       <!DOCTYPE html>
@@ -162,36 +119,36 @@ const handler = async (req: Request): Promise<Response> => {
               <tr><td style="background: #0a0a0a; padding: 40px 32px;">
                 <h1 style="font-size: 24px; color: #ffffff; margin: 0 0 8px; font-weight: 700;">Tack för din förfrågan!</h1>
                 <p style="color: #a0a0a0; font-size: 15px; line-height: 1.7; margin: 0 0 28px;">
-                  Hej <strong style="color: #ffffff;">${safeName}</strong>, vi har mottagit din förfrågan och börjar genast leta efter den perfekta frilansaren för ditt projekt.
+                  Hej <strong style="color: #ffffff;">${safeName}</strong>, vi har mottagit din förfrågan och den är nu synlig för våra kvalitetsgranskade frilansare. Så snart en frilansare accepterar uppdraget får du ett mail med deras kontaktuppgifter direkt.
                 </p>
-                
-                ${codeSection}
-                
+
                 <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
-                  <p style="margin: 0 0 4px; color: #888888; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Din förfrågan</p>
-                  <table cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 12px;">
-                    <tr><td style="padding: 6px 0; color: #888888; font-size: 14px; width: 100px;">Uppdrag:</td><td style="padding: 6px 0; color: #ffffff; font-size: 14px; font-weight: 600;">${safeTitle}</td></tr>
-                    <tr><td style="padding: 6px 0; color: #888888; font-size: 14px;">Kategori:</td><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px;">${escapeHtml(categoryLabel)}</td></tr>
-                    <tr><td style="padding: 6px 0; color: #888888; font-size: 14px;">Budget:</td><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px;">${escapeHtml(budgetLabel)}</td></tr>
-                    <tr><td style="padding: 6px 0; color: #888888; font-size: 14px;">Tidsram:</td><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px;">${escapeHtml(timelineLabel)}</td></tr>
-                  </table>
-                </div>
-                
-                <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
-                  <p style="margin: 0 0 12px; color: #ffffff; font-size: 15px; font-weight: 600;">Vad händer nu?</p>
+                  <p style="margin: 0 0 16px; color: #888888; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600;">Din förfrågan</p>
                   <table cellpadding="0" cellspacing="0" style="width: 100%;">
-                    <tr><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px;">1. Vi granskar din förfrågan och matchar dig med lämpliga frilansare</td></tr>
-                    <tr><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px;">2. Du får ett mail när en frilansare tar sig an ditt uppdrag</td></tr>
-                    <tr><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px;">3. Ni kommer överens om detaljer och påbörjar samarbetet</td></tr>
+                    <tr><td style="padding: 8px 0; color: #888888; font-size: 14px; width: 110px; vertical-align: top;">Uppdrag</td><td style="padding: 8px 0; color: #ffffff; font-size: 14px; font-weight: 600;">${safeTitle}</td></tr>
+                    <tr><td style="padding: 8px 0; color: #888888; font-size: 14px; vertical-align: top;">Kategori</td><td style="padding: 8px 0; color: #e5e5e5; font-size: 14px;">${escapeHtml(categoryLabel)}</td></tr>
+                    <tr><td style="padding: 8px 0; color: #888888; font-size: 14px; vertical-align: top;">Budget</td><td style="padding: 8px 0; color: #e5e5e5; font-size: 14px;">${escapeHtml(budgetLabel)}</td></tr>
+                    <tr><td style="padding: 8px 0; color: #888888; font-size: 14px; vertical-align: top;">Tidsram</td><td style="padding: 8px 0; color: #e5e5e5; font-size: 14px;">${escapeHtml(timelineLabel)}</td></tr>
+                    <tr><td style="padding: 12px 0 4px; color: #888888; font-size: 14px; vertical-align: top;" colspan="2">
+                      <div style="border-top: 1px solid #2a2a2a; padding-top: 14px;">
+                        <p style="margin: 0 0 8px; color: #888888; font-size: 12px; text-transform: uppercase; letter-spacing: 1px;">Beskrivning</p>
+                        <p style="margin: 0; color: #e5e5e5; font-size: 14px; line-height: 1.6; white-space: pre-wrap;">${safeDescription}</p>
+                      </div>
+                    </td></tr>
                   </table>
                 </div>
-                
-                <div style="text-align: center; margin-bottom: 24px;">
-                  <a href="https://frilanshem.se" style="display: inline-block; background: #ffffff; color: #000000; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px;">Besök Frilanshem →</a>
+
+                <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 22px; margin-bottom: 28px;">
+                  <p style="margin: 0 0 14px; color: #ffffff; font-size: 15px; font-weight: 600;">Vad händer nu?</p>
+                  <table cellpadding="0" cellspacing="0" style="width: 100%;">
+                    <tr><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px; line-height: 1.6;">1. Din förfrågan visas för matchande frilansare i vårt nätverk.</td></tr>
+                    <tr><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px; line-height: 1.6;">2. När en frilansare accepterar får du ett mail med deras kontaktuppgifter.</td></tr>
+                    <tr><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px; line-height: 1.6;">3. Ni kontaktar varandra direkt och kommer överens om upplägget.</td></tr>
+                  </table>
                 </div>
-                
-                <div style="background: #1a1a0a; border: 1px solid #333300; border-radius: 8px; padding: 14px 18px;">
-                  <p style="margin: 0; color: #cccc88; font-size: 13px;">⚠️ <strong>Viktigt:</strong> Spara din kod! Du behöver den för att följa din förfrågan.</p>
+
+                <div style="text-align: center;">
+                  <a href="https://frilanshem.se" style="display: inline-block; background: #ffffff; color: #000000; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px;">Besök Frilanshem →</a>
                 </div>
               </td></tr>
               <tr><td style="background: #000000; border-radius: 0 0 16px 16px; padding: 24px 32px; text-align: center; border-top: 1px solid #222;">
@@ -206,8 +163,7 @@ const handler = async (req: Request): Promise<Response> => {
     `;
 
     if (!RESEND_API_KEY) {
-      console.error("RESEND_API_KEY not configured; confirmation email skipped");
-      return new Response(JSON.stringify({ success: true, emailSent: false, code: uniqueCode }), {
+      return new Response(JSON.stringify({ success: true, emailSent: false }), {
         status: 200,
         headers: { "Content-Type": "application/json", ...corsHeaders },
       });
@@ -222,7 +178,7 @@ const handler = async (req: Request): Promise<Response> => {
       body: JSON.stringify({
         from: "Frilanshem <noreply@frilanshem.se>",
         to: [data.email],
-        subject: `✓ Din förfrågan har tagits emot${uniqueCode ? ` - Kod: ${uniqueCode}` : ""}`,
+        subject: `✓ Din förfrågan "${data.title}" har tagits emot`,
         html: emailHtml,
       }),
     });
@@ -230,27 +186,22 @@ const handler = async (req: Request): Promise<Response> => {
     if (!res.ok) {
       const errorText = await res.text();
       console.error("Resend API error:", errorText);
-      return new Response(JSON.stringify({ success: true, emailSent: false, code: uniqueCode }), {
+      return new Response(JSON.stringify({ success: true, emailSent: false }), {
         status: 200,
         headers: { "Content-Type": "application/json", ...corsHeaders },
       });
     }
 
     const emailResponse = await res.json();
-    console.log("Customer confirmation email sent successfully:", emailResponse);
-
-    return new Response(JSON.stringify({ success: true, emailSent: true, data: emailResponse, code: uniqueCode }), {
+    return new Response(JSON.stringify({ success: true, emailSent: true, data: emailResponse }), {
       status: 200,
       headers: { "Content-Type": "application/json", ...corsHeaders },
     });
   } catch (error: any) {
-    console.error("Error in notify-customer-confirmation function:", error);
+    console.error("Error in notify-customer-confirmation:", error);
     return new Response(
       JSON.stringify({ error: error.message }),
-      {
-        status: 500,
-        headers: { "Content-Type": "application/json", ...corsHeaders },
-      }
+      { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
     );
   }
 };
