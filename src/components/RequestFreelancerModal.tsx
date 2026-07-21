@@ -301,41 +301,41 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
 
   // --- Confirmation screen ---
   const renderConfirmation = () => (
-    <div className="flex flex-col items-center justify-center text-center px-6 py-10 flex-1">
+    <div className="flex flex-col items-center justify-center text-center px-6 py-8 sm:py-10 flex-1">
       <motion.div
         initial={{ scale: 0.5, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ type: "spring", stiffness: 300, damping: 20, delay: 0.1 }}
-        className="w-20 h-20 bg-white/10 rounded-full flex items-center justify-center mb-6"
+        className="w-16 h-16 sm:w-20 sm:h-20 bg-white/10 rounded-full flex items-center justify-center mb-5 sm:mb-6"
       >
-        <CheckCircle2 className="w-10 h-10 text-[#F5F5F7]" />
+        <CheckCircle2 className="w-8 h-8 sm:w-10 sm:h-10 text-[#F5F5F7]" />
       </motion.div>
       
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
-        <h2 className="text-2xl font-semibold mb-3">Tack för din förfrågan!</h2>
-        <p className="text-muted-foreground mb-8 max-w-sm mx-auto">
+        <h2 className="text-xl sm:text-2xl font-semibold mb-2 sm:mb-3">Tack för din förfrågan!</h2>
+        <p className="text-sm sm:text-base text-muted-foreground mb-6 sm:mb-8 max-w-sm mx-auto">
           Vi har tagit emot din förfrågan och börjar matcha dig med rätt frilansare direkt.
         </p>
       </motion.div>
       
-      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="w-full max-w-sm space-y-3 mb-8">
-        <div className="flex items-start gap-4 bg-[#1C1C1E] rounded-xl p-4 text-left">
+      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="w-full max-w-sm space-y-2.5 sm:space-y-3 mb-6 sm:mb-8">
+        <div className="flex items-start gap-3 sm:gap-4 bg-[#1C1C1E] rounded-xl p-3.5 sm:p-4 text-left">
           <Mail className="w-5 h-5 text-[#F5F5F7] mt-0.5 flex-shrink-0" />
-          <div>
+          <div className="min-w-0">
             <p className="font-medium text-sm text-[#F5F5F7]">Bekräftelse skickad</p>
-            <p className="text-sm text-[#A1A1A6]">En bekräftelse har skickats till {submittedData?.email}</p>
+            <p className="text-sm text-[#A1A1A6] break-words">En bekräftelse har skickats till {submittedData?.email}</p>
           </div>
         </div>
-        <div className="flex items-start gap-4 bg-[#1C1C1E] rounded-xl p-4 text-left">
+        <div className="flex items-start gap-3 sm:gap-4 bg-[#1C1C1E] rounded-xl p-3.5 sm:p-4 text-left">
           <Clock className="w-5 h-5 text-[#F5F5F7] mt-0.5 flex-shrink-0" />
-          <div>
+          <div className="min-w-0">
             <p className="font-medium text-sm text-[#F5F5F7]">Vad händer nu?</p>
             <p className="text-sm text-[#A1A1A6]">Vi återkommer inom 24 timmar med förslag på matchande frilansare.</p>
           </div>
         </div>
       </motion.div>
       
-      <button type="button" onClick={handleClose} className="w-full max-w-sm h-14 bg-white text-black font-medium rounded-full hover:bg-white/90 transition-opacity">
+      <button type="button" onClick={handleClose} className="w-full max-w-sm h-12 sm:h-14 bg-white text-black font-medium rounded-full hover:bg-white/90 transition-opacity">
         Stäng
       </button>
     </div>
@@ -557,7 +557,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
     if (isSubmitted) {
       return (
         <Dialog open={open} onOpenChange={handleClose}>
-          <DialogContent className="max-w-[calc(100%-2rem)] mx-4 h-auto max-h-[85dvh] p-0 bg-background rounded-2xl fixed bottom-4 sm:relative">
+          <DialogContent className="w-[calc(100%-2rem)] max-w-md max-h-[85dvh] overflow-y-auto p-0 bg-background rounded-2xl border border-border/40">
             {renderConfirmation()}
           </DialogContent>
         </Dialog>
