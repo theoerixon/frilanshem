@@ -327,9 +327,14 @@ const Dashboard = () => {
     } else {
       await supabase.rpc("increment_assignment_usage", { p_freelancer_id: profile.id });
 
+      // Notify both parties with contact info (fire-and-forget)
+      void supabase.functions.invoke("notify-assignment-accepted", {
+        body: { assignmentId },
+      });
+
       toast({
         title: "Uppdrag accepterat!",
-        description: "Ett bindande avtal har skapats mellan dig och uppdragsgivaren.",
+        description: "Kontaktuppgifter har skickats till dig och uppdragsgivaren via mail.",
       });
       fetchAssignments({ silent: true });
       refreshSubscription();
