@@ -557,7 +557,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
     if (isSubmitted) {
       return (
         <Dialog open={open} onOpenChange={handleClose}>
-          <DialogContent className="max-w-[calc(100%-2rem)] mx-4 h-auto max-h-[85dvh] p-0 bg-background rounded-2xl fixed bottom-4 sm:relative">
+          <DialogContent className="w-[calc(100%-2rem)] max-w-md max-h-[85dvh] overflow-y-auto p-0 bg-background rounded-2xl border border-border/40">
             {renderConfirmation()}
           </DialogContent>
         </Dialog>
