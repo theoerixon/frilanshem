@@ -27,6 +27,8 @@ project_id = "erepyjwzrwhyvrnttale"
     verify_jwt = false
   [functions.notify-assignment-completed]
     verify_jwt = false
+  [functions.notify-assignment-accepted]
+    verify_jwt = false
   [functions.notify-customer-confirmation]
     verify_jwt = false
   [functions.notify-freelancer-approved]
