@@ -141,10 +141,10 @@ export default function AssignmentDetailModal({
             )}
             {assignment.budget_range && (
               <div className="flex items-start gap-2.5 p-3 rounded-xl bg-muted/50">
-                <DollarSign className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
+                <Banknote className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
                 <div>
                   <p className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">Budget</p>
-                  <p className="text-sm font-medium text-foreground">{assignment.budget_range}</p>
+                  <p className="text-sm font-medium text-foreground">{formatBudget(assignment.budget_range)}</p>
                 </div>
               </div>
             )}
