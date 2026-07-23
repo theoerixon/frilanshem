@@ -711,7 +711,7 @@ const Dashboard = () => {
           activeTab={activeTab}
           onTabChange={handleTabChange}
           showCommunity={plan === "premium"}
-          pendingCount={pendingAssignments.length}
+          pendingCount={acceptedAssignments.length}
         />
       </div>
     </PageTransition>
