@@ -11,11 +11,19 @@ import {
   MapPin,
   Calendar,
   Building2,
-  DollarSign,
+  Banknote,
   CheckCircle2,
   AlertTriangle,
   Info,
 } from "lucide-react";
+
+function formatBudget(value: string) {
+  const trimmed = value.trim();
+  if (!trimmed) return trimmed;
+  if (/kr|sek|:-/i.test(trimmed)) return trimmed;
+  if (/^[\d\s.,-]+$/.test(trimmed)) return `${trimmed} kr`;
+  return trimmed;
+}
 import { getCountyName, getMunicipalityName } from "@/data/swedenGeoData";
 
 interface Assignment {
