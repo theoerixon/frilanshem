@@ -507,33 +507,17 @@ const Dashboard = () => {
                 exit="exit"
                 transition={tabTransition}
               >
-                {subscribed ? (
-                  <PremiumMapDashboard
-                    assignments={pendingAssignments}
-                    loading={loadingAssignments}
-                    categoryLabels={CATEGORY_LABELS}
-                    myCategories={categories.map((c) => c.category)}
-                    onAccept={handleAcceptAssignment}
-                    canAccept={!hasIncompleteAssignment && subscribed && canAcceptAssignments}
-                    hasIncompleteAssignment={hasIncompleteAssignment}
-                    isSubscribed={subscribed}
-                    newAssignmentIds={newAssignmentIds}
-
-                  />
-                ) : (
-                  <SubscriptionGate>
-                    <PremiumMapDashboard
-                      assignments={[]}
-                      loading={false}
-                      categoryLabels={CATEGORY_LABELS}
-                      myCategories={[]}
-                      onAccept={() => {}}
-                      canAccept={false}
-                      hasIncompleteAssignment={false}
-                      isSubscribed={false}
-                    />
-                  </SubscriptionGate>
-                )}
+                <PremiumMapDashboard
+                  assignments={pendingAssignments}
+                  loading={loadingAssignments}
+                  categoryLabels={CATEGORY_LABELS}
+                  myCategories={categories.map((c) => c.category)}
+                  onAccept={handleAcceptAssignment}
+                  canAccept={!hasIncompleteAssignment && subscribed && canAcceptAssignments}
+                  hasIncompleteAssignment={hasIncompleteAssignment}
+                  isSubscribed={subscribed}
+                  newAssignmentIds={newAssignmentIds}
+                />
               </motion.div>
             )}
 
