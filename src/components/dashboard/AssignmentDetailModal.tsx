@@ -11,11 +11,19 @@ import {
   MapPin,
   Calendar,
   Building2,
-  DollarSign,
+  Banknote,
   CheckCircle2,
   AlertTriangle,
   Info,
 } from "lucide-react";
+
+function formatBudget(value: string) {
+  const trimmed = value.trim();
+  if (!trimmed) return trimmed;
+  if (/kr|sek|:-/i.test(trimmed)) return trimmed;
+  if (/^[\d\s.,-]+$/.test(trimmed)) return `${trimmed} kr`;
+  return trimmed;
+}
 import { getCountyName, getMunicipalityName } from "@/data/swedenGeoData";
 
 interface Assignment {
@@ -133,10 +141,10 @@ export default function AssignmentDetailModal({
             )}
             {assignment.budget_range && (
               <div className="flex items-start gap-2.5 p-3 rounded-xl bg-muted/50">
-                <DollarSign className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
+                <Banknote className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
                 <div>
                   <p className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">Budget</p>
-                  <p className="text-sm font-medium text-foreground">{assignment.budget_range}</p>
+                  <p className="text-sm font-medium text-foreground">{formatBudget(assignment.budget_range)}</p>
                 </div>
               </div>
             )}
@@ -172,10 +180,10 @@ export default function AssignmentDetailModal({
             <Button
               onClick={handleAccept}
               disabled={!!cantAcceptReason}
-              className="w-full h-12 rounded-xl text-sm font-semibold bg-gradient-to-r from-primary to-primary/90 hover:from-primary/90 hover:to-primary shadow-lg shadow-primary/20 disabled:opacity-50 disabled:shadow-none"
+              className="w-full h-12 rounded-xl text-sm font-semibold bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-500/95 hover:to-emerald-600/95 text-white shadow-lg shadow-emerald-500/25 disabled:opacity-50 disabled:shadow-none disabled:from-muted disabled:to-muted disabled:text-muted-foreground"
             >
-              <CheckCircle2 className="w-4.5 h-4.5 mr-2" />
-              Ta dig an uppdraget
+              <CheckCircle2 className="w-4 h-4 mr-2" />
+              Godkänn uppdraget
             </Button>
           )}
 
