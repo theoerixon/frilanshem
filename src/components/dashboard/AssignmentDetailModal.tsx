@@ -62,7 +62,7 @@ function DetailItem({
   containerClass,
   iconClass,
 }: {
-  icon: React.ElementType;
+  icon: ElementType;
   label: string;
   value: string;
   containerClass?: string;
