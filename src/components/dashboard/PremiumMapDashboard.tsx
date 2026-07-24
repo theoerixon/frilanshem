@@ -1,12 +1,12 @@
 import { useState, useMemo, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import FilteredAssignmentList from "./FilteredAssignmentList";
 import AssignmentDetailModal from "./AssignmentDetailModal";
 import { getCountiesArray, getMunicipalitiesArray, getCitiesArray } from "@/data/swedenGeoData";
 import { serviceCategories } from "@/data/serviceCategories";
 import { supabase } from "@/integrations/supabase/client";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Filter, X, Sparkles } from "lucide-react";
+import { Filter, X, Sparkles, ChevronDown } from "lucide-react";
 
 interface Assignment {
   id: string;
