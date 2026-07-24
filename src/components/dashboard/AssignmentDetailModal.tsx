@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { type ElementType } from "react";
 import {
   Dialog,
   DialogContent,
@@ -7,7 +7,6 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import {
-  Briefcase,
   MapPin,
   Calendar,
   Building2,
@@ -15,7 +14,12 @@ import {
   CheckCircle2,
   AlertTriangle,
   Info,
+  Tag,
+  Clock,
 } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { getCountyName, getMunicipalityName } from "@/data/swedenGeoData";
+
 
 function formatBudget(value: string) {
   const trimmed = value.trim();
@@ -24,7 +28,6 @@ function formatBudget(value: string) {
   if (/^[\d\s.,-]+$/.test(trimmed)) return `${trimmed} kr`;
   return trimmed;
 }
-import { getCountyName, getMunicipalityName } from "@/data/swedenGeoData";
 
 interface Assignment {
   id: string;
@@ -50,6 +53,34 @@ interface AssignmentDetailModalProps {
   canAccept: boolean;
   hasIncompleteAssignment: boolean;
   isSubscribed: boolean;
+}
+
+function DetailItem({
+  icon: Icon,
+  label,
+  value,
+  containerClass,
+  iconClass,
+}: {
+  icon: ElementType;
+  label: string;
+  value: string;
+  containerClass?: string;
+  iconClass?: string;
+}) {
+  return (
+    <div className={cn("flex items-start gap-3 p-3.5 rounded-xl bg-muted/50 border border-border/60", containerClass)}>
+      <div className={cn("p-2 rounded-lg bg-primary/10 text-primary shrink-0", iconClass)}>
+        <Icon className="w-4 h-4" />
+      </div>
+      <div className="min-w-0 flex-1">
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-0.5">
+          {label}
+        </p>
+        <p className="text-sm font-medium text-foreground leading-snug">{value}</p>
+      </div>
+    </div>
+  );
 }
 
 export default function AssignmentDetailModal({
@@ -86,110 +117,124 @@ export default function AssignmentDetailModal({
     ? "Du har nått maxgränsen för uppdrag denna månad."
     : null;
 
+  const categoryLabel = categoryLabels[assignment.required_category] || assignment.required_category;
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg p-0 overflow-hidden bg-card border-border">
-        {/* Premium gradient header */}
-        <div className="relative bg-gradient-to-br from-primary/10 via-primary/5 to-transparent px-6 pt-6 pb-4">
-          <div className="absolute top-3 right-3">
-            <span className="px-3 py-1 bg-primary/15 text-primary text-xs font-semibold rounded-full backdrop-blur-sm">
-              {categoryLabels[assignment.required_category] || assignment.required_category}
+      <DialogContent className="sm:max-w-lg max-h-[90dvh] overflow-y-auto p-0 rounded-2xl bg-card border-border">
+        {/* Premium centered header */}
+        <div className="relative text-center px-6 pt-6 pb-5 bg-gradient-to-br from-primary/15 via-primary/5 to-transparent">
+          <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
+
+          <DialogHeader className="space-y-3 text-center sm:text-center">
+            <span className="inline-flex items-center gap-1.5 mx-auto px-3 py-1.5 bg-primary/15 text-primary text-xs font-semibold rounded-full backdrop-blur-sm border border-primary/10">
+              <Tag className="w-3.5 h-3.5" />
+              {categoryLabel}
             </span>
-          </div>
-          <DialogHeader>
-            <DialogTitle className="text-xl font-bold text-foreground pr-24 leading-tight">
+            <DialogTitle className="text-xl sm:text-2xl font-bold text-foreground leading-tight mx-auto max-w-[90%]">
               {assignment.title}
             </DialogTitle>
           </DialogHeader>
-          <div className="flex items-center gap-2 mt-2 text-sm text-muted-foreground">
-            <Building2 className="w-4 h-4" />
+
+          <div className="flex items-center justify-center gap-2 mt-3 text-sm text-muted-foreground">
+            <div className="p-1.5 rounded-full bg-secondary/60">
+              <Building2 className="w-4 h-4" />
+            </div>
             <span className="font-medium">{assignment.company_name}</span>
           </div>
         </div>
 
         {/* Content */}
-        <div className="px-6 pb-6 space-y-5">
+        <div className="px-6 pb-6 space-y-6">
           {/* Description */}
-          <div>
-            <h4 className="text-sm font-semibold text-foreground mb-2">Beskrivning</h4>
-            <p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-wrap">
+          <div className="bg-muted/30 rounded-2xl p-4 border border-border/60">
+            <div className="flex items-center gap-2 mb-2.5">
+              <div className="h-4 w-1 rounded-full bg-primary" />
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                Beskrivning
+              </h4>
+            </div>
+            <p className="text-sm text-foreground leading-relaxed whitespace-pre-wrap">
               {assignment.description}
             </p>
           </div>
 
           {/* Details grid */}
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <DetailItem
+              icon={Tag}
+              label="Kategori"
+              value={categoryLabel}
+              iconClass="bg-primary/15 text-primary"
+            />
             {locationString && (
-              <div className="flex items-start gap-2.5 p-3 rounded-xl bg-muted/50">
-                <MapPin className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
-                <div>
-                  <p className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">Plats</p>
-                  <p className="text-sm font-medium text-foreground">{locationString}</p>
-                </div>
-              </div>
-            )}
-            {assignment.deadline && (
-              <div className="flex items-start gap-2.5 p-3 rounded-xl bg-muted/50">
-                <Calendar className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
-                <div>
-                  <p className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">Deadline</p>
-                  <p className="text-sm font-medium text-foreground">
-                    {new Date(assignment.deadline).toLocaleDateString("sv-SE")}
-                  </p>
-                </div>
-              </div>
+              <DetailItem
+                icon={MapPin}
+                label="Plats"
+                value={locationString}
+                iconClass="bg-blue-500/10 text-blue-500"
+              />
             )}
             {assignment.budget_range && (
-              <div className="flex items-start gap-2.5 p-3 rounded-xl bg-muted/50">
-                <Banknote className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
-                <div>
-                  <p className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">Budget</p>
-                  <p className="text-sm font-medium text-foreground">{formatBudget(assignment.budget_range)}</p>
-                </div>
-              </div>
+              <DetailItem
+                icon={Banknote}
+                label="Budget"
+                value={formatBudget(assignment.budget_range)}
+                iconClass="bg-emerald-500/10 text-emerald-500"
+              />
             )}
-            <div className="flex items-start gap-2.5 p-3 rounded-xl bg-muted/50">
-              <Briefcase className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
-              <div>
-                <p className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">Publicerad</p>
-                <p className="text-sm font-medium text-foreground">
-                  {new Date(assignment.created_at).toLocaleDateString("sv-SE")}
-                </p>
-              </div>
-            </div>
+            {assignment.deadline && (
+              <DetailItem
+                icon={Calendar}
+                label="Deadline"
+                value={new Date(assignment.deadline).toLocaleDateString("sv-SE")}
+                iconClass="bg-amber-500/10 text-amber-500"
+              />
+            )}
+            <DetailItem
+              icon={Clock}
+              label="Publicerad"
+              value={new Date(assignment.created_at).toLocaleDateString("sv-SE")}
+              iconClass="bg-muted text-muted-foreground"
+            />
           </div>
 
           {/* Info about contact details */}
           {assignment.status === "pending" && (
-            <div className="flex items-center gap-2 p-3 rounded-xl bg-muted/50 border border-border text-xs text-muted-foreground">
-              <Info className="w-4 h-4 flex-shrink-0" />
+            <div className="flex items-center gap-3 p-4 rounded-2xl bg-primary/5 border border-primary/10 text-sm text-foreground">
+              <div className="p-1.5 rounded-full bg-primary/10 text-primary shrink-0">
+                <Info className="w-4 h-4" />
+              </div>
               <span>Kontaktuppgifter delas med dig när du accepterat uppdraget.</span>
             </div>
           )}
 
           {/* Warning if can't accept */}
           {cantAcceptReason && (
-            <div className="flex items-start gap-2.5 p-3 rounded-xl bg-destructive/5 border border-destructive/20">
-              <AlertTriangle className="w-4 h-4 text-destructive mt-0.5 flex-shrink-0" />
-              <p className="text-sm text-destructive">{cantAcceptReason}</p>
+            <div className="flex items-start gap-3 p-4 rounded-2xl bg-destructive/5 border border-destructive/20">
+              <div className="p-1.5 rounded-full bg-destructive/10 text-destructive shrink-0">
+                <AlertTriangle className="w-4 h-4" />
+              </div>
+              <p className="text-sm text-destructive font-medium">{cantAcceptReason}</p>
             </div>
           )}
 
           {/* Accept button */}
           {assignment.status === "pending" && (
-            <Button
-              onClick={handleAccept}
-              disabled={!!cantAcceptReason}
-              className="w-full h-12 rounded-xl text-sm font-semibold bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-500/95 hover:to-emerald-600/95 text-white shadow-lg shadow-emerald-500/25 disabled:opacity-50 disabled:shadow-none disabled:from-muted disabled:to-muted disabled:text-muted-foreground"
-            >
-              <CheckCircle2 className="w-4 h-4 mr-2" />
-              Godkänn uppdraget
-            </Button>
+            <div className="space-y-3">
+              <Button
+                onClick={handleAccept}
+                disabled={!!cantAcceptReason}
+                className="w-full h-12 rounded-xl text-sm font-semibold bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-500/95 hover:to-emerald-600/95 text-white shadow-lg shadow-emerald-500/25 disabled:opacity-50 disabled:shadow-none disabled:from-muted disabled:to-muted disabled:text-muted-foreground"
+              >
+                <CheckCircle2 className="w-4 h-4 mr-2" />
+                Godkänn uppdraget
+              </Button>
+              <p className="text-[11px] text-center text-muted-foreground leading-relaxed">
+                Genom att ta dig an uppdraget binder du dig till det. Ingen annan kan ta det.
+              </p>
+            </div>
           )}
-
-          <p className="text-[11px] text-center text-muted-foreground">
-            Genom att ta dig an uppdraget binder du dig till det. Ingen annan kan ta det.
-          </p>
         </div>
       </DialogContent>
     </Dialog>
