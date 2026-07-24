@@ -129,6 +129,16 @@ export default function PremiumMapDashboard({
     selectedCity ||
     (categoryFilter !== CATEGORY_ALL && categoryFilter !== CATEGORY_MINE);
 
+  const activeFilterSummary = useMemo(() => {
+    const parts: string[] = [];
+    if (categoryFilter === CATEGORY_MINE) parts.push("Mina kategorier");
+    else if (categoryFilter !== CATEGORY_ALL) parts.push(categoryLabels[categoryFilter] || categoryFilter);
+    if (selectedCounty) parts.push(getCountiesArray().find((c) => c.id === selectedCounty)?.name || selectedCounty);
+    if (selectedMunicipality) parts.push(getMunicipalitiesArray(selectedCounty || "").find((m) => m.id === selectedMunicipality)?.name || selectedMunicipality);
+    if (selectedCity) parts.push(selectedCity);
+    return parts;
+  }, [categoryFilter, selectedCounty, selectedMunicipality, selectedCity, categoryLabels]);
+
   return (
     <div className="space-y-5">
       {/* Filter bar */}
