@@ -1,12 +1,12 @@
 import { useState, useMemo, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import FilteredAssignmentList from "./FilteredAssignmentList";
 import AssignmentDetailModal from "./AssignmentDetailModal";
 import { getCountiesArray, getMunicipalitiesArray, getCitiesArray } from "@/data/swedenGeoData";
 import { serviceCategories } from "@/data/serviceCategories";
 import { supabase } from "@/integrations/supabase/client";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Filter, X, Sparkles } from "lucide-react";
+import { Filter, X, Sparkles, ChevronDown } from "lucide-react";
 
 interface Assignment {
   id: string;
@@ -60,6 +60,7 @@ export default function PremiumMapDashboard({
   );
   const [customCategories, setCustomCategories] = useState<Array<{ category: string; label: string }>>([]);
   const [selectedAssignment, setSelectedAssignment] = useState<Assignment | null>(null);
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
 
   const counties = useMemo(() => getCountiesArray(), []);
 
@@ -128,128 +129,176 @@ export default function PremiumMapDashboard({
     selectedCity ||
     (categoryFilter !== CATEGORY_ALL && categoryFilter !== CATEGORY_MINE);
 
+  const activeFilterSummary = useMemo(() => {
+    const parts: string[] = [];
+    if (categoryFilter === CATEGORY_MINE) parts.push("Mina kategorier");
+    else if (categoryFilter !== CATEGORY_ALL) parts.push(categoryLabels[categoryFilter] || categoryFilter);
+    if (selectedCounty) parts.push(getCountiesArray().find((c) => c.id === selectedCounty)?.name || selectedCounty);
+    if (selectedMunicipality) parts.push(getMunicipalitiesArray(selectedCounty || "").find((m) => m.id === selectedMunicipality)?.name || selectedMunicipality);
+    if (selectedCity) parts.push(selectedCity);
+    return parts;
+  }, [categoryFilter, selectedCounty, selectedMunicipality, selectedCity, categoryLabels]);
+
   return (
     <div className="space-y-5">
-      {/* Filter bar */}
+      {/* Filter bar — collapsible by default */}
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-[#1C1C1E] border border-[#2A2A2E] rounded-2xl p-5"
+        className="bg-[#1C1C1E] border border-[#2A2A2E] rounded-2xl overflow-hidden"
       >
-        <div className="flex items-center justify-between mb-4">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center">
+        <button
+          onClick={() => setIsFilterOpen((v) => !v)}
+          className="w-full flex items-center justify-between p-5 hover:bg-white/[0.02] transition-colors"
+          aria-expanded={isFilterOpen}
+        >
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center shrink-0">
               <Filter className="w-4 h-4 text-[#F5F5F7]" />
             </div>
-            <h3 className="font-semibold text-sm text-[#F5F5F7]">Filtrera uppdrag</h3>
+            <div className="text-left min-w-0">
+              <h3 className="font-semibold text-sm text-[#F5F5F7]">Filtrera uppdrag</h3>
+              {!isFilterOpen && (
+                <p className="text-xs text-[#A1A1A6] truncate mt-0.5">
+                  {activeFilterSummary.length > 0
+                    ? activeFilterSummary.join(" • ")
+                    : "Klicka för att välja filter"}
+                </p>
+              )}
+            </div>
           </div>
-          {hasActiveFilter && (
-            <button
-              onClick={handleReset}
-              className="flex items-center gap-1.5 text-xs font-medium text-[#A1A1A6] hover:text-[#F5F5F7] transition-colors px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10"
+          <div className="flex items-center gap-2 shrink-0">
+            {hasActiveFilter && !isFilterOpen && (
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleReset();
+                }}
+                className="flex items-center gap-1.5 text-xs font-medium text-[#A1A1A6] hover:text-[#F5F5F7] transition-colors px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10"
+              >
+                <X className="w-3.5 h-3.5" />
+                Rensa
+              </button>
+            )}
+            <motion.div
+              animate={{ rotate: isFilterOpen ? 180 : 0 }}
+              transition={{ duration: 0.25, ease: [0.25, 0.46, 0.45, 0.94] }}
             >
-              <X className="w-3.5 h-3.5" />
-              Rensa filter
-            </button>
-          )}
-        </div>
+              <ChevronDown className="w-5 h-5 text-[#A1A1A6]" />
+            </motion.div>
+          </div>
+        </button>
 
-        <div className="flex flex-col sm:flex-row gap-3">
-          {/* Category filter */}
-          <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-            <SelectTrigger className="w-full sm:flex-1 bg-[#1C1C1E] border-[#2A2A2E] text-[#F5F5F7]">
-              <SelectValue placeholder="Välj kategori" />
-            </SelectTrigger>
-            <SelectContent className="bg-popover z-50 max-h-[400px]">
-              {myCategories.length > 0 && (
-                <SelectItem value={CATEGORY_MINE}>
-                  <span className="inline-flex items-center gap-2">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    Mina kategorier ({myCategories.length})
-                  </span>
-                </SelectItem>
-              )}
-              <SelectItem value={CATEGORY_ALL}>Alla kategorier</SelectItem>
-              {serviceCategories.map((group) => (
-                <div key={group.id}>
-                  <div className="px-2 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                    {group.label}
-                  </div>
-                  {group.subcategories.map((sub) => (
-                    <SelectItem key={sub.value} value={sub.value}>
-                      {sub.emoji ? `${sub.emoji} ${sub.label}` : sub.label}
-                    </SelectItem>
-                  ))}
+        <AnimatePresence initial={false}>
+          {isFilterOpen && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.25, ease: [0.25, 0.46, 0.45, 0.94] }}
+              className="overflow-hidden"
+            >
+              <div className="px-5 pb-5 pt-0">
+                <div className="flex flex-col sm:flex-row gap-3">
+                  {/* Category filter */}
+                  <Select value={categoryFilter} onValueChange={setCategoryFilter}>
+                    <SelectTrigger className="w-full sm:flex-1 bg-[#1C1C1E] border-[#2A2A2E] text-[#F5F5F7]">
+                      <SelectValue placeholder="Välj kategori" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-popover z-50 max-h-[400px]">
+                      {myCategories.length > 0 && (
+                        <SelectItem value={CATEGORY_MINE}>
+                          <span className="inline-flex items-center gap-2">
+                            <Sparkles className="w-3.5 h-3.5" />
+                            Mina kategorier ({myCategories.length})
+                          </span>
+                        </SelectItem>
+                      )}
+                      <SelectItem value={CATEGORY_ALL}>Alla kategorier</SelectItem>
+                      {serviceCategories.map((group) => (
+                        <div key={group.id}>
+                          <div className="px-2 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                            {group.label}
+                          </div>
+                          {group.subcategories.map((sub) => (
+                            <SelectItem key={sub.value} value={sub.value}>
+                              {sub.emoji ? `${sub.emoji} ${sub.label}` : sub.label}
+                            </SelectItem>
+                          ))}
+                        </div>
+                      ))}
+                      {customCategories.length > 0 && (
+                        <>
+                          <div className="px-2 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                            Övriga kategorier
+                          </div>
+                          {customCategories.map((c) => (
+                            <SelectItem key={c.category} value={c.category}>
+                              {c.label}
+                            </SelectItem>
+                          ))}
+                        </>
+                      )}
+                    </SelectContent>
+                  </Select>
+
+                  <Select
+                    value={selectedCounty || ""}
+                    onValueChange={(value) => {
+                      setSelectedCounty(value || null);
+                      setSelectedMunicipality(null);
+                      setSelectedCity(null);
+                    }}
+                  >
+                    <SelectTrigger className="w-full sm:flex-1 bg-[#1C1C1E] border-[#2A2A2E] text-[#F5F5F7]">
+                      <SelectValue placeholder="Välj län" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-popover z-50">
+                      {counties.map((county) => (
+                        <SelectItem key={county.id} value={county.id}>{county.name}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+
+                  {selectedCounty && availableMunicipalities.length > 0 && (
+                    <Select
+                      value={selectedMunicipality || ""}
+                      onValueChange={(value) => {
+                        setSelectedMunicipality(value || null);
+                        setSelectedCity(null);
+                      }}
+                    >
+                      <SelectTrigger className="w-full sm:flex-1 bg-[#1C1C1E] border-[#2A2A2E] text-[#F5F5F7]">
+                        <SelectValue placeholder="Välj kommun" />
+                      </SelectTrigger>
+                      <SelectContent className="bg-popover z-50">
+                        {availableMunicipalities.map((m) => (
+                          <SelectItem key={m.id} value={m.id}>{m.name}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  )}
+
+                  {selectedMunicipality && availableCities.length > 0 && (
+                    <Select
+                      value={selectedCity || ""}
+                      onValueChange={(value) => setSelectedCity(value || null)}
+                    >
+                      <SelectTrigger className="w-full sm:flex-1 bg-[#1C1C1E] border-[#2A2A2E] text-[#F5F5F7]">
+                        <SelectValue placeholder="Välj stad" />
+                      </SelectTrigger>
+                      <SelectContent className="bg-popover z-50">
+                        {availableCities.map((city) => (
+                          <SelectItem key={city} value={city}>{city}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  )}
                 </div>
-              ))}
-              {customCategories.length > 0 && (
-                <>
-                  <div className="px-2 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                    Övriga kategorier
-                  </div>
-                  {customCategories.map((c) => (
-                    <SelectItem key={c.category} value={c.category}>
-                      {c.label}
-                    </SelectItem>
-                  ))}
-                </>
-              )}
-            </SelectContent>
-          </Select>
-
-          <Select
-            value={selectedCounty || ""}
-            onValueChange={(value) => {
-              setSelectedCounty(value || null);
-              setSelectedMunicipality(null);
-              setSelectedCity(null);
-            }}
-          >
-            <SelectTrigger className="w-full sm:flex-1 bg-[#1C1C1E] border-[#2A2A2E] text-[#F5F5F7]">
-              <SelectValue placeholder="Välj län" />
-            </SelectTrigger>
-            <SelectContent className="bg-popover z-50">
-              {counties.map((county) => (
-                <SelectItem key={county.id} value={county.id}>{county.name}</SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-
-          {selectedCounty && availableMunicipalities.length > 0 && (
-            <Select
-              value={selectedMunicipality || ""}
-              onValueChange={(value) => {
-                setSelectedMunicipality(value || null);
-                setSelectedCity(null);
-              }}
-            >
-              <SelectTrigger className="w-full sm:flex-1 bg-[#1C1C1E] border-[#2A2A2E] text-[#F5F5F7]">
-                <SelectValue placeholder="Välj kommun" />
-              </SelectTrigger>
-              <SelectContent className="bg-popover z-50">
-                {availableMunicipalities.map((m) => (
-                  <SelectItem key={m.id} value={m.id}>{m.name}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+              </div>
+            </motion.div>
           )}
-
-          {selectedMunicipality && availableCities.length > 0 && (
-            <Select
-              value={selectedCity || ""}
-              onValueChange={(value) => setSelectedCity(value || null)}
-            >
-              <SelectTrigger className="w-full sm:flex-1 bg-[#1C1C1E] border-[#2A2A2E] text-[#F5F5F7]">
-                <SelectValue placeholder="Välj stad" />
-              </SelectTrigger>
-              <SelectContent className="bg-popover z-50">
-                {availableCities.map((city) => (
-                  <SelectItem key={city} value={city}>{city}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          )}
-        </div>
+        </AnimatePresence>
       </motion.div>
 
       {/* Assignment list */}
