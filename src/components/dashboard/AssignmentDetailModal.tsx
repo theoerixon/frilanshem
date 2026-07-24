@@ -126,7 +126,7 @@ export default function AssignmentDetailModal({
         <div className="relative text-center px-6 pt-6 pb-5 bg-gradient-to-br from-primary/15 via-primary/5 to-transparent">
           <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
 
-          <DialogHeader className="space-y-3">
+          <DialogHeader className="space-y-3 text-center sm:text-center">
             <span className="inline-flex items-center gap-1.5 mx-auto px-3 py-1.5 bg-primary/15 text-primary text-xs font-semibold rounded-full backdrop-blur-sm border border-primary/10">
               <Tag className="w-3.5 h-3.5" />
               {categoryLabel}
