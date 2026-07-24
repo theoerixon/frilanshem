@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { type ElementType } from "react";
 import {
   Dialog,
   DialogContent,
@@ -7,7 +7,6 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import {
-  Briefcase,
   MapPin,
   Calendar,
   Building2,
@@ -20,6 +19,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { getCountyName, getMunicipalityName } from "@/data/swedenGeoData";
+
 
 function formatBudget(value: string) {
   const trimmed = value.trim();
