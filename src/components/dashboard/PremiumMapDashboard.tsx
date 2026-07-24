@@ -160,7 +160,7 @@ export default function PremiumMapDashboard({
               <h3 className="font-semibold text-sm text-[#F5F5F7]">Filtrera uppdrag</h3>
               {!isFilterOpen && (
                 <p className="text-xs text-[#A1A1A6] truncate mt-0.5">
-                  {hasActiveFilter
+                  {activeFilterSummary.length > 0
                     ? activeFilterSummary.join(" • ")
                     : "Klicka för att välja filter"}
                 </p>
