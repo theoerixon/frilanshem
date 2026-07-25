@@ -43,6 +43,7 @@ import {
 } from "@/data/swedenGeoData";
 
 const formSchema = z.object({
+  requester_type: z.enum(["privat", "foretag"], { required_error: "Välj typ av uppdragsgivare" }),
   name: z.string().trim().min(2, "Ange ditt namn").max(100, "Max 100 tecken"),
   email: z.string().trim().email("Ange en giltig e-postadress").max(255, "Max 255 tecken"),
   phone: z.string().trim().min(6, "Ange ditt telefonnummer").max(20, "Max 20 tecken"),
@@ -81,7 +82,13 @@ const timelines = [
   { value: "flexible", label: "Flexibelt" },
 ];
 
+const requesterTypes = [
+  { value: "privat", label: "Privatperson" },
+  { value: "foretag", label: "Företag" },
+];
+
 const mobileSteps = [
+  { fields: ["requester_type"], title: "Är du privatperson eller företag?", subtitle: "Frilansaren ser detta på uppdraget" },
   { fields: ["name"], title: "Vad heter du?", subtitle: "Ditt för- och efternamn" },
   { fields: ["email"], title: "Din e-post", subtitle: "Vi skickar bekräftelse hit" },
   { fields: ["phone"], title: "Ditt telefonnummer", subtitle: "Så vi kan nå dig snabbt" },
@@ -96,6 +103,7 @@ const mobileSteps = [
 
 const getBudgetLabel = (value: string) => budgets.find(b => b.value === value)?.label || value;
 const getTimelineLabel = (value: string) => timelines.find(t => t.value === value)?.label || value;
+const getRequesterTypeLabel = (value?: string) => requesterTypes.find(r => r.value === value)?.label || "";
 const getLocationLabel = (county: string, municipality?: string, city?: string) => {
   const parts: string[] = [];
   if (county) parts.push(getCountyName(county));
