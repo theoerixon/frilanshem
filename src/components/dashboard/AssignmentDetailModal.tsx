@@ -17,6 +17,8 @@ import {
   Tag,
   Clock,
   Timer,
+  User,
+  Store,
 } from "lucide-react";
 
 const TIMELINE_LABELS: Record<string, string> = {
