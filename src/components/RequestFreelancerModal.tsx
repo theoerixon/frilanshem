@@ -179,6 +179,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
+      requester_type: undefined as unknown as "privat",
       name: "", email: "", phone: "", category: "", title: "",
       description: "", budget: "", timeline: "", county: "", municipality: "", city: "",
     },
@@ -233,6 +234,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
         p_county: submission.county || null,
         p_municipality: submission.municipality || null,
         p_city: submission.city || null,
+        p_requester_type: submission.requester_type,
       });
 
       if (error) {
