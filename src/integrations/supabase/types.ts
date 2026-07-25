@@ -37,6 +37,7 @@ export type Database = {
           id: string
           is_custom_category: boolean
           municipality: string | null
+          requester_type: string | null
           required_category: string
           status: Database["public"]["Enums"]["assignment_status"]
           timeline: string | null
@@ -65,6 +66,7 @@ export type Database = {
           id?: string
           is_custom_category?: boolean
           municipality?: string | null
+          requester_type?: string | null
           required_category: string
           status?: Database["public"]["Enums"]["assignment_status"]
           timeline?: string | null
@@ -93,6 +95,7 @@ export type Database = {
           id?: string
           is_custom_category?: boolean
           municipality?: string | null
+          requester_type?: string | null
           required_category?: string
           status?: Database["public"]["Enums"]["assignment_status"]
           timeline?: string | null
@@ -635,6 +638,7 @@ export type Database = {
           name: string
           personnummer: string
           phone: string
+          requester_type: string | null
           status: string
           timeline: string
           title: string
@@ -654,6 +658,7 @@ export type Database = {
           name: string
           personnummer: string
           phone: string
+          requester_type?: string | null
           status?: string
           timeline: string
           title: string
@@ -673,6 +678,7 @@ export type Database = {
           name?: string
           personnummer?: string
           phone?: string
+          requester_type?: string | null
           status?: string
           timeline?: string
           title?: string
@@ -1232,6 +1238,7 @@ export type Database = {
           id: string | null
           is_custom_category: boolean | null
           municipality: string | null
+          requester_type: string | null
           required_category: string | null
           status: Database["public"]["Enums"]["assignment_status"] | null
           timeline: string | null
@@ -1255,6 +1262,7 @@ export type Database = {
           id?: string | null
           is_custom_category?: boolean | null
           municipality?: string | null
+          requester_type?: string | null
           required_category?: string | null
           status?: Database["public"]["Enums"]["assignment_status"] | null
           timeline?: string | null
@@ -1278,6 +1286,7 @@ export type Database = {
           id?: string | null
           is_custom_category?: boolean | null
           municipality?: string | null
+          requester_type?: string | null
           required_category?: string | null
           status?: Database["public"]["Enums"]["assignment_status"] | null
           timeline?: string | null
@@ -1564,25 +1573,46 @@ export type Database = {
         Args: { p_categories: string[] }
         Returns: undefined
       }
-      submit_freelancer_request: {
-        Args: {
-          p_budget: string
-          p_category: string
-          p_city?: string
-          p_county?: string
-          p_description: string
-          p_email: string
-          p_municipality?: string
-          p_name: string
-          p_phone: string
-          p_timeline: string
-          p_title: string
-        }
-        Returns: {
-          assignment_id: string
-          request_id: string
-        }[]
-      }
+      submit_freelancer_request:
+        | {
+            Args: {
+              p_budget: string
+              p_category: string
+              p_city?: string
+              p_county?: string
+              p_description: string
+              p_email: string
+              p_municipality?: string
+              p_name: string
+              p_phone: string
+              p_timeline: string
+              p_title: string
+            }
+            Returns: {
+              assignment_id: string
+              request_id: string
+            }[]
+          }
+        | {
+            Args: {
+              p_budget: string
+              p_category: string
+              p_city?: string
+              p_county?: string
+              p_description: string
+              p_email: string
+              p_municipality?: string
+              p_name: string
+              p_phone: string
+              p_requester_type?: string
+              p_timeline: string
+              p_title: string
+            }
+            Returns: {
+              assignment_id: string
+              request_id: string
+            }[]
+          }
       submit_review: {
         Args: { p_code: string; p_rating: number; p_review_text?: string }
         Returns: string
