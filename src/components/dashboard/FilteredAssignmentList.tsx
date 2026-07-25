@@ -109,8 +109,13 @@ export default function FilteredAssignmentList({
   const formatBudget = (value: string) => {
     const trimmed = value.trim();
     if (!trimmed) return trimmed;
+    // Already a range (contains dash between numbers)
+    if (/\d\s*[-–]\s*\d/.test(trimmed)) {
+      return /kr|sek|:-/i.test(trimmed) ? trimmed : `${trimmed} kr`;
+    }
+    // Single number → show as "Upp till X kr" to signal it's a max, not fixed
+    if (/^[\d\s.,]+$/.test(trimmed)) return `Upp till ${trimmed} kr`;
     if (/kr|sek|:-/i.test(trimmed)) return trimmed;
-    if (/^[\d\s.,-]+$/.test(trimmed)) return `${trimmed} kr`;
     return trimmed;
   };
 
