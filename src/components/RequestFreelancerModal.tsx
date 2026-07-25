@@ -542,24 +542,25 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
         <div className="bg-card rounded-xl border border-border/40 p-3.5">
           <h4 className="text-[11px] font-semibold text-muted-foreground mb-1.5 uppercase tracking-widest">Kontaktuppgifter</h4>
           <div className="divide-y divide-border/20">
-            <SummaryRow label="Namn" value={formValues.name} stepIndex={0} />
-            <SummaryRow label="E-post" value={formValues.email} stepIndex={1} />
-            <SummaryRow label="Telefon" value={formValues.phone} stepIndex={2} />
+            <SummaryRow label="Typ" value={getRequesterTypeLabel(formValues.requester_type)} stepIndex={0} />
+            <SummaryRow label="Namn" value={formValues.name} stepIndex={1} />
+            <SummaryRow label="E-post" value={formValues.email} stepIndex={2} />
+            <SummaryRow label="Telefon" value={formValues.phone} stepIndex={3} />
           </div>
         </div>
         <div className="bg-card rounded-xl border border-border/40 p-3.5">
           <h4 className="text-[11px] font-semibold text-muted-foreground mb-1.5 uppercase tracking-widest">Uppdrag</h4>
           <div className="divide-y divide-border/20">
-            <SummaryRow label="Kategori" value={getServiceCategoryLabel(formValues.category)} stepIndex={3} />
-            <SummaryRow label="Titel" value={formValues.title} stepIndex={4} />
-            <SummaryRowDescription label="Beskrivning" value={formValues.description} stepIndex={5} />
+            <SummaryRow label="Kategori" value={getServiceCategoryLabel(formValues.category)} stepIndex={4} />
+            <SummaryRow label="Titel" value={formValues.title} stepIndex={5} />
+            <SummaryRowDescription label="Beskrivning" value={formValues.description} stepIndex={6} />
           </div>
         </div>
         <div className="bg-card rounded-xl border border-border/40 p-3.5">
           <h4 className="text-[11px] font-semibold text-muted-foreground mb-1.5 uppercase tracking-widest">Budget & Tidsram</h4>
           <div className="divide-y divide-border/20">
-            <SummaryRow label="Budget" value={getBudgetLabel(formValues.budget)} stepIndex={6} />
-            <SummaryRow label="Tidsram" value={getTimelineLabel(formValues.timeline)} stepIndex={7} />
+            <SummaryRow label="Budget" value={getBudgetLabel(formValues.budget)} stepIndex={7} />
+            <SummaryRow label="Tidsram" value={getTimelineLabel(formValues.timeline)} stepIndex={8} />
           </div>
         </div>
         <div className="bg-card rounded-xl border border-border/40 p-3.5">
@@ -567,7 +568,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
             <MapPin className="w-3 h-3" /> Plats
           </h4>
           <div className="divide-y divide-border/20">
-            <SummaryRow label="Plats" value={getLocationLabel(formValues.county, formValues.municipality, formValues.city)} stepIndex={8} />
+            <SummaryRow label="Plats" value={getLocationLabel(formValues.county, formValues.municipality, formValues.city)} stepIndex={9} />
           </div>
         </div>
       </div>
