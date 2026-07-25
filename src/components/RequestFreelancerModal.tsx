@@ -714,6 +714,34 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
             {/* Contact */}
             <section className="space-y-4">
               <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Kontaktuppgifter</h3>
+              <FormField control={form.control} name="requester_type" render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Jag är *</FormLabel>
+                  <FormControl>
+                    <div className="grid grid-cols-2 gap-2.5">
+                      {requesterTypes.map((opt) => {
+                        const selected = field.value === opt.value;
+                        return (
+                          <button
+                            key={opt.value}
+                            type="button"
+                            onClick={() => field.onChange(opt.value)}
+                            className={`relative flex items-center justify-center rounded-xl border px-3 py-3 text-sm font-medium transition-all duration-200 ${
+                              selected
+                                ? "border-primary bg-primary/10 text-foreground ring-1 ring-primary/40"
+                                : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                            }`}
+                          >
+                            {selected && <Check className="absolute top-2 right-2 w-3.5 h-3.5 text-primary" />}
+                            {opt.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )} />
               <div className="grid sm:grid-cols-2 gap-4">
                 <FormField control={form.control} name="name" render={({ field }) => (
                   <FormItem>
