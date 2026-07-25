@@ -16,7 +16,16 @@ import {
   Info,
   Tag,
   Clock,
+  Timer,
 } from "lucide-react";
+
+const TIMELINE_LABELS: Record<string, string> = {
+  asap: "Så snart som möjligt",
+  "1week": "Inom 1 vecka",
+  "2weeks": "Inom 2 veckor",
+  "1month": "Inom 1 månad",
+  flexible: "Flexibelt",
+};
 import { cn } from "@/lib/utils";
 import { getCountyName, getMunicipalityName } from "@/data/swedenGeoData";
 
@@ -193,6 +202,14 @@ export default function AssignmentDetailModal({
                 label="Deadline"
                 value={new Date(assignment.deadline).toLocaleDateString("sv-SE")}
                 iconClass="bg-amber-500/10 text-amber-500"
+              />
+            )}
+            {assignment.timeline && (
+              <DetailItem
+                icon={Timer}
+                label="När behövs det"
+                value={TIMELINE_LABELS[assignment.timeline] || assignment.timeline}
+                iconClass="bg-purple-500/10 text-purple-500"
               />
             )}
             <DetailItem
