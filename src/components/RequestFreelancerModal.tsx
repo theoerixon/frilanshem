@@ -354,6 +354,15 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
   // --- Mobile field renderers ---
   const renderMobileField = (fieldName: string) => {
     switch (fieldName) {
+      case "requester_type":
+        return (
+          <FormField control={form.control} name="requester_type" render={({ field }) => (
+            <FormItem>
+              <TappableCard options={requesterTypes} value={field.value ?? ""} onChange={field.onChange} />
+              <FormMessage />
+            </FormItem>
+          )} />
+        );
       case "name":
         return (
           <FormField control={form.control} name="name" render={({ field }) => (
