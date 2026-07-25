@@ -39,6 +39,7 @@ export type Database = {
           municipality: string | null
           required_category: string
           status: Database["public"]["Enums"]["assignment_status"]
+          timeline: string | null
           title: string
           updated_at: string
         }
@@ -66,6 +67,7 @@ export type Database = {
           municipality?: string | null
           required_category: string
           status?: Database["public"]["Enums"]["assignment_status"]
+          timeline?: string | null
           title: string
           updated_at?: string
         }
@@ -93,6 +95,7 @@ export type Database = {
           municipality?: string | null
           required_category?: string
           status?: Database["public"]["Enums"]["assignment_status"]
+          timeline?: string | null
           title?: string
           updated_at?: string
         }
@@ -1231,6 +1234,7 @@ export type Database = {
           municipality: string | null
           required_category: string | null
           status: Database["public"]["Enums"]["assignment_status"] | null
+          timeline: string | null
           title: string | null
           updated_at: string | null
         }
@@ -1253,6 +1257,7 @@ export type Database = {
           municipality?: string | null
           required_category?: string | null
           status?: Database["public"]["Enums"]["assignment_status"] | null
+          timeline?: string | null
           title?: string | null
           updated_at?: string | null
         }
@@ -1275,6 +1280,7 @@ export type Database = {
           municipality?: string | null
           required_category?: string | null
           status?: Database["public"]["Enums"]["assignment_status"] | null
+          timeline?: string | null
           title?: string | null
           updated_at?: string | null
         }

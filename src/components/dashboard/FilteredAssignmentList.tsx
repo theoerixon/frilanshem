@@ -1,8 +1,16 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { Briefcase, MapPin, Calendar, Building2, Clock, Info, Sparkles } from "lucide-react";
+import { Briefcase, MapPin, Calendar, Building2, Clock, Info, Sparkles, Timer } from "lucide-react";
 
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { getCountyName, getMunicipalityName } from "@/data/swedenGeoData";
+
+const TIMELINE_LABELS: Record<string, string> = {
+  asap: "Så snart som möjligt",
+  "1week": "Inom 1 vecka",
+  "2weeks": "Inom 2 veckor",
+  "1month": "Inom 1 månad",
+  flexible: "Flexibelt",
+};
 
 function getDaysRemaining(expiresAt: string | null): number | null {
   if (!expiresAt) return null;
@@ -53,6 +61,7 @@ interface Assignment {
   required_category: string;
   budget_range: string | null;
   deadline: string | null;
+  timeline: string | null;
   status: string;
   created_at: string;
   county: string | null;
@@ -213,6 +222,12 @@ export default function FilteredAssignmentList({
                               ? getCountyName(assignment.county)
                               : "Sverige")}
                       </span>
+                    </div>
+                  )}
+                  {assignment.timeline && (
+                    <div className="flex items-center gap-1.5">
+                      <Timer className="w-3.5 h-3.5" />
+                      <span>När: {TIMELINE_LABELS[assignment.timeline] || assignment.timeline}</span>
                     </div>
                   )}
                   {assignment.deadline && (

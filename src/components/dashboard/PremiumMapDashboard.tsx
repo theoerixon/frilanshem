@@ -16,6 +16,7 @@ interface Assignment {
   required_category: string;
   budget_range: string | null;
   deadline: string | null;
+  timeline: string | null;
   status: string;
   created_at: string;
   county: string | null;
