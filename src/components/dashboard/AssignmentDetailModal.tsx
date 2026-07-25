@@ -24,8 +24,11 @@ import { getCountyName, getMunicipalityName } from "@/data/swedenGeoData";
 function formatBudget(value: string) {
   const trimmed = value.trim();
   if (!trimmed) return trimmed;
+  if (/\d\s*[-–]\s*\d/.test(trimmed)) {
+    return /kr|sek|:-/i.test(trimmed) ? trimmed : `${trimmed} kr`;
+  }
+  if (/^[\d\s.,]+$/.test(trimmed)) return `Upp till ${trimmed} kr`;
   if (/kr|sek|:-/i.test(trimmed)) return trimmed;
-  if (/^[\d\s.,-]+$/.test(trimmed)) return `${trimmed} kr`;
   return trimmed;
 }
 
