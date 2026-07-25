@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { Briefcase, MapPin, Calendar, Building2, Clock, Info, Sparkles, Timer } from "lucide-react";
+import { Briefcase, MapPin, Calendar, Building2, Clock, Info, Sparkles, Timer, User, Store } from "lucide-react";
 
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { getCountyName, getMunicipalityName } from "@/data/swedenGeoData";
@@ -62,6 +62,7 @@ interface Assignment {
   budget_range: string | null;
   deadline: string | null;
   timeline: string | null;
+  requester_type: string | null;
   status: string;
   created_at: string;
   county: string | null;
@@ -185,6 +186,16 @@ export default function FilteredAssignmentList({
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-primary/15 text-primary text-[10px] font-semibold uppercase tracking-wider rounded-full">
                           <Sparkles className="w-2.5 h-2.5" />
                           Din kategori
+                        </span>
+                      )}
+                      {assignment.requester_type && (
+                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider rounded-full ${
+                          assignment.requester_type === "foretag"
+                            ? "bg-blue-500/15 text-blue-400"
+                            : "bg-emerald-500/15 text-emerald-400"
+                        }`}>
+                          {assignment.requester_type === "foretag" ? <Store className="w-2.5 h-2.5" /> : <User className="w-2.5 h-2.5" />}
+                          {assignment.requester_type === "foretag" ? "Företag" : "Privatperson"}
                         </span>
                       )}
                     </div>

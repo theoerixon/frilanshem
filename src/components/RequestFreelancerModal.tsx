@@ -43,6 +43,7 @@ import {
 } from "@/data/swedenGeoData";
 
 const formSchema = z.object({
+  requester_type: z.enum(["privat", "foretag"], { required_error: "Välj typ av uppdragsgivare" }),
   name: z.string().trim().min(2, "Ange ditt namn").max(100, "Max 100 tecken"),
   email: z.string().trim().email("Ange en giltig e-postadress").max(255, "Max 255 tecken"),
   phone: z.string().trim().min(6, "Ange ditt telefonnummer").max(20, "Max 20 tecken"),
@@ -81,7 +82,13 @@ const timelines = [
   { value: "flexible", label: "Flexibelt" },
 ];
 
+const requesterTypes = [
+  { value: "privat", label: "Privatperson" },
+  { value: "foretag", label: "Företag" },
+];
+
 const mobileSteps = [
+  { fields: ["requester_type"], title: "Är du privatperson eller företag?", subtitle: "Frilansaren ser detta på uppdraget" },
   { fields: ["name"], title: "Vad heter du?", subtitle: "Ditt för- och efternamn" },
   { fields: ["email"], title: "Din e-post", subtitle: "Vi skickar bekräftelse hit" },
   { fields: ["phone"], title: "Ditt telefonnummer", subtitle: "Så vi kan nå dig snabbt" },
@@ -96,6 +103,7 @@ const mobileSteps = [
 
 const getBudgetLabel = (value: string) => budgets.find(b => b.value === value)?.label || value;
 const getTimelineLabel = (value: string) => timelines.find(t => t.value === value)?.label || value;
+const getRequesterTypeLabel = (value?: string) => requesterTypes.find(r => r.value === value)?.label || "";
 const getLocationLabel = (county: string, municipality?: string, city?: string) => {
   const parts: string[] = [];
   if (county) parts.push(getCountyName(county));
@@ -171,6 +179,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
+      requester_type: undefined as unknown as "privat",
       name: "", email: "", phone: "", category: "", title: "",
       description: "", budget: "", timeline: "", county: "", municipality: "", city: "",
     },
@@ -225,6 +234,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
         p_county: submission.county || null,
         p_municipality: submission.municipality || null,
         p_city: submission.city || null,
+        p_requester_type: submission.requester_type,
       });
 
       if (error) {
@@ -344,6 +354,15 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
   // --- Mobile field renderers ---
   const renderMobileField = (fieldName: string) => {
     switch (fieldName) {
+      case "requester_type":
+        return (
+          <FormField control={form.control} name="requester_type" render={({ field }) => (
+            <FormItem>
+              <TappableCard options={requesterTypes} value={field.value ?? ""} onChange={field.onChange} />
+              <FormMessage />
+            </FormItem>
+          )} />
+        );
       case "name":
         return (
           <FormField control={form.control} name="name" render={({ field }) => (
@@ -523,24 +542,25 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
         <div className="bg-card rounded-xl border border-border/40 p-3.5">
           <h4 className="text-[11px] font-semibold text-muted-foreground mb-1.5 uppercase tracking-widest">Kontaktuppgifter</h4>
           <div className="divide-y divide-border/20">
-            <SummaryRow label="Namn" value={formValues.name} stepIndex={0} />
-            <SummaryRow label="E-post" value={formValues.email} stepIndex={1} />
-            <SummaryRow label="Telefon" value={formValues.phone} stepIndex={2} />
+            <SummaryRow label="Typ" value={getRequesterTypeLabel(formValues.requester_type)} stepIndex={0} />
+            <SummaryRow label="Namn" value={formValues.name} stepIndex={1} />
+            <SummaryRow label="E-post" value={formValues.email} stepIndex={2} />
+            <SummaryRow label="Telefon" value={formValues.phone} stepIndex={3} />
           </div>
         </div>
         <div className="bg-card rounded-xl border border-border/40 p-3.5">
           <h4 className="text-[11px] font-semibold text-muted-foreground mb-1.5 uppercase tracking-widest">Uppdrag</h4>
           <div className="divide-y divide-border/20">
-            <SummaryRow label="Kategori" value={getServiceCategoryLabel(formValues.category)} stepIndex={3} />
-            <SummaryRow label="Titel" value={formValues.title} stepIndex={4} />
-            <SummaryRowDescription label="Beskrivning" value={formValues.description} stepIndex={5} />
+            <SummaryRow label="Kategori" value={getServiceCategoryLabel(formValues.category)} stepIndex={4} />
+            <SummaryRow label="Titel" value={formValues.title} stepIndex={5} />
+            <SummaryRowDescription label="Beskrivning" value={formValues.description} stepIndex={6} />
           </div>
         </div>
         <div className="bg-card rounded-xl border border-border/40 p-3.5">
           <h4 className="text-[11px] font-semibold text-muted-foreground mb-1.5 uppercase tracking-widest">Budget & Tidsram</h4>
           <div className="divide-y divide-border/20">
-            <SummaryRow label="Budget" value={getBudgetLabel(formValues.budget)} stepIndex={6} />
-            <SummaryRow label="Tidsram" value={getTimelineLabel(formValues.timeline)} stepIndex={7} />
+            <SummaryRow label="Budget" value={getBudgetLabel(formValues.budget)} stepIndex={7} />
+            <SummaryRow label="Tidsram" value={getTimelineLabel(formValues.timeline)} stepIndex={8} />
           </div>
         </div>
         <div className="bg-card rounded-xl border border-border/40 p-3.5">
@@ -548,7 +568,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
             <MapPin className="w-3 h-3" /> Plats
           </h4>
           <div className="divide-y divide-border/20">
-            <SummaryRow label="Plats" value={getLocationLabel(formValues.county, formValues.municipality, formValues.city)} stepIndex={8} />
+            <SummaryRow label="Plats" value={getLocationLabel(formValues.county, formValues.municipality, formValues.city)} stepIndex={9} />
           </div>
         </div>
       </div>
@@ -694,6 +714,34 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
             {/* Contact */}
             <section className="space-y-4">
               <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Kontaktuppgifter</h3>
+              <FormField control={form.control} name="requester_type" render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Jag är *</FormLabel>
+                  <FormControl>
+                    <div className="grid grid-cols-2 gap-2.5">
+                      {requesterTypes.map((opt) => {
+                        const selected = field.value === opt.value;
+                        return (
+                          <button
+                            key={opt.value}
+                            type="button"
+                            onClick={() => field.onChange(opt.value)}
+                            className={`relative flex items-center justify-center rounded-xl border px-3 py-3 text-sm font-medium transition-all duration-200 ${
+                              selected
+                                ? "border-primary bg-primary/10 text-foreground ring-1 ring-primary/40"
+                                : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                            }`}
+                          >
+                            {selected && <Check className="absolute top-2 right-2 w-3.5 h-3.5 text-primary" />}
+                            {opt.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )} />
               <div className="grid sm:grid-cols-2 gap-4">
                 <FormField control={form.control} name="name" render={({ field }) => (
                   <FormItem>

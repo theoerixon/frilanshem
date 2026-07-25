@@ -17,6 +17,8 @@ import {
   Tag,
   Clock,
   Timer,
+  User,
+  Store,
 } from "lucide-react";
 
 const TIMELINE_LABELS: Record<string, string> = {
@@ -50,6 +52,7 @@ interface Assignment {
   budget_range: string | null;
   deadline: string | null;
   timeline: string | null;
+  requester_type: string | null;
   status: string;
   created_at: string;
   county: string | null;
@@ -149,11 +152,21 @@ export default function AssignmentDetailModal({
             </DialogTitle>
           </DialogHeader>
 
-          <div className="flex items-center justify-center gap-2 mt-3 text-sm text-muted-foreground">
+          <div className="flex items-center justify-center gap-2 mt-3 text-sm text-muted-foreground flex-wrap">
             <div className="p-1.5 rounded-full bg-secondary/60">
               <Building2 className="w-4 h-4" />
             </div>
             <span className="font-medium">{assignment.company_name}</span>
+            {assignment.requester_type && (
+              <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider rounded-full ${
+                assignment.requester_type === "foretag"
+                  ? "bg-blue-500/15 text-blue-400"
+                  : "bg-emerald-500/15 text-emerald-400"
+              }`}>
+                {assignment.requester_type === "foretag" ? <Store className="w-3 h-3" /> : <User className="w-3 h-3" />}
+                {assignment.requester_type === "foretag" ? "Företag" : "Privatperson"}
+              </span>
+            )}
           </div>
         </div>
 

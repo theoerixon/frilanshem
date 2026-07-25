@@ -44,6 +44,7 @@ interface Assignment {
   budget_range: string | null;
   deadline: string | null;
   timeline: string | null;
+  requester_type: string | null;
   status: string;
   created_at: string;
   county: string | null;
