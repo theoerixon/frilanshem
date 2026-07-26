@@ -229,7 +229,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
         p_category: submission.category,
         p_title: submission.title,
         p_description: submission.description,
-        p_budget: submission.budget,
+        p_budget: getBudgetLabel(submission.budget),
         p_timeline: submission.timeline,
         p_county: submission.county || null,
         p_municipality: submission.municipality || null,
