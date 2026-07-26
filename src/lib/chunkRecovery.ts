@@ -1,4 +1,5 @@
 const CHUNK_RELOAD_KEY = "__frilanshem_chunk_recovery_at__";
+const CHUNK_URL_KEY = "__frilanshem_chunk_recovery_url__";
 const RELOAD_COOLDOWN_MS = 30_000;
 
 const CHUNK_ERROR_PATTERNS = [
@@ -23,17 +24,6 @@ export const isChunkLoadError = (value: unknown) => {
   return CHUNK_ERROR_PATTERNS.some((pattern) => text.includes(pattern));
 };
 
-const recentlyReloaded = () => {
-  try {
-    const previous = Number(sessionStorage.getItem(CHUNK_RELOAD_KEY) ?? 0);
-    if (Date.now() - previous < RELOAD_COOLDOWN_MS) return true;
-    sessionStorage.setItem(CHUNK_RELOAD_KEY, String(Date.now()));
-    return false;
-  } catch {
-    return false;
-  }
-};
-
 const clearStaleAppCaches = async () => {
   if ("caches" in window) {
     const cacheNames = await caches.keys();
@@ -46,13 +36,60 @@ const clearStaleAppCaches = async () => {
   }
 };
 
-export const recoverFromChunkLoadError = async () => {
-  if (recentlyReloaded()) return;
+const reloadWithCacheBust = () => {
+  const next = new URL(window.location.href);
+  next.searchParams.set("__frilanshem_refresh", String(Date.now()));
+  window.location.replace(next.toString());
+};
+
+const paintRecoveryFallback = () => {
+  const root = document.getElementById("root");
+  if (!root) return;
+
+  root.innerHTML = `
+    <div style="min-height:100vh;background:#0F0F10;color:#F5F5F7;display:flex;align-items:center;justify-content:center;padding:24px;font-family:-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;text-align:center">
+      <div style="max-width:420px">
+        <div style="width:40px;height:40px;margin:0 auto 18px;border:2px solid rgba(245,245,247,.22);border-top-color:#F5F5F7;border-radius:999px;animation:frilanshem-spin .8s linear infinite"></div>
+        <h1 style="font-size:22px;line-height:1.2;margin:0 0 10px;font-weight:650">Hämtar senaste versionen</h1>
+        <p style="margin:0 0 20px;color:rgba(245,245,247,.72);line-height:1.5">Sidan uppdateras automatiskt.</p>
+        <button type="button" onclick="window.location.replace(window.location.pathname + '?refresh=' + Date.now() + window.location.hash)" style="height:44px;padding:0 18px;border-radius:999px;background:#F5F5F7;color:#0F0F10;font-weight:650">Ladda om</button>
+      </div>
+    </div>
+    <style>@keyframes frilanshem-spin{to{transform:rotate(360deg)}}</style>
+  `;
+};
+
+const getFailureId = (value?: unknown) => {
+  const text = getErrorText(value);
+  const match = text.match(/https?:\/\/[^\s)]+|\/assets\/[^\s)]+|\/node_modules\/\.vite\/deps\/[^\s)]+/);
+  return match?.[0] ?? text;
+};
+
+const recentlyReloaded = (failureId?: string) => {
+  try {
+    const previous = Number(sessionStorage.getItem(CHUNK_RELOAD_KEY) ?? 0);
+    const previousUrl = sessionStorage.getItem(CHUNK_URL_KEY) ?? "";
+    if (Date.now() - previous < RELOAD_COOLDOWN_MS && previousUrl === String(failureId ?? "")) {
+      return true;
+    }
+    sessionStorage.setItem(CHUNK_RELOAD_KEY, String(Date.now()));
+    sessionStorage.setItem(CHUNK_URL_KEY, String(failureId ?? ""));
+    return false;
+  } catch {
+    return false;
+  }
+};
+
+export const recoverFromChunkLoadError = async (failure?: unknown) => {
+  if (recentlyReloaded(getFailureId(failure))) {
+    paintRecoveryFallback();
+    return;
+  }
 
   try {
     await clearStaleAppCaches();
   } finally {
-    window.location.reload();
+    reloadWithCacheBust();
   }
 };
 
@@ -65,7 +102,7 @@ export const installChunkErrorHandlers = () => {
 
       if (failedModuleScript || isChunkLoadError(event.error ?? event.message)) {
         event.preventDefault();
-        void recoverFromChunkLoadError();
+        void recoverFromChunkLoadError(event.filename || event.error || event.message);
       }
     },
     true,
@@ -74,7 +111,7 @@ export const installChunkErrorHandlers = () => {
   window.addEventListener("unhandledrejection", (event) => {
     if (isChunkLoadError(event.reason)) {
       event.preventDefault();
-      void recoverFromChunkLoadError();
+      void recoverFromChunkLoadError(event.reason);
     }
   });
 };
