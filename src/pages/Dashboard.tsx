@@ -123,6 +123,14 @@ const Dashboard = () => {
     setTabDirection(newIndex >= oldIndex ? 1 : -1);
     prevTabRef.current = tab;
     setActiveTab(tab);
+    // Always scroll to top for premium UX when switching tabs
+    if (typeof window !== "undefined") {
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, behavior: "auto" });
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+      });
+    }
   };
 
   useEffect(() => {
