@@ -53,14 +53,23 @@ interface Assignment {
   expires_at: string | null;
 }
 
-const CATEGORY_LABELS: Record<string, string> = {
-  grafisk_designer: "Grafisk designer",
-  webbutvecklare: "Webbutvecklare",
-  filmproducent: "Filmproducent",
-  projektledare: "Projektledare",
-  marknadsforare: "Marknadsförare",
-  copywriter: "Copywriter",
-};
+import { serviceCategories as _serviceCategoriesForLabels } from "@/data/serviceCategories";
+const CATEGORY_LABELS: Record<string, string> = (() => {
+  const map: Record<string, string> = {
+    grafisk_designer: "Grafisk designer",
+    webbutvecklare: "Webbutvecklare",
+    filmproducent: "Filmproducent",
+    projektledare: "Projektledare",
+    marknadsforare: "Marknadsförare",
+    copywriter: "Copywriter",
+  };
+  for (const group of _serviceCategoriesForLabels) {
+    for (const sub of group.subcategories) {
+      if (!map[sub.value]) map[sub.value] = sub.label;
+    }
+  }
+  return map;
+})();
 
 const TAB_ORDER: TabType[] = ["map", "assignments", "archive", "profile", "subscription", "community"];
 
@@ -114,6 +123,14 @@ const Dashboard = () => {
     setTabDirection(newIndex >= oldIndex ? 1 : -1);
     prevTabRef.current = tab;
     setActiveTab(tab);
+    // Always scroll to top for premium UX when switching tabs
+    if (typeof window !== "undefined") {
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, behavior: "auto" });
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+      });
+    }
   };
 
   useEffect(() => {

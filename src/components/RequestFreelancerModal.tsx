@@ -66,11 +66,11 @@ interface RequestFreelancerModalProps {
 }
 
 const budgets = [
-  { value: "5000", label: "Under 5 000 kr" },
-  { value: "15000", label: "5 000 – 15 000 kr" },
-  { value: "30000", label: "15 000 – 30 000 kr" },
-  { value: "50000", label: "30 000 – 50 000 kr" },
-  { value: "100000", label: "50 000 – 100 000 kr" },
+  { value: "0-5000", label: "0 – 5 000 kr" },
+  { value: "5000-15000", label: "5 000 – 15 000 kr" },
+  { value: "15000-30000", label: "15 000 – 30 000 kr" },
+  { value: "30000-50000", label: "30 000 – 50 000 kr" },
+  { value: "50000-100000", label: "50 000 – 100 000 kr" },
   { value: "100000+", label: "Över 100 000 kr" },
 ];
 
@@ -229,7 +229,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
         p_category: submission.category,
         p_title: submission.title,
         p_description: submission.description,
-        p_budget: submission.budget,
+        p_budget: getBudgetLabel(submission.budget),
         p_timeline: submission.timeline,
         p_county: submission.county || null,
         p_municipality: submission.municipality || null,
@@ -267,6 +267,15 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
 
       setSubmittedData(submission);
       setIsSubmitted(true);
+      // Scroll modal + page to top so user sees confirmation immediately
+      requestAnimationFrame(() => {
+        scrollRef.current?.scrollTo({ top: 0, behavior: "auto" });
+        if (typeof window !== "undefined") {
+          window.scrollTo({ top: 0, behavior: "auto" });
+          document.documentElement.scrollTop = 0;
+          document.body.scrollTop = 0;
+        }
+      });
     } catch {
       toast({ title: "Något gick fel", description: "Ett oväntat fel uppstod. Försök igen.", variant: "destructive" });
     } finally {
