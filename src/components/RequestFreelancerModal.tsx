@@ -267,6 +267,15 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
 
       setSubmittedData(submission);
       setIsSubmitted(true);
+      // Scroll modal + page to top so user sees confirmation immediately
+      requestAnimationFrame(() => {
+        scrollRef.current?.scrollTo({ top: 0, behavior: "auto" });
+        if (typeof window !== "undefined") {
+          window.scrollTo({ top: 0, behavior: "auto" });
+          document.documentElement.scrollTop = 0;
+          document.body.scrollTop = 0;
+        }
+      });
     } catch {
       toast({ title: "Något gick fel", description: "Ett oväntat fel uppstod. Försök igen.", variant: "destructive" });
     } finally {
