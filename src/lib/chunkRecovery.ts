@@ -24,17 +24,6 @@ export const isChunkLoadError = (value: unknown) => {
   return CHUNK_ERROR_PATTERNS.some((pattern) => text.includes(pattern));
 };
 
-const recentlyReloaded = () => {
-  try {
-    const previous = Number(sessionStorage.getItem(CHUNK_RELOAD_KEY) ?? 0);
-    if (Date.now() - previous < RELOAD_COOLDOWN_MS) return true;
-    sessionStorage.setItem(CHUNK_RELOAD_KEY, String(Date.now()));
-    return false;
-  } catch {
-    return false;
-  }
-};
-
 const clearStaleAppCaches = async () => {
   if ("caches" in window) {
     const cacheNames = await caches.keys();
