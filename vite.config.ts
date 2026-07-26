@@ -9,6 +9,17 @@ export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
     port: 8080,
+    headers: {
+      // The Lovable preview serves Vite pre-bundled deps from /node_modules/.vite/deps.
+      // Those chunks must never be reused from a stale browser cache after edits/restarts,
+      // otherwise Chromium can fail with "Importing a module script failed" and show a blank page.
+      "Cache-Control": "no-store, max-age=0, must-revalidate",
+      Pragma: "no-cache",
+      Expires: "0",
+    },
+  },
+  optimizeDeps: {
+    force: true,
   },
   build: {
     rollupOptions: {
