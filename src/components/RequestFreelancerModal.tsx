@@ -66,11 +66,11 @@ interface RequestFreelancerModalProps {
 }
 
 const budgets = [
-  { value: "5000", label: "Under 5 000 kr" },
-  { value: "15000", label: "5 000 – 15 000 kr" },
-  { value: "30000", label: "15 000 – 30 000 kr" },
-  { value: "50000", label: "30 000 – 50 000 kr" },
-  { value: "100000", label: "50 000 – 100 000 kr" },
+  { value: "0-5000", label: "0 – 5 000 kr" },
+  { value: "5000-15000", label: "5 000 – 15 000 kr" },
+  { value: "15000-30000", label: "15 000 – 30 000 kr" },
+  { value: "30000-50000", label: "30 000 – 50 000 kr" },
+  { value: "50000-100000", label: "50 000 – 100 000 kr" },
   { value: "100000+", label: "Över 100 000 kr" },
 ];
 
