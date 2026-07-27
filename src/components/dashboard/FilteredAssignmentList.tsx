@@ -139,11 +139,18 @@ export default function FilteredAssignmentList({
         </p>
       </div>
 
-      <div className="space-y-3.5">
+      <div className="space-y-4">
         <AnimatePresence mode="popLayout" initial={false}>
           {assignments.map((assignment, index) => {
             const isNew = newAssignmentIds?.has(assignment.id) ?? false;
             const matchesMine = myCategories?.has(assignment.required_category) ?? false;
+            const locationText =
+              assignment.city ||
+              (assignment.municipality && assignment.county
+                ? getMunicipalityName(assignment.county, assignment.municipality)
+                : assignment.county
+                  ? getCountyName(assignment.county)
+                  : null);
             return (
               <motion.div
                 key={assignment.id}
@@ -158,10 +165,10 @@ export default function FilteredAssignmentList({
                   delay: isNew ? 0 : Math.min(index, 6) * 0.03,
                 }}
                 onClick={() => onSelect?.(assignment)}
-                className={`relative bg-card border rounded-2xl p-5 sm:p-6 cursor-pointer group transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 ${
+                className={`relative bg-card border rounded-2xl overflow-hidden cursor-pointer group transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 ${
                   isNew
                     ? "border-primary/60 shadow-[0_0_0_1px_hsl(var(--primary)/0.35),0_10px_40px_-10px_hsl(var(--primary)/0.4)]"
-                    : "border-border hover:border-primary/40"
+                    : "border-white/[0.06] hover:border-primary/40"
                 }`}
               >
                 {isNew && (
@@ -174,84 +181,94 @@ export default function FilteredAssignmentList({
                   />
                 )}
 
-                <div className="flex items-start justify-between gap-4 mb-3">
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                      {isNew && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-wider rounded-full animate-pulse">
-                          Nytt uppdrag
-                        </span>
-                      )}
-                      {matchesMine && !isNew && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-primary/15 text-primary text-[10px] font-semibold uppercase tracking-wider rounded-full">
-                          <Sparkles className="w-2.5 h-2.5" />
-                          Din kategori
-                        </span>
-                      )}
-                      {assignment.requester_type && (
-                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider rounded-full ${
-                          assignment.requester_type === "foretag"
-                            ? "bg-blue-500/15 text-blue-400"
-                            : "bg-emerald-500/15 text-emerald-400"
-                        }`}>
-                          {assignment.requester_type === "foretag" ? <Store className="w-2.5 h-2.5" /> : <User className="w-2.5 h-2.5" />}
-                          {assignment.requester_type === "foretag" ? "Företag" : "Privatperson"}
-                        </span>
-                      )}
-                    </div>
-                    <h3 className="font-semibold text-base sm:text-lg text-foreground mb-1.5 group-hover:text-primary transition-colors line-clamp-2 leading-snug">
-                      {assignment.title}
-                    </h3>
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <Building2 className="w-3.5 h-3.5 flex-shrink-0" />
-                      <span className="truncate">{assignment.company_name}</span>
-                    </div>
-                  </div>
-                  <div className="flex flex-col items-end gap-1.5 flex-shrink-0">
-                    <span className="px-2.5 py-1 bg-primary/10 text-primary text-xs font-medium rounded-full whitespace-nowrap">
+                {/* Header: badges + expiry */}
+                <div className="px-5 pt-5 pb-3 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-1.5 flex-wrap min-w-0">
+                    {isNew && (
+                      <span className="px-2 py-0.5 bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-wider rounded animate-pulse">
+                        Nytt
+                      </span>
+                    )}
+                    {assignment.requester_type && (
+                      <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded ${
+                        assignment.requester_type === "foretag"
+                          ? "bg-blue-500/10 text-blue-400"
+                          : "bg-emerald-500/10 text-emerald-400"
+                      }`}>
+                        {assignment.requester_type === "foretag" ? <Store className="w-2.5 h-2.5" /> : <User className="w-2.5 h-2.5" />}
+                        {assignment.requester_type === "foretag" ? "Företag" : "Privatperson"}
+                      </span>
+                    )}
+                    <span className="px-2 py-0.5 bg-white/5 text-muted-foreground text-[10px] font-medium uppercase tracking-wider rounded">
                       {categoryLabels[assignment.required_category] || assignment.required_category}
                     </span>
-                    {assignment.status === "pending" && (
-                      <ExpiryBadge expiresAt={assignment.expires_at} />
+                    {matchesMine && !isNew && (
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-semibold uppercase tracking-wider rounded">
+                        <Sparkles className="w-2.5 h-2.5" />
+                        Din kategori
+                      </span>
                     )}
+                  </div>
+                  {assignment.status === "pending" && (
+                    <div className="shrink-0">
+                      <ExpiryBadge expiresAt={assignment.expires_at} />
+                    </div>
+                  )}
+                </div>
+
+                {/* Title + company */}
+                <div className="px-5 space-y-1">
+                  <h3 className="text-foreground text-lg sm:text-xl font-bold leading-tight tracking-tight line-clamp-2 group-hover:text-primary transition-colors">
+                    {assignment.title}
+                  </h3>
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <Building2 className="w-3.5 h-3.5 shrink-0 opacity-70" />
+                    <span className="truncate font-medium">{assignment.company_name}</span>
                   </div>
                 </div>
 
-                <p className="text-sm text-muted-foreground line-clamp-2 mb-4 leading-relaxed">
+                {/* Description */}
+                <p className="px-5 mt-3 text-sm text-muted-foreground leading-relaxed line-clamp-2">
                   {assignment.description}
                 </p>
 
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground pt-3 border-t border-border/60">
-                  {(assignment.county || assignment.city) && (
-                    <div className="flex items-center gap-1.5">
-                      <MapPin className="w-3.5 h-3.5" />
-                      <span>
-                        {assignment.city ||
-                          (assignment.municipality && assignment.county
-                            ? getMunicipalityName(assignment.county, assignment.municipality)
-                            : assignment.county
-                              ? getCountyName(assignment.county)
-                              : "Sverige")}
-                      </span>
-                    </div>
-                  )}
-                  {assignment.timeline && (
-                    <div className="flex items-center gap-1.5">
-                      <Timer className="w-3.5 h-3.5" />
-                      <span>När: {TIMELINE_LABELS[assignment.timeline] || assignment.timeline}</span>
-                    </div>
-                  )}
-                  {assignment.deadline && (
-                    <div className="flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5" />
-                      <span>Deadline: {new Date(assignment.deadline).toLocaleDateString("sv-SE")}</span>
-                    </div>
-                  )}
-                  {assignment.budget_range && (
-                    <span className="inline-flex items-center gap-1 text-emerald-500 font-semibold ml-auto">
-                      {formatBudget(assignment.budget_range)}
+                {/* Meta strip */}
+                {(locationText || assignment.timeline || assignment.deadline) && (
+                  <div className="px-5 pt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
+                    {locationText && (
+                      <div className="flex items-center gap-1.5">
+                        <MapPin className="w-3.5 h-3.5 opacity-60" />
+                        <span>{locationText}</span>
+                      </div>
+                    )}
+                    {assignment.timeline && (
+                      <div className="flex items-center gap-1.5">
+                        <Timer className="w-3.5 h-3.5 opacity-60" />
+                        <span>{TIMELINE_LABELS[assignment.timeline] || assignment.timeline}</span>
+                      </div>
+                    )}
+                    {assignment.deadline && (
+                      <div className="flex items-center gap-1.5">
+                        <Calendar className="w-3.5 h-3.5 opacity-60" />
+                        <span>{new Date(assignment.deadline).toLocaleDateString("sv-SE")}</span>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Budget anchor */}
+                <div className="mt-4 mx-5 mb-5 pt-4 border-t border-white/[0.06] flex items-center justify-between gap-4">
+                  <div className="flex flex-col min-w-0">
+                    <span className="text-muted-foreground text-[10px] uppercase font-bold tracking-widest">
+                      Ersättning
                     </span>
-                  )}
+                    <span className="text-foreground font-bold text-base sm:text-lg leading-tight tracking-tight truncate">
+                      {assignment.budget_range ? formatBudget(assignment.budget_range) : "Ej angivet"}
+                    </span>
+                  </div>
+                  <span className="px-4 py-2 bg-foreground text-background text-xs font-semibold rounded-full whitespace-nowrap group-hover:scale-105 transition-transform">
+                    Visa
+                  </span>
                 </div>
               </motion.div>
             );
