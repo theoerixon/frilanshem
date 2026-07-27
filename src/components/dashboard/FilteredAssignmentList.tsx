@@ -222,7 +222,11 @@ export default function FilteredAssignmentList({
                     {assignment.title}
                   </h3>
                   <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <Building2 className="w-3.5 h-3.5 shrink-0 opacity-70" />
+                    {assignment.requester_type === "privatperson" ? (
+                      <User className="w-3.5 h-3.5 shrink-0 opacity-70 text-emerald-400" strokeWidth={2} />
+                    ) : (
+                      <Building2 className="w-3.5 h-3.5 shrink-0 opacity-70 text-blue-400" strokeWidth={2} />
+                    )}
                     <span className="truncate font-medium">{assignment.company_name}</span>
                   </div>
                 </div>
