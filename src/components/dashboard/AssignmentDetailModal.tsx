@@ -71,29 +71,25 @@ interface AssignmentDetailModalProps {
   isSubscribed: boolean;
 }
 
-function DetailItem({
+function DetailRow({
   icon: Icon,
   label,
   value,
-  containerClass,
-  iconClass,
 }: {
   icon: ElementType;
   label: string;
   value: string;
-  containerClass?: string;
-  iconClass?: string;
 }) {
   return (
-    <div className={cn("flex items-start gap-3 p-3.5 rounded-xl bg-muted/50 border border-border/60", containerClass)}>
-      <div className={cn("p-2 rounded-lg bg-primary/10 text-primary shrink-0", iconClass)}>
-        <Icon className="w-4 h-4" />
+    <div className="flex items-center gap-4 py-3.5">
+      <div className="p-2 rounded-lg bg-muted/60 text-muted-foreground shrink-0">
+        <Icon className="w-4 h-4" strokeWidth={1.75} />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-0.5">
+        <p className="text-[10.5px] font-medium uppercase tracking-[0.14em] text-muted-foreground/80">
           {label}
         </p>
-        <p className="text-sm font-medium text-foreground leading-snug">{value}</p>
+        <p className="text-[15px] text-foreground leading-snug mt-0.5">{value}</p>
       </div>
     </div>
   );
@@ -134,137 +130,101 @@ export default function AssignmentDetailModal({
     : null;
 
   const categoryLabel = categoryLabels[assignment.required_category] || assignment.required_category;
+  const isCompany = assignment.requester_type === "foretag";
+  const RequesterIcon = isCompany ? Building2 : User;
+
+  const rows: Array<{ icon: ElementType; label: string; value: string }> = [
+    { icon: Tag, label: "Kategori", value: categoryLabel },
+  ];
+  if (locationString) rows.push({ icon: MapPin, label: "Plats", value: locationString });
+  if (assignment.budget_range) rows.push({ icon: Banknote, label: "Ersättning", value: formatBudget(assignment.budget_range) });
+  if (assignment.timeline) rows.push({ icon: Timer, label: "När behövs det", value: TIMELINE_LABELS[assignment.timeline] || assignment.timeline });
+  if (assignment.deadline) rows.push({ icon: Calendar, label: "Deadline", value: new Date(assignment.deadline).toLocaleDateString("sv-SE") });
+  rows.push({ icon: Clock, label: "Publicerad", value: new Date(assignment.created_at).toLocaleDateString("sv-SE") });
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg max-h-[90dvh] overflow-y-auto p-0 rounded-2xl bg-card border-border">
-        {/* Premium centered header */}
-        <div className="relative text-center px-6 pt-6 pb-5 bg-gradient-to-br from-primary/15 via-primary/5 to-transparent">
-          <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
-
-          <DialogHeader className="space-y-3 text-center sm:text-center">
-            <span className="inline-flex items-center gap-1.5 mx-auto px-3 py-1.5 bg-primary/15 text-primary text-xs font-semibold rounded-full backdrop-blur-sm border border-primary/10">
-              <Tag className="w-3.5 h-3.5" />
+        {/* Minimal, sophisticated header */}
+        <div className="px-6 pt-8 pb-6">
+          <DialogHeader className="space-y-4 text-center sm:text-center">
+            <span className="inline-flex items-center gap-1.5 mx-auto px-2.5 py-1 bg-muted/60 text-muted-foreground text-[11px] font-medium rounded-full">
+              <Tag className="w-3 h-3" strokeWidth={2} />
               {categoryLabel}
             </span>
-            <DialogTitle className="text-xl sm:text-2xl font-bold text-foreground leading-tight mx-auto max-w-[90%]">
+            <DialogTitle className="text-[22px] sm:text-2xl font-semibold text-foreground leading-tight tracking-tight mx-auto max-w-[92%]">
               {assignment.title}
             </DialogTitle>
           </DialogHeader>
 
-          <div className="flex items-center justify-center gap-2 mt-3 text-sm text-muted-foreground flex-wrap">
-            <div className="p-1.5 rounded-full bg-secondary/60">
-              <Building2 className="w-4 h-4" />
-            </div>
-            <span className="font-medium">{assignment.company_name}</span>
-            {assignment.requester_type && (
-              <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider rounded-full ${
-                assignment.requester_type === "foretag"
-                  ? "bg-blue-500/15 text-blue-400"
-                  : "bg-emerald-500/15 text-emerald-400"
-              }`}>
-                {assignment.requester_type === "foretag" ? <Store className="w-3 h-3" /> : <User className="w-3 h-3" />}
-                {assignment.requester_type === "foretag" ? "Företag" : "Privatperson"}
+          <div className="flex items-center justify-center mt-4">
+            <div className={cn(
+              "inline-flex items-center gap-2 px-3 py-1.5 rounded-full border",
+              isCompany
+                ? "bg-blue-500/10 border-blue-500/20"
+                : "bg-emerald-500/10 border-emerald-500/20"
+            )}>
+              <RequesterIcon
+                className={cn("w-3.5 h-3.5", isCompany ? "text-blue-400" : "text-emerald-400")}
+                strokeWidth={2}
+              />
+              <span className="text-[13px] font-medium text-foreground">{assignment.company_name}</span>
+              <span className={cn(
+                "text-[10px] font-semibold uppercase tracking-wider",
+                isCompany ? "text-blue-400" : "text-emerald-400"
+              )}>
+                · {isCompany ? "Företag" : "Privatperson"}
               </span>
-            )}
+            </div>
           </div>
         </div>
 
+        <div className="h-px bg-border/60 mx-6" />
+
         {/* Content */}
-        <div className="px-6 pb-6 space-y-6">
+        <div className="px-6 py-5 space-y-5">
           {/* Description */}
-          <div className="bg-muted/30 rounded-2xl p-4 border border-border/60">
-            <div className="flex items-center gap-2 mb-2.5">
-              <div className="h-4 w-1 rounded-full bg-primary" />
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Beskrivning
-              </h4>
-            </div>
-            <p className="text-sm text-foreground leading-relaxed whitespace-pre-wrap">
+          <div>
+            <p className="text-[10.5px] font-medium uppercase tracking-[0.14em] text-muted-foreground/80 mb-2">
+              Beskrivning
+            </p>
+            <p className="text-[15px] text-foreground/90 leading-relaxed whitespace-pre-wrap">
               {assignment.description}
             </p>
           </div>
 
-          {/* Details grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <DetailItem
-              icon={Tag}
-              label="Kategori"
-              value={categoryLabel}
-              iconClass="bg-primary/15 text-primary"
-            />
-            {locationString && (
-              <DetailItem
-                icon={MapPin}
-                label="Plats"
-                value={locationString}
-                iconClass="bg-blue-500/10 text-blue-500"
-              />
-            )}
-            {assignment.budget_range && (
-              <DetailItem
-                icon={Banknote}
-                label="Budget"
-                value={formatBudget(assignment.budget_range)}
-                iconClass="bg-emerald-500/10 text-emerald-500"
-              />
-            )}
-            {assignment.deadline && (
-              <DetailItem
-                icon={Calendar}
-                label="Deadline"
-                value={new Date(assignment.deadline).toLocaleDateString("sv-SE")}
-                iconClass="bg-amber-500/10 text-amber-500"
-              />
-            )}
-            {assignment.timeline && (
-              <DetailItem
-                icon={Timer}
-                label="När behövs det"
-                value={TIMELINE_LABELS[assignment.timeline] || assignment.timeline}
-                iconClass="bg-purple-500/10 text-purple-500"
-              />
-            )}
-            <DetailItem
-              icon={Clock}
-              label="Publicerad"
-              value={new Date(assignment.created_at).toLocaleDateString("sv-SE")}
-              iconClass="bg-muted text-muted-foreground"
-            />
+          {/* Details list */}
+          <div className="rounded-2xl bg-muted/25 border border-border/50 px-4 divide-y divide-border/50">
+            {rows.map((r) => (
+              <DetailRow key={r.label} icon={r.icon} label={r.label} value={r.value} />
+            ))}
           </div>
 
-          {/* Info about contact details */}
           {assignment.status === "pending" && (
-            <div className="flex items-center gap-3 p-4 rounded-2xl bg-primary/5 border border-primary/10 text-sm text-foreground">
-              <div className="p-1.5 rounded-full bg-primary/10 text-primary shrink-0">
-                <Info className="w-4 h-4" />
-              </div>
-              <span>Kontaktuppgifter delas med dig när du accepterat uppdraget.</span>
+            <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-muted/40 border border-border/50 text-[13px] text-muted-foreground">
+              <Info className="w-4 h-4 shrink-0" strokeWidth={1.75} />
+              <span>Kontaktuppgifter delas när du accepterat uppdraget.</span>
             </div>
           )}
 
-          {/* Warning if can't accept */}
           {cantAcceptReason && (
-            <div className="flex items-start gap-3 p-4 rounded-2xl bg-destructive/5 border border-destructive/20">
-              <div className="p-1.5 rounded-full bg-destructive/10 text-destructive shrink-0">
-                <AlertTriangle className="w-4 h-4" />
-              </div>
-              <p className="text-sm text-destructive font-medium">{cantAcceptReason}</p>
+            <div className="flex items-start gap-3 px-4 py-3 rounded-xl bg-destructive/5 border border-destructive/20">
+              <AlertTriangle className="w-4 h-4 text-destructive shrink-0 mt-0.5" strokeWidth={1.75} />
+              <p className="text-[13px] text-destructive font-medium leading-snug">{cantAcceptReason}</p>
             </div>
           )}
 
-          {/* Accept button */}
           {assignment.status === "pending" && (
-            <div className="space-y-3">
+            <div className="space-y-2.5 pt-1">
               <Button
                 onClick={handleAccept}
                 disabled={!!cantAcceptReason}
-                className="w-full h-12 rounded-xl text-sm font-semibold bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-500/95 hover:to-emerald-600/95 text-white shadow-lg shadow-emerald-500/25 disabled:opacity-50 disabled:shadow-none disabled:from-muted disabled:to-muted disabled:text-muted-foreground"
+                className="w-full h-12 rounded-xl text-[14px] font-semibold bg-emerald-600 hover:bg-emerald-600/90 text-white shadow-lg shadow-emerald-600/20 disabled:opacity-50 disabled:shadow-none disabled:bg-muted disabled:text-muted-foreground"
               >
-                <CheckCircle2 className="w-4 h-4 mr-2" />
+                <CheckCircle2 className="w-4 h-4 mr-2" strokeWidth={2.25} />
                 Godkänn uppdraget
               </Button>
-              <p className="text-[11px] text-center text-muted-foreground leading-relaxed">
+              <p className="text-[11px] text-center text-muted-foreground/80 leading-relaxed">
                 Genom att ta dig an uppdraget binder du dig till det. Ingen annan kan ta det.
               </p>
             </div>
