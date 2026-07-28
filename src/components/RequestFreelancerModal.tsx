@@ -44,6 +44,7 @@ import {
 
 const formSchema = z.object({
   requester_type: z.enum(["privat", "foretag"], { required_error: "Välj typ av uppdragsgivare" }),
+  company_name: z.string().trim().max(100, "Max 100 tecken").optional().or(z.literal("")),
   name: z.string().trim().min(2, "Ange ditt namn").max(100, "Max 100 tecken"),
   email: z.string().trim().email("Ange en giltig e-postadress").max(255, "Max 255 tecken"),
   phone: z.string().trim().min(6, "Ange ditt telefonnummer").max(20, "Max 20 tecken"),
@@ -55,6 +56,10 @@ const formSchema = z.object({
   county: z.string().min(1, "Välj ett län"),
   municipality: z.string().optional(),
   city: z.string().optional(),
+}).superRefine((data, ctx) => {
+  if (data.requester_type === "foretag" && (!data.company_name || data.company_name.trim().length < 2)) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["company_name"], message: "Ange företagets namn" });
+  }
 });
 
 type FormData = z.infer<typeof formSchema>;
