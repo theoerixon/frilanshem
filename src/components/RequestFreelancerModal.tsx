@@ -341,20 +341,26 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
 
   const handleNext = async () => {
     const isValid = await validateCurrentStep();
-    if (isValid && currentStep < mobileSteps.length - 1) {
+    if (!isValid) return;
+    const idxInVisible = visibleStepIndices.indexOf(currentStep);
+    const nextIdx = visibleStepIndices[idxInVisible + 1];
+    if (nextIdx !== undefined) {
       triggerHaptic('medium');
       setDirection(1);
-      setCurrentStep(prev => prev + 1);
+      setCurrentStep(nextIdx);
     }
   };
 
   const handlePrev = () => {
-    if (currentStep > 0) {
+    const idxInVisible = visibleStepIndices.indexOf(currentStep);
+    const prevIdx = visibleStepIndices[idxInVisible - 1];
+    if (prevIdx !== undefined) {
       triggerHaptic('light');
       setDirection(-1);
-      setCurrentStep(prev => prev - 1);
+      setCurrentStep(prevIdx);
     }
   };
+
 
   const handleMobileSubmit = async () => {
     const isValid = await form.trigger();
