@@ -248,6 +248,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
       const submission: FormData = {
         ...data,
         name: data.name.trim(),
+        company_name: data.company_name?.trim() || "",
         email: data.email.trim().toLowerCase(),
         phone: data.phone.trim(),
         title: data.title.trim(),
@@ -256,8 +257,14 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
         city: data.city?.trim() || "",
       };
 
+      const isCompany = submission.requester_type === "foretag";
+      // For companies: assignment.company_name = company, contact_person = person's name
+      // For private: assignment.company_name = person's name, contact_person = null
+      const displayName = isCompany && submission.company_name ? submission.company_name : submission.name;
+      const contactPerson = isCompany ? submission.name : null;
+
       const { data: rpcData, error } = await supabase.rpc('submit_freelancer_request', {
-        p_name: submission.name,
+        p_name: displayName,
         p_email: submission.email,
         p_phone: submission.phone,
         p_category: submission.category,
@@ -269,6 +276,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
         p_municipality: submission.municipality || null,
         p_city: submission.city || null,
         p_requester_type: submission.requester_type,
+        p_contact_person: contactPerson,
       });
 
       if (error) {
@@ -310,6 +318,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
           document.body.scrollTop = 0;
         }
       });
+
     } catch {
       toast({ title: "Något gick fel", description: "Ett oväntat fel uppstod. Försök igen.", variant: "destructive" });
     } finally {
