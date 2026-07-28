@@ -684,11 +684,12 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                   <motion.div
                     className="bg-primary h-full rounded-full"
                     initial={false}
-                    animate={{ width: `${((currentStep + 1) / mobileSteps.length) * 100}%` }}
+                    animate={{ width: `${((currentVisibleIndex + 1) / visibleStepIndices.length) * 100}%` }}
                     transition={{ type: "spring", stiffness: 300, damping: 30 }}
                   />
                 </div>
-                <span className="text-xs text-muted-foreground tabular-nums text-right">{currentStep + 1}/{mobileSteps.length}</span>
+                <span className="text-xs text-muted-foreground tabular-nums text-right">{currentVisibleIndex + 1}/{visibleStepIndices.length}</span>
+
                 <button type="button" onClick={handleClearAndClose} className="p-2 -mr-2 rounded-full hover:bg-muted transition-colors" aria-label="Stäng">
                   <X className="w-5 h-5 text-muted-foreground" />
                 </button>
