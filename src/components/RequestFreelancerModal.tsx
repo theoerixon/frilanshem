@@ -44,6 +44,7 @@ import {
 
 const formSchema = z.object({
   requester_type: z.enum(["privat", "foretag"], { required_error: "Välj typ av uppdragsgivare" }),
+  company_name: z.string().trim().max(100, "Max 100 tecken").optional().or(z.literal("")),
   name: z.string().trim().min(2, "Ange ditt namn").max(100, "Max 100 tecken"),
   email: z.string().trim().email("Ange en giltig e-postadress").max(255, "Max 255 tecken"),
   phone: z.string().trim().min(6, "Ange ditt telefonnummer").max(20, "Max 20 tecken"),
@@ -55,6 +56,10 @@ const formSchema = z.object({
   county: z.string().min(1, "Välj ett län"),
   municipality: z.string().optional(),
   city: z.string().optional(),
+}).superRefine((data, ctx) => {
+  if (data.requester_type === "foretag" && (!data.company_name || data.company_name.trim().length < 2)) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["company_name"], message: "Ange företagets namn" });
+  }
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -87,9 +92,19 @@ const requesterTypes = [
   { value: "foretag", label: "Företag" },
 ];
 
-const mobileSteps = [
+type MobileStep = {
+  fields: string[];
+  title: string;
+  subtitle: string;
+  isSummary?: boolean;
+  onlyIf?: (v: Partial<FormData>) => boolean;
+};
+
+const mobileSteps: MobileStep[] = [
   { fields: ["requester_type"], title: "Är du privatperson eller företag?", subtitle: "Frilansaren ser detta på uppdraget" },
-  { fields: ["name"], title: "Vad heter du?", subtitle: "Ditt för- och efternamn" },
+  { fields: ["company_name"], title: "Vad heter företaget?", subtitle: "Namnet visas för frilansaren", onlyIf: (v) => v.requester_type === "foretag" },
+  { fields: ["name"], title: "Vem är kontaktperson?", subtitle: "För- och efternamn på ansvarig", onlyIf: (v) => v.requester_type === "foretag" },
+  { fields: ["name"], title: "Vad heter du?", subtitle: "Ditt för- och efternamn", onlyIf: (v) => v.requester_type !== "foretag" },
   { fields: ["email"], title: "Din e-post", subtitle: "Vi skickar bekräftelse hit" },
   { fields: ["phone"], title: "Ditt telefonnummer", subtitle: "Så vi kan nå dig snabbt" },
   { fields: ["category"], title: "Vad behöver du hjälp med?", subtitle: "Välj en kategori" },
@@ -100,6 +115,8 @@ const mobileSteps = [
   { fields: ["location"], title: "Var befinner du dig?", subtitle: "Välj län för uppdraget" },
   { fields: [], title: "Granska & skicka", subtitle: "Kontrollera att allt stämmer", isSummary: true },
 ];
+
+
 
 const getBudgetLabel = (value: string) => budgets.find(b => b.value === value)?.label || value;
 const getTimelineLabel = (value: string) => timelines.find(t => t.value === value)?.label || value;
@@ -180,10 +197,37 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
     resolver: zodResolver(formSchema),
     defaultValues: {
       requester_type: undefined as unknown as "privat",
+      company_name: "",
       name: "", email: "", phone: "", category: "", title: "",
       description: "", budget: "", timeline: "", county: "", municipality: "", city: "",
     },
   });
+
+  const watchedRequesterType = form.watch("requester_type");
+  const isStepVisible = useCallback(
+    (idx: number) => {
+      const s = mobileSteps[idx];
+      if (!s) return false;
+      if (!s.onlyIf) return true;
+      return s.onlyIf({ requester_type: watchedRequesterType });
+    },
+    [watchedRequesterType]
+  );
+  const visibleStepIndices = mobileSteps
+    .map((_, i) => i)
+    .filter((i) => isStepVisible(i));
+  const currentVisibleIndex = Math.max(0, visibleStepIndices.indexOf(currentStep));
+
+  // If requester_type changes and currentStep becomes hidden, snap to nearest previous visible.
+  useEffect(() => {
+    if (!visibleStepIndices.includes(currentStep)) {
+      const fallback = [...visibleStepIndices].reverse().find((i) => i <= currentStep) ?? visibleStepIndices[0] ?? 0;
+      setCurrentStep(fallback);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [watchedRequesterType]);
+
+
 
   const watchedCounty = form.watch("county");
   const watchedMunicipality = form.watch("municipality");
@@ -214,6 +258,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
       const submission: FormData = {
         ...data,
         name: data.name.trim(),
+        company_name: data.company_name?.trim() || "",
         email: data.email.trim().toLowerCase(),
         phone: data.phone.trim(),
         title: data.title.trim(),
@@ -222,8 +267,14 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
         city: data.city?.trim() || "",
       };
 
+      const isCompany = submission.requester_type === "foretag";
+      // For companies: assignment.company_name = company, contact_person = person's name
+      // For private: assignment.company_name = person's name, contact_person = null
+      const displayName = isCompany && submission.company_name ? submission.company_name : submission.name;
+      const contactPerson = isCompany ? submission.name : null;
+
       const { data: rpcData, error } = await supabase.rpc('submit_freelancer_request', {
-        p_name: submission.name,
+        p_name: displayName,
         p_email: submission.email,
         p_phone: submission.phone,
         p_category: submission.category,
@@ -235,6 +286,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
         p_municipality: submission.municipality || null,
         p_city: submission.city || null,
         p_requester_type: submission.requester_type,
+        p_contact_person: contactPerson,
       });
 
       if (error) {
@@ -276,6 +328,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
           document.body.scrollTop = 0;
         }
       });
+
     } catch {
       toast({ title: "Något gick fel", description: "Ett oväntat fel uppstod. Försök igen.", variant: "destructive" });
     } finally {
@@ -298,20 +351,26 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
 
   const handleNext = async () => {
     const isValid = await validateCurrentStep();
-    if (isValid && currentStep < mobileSteps.length - 1) {
+    if (!isValid) return;
+    const idxInVisible = visibleStepIndices.indexOf(currentStep);
+    const nextIdx = visibleStepIndices[idxInVisible + 1];
+    if (nextIdx !== undefined) {
       triggerHaptic('medium');
       setDirection(1);
-      setCurrentStep(prev => prev + 1);
+      setCurrentStep(nextIdx);
     }
   };
 
   const handlePrev = () => {
-    if (currentStep > 0) {
+    const idxInVisible = visibleStepIndices.indexOf(currentStep);
+    const prevIdx = visibleStepIndices[idxInVisible - 1];
+    if (prevIdx !== undefined) {
       triggerHaptic('light');
       setDirection(-1);
-      setCurrentStep(prev => prev - 1);
+      setCurrentStep(prevIdx);
     }
   };
+
 
   const handleMobileSubmit = async () => {
     const isValid = await form.trigger();
@@ -372,16 +431,31 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
             </FormItem>
           )} />
         );
-      case "name":
+      case "company_name":
         return (
-          <FormField control={form.control} name="name" render={({ field }) => (
+          <FormField control={form.control} name="company_name" render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-muted-foreground text-xs uppercase tracking-wider">Namn</FormLabel>
-              <FormControl><Input placeholder="Ditt namn" className="h-12 text-base rounded-xl bg-card" autoFocus {...field} /></FormControl>
+              <FormLabel className="text-muted-foreground text-xs uppercase tracking-wider">Företagets namn</FormLabel>
+              <FormControl><Input placeholder="T.ex. Acme AB" className="h-12 text-base rounded-xl bg-card" autoFocus {...field} /></FormControl>
               <FormMessage />
             </FormItem>
           )} />
         );
+      case "name": {
+        const isCompany = watchedRequesterType === "foretag";
+        return (
+          <FormField control={form.control} name="name" render={({ field }) => (
+            <FormItem>
+              <FormLabel className="text-muted-foreground text-xs uppercase tracking-wider">
+                {isCompany ? "Kontaktperson" : "Namn"}
+              </FormLabel>
+              <FormControl><Input placeholder={isCompany ? "För- och efternamn" : "Ditt namn"} className="h-12 text-base rounded-xl bg-card" autoFocus {...field} /></FormControl>
+              <FormMessage />
+            </FormItem>
+          )} />
+        );
+      }
+
       case "email":
         return (
           <FormField control={form.control} name="email" render={({ field }) => (
@@ -519,8 +593,13 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
   // ========================
   if (isMobile) {
     const step = mobileSteps[currentStep];
-    const isLastStep = currentStep === mobileSteps.length - 1;
+    const isLastStep = currentStep === visibleStepIndices[visibleStepIndices.length - 1];
     const formValues = form.getValues();
+    const isCompany = formValues.requester_type === "foretag";
+
+    // Find visible step index by field name (for summary edit links)
+    const findStepByField = (fieldName: string) =>
+      visibleStepIndices.find((i) => mobileSteps[i].fields.includes(fieldName)) ?? 0;
 
     const SummaryRow = ({ label, value, stepIndex }: { label: string; value: string; stepIndex: number }) => (
       <button type="button" onClick={() => { setDirection(-1); setCurrentStep(stepIndex); }}
@@ -551,25 +630,28 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
         <div className="bg-card rounded-xl border border-border/40 p-3.5">
           <h4 className="text-[11px] font-semibold text-muted-foreground mb-1.5 uppercase tracking-widest">Kontaktuppgifter</h4>
           <div className="divide-y divide-border/20">
-            <SummaryRow label="Typ" value={getRequesterTypeLabel(formValues.requester_type)} stepIndex={0} />
-            <SummaryRow label="Namn" value={formValues.name} stepIndex={1} />
-            <SummaryRow label="E-post" value={formValues.email} stepIndex={2} />
-            <SummaryRow label="Telefon" value={formValues.phone} stepIndex={3} />
+            <SummaryRow label="Typ" value={getRequesterTypeLabel(formValues.requester_type)} stepIndex={findStepByField("requester_type")} />
+            {isCompany && (
+              <SummaryRow label="Företag" value={formValues.company_name || ""} stepIndex={findStepByField("company_name")} />
+            )}
+            <SummaryRow label={isCompany ? "Kontaktperson" : "Namn"} value={formValues.name} stepIndex={findStepByField("name")} />
+            <SummaryRow label="E-post" value={formValues.email} stepIndex={findStepByField("email")} />
+            <SummaryRow label="Telefon" value={formValues.phone} stepIndex={findStepByField("phone")} />
           </div>
         </div>
         <div className="bg-card rounded-xl border border-border/40 p-3.5">
           <h4 className="text-[11px] font-semibold text-muted-foreground mb-1.5 uppercase tracking-widest">Uppdrag</h4>
           <div className="divide-y divide-border/20">
-            <SummaryRow label="Kategori" value={getServiceCategoryLabel(formValues.category)} stepIndex={4} />
-            <SummaryRow label="Titel" value={formValues.title} stepIndex={5} />
-            <SummaryRowDescription label="Beskrivning" value={formValues.description} stepIndex={6} />
+            <SummaryRow label="Kategori" value={getServiceCategoryLabel(formValues.category)} stepIndex={findStepByField("category")} />
+            <SummaryRow label="Titel" value={formValues.title} stepIndex={findStepByField("title")} />
+            <SummaryRowDescription label="Beskrivning" value={formValues.description} stepIndex={findStepByField("description")} />
           </div>
         </div>
         <div className="bg-card rounded-xl border border-border/40 p-3.5">
           <h4 className="text-[11px] font-semibold text-muted-foreground mb-1.5 uppercase tracking-widest">Budget & Tidsram</h4>
           <div className="divide-y divide-border/20">
-            <SummaryRow label="Budget" value={getBudgetLabel(formValues.budget)} stepIndex={7} />
-            <SummaryRow label="Tidsram" value={getTimelineLabel(formValues.timeline)} stepIndex={8} />
+            <SummaryRow label="Budget" value={getBudgetLabel(formValues.budget)} stepIndex={findStepByField("budget")} />
+            <SummaryRow label="Tidsram" value={getTimelineLabel(formValues.timeline)} stepIndex={findStepByField("timeline")} />
           </div>
         </div>
         <div className="bg-card rounded-xl border border-border/40 p-3.5">
@@ -577,11 +659,12 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
             <MapPin className="w-3 h-3" /> Plats
           </h4>
           <div className="divide-y divide-border/20">
-            <SummaryRow label="Plats" value={getLocationLabel(formValues.county, formValues.municipality, formValues.city)} stepIndex={9} />
+            <SummaryRow label="Plats" value={getLocationLabel(formValues.county, formValues.municipality, formValues.city)} stepIndex={findStepByField("location")} />
           </div>
         </div>
       </div>
     );
+
 
     if (isSubmitted) {
       return (
@@ -600,7 +683,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
             <form className="h-full flex flex-col" style={{ height: '100dvh' }}>
               {/* Top bar: close + progress - fixed */}
               <div className="flex-shrink-0 flex items-center gap-3 px-4 pt-4 pb-2">
-                {currentStep > 0 ? (
+                {currentVisibleIndex > 0 ? (
                   <button type="button" onClick={handlePrev} className="p-2 -ml-2 rounded-full hover:bg-muted transition-colors" aria-label="Tillbaka">
                     <ChevronLeft className="w-5 h-5 text-muted-foreground" />
                   </button>
@@ -611,11 +694,12 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                   <motion.div
                     className="bg-primary h-full rounded-full"
                     initial={false}
-                    animate={{ width: `${((currentStep + 1) / mobileSteps.length) * 100}%` }}
+                    animate={{ width: `${((currentVisibleIndex + 1) / visibleStepIndices.length) * 100}%` }}
                     transition={{ type: "spring", stiffness: 300, damping: 30 }}
                   />
                 </div>
-                <span className="text-xs text-muted-foreground tabular-nums text-right">{currentStep + 1}/{mobileSteps.length}</span>
+                <span className="text-xs text-muted-foreground tabular-nums text-right">{currentVisibleIndex + 1}/{visibleStepIndices.length}</span>
+
                 <button type="button" onClick={handleClearAndClose} className="p-2 -mr-2 rounded-full hover:bg-muted transition-colors" aria-label="Stäng">
                   <X className="w-5 h-5 text-muted-foreground" />
                 </button>
@@ -751,11 +835,20 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                   <FormMessage />
                 </FormItem>
               )} />
+              {form.watch("requester_type") === "foretag" && (
+                <FormField control={form.control} name="company_name" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Företagets namn *</FormLabel>
+                    <FormControl><Input placeholder="T.ex. Acme AB" className="rounded-xl" {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )} />
+              )}
               <div className="grid sm:grid-cols-2 gap-4">
                 <FormField control={form.control} name="name" render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Namn *</FormLabel>
-                    <FormControl><Input placeholder="Ditt namn" className="rounded-xl" {...field} /></FormControl>
+                    <FormLabel>{form.watch("requester_type") === "foretag" ? "Kontaktperson *" : "Namn *"}</FormLabel>
+                    <FormControl><Input placeholder={form.watch("requester_type") === "foretag" ? "För- och efternamn" : "Ditt namn"} className="rounded-xl" {...field} /></FormControl>
                     <FormMessage />
                   </FormItem>
                 )} />
@@ -767,6 +860,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                   </FormItem>
                 )} />
               </div>
+
               <FormField control={form.control} name="email" render={({ field }) => (
                 <FormItem>
                   <FormLabel>E-post *</FormLabel>

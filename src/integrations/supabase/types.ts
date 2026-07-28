@@ -25,6 +25,7 @@ export type Database = {
           confirmation_token: string | null
           confirmed_at: string | null
           contact_email: string
+          contact_person: string | null
           contact_phone: string | null
           county: string | null
           created_at: string
@@ -54,6 +55,7 @@ export type Database = {
           confirmation_token?: string | null
           confirmed_at?: string | null
           contact_email: string
+          contact_person?: string | null
           contact_phone?: string | null
           county?: string | null
           created_at?: string
@@ -83,6 +85,7 @@ export type Database = {
           confirmation_token?: string | null
           confirmed_at?: string | null
           contact_email?: string
+          contact_person?: string | null
           contact_phone?: string | null
           county?: string | null
           created_at?: string
@@ -629,6 +632,7 @@ export type Database = {
           category: string
           city: string | null
           company: string | null
+          contact_person: string | null
           county: string | null
           created_at: string
           description: string
@@ -649,6 +653,7 @@ export type Database = {
           category: string
           city?: string | null
           company?: string | null
+          contact_person?: string | null
           county?: string | null
           created_at?: string
           description: string
@@ -669,6 +674,7 @@ export type Database = {
           category?: string
           city?: string | null
           company?: string | null
+          contact_person?: string | null
           county?: string | null
           created_at?: string
           description?: string
@@ -1598,6 +1604,27 @@ export type Database = {
               p_budget: string
               p_category: string
               p_city?: string
+              p_county?: string
+              p_description: string
+              p_email: string
+              p_municipality?: string
+              p_name: string
+              p_phone: string
+              p_requester_type?: string
+              p_timeline: string
+              p_title: string
+            }
+            Returns: {
+              assignment_id: string
+              request_id: string
+            }[]
+          }
+        | {
+            Args: {
+              p_budget: string
+              p_category: string
+              p_city?: string
+              p_contact_person?: string
               p_county?: string
               p_description: string
               p_email: string

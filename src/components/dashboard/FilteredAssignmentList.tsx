@@ -58,6 +58,7 @@ interface Assignment {
   title: string;
   description: string;
   company_name: string;
+  contact_person?: string | null;
   required_category: string;
   budget_range: string | null;
   deadline: string | null;
@@ -221,15 +222,23 @@ export default function FilteredAssignmentList({
                   <h3 className="text-foreground text-lg sm:text-xl font-bold leading-tight tracking-tight line-clamp-2 group-hover:text-primary transition-colors">
                     {assignment.title}
                   </h3>
-                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                    {assignment.requester_type === "privatperson" ? (
-                      <User className="w-3.5 h-3.5 shrink-0 opacity-70 text-emerald-400" strokeWidth={2} />
+                  <div className="flex items-start gap-2 text-sm">
+                    {assignment.requester_type === "foretag" ? (
+                      <Building2 className="w-3.5 h-3.5 shrink-0 opacity-70 text-blue-400 mt-0.5" strokeWidth={2} />
                     ) : (
-                      <Building2 className="w-3.5 h-3.5 shrink-0 opacity-70 text-blue-400" strokeWidth={2} />
+                      <User className="w-3.5 h-3.5 shrink-0 opacity-70 text-emerald-400 mt-0.5" strokeWidth={2} />
                     )}
-                    <span className="truncate font-medium">{assignment.company_name}</span>
+                    <div className="min-w-0">
+                      <div className="truncate font-semibold text-foreground/95">{assignment.company_name}</div>
+                      {assignment.requester_type === "foretag" && assignment.contact_person && (
+                        <div className="truncate text-[12px] text-muted-foreground">
+                          Kontakt: {assignment.contact_person}
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
+
 
                 {/* Description */}
                 <p className="px-5 mt-3 text-sm text-muted-foreground leading-relaxed line-clamp-2">

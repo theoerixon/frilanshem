@@ -48,6 +48,7 @@ interface Assignment {
   title: string;
   description: string;
   company_name: string;
+  contact_person?: string | null;
   required_category: string;
   budget_range: string | null;
   deadline: string | null;
@@ -159,24 +160,34 @@ export default function AssignmentDetailModal({
 
           <div className="flex items-center justify-center mt-4">
             <div className={cn(
-              "inline-flex items-center gap-2 px-3 py-1.5 rounded-full border",
+              "inline-flex items-center gap-2.5 px-3.5 py-2 rounded-2xl border max-w-full",
               isCompany
                 ? "bg-blue-500/10 border-blue-500/20"
                 : "bg-emerald-500/10 border-emerald-500/20"
             )}>
               <RequesterIcon
-                className={cn("w-3.5 h-3.5", isCompany ? "text-blue-400" : "text-emerald-400")}
+                className={cn("w-4 h-4 shrink-0", isCompany ? "text-blue-400" : "text-emerald-400")}
                 strokeWidth={2}
               />
-              <span className="text-[13px] font-medium text-foreground">{assignment.company_name}</span>
-              <span className={cn(
-                "text-[10px] font-semibold uppercase tracking-wider",
-                isCompany ? "text-blue-400" : "text-emerald-400"
-              )}>
-                · {isCompany ? "Företag" : "Privatperson"}
-              </span>
+              <div className="min-w-0 text-left">
+                <div className="flex items-baseline gap-2 min-w-0">
+                  <span className="text-[14px] font-semibold text-foreground truncate">{assignment.company_name}</span>
+                  <span className={cn(
+                    "text-[10px] font-semibold uppercase tracking-wider shrink-0",
+                    isCompany ? "text-blue-400" : "text-emerald-400"
+                  )}>
+                    {isCompany ? "Företag" : "Privatperson"}
+                  </span>
+                </div>
+                {isCompany && assignment.contact_person && (
+                  <div className="text-[12px] text-muted-foreground truncate">
+                    Kontakt: {assignment.contact_person}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
+
         </div>
 
         <div className="h-px bg-border/60 mx-6" />

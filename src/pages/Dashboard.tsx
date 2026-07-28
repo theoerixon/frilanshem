@@ -38,6 +38,7 @@ interface Assignment {
   title: string;
   description: string;
   company_name: string;
+  contact_person: string | null;
   contact_email: string;
   contact_phone: string | null;
   required_category: string;
