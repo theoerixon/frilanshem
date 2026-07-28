@@ -218,6 +218,16 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
     .filter((i) => isStepVisible(i));
   const currentVisibleIndex = Math.max(0, visibleStepIndices.indexOf(currentStep));
 
+  // If requester_type changes and currentStep becomes hidden, snap to nearest previous visible.
+  useEffect(() => {
+    if (!visibleStepIndices.includes(currentStep)) {
+      const fallback = [...visibleStepIndices].reverse().find((i) => i <= currentStep) ?? visibleStepIndices[0] ?? 0;
+      setCurrentStep(fallback);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [watchedRequesterType]);
+
+
 
   const watchedCounty = form.watch("county");
   const watchedMunicipality = form.watch("municipality");
