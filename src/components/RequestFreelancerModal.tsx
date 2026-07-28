@@ -421,16 +421,31 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
             </FormItem>
           )} />
         );
-      case "name":
+      case "company_name":
         return (
-          <FormField control={form.control} name="name" render={({ field }) => (
+          <FormField control={form.control} name="company_name" render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-muted-foreground text-xs uppercase tracking-wider">Namn</FormLabel>
-              <FormControl><Input placeholder="Ditt namn" className="h-12 text-base rounded-xl bg-card" autoFocus {...field} /></FormControl>
+              <FormLabel className="text-muted-foreground text-xs uppercase tracking-wider">Företagets namn</FormLabel>
+              <FormControl><Input placeholder="T.ex. Acme AB" className="h-12 text-base rounded-xl bg-card" autoFocus {...field} /></FormControl>
               <FormMessage />
             </FormItem>
           )} />
         );
+      case "name": {
+        const isCompany = watchedRequesterType === "foretag";
+        return (
+          <FormField control={form.control} name="name" render={({ field }) => (
+            <FormItem>
+              <FormLabel className="text-muted-foreground text-xs uppercase tracking-wider">
+                {isCompany ? "Kontaktperson" : "Namn"}
+              </FormLabel>
+              <FormControl><Input placeholder={isCompany ? "För- och efternamn" : "Ditt namn"} className="h-12 text-base rounded-xl bg-card" autoFocus {...field} /></FormControl>
+              <FormMessage />
+            </FormItem>
+          )} />
+        );
+      }
+
       case "email":
         return (
           <FormField control={form.control} name="email" render={({ field }) => (
