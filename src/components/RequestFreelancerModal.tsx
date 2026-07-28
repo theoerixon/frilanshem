@@ -197,10 +197,27 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
     resolver: zodResolver(formSchema),
     defaultValues: {
       requester_type: undefined as unknown as "privat",
+      company_name: "",
       name: "", email: "", phone: "", category: "", title: "",
       description: "", budget: "", timeline: "", county: "", municipality: "", city: "",
     },
   });
+
+  const watchedRequesterType = form.watch("requester_type");
+  const isStepVisible = useCallback(
+    (idx: number) => {
+      const s = mobileSteps[idx];
+      if (!s) return false;
+      if (!s.onlyIf) return true;
+      return s.onlyIf({ requester_type: watchedRequesterType });
+    },
+    [watchedRequesterType]
+  );
+  const visibleStepIndices = mobileSteps
+    .map((_, i) => i)
+    .filter((i) => isStepVisible(i));
+  const currentVisibleIndex = Math.max(0, visibleStepIndices.indexOf(currentStep));
+
 
   const watchedCounty = form.watch("county");
   const watchedMunicipality = form.watch("municipality");
