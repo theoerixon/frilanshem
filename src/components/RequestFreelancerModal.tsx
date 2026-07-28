@@ -92,11 +92,19 @@ const requesterTypes = [
   { value: "foretag", label: "Företag" },
 ];
 
-const mobileSteps = [
+type MobileStep = {
+  fields: string[];
+  title: string;
+  subtitle: string;
+  isSummary?: boolean;
+  onlyIf?: (v: Partial<FormData>) => boolean;
+};
+
+const mobileSteps: MobileStep[] = [
   { fields: ["requester_type"], title: "Är du privatperson eller företag?", subtitle: "Frilansaren ser detta på uppdraget" },
-  { fields: ["company_name"], title: "Vad heter företaget?", subtitle: "Namnet visas för frilansaren", onlyIf: (v: Partial<FormData>) => v.requester_type === "foretag" },
-  { fields: ["name"], title: "Vem är kontaktperson?", subtitle: "För- och efternamn på ansvarig", onlyIf: (v: Partial<FormData>) => v.requester_type === "foretag" },
-  { fields: ["name"], title: "Vad heter du?", subtitle: "Ditt för- och efternamn", onlyIf: (v: Partial<FormData>) => v.requester_type !== "foretag" },
+  { fields: ["company_name"], title: "Vad heter företaget?", subtitle: "Namnet visas för frilansaren", onlyIf: (v) => v.requester_type === "foretag" },
+  { fields: ["name"], title: "Vem är kontaktperson?", subtitle: "För- och efternamn på ansvarig", onlyIf: (v) => v.requester_type === "foretag" },
+  { fields: ["name"], title: "Vad heter du?", subtitle: "Ditt för- och efternamn", onlyIf: (v) => v.requester_type !== "foretag" },
   { fields: ["email"], title: "Din e-post", subtitle: "Vi skickar bekräftelse hit" },
   { fields: ["phone"], title: "Ditt telefonnummer", subtitle: "Så vi kan nå dig snabbt" },
   { fields: ["category"], title: "Vad behöver du hjälp med?", subtitle: "Välj en kategori" },
@@ -106,7 +114,8 @@ const mobileSteps = [
   { fields: ["timeline"], title: "När behöver du det klart?", subtitle: "Välj en tidsram" },
   { fields: ["location"], title: "Var befinner du dig?", subtitle: "Välj län för uppdraget" },
   { fields: [], title: "Granska & skicka", subtitle: "Kontrollera att allt stämmer", isSummary: true },
-] as const;
+];
+
 
 
 const getBudgetLabel = (value: string) => budgets.find(b => b.value === value)?.label || value;
