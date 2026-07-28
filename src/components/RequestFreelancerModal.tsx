@@ -673,7 +673,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
             <form className="h-full flex flex-col" style={{ height: '100dvh' }}>
               {/* Top bar: close + progress - fixed */}
               <div className="flex-shrink-0 flex items-center gap-3 px-4 pt-4 pb-2">
-                {currentStep > 0 ? (
+                {currentVisibleIndex > 0 ? (
                   <button type="button" onClick={handlePrev} className="p-2 -ml-2 rounded-full hover:bg-muted transition-colors" aria-label="Tillbaka">
                     <ChevronLeft className="w-5 h-5 text-muted-foreground" />
                   </button>
