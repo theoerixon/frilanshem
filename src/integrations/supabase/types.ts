@@ -1579,67 +1579,27 @@ export type Database = {
         Args: { p_categories: string[] }
         Returns: undefined
       }
-      submit_freelancer_request:
-        | {
-            Args: {
-              p_budget: string
-              p_category: string
-              p_city?: string
-              p_county?: string
-              p_description: string
-              p_email: string
-              p_municipality?: string
-              p_name: string
-              p_phone: string
-              p_timeline: string
-              p_title: string
-            }
-            Returns: {
-              assignment_id: string
-              request_id: string
-            }[]
-          }
-        | {
-            Args: {
-              p_budget: string
-              p_category: string
-              p_city?: string
-              p_county?: string
-              p_description: string
-              p_email: string
-              p_municipality?: string
-              p_name: string
-              p_phone: string
-              p_requester_type?: string
-              p_timeline: string
-              p_title: string
-            }
-            Returns: {
-              assignment_id: string
-              request_id: string
-            }[]
-          }
-        | {
-            Args: {
-              p_budget: string
-              p_category: string
-              p_city?: string
-              p_contact_person?: string
-              p_county?: string
-              p_description: string
-              p_email: string
-              p_municipality?: string
-              p_name: string
-              p_phone: string
-              p_requester_type?: string
-              p_timeline: string
-              p_title: string
-            }
-            Returns: {
-              assignment_id: string
-              request_id: string
-            }[]
-          }
+      submit_freelancer_request: {
+        Args: {
+          p_budget: string
+          p_category: string
+          p_city?: string
+          p_contact_person?: string
+          p_county?: string
+          p_description: string
+          p_email: string
+          p_municipality?: string
+          p_name: string
+          p_phone: string
+          p_requester_type?: string
+          p_timeline: string
+          p_title: string
+        }
+        Returns: {
+          assignment_id: string
+          request_id: string
+        }[]
+      }
       submit_review: {
         Args: { p_code: string; p_rating: number; p_review_text?: string }
         Returns: string
