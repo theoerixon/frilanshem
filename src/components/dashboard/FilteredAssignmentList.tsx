@@ -246,7 +246,7 @@ export default function FilteredAssignmentList({
                 </p>
 
                 {/* Meta strip */}
-                {(locationText || assignment.timeline || assignment.deadline) && (
+                {(
                   <div className="px-5 pt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
                     {locationText && (
                       <div className="flex items-center gap-1.5">
@@ -254,12 +254,14 @@ export default function FilteredAssignmentList({
                         <span>{locationText}</span>
                       </div>
                     )}
-                    {assignment.timeline && (
-                      <div className="flex items-center gap-1.5">
-                        <Timer className="w-3.5 h-3.5 opacity-60" />
-                        <span>{TIMELINE_LABELS[assignment.timeline] || assignment.timeline}</span>
-                      </div>
-                    )}
+                    <div className="flex items-center gap-1.5">
+                      <Timer className="w-3.5 h-3.5 opacity-60" />
+                      <span>
+                        {assignment.timeline
+                          ? TIMELINE_LABELS[assignment.timeline] || assignment.timeline
+                          : "Tidsram ej angiven"}
+                      </span>
+                    </div>
                     {assignment.deadline && (
                       <div className="flex items-center gap-1.5">
                         <Calendar className="w-3.5 h-3.5 opacity-60" />

@@ -139,7 +139,7 @@ export default function AssignmentDetailModal({
   ];
   if (locationString) rows.push({ icon: MapPin, label: "Plats", value: locationString });
   if (assignment.budget_range) rows.push({ icon: Banknote, label: "Ersättning", value: formatBudget(assignment.budget_range) });
-  if (assignment.timeline) rows.push({ icon: Timer, label: "När behövs det", value: TIMELINE_LABELS[assignment.timeline] || assignment.timeline });
+  rows.push({ icon: Timer, label: "När behövs det", value: assignment.timeline ? (TIMELINE_LABELS[assignment.timeline] || assignment.timeline) : "Ej angiven" });
   if (assignment.deadline) rows.push({ icon: Calendar, label: "Deadline", value: new Date(assignment.deadline).toLocaleDateString("sv-SE") });
   rows.push({ icon: Clock, label: "Publicerad", value: new Date(assignment.created_at).toLocaleDateString("sv-SE") });
 
