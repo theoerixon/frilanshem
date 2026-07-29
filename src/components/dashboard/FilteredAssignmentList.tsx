@@ -190,16 +190,19 @@ export default function FilteredAssignmentList({
                         Nytt
                       </span>
                     )}
-                    {assignment.requester_type && (
-                      <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded ${
-                        assignment.requester_type === "foretag"
-                          ? "bg-blue-500/10 text-blue-400"
-                          : "bg-emerald-500/10 text-emerald-400"
-                      }`}>
-                        {assignment.requester_type === "foretag" ? <Store className="w-2.5 h-2.5" /> : <User className="w-2.5 h-2.5" />}
-                        {assignment.requester_type === "foretag" ? "Företag" : "Privatperson"}
-                      </span>
-                    )}
+                    {(() => {
+                      const isCompany = assignment.requester_type === "foretag";
+                      return (
+                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded ${
+                          isCompany
+                            ? "bg-blue-500/10 text-blue-400"
+                            : "bg-emerald-500/10 text-emerald-400"
+                        }`}>
+                          {isCompany ? <Store className="w-2.5 h-2.5" /> : <User className="w-2.5 h-2.5" />}
+                          {isCompany ? "Företag" : "Privatperson"}
+                        </span>
+                      );
+                    })()}
                     <span className="px-2 py-0.5 bg-white/5 text-muted-foreground text-[10px] font-medium uppercase tracking-wider rounded">
                       {categoryLabels[assignment.required_category] || assignment.required_category}
                     </span>
