@@ -1,0 +1,1 @@
+UPDATE public.assignments SET requester_type = 'privat' WHERE requester_type IS NULL;
