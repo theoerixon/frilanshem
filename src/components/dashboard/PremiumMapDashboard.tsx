@@ -323,8 +323,8 @@ export default function PremiumMapDashboard({
         className="bg-card border border-border rounded-2xl p-5"
       >
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-semibold text-[#F5F5F7]">Tillgängliga uppdrag</h2>
-          <span className="text-sm text-[#A1A1A6] bg-white/5 px-3 py-1 rounded-full">
+          <h2 className="text-lg font-semibold text-foreground">Tillgängliga uppdrag</h2>
+          <span className="text-sm text-muted-foreground bg-muted px-3 py-1 rounded-full">
             {filteredAssignments.length} st
           </span>
         </div>
