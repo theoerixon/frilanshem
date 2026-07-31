@@ -147,21 +147,21 @@ export default function PremiumMapDashboard({
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-[#1C1C1E] border border-[#2A2A2E] rounded-2xl overflow-hidden"
+        className="bg-card border border-border rounded-2xl overflow-hidden"
       >
         <button
           onClick={() => setIsFilterOpen((v) => !v)}
           className="w-full flex items-center justify-between p-5 hover:bg-white/[0.02] transition-colors"
           aria-expanded={isFilterOpen}
         >
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center shrink-0">
-              <Filter className="w-4 h-4 text-[#F5F5F7]" />
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+              <Filter className="w-4 h-4 text-primary" />
             </div>
             <div className="text-left min-w-0">
-              <h3 className="font-semibold text-sm text-[#F5F5F7]">Filtrera uppdrag</h3>
+              <h3 className="font-semibold text-sm text-foreground">Filtrera uppdrag</h3>
               {!isFilterOpen && (
-                <p className="text-xs text-[#A1A1A6] truncate mt-0.5">
+                <p className="text-xs text-muted-foreground truncate mt-0.5">
                   {activeFilterSummary.length > 0
                     ? activeFilterSummary.join(" • ")
                     : "Klicka för att välja filter"}
@@ -176,7 +176,7 @@ export default function PremiumMapDashboard({
                   e.stopPropagation();
                   handleReset();
                 }}
-                className="flex items-center gap-1.5 text-xs font-medium text-[#A1A1A6] hover:text-[#F5F5F7] transition-colors px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10"
+                className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors px-3 py-1.5 rounded-full bg-muted hover:bg-muted/80"
               >
                 <X className="w-3.5 h-3.5" />
                 Rensa
@@ -186,7 +186,7 @@ export default function PremiumMapDashboard({
               animate={{ rotate: isFilterOpen ? 180 : 0 }}
               transition={{ duration: 0.25, ease: [0.25, 0.46, 0.45, 0.94] }}
             >
-              <ChevronDown className="w-5 h-5 text-[#A1A1A6]" />
+              <ChevronDown className="w-5 h-5 text-muted-foreground" />
             </motion.div>
           </div>
         </button>
@@ -200,102 +200,115 @@ export default function PremiumMapDashboard({
               transition={{ duration: 0.25, ease: [0.25, 0.46, 0.45, 0.94] }}
               className="overflow-hidden"
             >
-              <div className="px-5 pb-5 pt-0">
-                <div className="flex flex-col sm:flex-row gap-3">
+              <div className="px-4 pb-5 pt-0 sm:px-5">
+                <div className="flex flex-col gap-4">
                   {/* Category filter */}
-                  <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-                    <SelectTrigger className="w-full sm:flex-1 bg-[#1C1C1E] border-[#2A2A2E] text-[#F5F5F7]">
-                      <SelectValue placeholder="Välj kategori" />
-                    </SelectTrigger>
-                    <SelectContent className="bg-popover z-50 max-h-[400px]">
-                      {myCategories.length > 0 && (
-                        <SelectItem value={CATEGORY_MINE}>
-                          <span className="inline-flex items-center gap-2">
-                            <Sparkles className="w-3.5 h-3.5" />
-                            Mina kategorier ({myCategories.length})
-                          </span>
-                        </SelectItem>
-                      )}
-                      <SelectItem value={CATEGORY_ALL}>Alla kategorier</SelectItem>
-                      {serviceCategories.map((group) => (
-                        <div key={group.id}>
-                          <div className="px-2 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                            {group.label}
-                          </div>
-                          {group.subcategories.map((sub) => (
-                            <SelectItem key={sub.value} value={sub.value}>
-                              {sub.emoji ? `${sub.emoji} ${sub.label}` : sub.label}
-                            </SelectItem>
-                          ))}
-                        </div>
-                      ))}
-                      {customCategories.length > 0 && (
-                        <>
-                          <div className="px-2 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                            Övriga kategorier
-                          </div>
-                          {customCategories.map((c) => (
-                            <SelectItem key={c.category} value={c.category}>
-                              {c.label}
-                            </SelectItem>
-                          ))}
-                        </>
-                      )}
-                    </SelectContent>
-                  </Select>
-
-                  <Select
-                    value={selectedCounty || ""}
-                    onValueChange={(value) => {
-                      setSelectedCounty(value || null);
-                      setSelectedMunicipality(null);
-                      setSelectedCity(null);
-                    }}
-                  >
-                    <SelectTrigger className="w-full sm:flex-1 bg-[#1C1C1E] border-[#2A2A2E] text-[#F5F5F7]">
-                      <SelectValue placeholder="Välj län" />
-                    </SelectTrigger>
-                    <SelectContent className="bg-popover z-50">
-                      {counties.map((county) => (
-                        <SelectItem key={county.id} value={county.id}>{county.name}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-
-                  {selectedCounty && availableMunicipalities.length > 0 && (
-                    <Select
-                      value={selectedMunicipality || ""}
-                      onValueChange={(value) => {
-                        setSelectedMunicipality(value || null);
-                        setSelectedCity(null);
-                      }}
-                    >
-                      <SelectTrigger className="w-full sm:flex-1 bg-[#1C1C1E] border-[#2A2A2E] text-[#F5F5F7]">
-                        <SelectValue placeholder="Välj kommun" />
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                      Kategori
+                    </label>
+                    <Select value={categoryFilter} onValueChange={setCategoryFilter}>
+                      <SelectTrigger className="w-full bg-background border-border text-foreground focus:ring-1 focus:ring-primary focus:ring-offset-0">
+                        <SelectValue placeholder="Välj kategori" />
                       </SelectTrigger>
-                      <SelectContent className="bg-popover z-50">
-                        {availableMunicipalities.map((m) => (
-                          <SelectItem key={m.id} value={m.id}>{m.name}</SelectItem>
+                      <SelectContent className="bg-popover z-50 max-h-[400px]">
+                        {myCategories.length > 0 && (
+                          <SelectItem value={CATEGORY_MINE}>
+                            <span className="inline-flex items-center gap-2">
+                              <Sparkles className="w-3.5 h-3.5" />
+                              Mina kategorier ({myCategories.length})
+                            </span>
+                          </SelectItem>
+                        )}
+                        <SelectItem value={CATEGORY_ALL}>Alla kategorier</SelectItem>
+                        {serviceCategories.map((group) => (
+                          <div key={group.id}>
+                            <div className="px-2 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                              {group.label}
+                            </div>
+                            {group.subcategories.map((sub) => (
+                              <SelectItem key={sub.value} value={sub.value}>
+                                {sub.emoji ? `${sub.emoji} ${sub.label}` : sub.label}
+                              </SelectItem>
+                            ))}
+                          </div>
                         ))}
+                        {customCategories.length > 0 && (
+                          <>
+                            <div className="px-2 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                              Övriga kategorier
+                            </div>
+                            {customCategories.map((c) => (
+                              <SelectItem key={c.category} value={c.category}>
+                                {c.label}
+                              </SelectItem>
+                            ))}
+                          </>
+                        )}
                       </SelectContent>
                     </Select>
-                  )}
+                  </div>
 
-                  {selectedMunicipality && availableCities.length > 0 && (
-                    <Select
-                      value={selectedCity || ""}
-                      onValueChange={(value) => setSelectedCity(value || null)}
-                    >
-                      <SelectTrigger className="w-full sm:flex-1 bg-[#1C1C1E] border-[#2A2A2E] text-[#F5F5F7]">
-                        <SelectValue placeholder="Välj stad" />
-                      </SelectTrigger>
-                      <SelectContent className="bg-popover z-50">
-                        {availableCities.map((city) => (
-                          <SelectItem key={city} value={city}>{city}</SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  )}
+                  {/* Location filters */}
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                      Plats
+                    </label>
+                    <div className="grid grid-cols-1 gap-3">
+                      <Select
+                        value={selectedCounty || ""}
+                        onValueChange={(value) => {
+                          setSelectedCounty(value || null);
+                          setSelectedMunicipality(null);
+                          setSelectedCity(null);
+                        }}
+                      >
+                        <SelectTrigger className="w-full bg-background border-border text-foreground focus:ring-1 focus:ring-primary focus:ring-offset-0">
+                          <SelectValue placeholder="Välj län" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-popover z-50">
+                          {counties.map((county) => (
+                            <SelectItem key={county.id} value={county.id}>{county.name}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+
+                      {selectedCounty && availableMunicipalities.length > 0 && (
+                        <Select
+                          value={selectedMunicipality || ""}
+                          onValueChange={(value) => {
+                            setSelectedMunicipality(value || null);
+                            setSelectedCity(null);
+                          }}
+                        >
+                          <SelectTrigger className="w-full bg-background border-border text-foreground focus:ring-1 focus:ring-primary focus:ring-offset-0">
+                            <SelectValue placeholder="Välj kommun" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-popover z-50">
+                            {availableMunicipalities.map((m) => (
+                              <SelectItem key={m.id} value={m.id}>{m.name}</SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      )}
+
+                      {selectedMunicipality && availableCities.length > 0 && (
+                        <Select
+                          value={selectedCity || ""}
+                          onValueChange={(value) => setSelectedCity(value || null)}
+                        >
+                          <SelectTrigger className="w-full bg-background border-border text-foreground focus:ring-1 focus:ring-primary focus:ring-offset-0">
+                            <SelectValue placeholder="Välj stad" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-popover z-50">
+                            {availableCities.map((city) => (
+                              <SelectItem key={city} value={city}>{city}</SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      )}
+                    </div>
+                  </div>
                 </div>
               </div>
             </motion.div>
@@ -307,11 +320,11 @@ export default function PremiumMapDashboard({
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-[#1C1C1E] border border-[#2A2A2E] rounded-2xl p-5"
+        className="bg-card border border-border rounded-2xl p-5"
       >
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-semibold text-[#F5F5F7]">Tillgängliga uppdrag</h2>
-          <span className="text-sm text-[#A1A1A6] bg-white/5 px-3 py-1 rounded-full">
+          <h2 className="text-lg font-semibold text-foreground">Tillgängliga uppdrag</h2>
+          <span className="text-sm text-muted-foreground bg-muted px-3 py-1 rounded-full">
             {filteredAssignments.length} st
           </span>
         </div>
