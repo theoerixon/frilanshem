@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef, useMemo } from "react";
+import { useEffect, useLayoutEffect, useState, useRef, useMemo } from "react";
 import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import PageTransition from "@/components/PageTransition";
@@ -118,6 +118,23 @@ const Dashboard = () => {
   const notificationSoundRef = useRef<HTMLAudioElement | null>(null);
 
 
+  const scrollDashboardToTop = () => {
+    if (typeof window === "undefined") return;
+    const jump = () => {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    };
+    jump();
+    requestAnimationFrame(() => {
+      jump();
+      requestAnimationFrame(jump);
+    });
+    // Cover the tab exit/enter animation window
+    [80, 200, 380].forEach((ms) => window.setTimeout(jump, ms));
+  };
+
   const handleTabChange = (tab: TabType) => {
     const oldIndex = TAB_ORDER.indexOf(prevTabRef.current);
     const newIndex = TAB_ORDER.indexOf(tab);
@@ -125,14 +142,14 @@ const Dashboard = () => {
     prevTabRef.current = tab;
     setActiveTab(tab);
     // Always scroll to top for premium UX when switching tabs
-    if (typeof window !== "undefined") {
-      requestAnimationFrame(() => {
-        window.scrollTo({ top: 0, behavior: "auto" });
-        document.documentElement.scrollTop = 0;
-        document.body.scrollTop = 0;
-      });
-    }
+    scrollDashboardToTop();
   };
+
+  // Safety net: whenever the rendered tab changes, force the view to the top
+  useLayoutEffect(() => {
+    scrollDashboardToTop();
+  }, [activeTab]);
+
 
   useEffect(() => {
     if (!loading && !user) {
