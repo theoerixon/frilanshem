@@ -189,25 +189,25 @@ export default function AssignmentDetailModal({
           {/* Key facts */}
           <div className="px-6">
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-muted/30 border border-border/50 px-4 py-3.5">
-                <div className="flex items-center gap-1.5 text-muted-foreground mb-1.5">
+              <div className="rounded-2xl bg-emerald-500/[0.07] border border-emerald-500/25 px-4 py-3.5">
+                <div className="flex items-center gap-1.5 text-emerald-400/90 mb-1.5">
                   <Banknote className="w-3.5 h-3.5" strokeWidth={1.75} />
-                  <span className="text-[10.5px] font-medium uppercase tracking-[0.12em]">
+                  <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em]">
                     Ersättning
                   </span>
                 </div>
-                <p className="text-[15px] font-semibold text-foreground leading-snug">
+                <p className="text-[16px] font-semibold text-foreground leading-snug">
                   {assignment.budget_range ? formatBudget(assignment.budget_range) : "Ej angiven"}
                 </p>
               </div>
-              <div className="rounded-xl bg-muted/30 border border-border/50 px-4 py-3.5">
-                <div className="flex items-center gap-1.5 text-muted-foreground mb-1.5">
+              <div className="rounded-2xl bg-sky-500/[0.07] border border-sky-500/25 px-4 py-3.5">
+                <div className="flex items-center gap-1.5 text-sky-400/90 mb-1.5">
                   <Timer className="w-3.5 h-3.5" strokeWidth={1.75} />
-                  <span className="text-[10.5px] font-medium uppercase tracking-[0.12em]">
+                  <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em]">
                     Tidsram
                   </span>
                 </div>
-                <p className="text-[15px] font-semibold text-foreground leading-snug">
+                <p className="text-[16px] font-semibold text-foreground leading-snug">
                   {timelineLabel}
                 </p>
               </div>
@@ -225,16 +225,16 @@ export default function AssignmentDetailModal({
               </p>
             </div>
 
-            <div className="divide-y divide-border/50 border-t border-border/50">
+            <div className="rounded-2xl border border-border/70 bg-muted/20 px-4 divide-y divide-border/50">
               {rows.map((r) => (
                 <DetailRow key={r.label} icon={r.icon} label={r.label} value={r.value} />
               ))}
             </div>
 
             {assignment.status === "pending" && (
-              <div className="flex items-center gap-2.5 text-[12.5px] text-muted-foreground">
-                <Info className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
-                <span>Kontaktuppgifter delas när du accepterat uppdraget.</span>
+              <div className="flex items-start gap-2.5 rounded-xl bg-muted/25 border border-border/50 px-3.5 py-3 text-[12.5px] text-muted-foreground">
+                <Info className="w-4 h-4 shrink-0 mt-px" strokeWidth={1.75} />
+                <span className="leading-snug">Kontaktuppgifter delas när du accepterat uppdraget.</span>
               </div>
             )}
           </div>
@@ -242,11 +242,11 @@ export default function AssignmentDetailModal({
 
         {/* Sticky footer */}
         {assignment.status === "pending" && (
-          <div className="border-t border-border/60 bg-card/95 backdrop-blur px-6 py-4 space-y-2.5">
+          <div className="border-t border-border bg-background/95 backdrop-blur px-6 py-4 space-y-3">
             {cantAcceptReason && (
-              <div className="flex items-start gap-2.5">
-                <AlertTriangle className="w-4 h-4 text-destructive shrink-0 mt-0.5" strokeWidth={1.75} />
-                <p className="text-[12.5px] text-destructive leading-snug">{cantAcceptReason}</p>
+              <div className="flex items-start gap-2.5 rounded-xl bg-destructive/10 border border-destructive/30 px-3.5 py-3">
+                <AlertTriangle className="w-4 h-4 text-destructive shrink-0 mt-px" strokeWidth={2} />
+                <p className="text-[12.5px] text-destructive leading-snug font-medium">{cantAcceptReason}</p>
               </div>
             )}
             <Button
