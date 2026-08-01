@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "sdk_version": "0.26.1",
+  "path": "/functions/v1/mcp",
+  "auth": {
+    "type": "oauth",
+    "issuer": "https://erepyjwzrwhyvrnttale.supabase.co/auth/v1",
+    "accepted_audiences": [
+      "authenticated"
+    ]
+  },
+  "mcp": {
+    "server": {
+      "name": "frilanshem",
+      "version": "0.1.0",
+      "title": "Frilanshem"
+    },
+    "tools": [
+      {
+        "name": "list_open_assignments",
+        "title": "Lista öppna uppdrag",
+        "description": "List open assignments (uppdrag) currently available on Frilanshem, optionally filtered by category, county or city.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "category": {
+              "type": "string",
+              "description": "Filter by required category, e.g. 'Hemstäd'."
+            },
+            "county": {
+              "type": "string",
+              "description": "Filter by county (län)."
+            },
+            "city": {
+              "type": "string",
+              "description": "Filter by city."
+            },
+            "limit": {
+              "type": "integer",
+              "description": "Max number of assignments to return (default 20)."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_assignment",
+        "title": "Hämta uppdrag",
+        "description": "Get the full details of one assignment (uppdrag) by its id.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "assignment_id": {
+              "type": "string",
+              "description": "The assignment id (uuid)."
+            }
+          },
+          "required": [
+            "assignment_id"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_my_assignments",
+        "title": "Mina uppdrag",
+        "description": "List the assignments (uppdrag) assigned to the signed-in freelancer, optionally filtered by status.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "description": "Filter by assignment status, e.g. 'accepted' or 'completed'."
+            },
+            "limit": {
+              "type": "integer",
+              "description": "Max number of assignments to return (default 20)."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_my_profile",
+        "title": "Min profil",
+        "description": "Get the signed-in freelancer's Frilanshem profile, verified categories and subscription status.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
