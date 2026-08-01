@@ -47,6 +47,11 @@ const FreelancerAuth = () => {
   const subscriptionSuccess = searchParams.get("subscription_success") === "true";
   const subscriptionPlan = searchParams.get("plan");
   const modeParam = searchParams.get("mode");
+  const nextParamRaw = searchParams.get("next");
+  // Only allow same-origin relative paths.
+  const nextPath =
+    nextParamRaw && /^\/(?!\/)/.test(nextParamRaw) ? nextParamRaw : null;
+  const postAuthTarget = nextPath ?? "/dashboard";
 
   const getInitialViewMode = (): ViewMode => {
     if (subscriptionSuccess) return "subscription-success";
