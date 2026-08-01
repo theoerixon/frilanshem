@@ -69,7 +69,9 @@ export default function AnimatedRoutes() {
           <Route path="/prenumeration/tack" element={<SubscriptionSuccess />} />
           <Route path="/logga-ut" element={<Logout />} />
           <Route path="/verifierad" element={<VerificationSuccess />} />
+          <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
           <Route path="/kontakt" element={<Navigate to="/#kontakt" replace />} />
+
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
