@@ -18,6 +18,7 @@ const CompanyInfo = lazy(() => import("@/pages/CompanyInfo"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 const Logout = lazy(() => import("@/pages/Logout"));
 const VerificationSuccess = lazy(() => import("@/pages/VerificationSuccess"));
+const OAuthConsent = lazy(() => import("@/pages/OAuthConsent"));
 
 // Minimal loading fallback
 const PageLoader = () => (
