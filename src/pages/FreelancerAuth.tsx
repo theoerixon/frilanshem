@@ -136,14 +136,14 @@ const FreelancerAuth = () => {
     // If user is logged in and subscription is successful, redirect to dashboard
     if (!loading && user && subscriptionSuccess) {
       const timer = setTimeout(() => {
-        navigate("/dashboard");
+        navigate(postAuthTarget);
       }, 3000);
       return () => clearTimeout(timer);
     }
     
     // If user is logged in (not during subscription/verification flow), redirect to dashboard
     if (!loading && user && viewMode !== "plan-selection" && viewMode !== "subscription-success" && viewMode !== "email-verification") {
-      navigate("/dashboard");
+      navigate(postAuthTarget);
     }
   }, [user, loading, navigate, viewMode, subscriptionSuccess]);
 
@@ -584,7 +584,7 @@ const FreelancerAuth = () => {
       }
 
       toast({ title: "Lösenordet är återställt", description: "Du är nu inloggad." });
-      navigate("/dashboard");
+      navigate(postAuthTarget);
     } finally {
       setIsResettingPassword(false);
     }
