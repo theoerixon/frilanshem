@@ -211,7 +211,7 @@ export default function PremiumMapDashboard({
                       <SelectTrigger className="w-full bg-background border-border text-foreground focus:ring-1 focus:ring-primary focus:ring-offset-0">
                         <SelectValue placeholder="Välj kategori" />
                       </SelectTrigger>
-                      <SelectContent className="bg-popover z-50 max-h-[400px]">
+                      <SelectContent position="popper" side="bottom" sideOffset={6} avoidCollisions={false} className="bg-popover z-50 max-h-[min(400px,var(--radix-select-content-available-height))]">
                         {myCategories.length > 0 && (
                           <SelectItem value={CATEGORY_MINE}>
                             <span className="inline-flex items-center gap-2">
@@ -266,7 +266,7 @@ export default function PremiumMapDashboard({
                         <SelectTrigger className="w-full bg-background border-border text-foreground focus:ring-1 focus:ring-primary focus:ring-offset-0">
                           <SelectValue placeholder="Välj län" />
                         </SelectTrigger>
-                        <SelectContent className="bg-popover z-50">
+                        <SelectContent position="popper" side="bottom" sideOffset={6} avoidCollisions={false} className="bg-popover z-50 max-h-[min(320px,var(--radix-select-content-available-height))]">
                           {counties.map((county) => (
                             <SelectItem key={county.id} value={county.id}>{county.name}</SelectItem>
                           ))}
@@ -284,7 +284,7 @@ export default function PremiumMapDashboard({
                           <SelectTrigger className="w-full bg-background border-border text-foreground focus:ring-1 focus:ring-primary focus:ring-offset-0">
                             <SelectValue placeholder="Välj kommun" />
                           </SelectTrigger>
-                          <SelectContent className="bg-popover z-50">
+                          <SelectContent position="popper" side="bottom" sideOffset={6} avoidCollisions={false} className="bg-popover z-50 max-h-[min(320px,var(--radix-select-content-available-height))]">
                             {availableMunicipalities.map((m) => (
                               <SelectItem key={m.id} value={m.id}>{m.name}</SelectItem>
                             ))}
@@ -300,7 +300,7 @@ export default function PremiumMapDashboard({
                           <SelectTrigger className="w-full bg-background border-border text-foreground focus:ring-1 focus:ring-primary focus:ring-offset-0">
                             <SelectValue placeholder="Välj stad" />
                           </SelectTrigger>
-                          <SelectContent className="bg-popover z-50">
+                          <SelectContent position="popper" side="bottom" sideOffset={6} avoidCollisions={false} className="bg-popover z-50 max-h-[min(320px,var(--radix-select-content-available-height))]">
                             {availableCities.map((city) => (
                               <SelectItem key={city} value={city}>{city}</SelectItem>
                             ))}
