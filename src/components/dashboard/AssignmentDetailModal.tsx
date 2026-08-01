@@ -82,7 +82,7 @@ function DetailRow({
   value: string;
 }) {
   return (
-    <div className="flex items-start gap-3 py-3">
+    <div className="flex items-start gap-3 py-3.5">
       <Icon className="w-4 h-4 mt-0.5 text-muted-foreground shrink-0" strokeWidth={1.75} />
       <p className="text-[13px] text-muted-foreground shrink-0 w-[92px]">{label}</p>
       <p className="text-[14px] text-foreground leading-snug flex-1 min-w-0 text-right">{value}</p>
@@ -148,37 +148,37 @@ export default function AssignmentDetailModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg max-h-[90dvh] p-0 rounded-2xl bg-card border-border overflow-hidden flex flex-col gap-0">
+      <DialogContent className="sm:max-w-lg max-h-[90dvh] p-0 rounded-[28px] bg-[#F5F5F7] dark:bg-[#F5F5F7] border border-white/60 shadow-2xl shadow-black/40 overflow-hidden flex flex-col gap-0">
         <div className="overflow-y-auto flex-1">
           {/* Header */}
-          <div className="px-6 pt-7 pb-5">
+          <div className="px-6 pt-8 pb-6 bg-[#F5F5F7]">
             <DialogHeader className="space-y-3 text-left sm:text-left">
-              <span className="inline-flex w-fit items-center gap-1.5 px-2.5 py-1 bg-muted/60 text-muted-foreground text-[11px] font-medium rounded-full">
+              <span className="inline-flex w-fit items-center gap-1.5 px-3 py-1.5 bg-black/5 text-black/60 text-[11px] font-semibold rounded-full">
                 <Tag className="w-3 h-3" strokeWidth={2} />
                 {categoryLabel}
               </span>
-              <DialogTitle className="text-[22px] sm:text-[26px] font-semibold text-foreground leading-tight tracking-tight">
+              <DialogTitle className="text-[22px] sm:text-[26px] font-semibold text-[#0F0F10] leading-tight tracking-tight">
                 {assignment.title}
               </DialogTitle>
             </DialogHeader>
 
-            <div className="flex items-center gap-2.5 mt-4">
+            <div className="flex items-center gap-3 mt-5">
               <span
                 className={cn(
-                  "flex items-center justify-center w-8 h-8 rounded-full shrink-0",
-                  isCompany ? "bg-blue-500/10" : "bg-emerald-500/10"
+                  "flex items-center justify-center w-10 h-10 rounded-full shrink-0",
+                  isCompany ? "bg-[#0F0F10]/8" : "bg-[#0F0F10]/8"
                 )}
               >
                 <RequesterIcon
-                  className={cn("w-4 h-4", isCompany ? "text-blue-400" : "text-emerald-400")}
+                  className={cn("w-5 h-5", isCompany ? "text-[#0F0F10]/80" : "text-[#0F0F10]/80")}
                   strokeWidth={2}
                 />
               </span>
               <div className="min-w-0">
-                <p className="text-[14px] font-medium text-foreground truncate">
+                <p className="text-[15px] font-semibold text-[#0F0F10] truncate">
                   {assignment.company_name}
                 </p>
-                <p className="text-[12px] text-muted-foreground truncate">
+                <p className="text-[12px] text-black/50 truncate">
                   {isCompany ? "Företag" : "Privatperson"}
                   {isCompany && assignment.contact_person ? ` · ${assignment.contact_person}` : ""}
                 </p>
@@ -187,27 +187,27 @@ export default function AssignmentDetailModal({
           </div>
 
           {/* Key facts */}
-          <div className="px-6">
+          <div className="px-6 pb-6 bg-[#F5F5F7]">
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-2xl bg-emerald-500/[0.07] border border-emerald-500/25 px-4 py-3.5">
-                <div className="flex items-center gap-1.5 text-emerald-400/90 mb-1.5">
+              <div className="rounded-2xl bg-white border border-black/5 px-4 py-4 shadow-sm">
+                <div className="flex items-center gap-1.5 text-[#0F0F10]/60 mb-2">
                   <Banknote className="w-3.5 h-3.5" strokeWidth={1.75} />
                   <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em]">
                     Ersättning
                   </span>
                 </div>
-                <p className="text-[16px] font-semibold text-foreground leading-snug">
+                <p className="text-[17px] font-bold text-[#0F0F10] leading-snug">
                   {assignment.budget_range ? formatBudget(assignment.budget_range) : "Ej angiven"}
                 </p>
               </div>
-              <div className="rounded-2xl bg-sky-500/[0.07] border border-sky-500/25 px-4 py-3.5">
-                <div className="flex items-center gap-1.5 text-sky-400/90 mb-1.5">
+              <div className="rounded-2xl bg-white border border-black/5 px-4 py-4 shadow-sm">
+                <div className="flex items-center gap-1.5 text-[#0F0F10]/60 mb-2">
                   <Timer className="w-3.5 h-3.5" strokeWidth={1.75} />
                   <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em]">
                     Tidsram
                   </span>
                 </div>
-                <p className="text-[16px] font-semibold text-foreground leading-snug">
+                <p className="text-[17px] font-bold text-[#0F0F10] leading-snug">
                   {timelineLabel}
                 </p>
               </div>
@@ -215,24 +215,24 @@ export default function AssignmentDetailModal({
           </div>
 
           {/* Content */}
-          <div className="px-6 pt-5 pb-6 space-y-5">
+          <div className="px-6 pt-6 pb-8 space-y-6 bg-[#FAFAFA]">
             <div>
-              <p className="text-[10.5px] font-medium uppercase tracking-[0.14em] text-muted-foreground/80 mb-2">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-black/40 mb-2">
                 Beskrivning
               </p>
-              <p className="text-[15px] text-foreground/90 leading-relaxed whitespace-pre-wrap">
+              <p className="text-[15px] text-[#0F0F10]/85 leading-relaxed whitespace-pre-wrap">
                 {assignment.description}
               </p>
             </div>
 
-            <div className="rounded-2xl border border-border/70 bg-muted/20 px-4 divide-y divide-border/50">
+            <div className="rounded-2xl border border-black/5 bg-white px-4 divide-y divide-black/[0.06]">
               {rows.map((r) => (
                 <DetailRow key={r.label} icon={r.icon} label={r.label} value={r.value} />
               ))}
             </div>
 
             {assignment.status === "pending" && (
-              <div className="flex items-start gap-2.5 rounded-xl bg-muted/25 border border-border/50 px-3.5 py-3 text-[12.5px] text-muted-foreground">
+              <div className="flex items-start gap-2.5 rounded-2xl bg-[#0F0F10]/[0.03] border border-black/5 px-3.5 py-3 text-[12.5px] text-black/55">
                 <Info className="w-4 h-4 shrink-0 mt-px" strokeWidth={1.75} />
                 <span className="leading-snug">Kontaktuppgifter delas när du accepterat uppdraget.</span>
               </div>
@@ -242,22 +242,22 @@ export default function AssignmentDetailModal({
 
         {/* Sticky footer */}
         {assignment.status === "pending" && (
-          <div className="border-t border-border bg-background/95 backdrop-blur px-6 py-4 space-y-3">
+          <div className="border-t border-black/5 bg-[#F5F5F7]/95 backdrop-blur px-6 py-5 space-y-3">
             {cantAcceptReason && (
-              <div className="flex items-start gap-2.5 rounded-xl bg-destructive/10 border border-destructive/30 px-3.5 py-3">
-                <AlertTriangle className="w-4 h-4 text-destructive shrink-0 mt-px" strokeWidth={2} />
-                <p className="text-[12.5px] text-destructive leading-snug font-medium">{cantAcceptReason}</p>
+              <div className="flex items-start gap-2.5 rounded-2xl bg-[#fff0f0] border border-[#ffcece] px-3.5 py-3">
+                <AlertTriangle className="w-4 h-4 text-[#d32f2f] shrink-0 mt-px" strokeWidth={2} />
+                <p className="text-[12.5px] text-[#d32f2f] leading-snug font-medium">{cantAcceptReason}</p>
               </div>
             )}
             <Button
               onClick={handleAccept}
               disabled={!!cantAcceptReason}
-              className="w-full h-12 rounded-xl text-[14px] font-semibold bg-emerald-600 hover:bg-emerald-600/90 text-white shadow-lg shadow-emerald-600/20 disabled:opacity-50 disabled:shadow-none disabled:bg-muted disabled:text-muted-foreground"
+              className="w-full h-12 rounded-2xl text-[14px] font-semibold bg-[#0F0F10] hover:bg-[#0F0F10]/85 text-white shadow-lg shadow-black/10 disabled:opacity-50 disabled:shadow-none disabled:bg-black/20 disabled:text-black/40"
             >
               <CheckCircle2 className="w-4 h-4 mr-2" strokeWidth={2.25} />
               Godkänn uppdraget
             </Button>
-            <p className="text-[11px] text-center text-muted-foreground/80 leading-relaxed">
+            <p className="text-[11px] text-center text-black/45 leading-relaxed">
               Genom att ta dig an uppdraget binder du dig till det. Ingen annan kan ta det.
             </p>
           </div>
