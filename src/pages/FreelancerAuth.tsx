@@ -47,11 +47,6 @@ const FreelancerAuth = () => {
   const subscriptionSuccess = searchParams.get("subscription_success") === "true";
   const subscriptionPlan = searchParams.get("plan");
   const modeParam = searchParams.get("mode");
-  const nextParamRaw = searchParams.get("next");
-  // Only allow same-origin relative paths.
-  const nextPath =
-    nextParamRaw && /^\/(?!\/)/.test(nextParamRaw) ? nextParamRaw : null;
-  const postAuthTarget = nextPath ?? "/dashboard";
 
   const getInitialViewMode = (): ViewMode => {
     if (subscriptionSuccess) return "subscription-success";
@@ -136,14 +131,14 @@ const FreelancerAuth = () => {
     // If user is logged in and subscription is successful, redirect to dashboard
     if (!loading && user && subscriptionSuccess) {
       const timer = setTimeout(() => {
-        navigate(postAuthTarget);
+        navigate("/dashboard");
       }, 3000);
       return () => clearTimeout(timer);
     }
     
     // If user is logged in (not during subscription/verification flow), redirect to dashboard
     if (!loading && user && viewMode !== "plan-selection" && viewMode !== "subscription-success" && viewMode !== "email-verification") {
-      navigate(postAuthTarget);
+      navigate("/dashboard");
     }
   }, [user, loading, navigate, viewMode, subscriptionSuccess]);
 
@@ -584,7 +579,7 @@ const FreelancerAuth = () => {
       }
 
       toast({ title: "Lösenordet är återställt", description: "Du är nu inloggad." });
-      navigate(postAuthTarget);
+      navigate("/dashboard");
     } finally {
       setIsResettingPassword(false);
     }
