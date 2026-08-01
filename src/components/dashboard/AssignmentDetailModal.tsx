@@ -242,11 +242,11 @@ export default function AssignmentDetailModal({
 
         {/* Sticky footer */}
         {assignment.status === "pending" && (
-          <div className="border-t border-border/60 bg-card/95 backdrop-blur px-6 py-4 space-y-2.5">
+          <div className="border-t border-border bg-background/95 backdrop-blur px-6 py-4 space-y-3">
             {cantAcceptReason && (
-              <div className="flex items-start gap-2.5">
-                <AlertTriangle className="w-4 h-4 text-destructive shrink-0 mt-0.5" strokeWidth={1.75} />
-                <p className="text-[12.5px] text-destructive leading-snug">{cantAcceptReason}</p>
+              <div className="flex items-start gap-2.5 rounded-xl bg-destructive/10 border border-destructive/30 px-3.5 py-3">
+                <AlertTriangle className="w-4 h-4 text-destructive shrink-0 mt-px" strokeWidth={2} />
+                <p className="text-[12.5px] text-destructive leading-snug font-medium">{cantAcceptReason}</p>
               </div>
             )}
             <Button
