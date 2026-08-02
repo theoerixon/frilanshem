@@ -363,6 +363,20 @@ const Dashboard = () => {
         });
       }
     } else {
+      // Optimistiskt: flytta uppdraget direkt från "Sök" till "Mina uppdrag"
+      setAssignments((prev) =>
+        prev.map((a) =>
+          a.id === assignmentId
+            ? { ...a, status: "accepted", assigned_freelancer_id: profile.id }
+            : a
+        )
+      );
+      setNewAssignmentIds((prev) => {
+        const next = new Set(prev);
+        next.delete(assignmentId);
+        return next;
+      });
+
       await supabase.rpc("increment_assignment_usage", { p_freelancer_id: profile.id });
 
       // Notify both parties with contact info (fire-and-forget)
