@@ -47,6 +47,7 @@ interface Assignment {
   timeline: string | null;
   requester_type: string | null;
   status: string;
+  assigned_freelancer_id?: string | null;
   created_at: string;
   county: string | null;
   municipality: string | null;
@@ -362,6 +363,20 @@ const Dashboard = () => {
         });
       }
     } else {
+      // Optimistiskt: flytta uppdraget direkt från "Sök" till "Mina uppdrag"
+      setAssignments((prev) =>
+        prev.map((a) =>
+          a.id === assignmentId
+            ? { ...a, status: "accepted", assigned_freelancer_id: profile.id }
+            : a
+        )
+      );
+      setNewAssignmentIds((prev) => {
+        const next = new Set(prev);
+        next.delete(assignmentId);
+        return next;
+      });
+
       await supabase.rpc("increment_assignment_usage", { p_freelancer_id: profile.id });
 
       // Notify both parties with contact info (fire-and-forget)
@@ -419,9 +434,15 @@ const Dashboard = () => {
 
   const verifiedCategories = categories.filter((c) => c.is_verified);
   const pendingCategories = categories.filter((c) => !c.is_verified);
-  const pendingAssignments = assignments.filter((a) => a.status === "pending");
-  const acceptedAssignments = assignments.filter((a) => a.status === "accepted");
-  const completedAssignments = assignments.filter((a) => a.status === "completed");
+  const pendingAssignments = assignments.filter(
+    (a) => a.status === "pending" && !a.assigned_freelancer_id
+  );
+  const acceptedAssignments = assignments.filter(
+    (a) => a.status === "accepted" && a.assigned_freelancer_id === profile.id
+  );
+  const completedAssignments = assignments.filter(
+    (a) => a.status === "completed" && a.assigned_freelancer_id === profile.id
+  );
   const hasIncompleteAssignment = acceptedAssignments.length > 0;
 
   return (
