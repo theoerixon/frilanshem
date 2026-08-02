@@ -705,30 +705,13 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                 </button>
               </div>
 
-              {/* Scrollable area: header + content */}
+              {/* Scrollable area: every step is vertically centered when it fits,
+                  while long steps remain fully scrollable on short screens. */}
               <div
                 ref={scrollRef}
                 className="flex-1 overflow-y-auto overscroll-contain"
                 style={{ minHeight: 0, WebkitOverflowScrolling: 'touch' }}
               >
-                {/* Step header */}
-                <div className="px-6 pt-2 pb-3">
-                  <AnimatePresence mode="wait" initial={false} custom={direction}>
-                    <motion.div
-                      key={currentStep}
-                      custom={direction}
-                      initial={{ opacity: 0, x: direction * 40 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: direction * -40 }}
-                      transition={{ type: "spring", stiffness: 400, damping: 35, mass: 0.8 }}
-                    >
-                      <h2 className="text-xl font-semibold">{step.title}</h2>
-                      <p className="text-muted-foreground text-sm mt-0.5">{step.subtitle}</p>
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-
-                {/* Step content */}
                 <AnimatePresence mode="wait" initial={false} custom={direction}>
                   <motion.div
                     key={currentStep}
@@ -737,15 +720,22 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: direction * -60 }}
                     transition={{ type: "spring", stiffness: 400, damping: 35, mass: 0.8 }}
-                    className="px-6 pb-6"
+                    className="min-h-full flex px-6 py-6 sm:px-8 sm:py-8"
                   >
-                    {step.isSummary ? (
-                      <div className="pt-1">{renderSummary()}</div>
-                    ) : (
-                      <div className="py-2 max-w-sm mx-auto w-full">
-                        {step.fields.map(f => <div key={f}>{renderMobileField(f)}</div>)}
+                    <div className={`w-full mx-auto my-auto ${step.isSummary ? "max-w-lg" : "max-w-sm"}`}>
+                      <div className="text-center mb-6 sm:mb-8">
+                        <h2 className="text-xl sm:text-2xl font-semibold leading-tight">{step.title}</h2>
+                        <p className="text-muted-foreground text-sm sm:text-base mt-1.5">{step.subtitle}</p>
                       </div>
-                    )}
+
+                      {step.isSummary ? (
+                        renderSummary()
+                      ) : (
+                        <div className="w-full space-y-4">
+                          {step.fields.map(f => <div key={f}>{renderMobileField(f)}</div>)}
+                        </div>
+                      )}
+                    </div>
                   </motion.div>
                 </AnimatePresence>
               </div>
