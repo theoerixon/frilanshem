@@ -122,8 +122,10 @@ const Dashboard = () => {
   const scrollDashboardToTop = () => {
     if (typeof window === "undefined") return;
     const jump = () => {
-      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-      if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
+      // `auto` inherits the global smooth-scroll rule and could leave mobile
+      // browsers between positions while a tab transition was running.
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+      document.scrollingElement?.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
       document.documentElement.scrollTop = 0;
       document.body.scrollTop = 0;
     };
@@ -133,7 +135,7 @@ const Dashboard = () => {
       requestAnimationFrame(jump);
     });
     // Cover the tab exit/enter animation window
-    [80, 200, 380].forEach((ms) => window.setTimeout(jump, ms));
+    [80, 220, 500, 900].forEach((ms) => window.setTimeout(jump, ms));
   };
 
   const handleTabChange = (tab: TabType) => {
@@ -149,7 +151,7 @@ const Dashboard = () => {
   // Safety net: whenever the rendered tab changes, force the view to the top
   useLayoutEffect(() => {
     scrollDashboardToTop();
-  }, [activeTab]);
+  }, [activeTab, profile?.id]);
 
 
   useEffect(() => {
