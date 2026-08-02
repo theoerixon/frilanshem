@@ -148,7 +148,7 @@ export default function AssignmentDetailModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg max-h-[90dvh] p-0 rounded-2xl bg-card border-border overflow-hidden flex flex-col gap-0">
+      <DialogContent className="sm:max-w-lg max-h-[90dvh] p-0 rounded-2xl bg-background border-border overflow-hidden flex flex-col gap-0">
         <div className="overflow-y-auto flex-1">
           {/* Header */}
           <div className="px-6 pt-7 pb-5">
@@ -242,7 +242,7 @@ export default function AssignmentDetailModal({
 
         {/* Sticky footer */}
         {assignment.status === "pending" && (
-          <div className="border-t border-border bg-background/95 backdrop-blur px-6 py-4 space-y-3">
+          <div className="bg-background px-6 pt-1 pb-5 space-y-3">
             {cantAcceptReason && (
               <div className="flex items-start gap-2.5 rounded-xl bg-destructive/10 border border-destructive/30 px-3.5 py-3">
                 <AlertTriangle className="w-4 h-4 text-destructive shrink-0 mt-px" strokeWidth={2} />
@@ -252,7 +252,7 @@ export default function AssignmentDetailModal({
             <Button
               onClick={handleAccept}
               disabled={!!cantAcceptReason}
-              className="w-full h-12 rounded-xl text-[14px] font-semibold bg-emerald-600 hover:bg-emerald-600/90 text-white shadow-lg shadow-emerald-600/20 disabled:opacity-50 disabled:shadow-none disabled:bg-muted disabled:text-muted-foreground"
+              className="w-full h-12 rounded-xl text-[14px] font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/25 transition-colors disabled:opacity-60 disabled:shadow-none disabled:bg-emerald-600/50 disabled:text-white/70"
             >
               <CheckCircle2 className="w-4 h-4 mr-2" strokeWidth={2.25} />
               Godkänn uppdraget
