@@ -117,6 +117,17 @@ const Dashboard = () => {
   const [newAssignmentIds, setNewAssignmentIds] = useState<Set<string>>(new Set());
   const knownAssignmentIdsRef = useRef<Set<string>>(new Set());
   const notificationSoundRef = useRef<HTMLAudioElement | null>(null);
+  const [showWelcome, setShowWelcome] = useState(
+    () => typeof window !== "undefined" && sessionStorage.getItem("fh_show_welcome") === "1"
+  );
+
+  useEffect(() => {
+    if (!showWelcome) return;
+    sessionStorage.removeItem("fh_show_welcome");
+    const timer = setTimeout(() => setShowWelcome(false), 2200);
+    return () => clearTimeout(timer);
+  }, [showWelcome]);
+
 
 
   const scrollDashboardToTop = () => {
