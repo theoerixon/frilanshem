@@ -65,10 +65,10 @@ const SubscriptionTab = () => {
 
   if (!subscribed) {
     return (
-      <div className="space-y-6">
-        <div className="text-center mb-2">
-          <h3 className="text-xl font-semibold mb-1 text-[#F5F5F7]">Välj ditt abonnemang</h3>
-          <p className="text-sm text-[#A1A1A6]">Välj den plan som passar dig bäst för att börja ta emot uppdrag.</p>
+      <div className="space-y-8">
+        <div className="text-center mb-2 space-y-2">
+          <h3 className="text-xl font-semibold text-[#F5F5F7]">Välj ditt abonnemang</h3>
+          <p className="text-sm text-[#A1A1A6] max-w-md mx-auto leading-relaxed">Välj den plan som passar dig bäst för att börja ta emot uppdrag.</p>
         </div>
         <SubscriptionPlanCards onSelectPlan={handleSelectPlan} />
       </div>

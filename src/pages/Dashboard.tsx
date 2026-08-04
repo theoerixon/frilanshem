@@ -471,7 +471,7 @@ const Dashboard = () => {
       <div className="min-h-screen bg-[#0F0F10]">
         {/* Premium Header */}
         <header className="sticky top-0 z-50 bg-[#0F0F10]/80 backdrop-blur-xl border-b border-[#2A2A2E]">
-          <div className="container-custom flex items-center justify-between h-16">
+          <div className="container-custom flex items-center justify-between h-[72px] md:h-20">
             <Link to="/" className="flex items-center gap-3 group">
               <img src={logo} alt="Frilanshem" className="h-8 w-8 object-contain transition-transform group-hover:scale-105" />
               <span className="text-lg font-semibold tracking-tight text-[#F5F5F7]">Frilanshem</span>
@@ -500,7 +500,7 @@ const Dashboard = () => {
           </div>
         </header>
 
-        <div className="container-custom py-6 md:py-8">
+        <div className="container-custom pt-8 md:pt-12 pb-10 md:pb-16">
           <AnimatePresence>
             {showWelcome && (
               <GreetingOverlay
@@ -523,7 +523,7 @@ const Dashboard = () => {
               ...(plan === "premium" ? [{ id: "community" as TabType, label: "Gemenskap", icon: MessageSquare }] : []),
             ];
             return (
-              <div className="hidden md:flex gap-1.5 mb-6 p-1.5 bg-[#161618] rounded-2xl border border-[#2A2A2E] shadow-[0_1px_0_rgba(255,255,255,0.04)_inset,0_8px_24px_-12px_rgba(0,0,0,0.6)]">
+              <div className="hidden md:flex gap-1.5 mb-10 p-1.5 bg-[#161618] rounded-2xl border border-[#2A2A2E] shadow-[0_1px_0_rgba(255,255,255,0.04)_inset,0_8px_24px_-12px_rgba(0,0,0,0.6)]">
                 {tabs.map((t) => {
                   const Icon = t.icon;
                   const active = activeTab === t.id;
