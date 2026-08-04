@@ -500,7 +500,7 @@ const Dashboard = () => {
           </div>
         </header>
 
-        <div className="container-custom pt-8 md:pt-12 pb-10 md:pb-16">
+        <main className="mx-auto w-full max-w-7xl px-5 pt-12 pb-12 sm:px-7 md:px-8 md:pt-12 md:pb-16 lg:px-12">
           <AnimatePresence>
             {showWelcome && (
               <GreetingOverlay
@@ -570,6 +570,7 @@ const Dashboard = () => {
           )}
 
           {/* Tab content with animated transitions */}
+          <div className="min-h-[calc(100dvh-12rem)]">
           <AnimatePresence mode="wait" custom={tabDirection}>
             {activeTab === "map" && (
               <motion.div
@@ -776,9 +777,10 @@ const Dashboard = () => {
               </motion.div>
             )}
           </AnimatePresence>
+          </div>
           {/* Bottom padding for mobile nav */}
           <div className="pb-mobile-nav md:hidden" aria-hidden="true" />
-        </div>
+        </main>
 
         {/* Mobile Bottom Navigation */}
         <MobileBottomNav
