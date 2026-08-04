@@ -32,6 +32,8 @@ import NotificationPreferences from "@/components/dashboard/NotificationPreferen
 import SubscriptionGate from "@/components/dashboard/SubscriptionGate";
 
 import MobileBottomNav from "@/components/dashboard/MobileBottomNav";
+import GreetingOverlay from "@/components/GreetingOverlay";
+
 
 interface Assignment {
   id: string;
