@@ -163,7 +163,11 @@ const FreelancerAuth = () => {
         }
 
         const { error } = await signIn(formData.email, formData.password);
+        if (!error) {
+          sessionStorage.setItem("fh_show_welcome", "1");
+        }
         if (error) {
+
           const loginErrorMap: Record<string, string> = {
             "Invalid login credentials": "Felaktig e-post eller lösenord",
             "Email not confirmed": "Bekräfta din e-post först",

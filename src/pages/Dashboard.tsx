@@ -32,6 +32,8 @@ import NotificationPreferences from "@/components/dashboard/NotificationPreferen
 import SubscriptionGate from "@/components/dashboard/SubscriptionGate";
 
 import MobileBottomNav from "@/components/dashboard/MobileBottomNav";
+import GreetingOverlay from "@/components/GreetingOverlay";
+
 
 interface Assignment {
   id: string;
@@ -117,6 +119,17 @@ const Dashboard = () => {
   const [newAssignmentIds, setNewAssignmentIds] = useState<Set<string>>(new Set());
   const knownAssignmentIdsRef = useRef<Set<string>>(new Set());
   const notificationSoundRef = useRef<HTMLAudioElement | null>(null);
+  const [showWelcome, setShowWelcome] = useState(
+    () => typeof window !== "undefined" && sessionStorage.getItem("fh_show_welcome") === "1"
+  );
+
+  useEffect(() => {
+    if (!showWelcome) return;
+    sessionStorage.removeItem("fh_show_welcome");
+    const timer = setTimeout(() => setShowWelcome(false), 2200);
+    return () => clearTimeout(timer);
+  }, [showWelcome]);
+
 
 
   const scrollDashboardToTop = () => {
@@ -488,15 +501,16 @@ const Dashboard = () => {
         </header>
 
         <div className="container-custom py-6 md:py-8">
-          {/* Welcome section - airy on mobile */}
-          <div className="mt-4 md:mt-5 mb-7 md:mb-8">
-            <h1 className="text-2xl md:text-3xl font-semibold mb-1.5 md:mb-2 text-[#F5F5F7] tracking-tight">
-              Välkommen, {profile.full_name.split(" ")[0]}!
-            </h1>
-            <p className="text-[15px] md:text-base text-[#A1A1A6] leading-relaxed">
-              Här kan du hantera dina uppdrag och din profil.
-            </p>
-          </div>
+          <AnimatePresence>
+            {showWelcome && (
+              <GreetingOverlay
+                title={`Välkommen, ${profile.full_name.split(" ")[0]}!`}
+                subtitle="Här kan du hantera dina uppdrag och din profil."
+              />
+            )}
+          </AnimatePresence>
+
+
 
           {/* Desktop Tabs - moved to top for premium navigation */}
           {(() => {
