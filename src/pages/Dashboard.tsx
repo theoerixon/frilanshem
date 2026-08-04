@@ -488,15 +488,16 @@ const Dashboard = () => {
         </header>
 
         <div className="container-custom py-6 md:py-8">
-          {/* Welcome section - airy on mobile */}
-          <div className="mt-4 md:mt-5 mb-7 md:mb-8">
-            <h1 className="text-2xl md:text-3xl font-semibold mb-1.5 md:mb-2 text-[#F5F5F7] tracking-tight">
-              Välkommen, {profile.full_name.split(" ")[0]}!
-            </h1>
-            <p className="text-[15px] md:text-base text-[#A1A1A6] leading-relaxed">
-              Här kan du hantera dina uppdrag och din profil.
-            </p>
-          </div>
+          <AnimatePresence>
+            {showWelcome && (
+              <GreetingOverlay
+                title={`Välkommen, ${profile.full_name.split(" ")[0]}!`}
+                subtitle="Här kan du hantera dina uppdrag och din profil."
+              />
+            )}
+          </AnimatePresence>
+
+
 
           {/* Desktop Tabs - moved to top for premium navigation */}
           {(() => {
