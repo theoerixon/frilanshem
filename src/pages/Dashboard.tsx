@@ -500,7 +500,7 @@ const Dashboard = () => {
           </div>
         </header>
 
-        <div className="container-custom pt-8 md:pt-12 pb-10 md:pb-16 space-y-2">
+        <div className="container-custom pt-8 md:pt-12 pb-10 md:pb-16">
           <AnimatePresence>
             {showWelcome && (
               <GreetingOverlay
