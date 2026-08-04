@@ -523,7 +523,7 @@ const Dashboard = () => {
               ...(plan === "premium" ? [{ id: "community" as TabType, label: "Gemenskap", icon: MessageSquare }] : []),
             ];
             return (
-              <div className="hidden md:flex gap-1.5 mb-6 p-1.5 bg-[#161618] rounded-2xl border border-[#2A2A2E] shadow-[0_1px_0_rgba(255,255,255,0.04)_inset,0_8px_24px_-12px_rgba(0,0,0,0.6)]">
+              <div className="hidden md:flex gap-1.5 mb-10 p-1.5 bg-[#161618] rounded-2xl border border-[#2A2A2E] shadow-[0_1px_0_rgba(255,255,255,0.04)_inset,0_8px_24px_-12px_rgba(0,0,0,0.6)]">
                 {tabs.map((t) => {
                   const Icon = t.icon;
                   const active = activeTab === t.id;
