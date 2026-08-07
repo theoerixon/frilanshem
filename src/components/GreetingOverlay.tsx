@@ -15,9 +15,11 @@ const GreetingOverlay = ({ title, subtitle }: GreetingOverlayProps) => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-0 z-[200] flex items-center justify-center bg-[#0F0F10] px-6"
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      // pointer-events-none so a fading overlay can never swallow taps
+      className="pointer-events-none fixed inset-0 z-[200] flex items-center justify-center bg-[#0F0F10] px-6"
     >
+
       {/* Soft radial glow */}
       <div
         aria-hidden

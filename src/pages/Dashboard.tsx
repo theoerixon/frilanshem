@@ -1,7 +1,6 @@
 import { useEffect, useLayoutEffect, useState, useRef, useMemo } from "react";
 import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import PageTransition from "@/components/PageTransition";
 import SEO from "@/components/SEO";
 import {
   User,
@@ -78,28 +77,19 @@ const CATEGORY_LABELS: Record<string, string> = (() => {
 const TAB_ORDER: TabType[] = ["map", "assignments", "archive", "profile", "subscription", "community"];
 
 const tabTransitionVariants = {
-  enter: (direction: number) => ({
-    opacity: 0,
-    x: direction > 0 ? 24 : -24,
-    scale: 0.98,
-  }),
-  center: {
-    opacity: 1,
-    x: 0,
-    scale: 1,
-  },
-  exit: (direction: number) => ({
-    opacity: 0,
-    x: direction > 0 ? -24 : 24,
-    scale: 0.98,
-  }),
+  // Opacity-only + tiny vertical offset: no scale/x, which caused repaint
+  // jank and horizontal flicker on mobile with long lists.
+  enter: { opacity: 0, y: 6 },
+  center: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: -4 },
 };
 
 const tabTransition = {
   type: "tween" as const,
-  ease: [0.25, 0.46, 0.45, 0.94] as [number, number, number, number],
-  duration: 0.28,
+  ease: [0.22, 1, 0.36, 1] as [number, number, number, number],
+  duration: 0.22,
 };
+
 
 type TabType = "map" | "assignments" | "archive" | "profile" | "subscription" | "community";
 
@@ -126,30 +116,43 @@ const Dashboard = () => {
   useEffect(() => {
     if (!showWelcome) return;
     sessionStorage.removeItem("fh_show_welcome");
-    const timer = setTimeout(() => setShowWelcome(false), 2200);
-    return () => clearTimeout(timer);
+    // Freeze the page underneath so nothing scrolls/reflows behind the overlay.
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.scrollTo(0, 0);
+    const timer = window.setTimeout(() => setShowWelcome(false), 1900);
+    return () => {
+      window.clearTimeout(timer);
+      document.body.style.overflow = prevOverflow;
+    };
   }, [showWelcome]);
 
+  const scrollTimersRef = useRef<number[]>([]);
 
+  useEffect(() => () => {
+    scrollTimersRef.current.forEach((id) => window.clearTimeout(id));
+  }, []);
 
   const scrollDashboardToTop = () => {
     if (typeof window === "undefined") return;
+    // Clear pending jumps so overlapping tab switches never fight each other
+    scrollTimersRef.current.forEach((id) => window.clearTimeout(id));
+    scrollTimersRef.current = [];
+
     const jump = () => {
       // `auto` inherits the global smooth-scroll rule and could leave mobile
       // browsers between positions while a tab transition was running.
       window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
-      document.scrollingElement?.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
       document.documentElement.scrollTop = 0;
       document.body.scrollTop = 0;
     };
     jump();
-    requestAnimationFrame(() => {
-      jump();
-      requestAnimationFrame(jump);
-    });
-    // Cover the tab exit/enter animation window
-    [80, 220, 500, 900].forEach((ms) => window.setTimeout(jump, ms));
+    requestAnimationFrame(jump);
+    // One short follow-up covers the enter animation; longer timers used to
+    // hijack the scroll position while the user was already interacting.
+    scrollTimersRef.current.push(window.setTimeout(jump, 120));
   };
+
 
   const handleTabChange = (tab: TabType) => {
     const oldIndex = TAB_ORDER.indexOf(prevTabRef.current);
@@ -461,16 +464,33 @@ const Dashboard = () => {
   const hasIncompleteAssignment = acceptedAssignments.length > 0;
 
   return (
-    <PageTransition>
+    // Opacity-only wrapper: a transformed ancestor would break `position: fixed`
+    // for the sticky header and the mobile bottom nav (untappable buttons).
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+    >
+
       <SEO
         title="Min dashboard"
         description="Hantera ditt frilansarkonto, uppdrag, profil och prenumeration på Frilanshem."
         canonical="/dashboard"
         noindex
       />
+      <AnimatePresence>
+        {showWelcome && (
+          <GreetingOverlay
+            title={`Välkommen, ${profile.full_name.split(" ")[0]}!`}
+            subtitle="Här kan du hantera dina uppdrag och din profil."
+          />
+        )}
+      </AnimatePresence>
+
       <div className="min-h-screen bg-[#0F0F10]">
         {/* Premium Header */}
-        <header className="sticky top-0 z-50 bg-[#0F0F10]/80 backdrop-blur-xl border-b border-[#2A2A2E]">
+        <header className="sticky top-0 z-40 bg-[#0F0F10]/80 backdrop-blur-xl border-b border-[#2A2A2E]">
           <div className="container-custom flex items-center justify-between h-[72px] md:h-20">
             <Link to="/" className="flex items-center gap-3 group">
               <img src={logo} alt="Frilanshem" className="h-8 w-8 object-contain transition-transform group-hover:scale-105" />
@@ -501,14 +521,7 @@ const Dashboard = () => {
         </header>
 
         <main className="mx-auto w-full max-w-7xl px-5 pt-12 pb-12 sm:px-7 md:px-8 md:pt-12 md:pb-16 lg:px-12">
-          <AnimatePresence>
-            {showWelcome && (
-              <GreetingOverlay
-                title={`Välkommen, ${profile.full_name.split(" ")[0]}!`}
-                subtitle="Här kan du hantera dina uppdrag och din profil."
-              />
-            )}
-          </AnimatePresence>
+
 
 
 
@@ -790,7 +803,7 @@ const Dashboard = () => {
           pendingCount={acceptedAssignments.length}
         />
       </div>
-    </PageTransition>
+    </motion.div>
   );
 };
 
