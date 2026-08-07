@@ -650,7 +650,7 @@ const FreelancerAuth = () => {
           <div className="w-full max-w-md">
             {/* Logo */}
             <div className="flex justify-center mb-8">
-              <img src={logo} alt="Frilanshem" className="h-12 w-auto" />
+              <img src={logo} alt="Frilanshem logotyp" className="h-12 w-auto" />
             </div>
 
             {/* Title */}
@@ -732,6 +732,7 @@ const FreelancerAuth = () => {
                     <button
                       type="button"
                       onClick={() => setShowResetPassword(!showResetPassword)}
+                      aria-label={showResetPassword ? "Dölj lösenord" : "Visa lösenord"}
                       className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                     >
                       {showResetPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
@@ -1032,6 +1033,7 @@ const FreelancerAuth = () => {
                         <button
                           type="button"
                           onClick={() => setShowPassword(!showPassword)}
+                          aria-label={showPassword ? "Dölj lösenord" : "Visa lösenord"}
                           className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                         >
                           {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
