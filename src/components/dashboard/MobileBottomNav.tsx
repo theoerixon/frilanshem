@@ -71,6 +71,9 @@ const MobileBottomNav = ({ activeTab, onTabChange, showCommunity, pendingCount }
       </div>
     </nav>
   );
+
+  if (typeof document === "undefined") return null;
+  return createPortal(nav, document.body);
 };
 
 export default MobileBottomNav;
