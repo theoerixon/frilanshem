@@ -465,7 +465,15 @@ const Dashboard = () => {
   const hasIncompleteAssignment = acceptedAssignments.length > 0;
 
   return (
-    <PageTransition>
+    // Opacity-only wrapper: a transformed ancestor would break `position: fixed`
+    // for the sticky header and the mobile bottom nav (untappable buttons).
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+    >
+
       <SEO
         title="Min dashboard"
         description="Hantera ditt frilansarkonto, uppdrag, profil och prenumeration på Frilanshem."
