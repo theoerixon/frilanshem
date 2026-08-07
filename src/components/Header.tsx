@@ -170,14 +170,6 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
                   </div>
                 ) : (
                 <div className="space-y-3">
-                    <nav className="grid grid-cols-2 gap-2 pb-3 border-b border-border/30">
-                      <Link to="/" onClick={closeMobileMenu} className="flex items-center justify-center h-11 text-sm font-medium text-foreground/80 rounded-xl hover:bg-secondary/50 transition-all duration-200">Hem</Link>
-                      <Link to="/for-frilansare" onClick={closeMobileMenu} className="flex items-center justify-center h-11 text-sm font-medium text-foreground/80 rounded-xl hover:bg-secondary/50 transition-all duration-200">För frilansare</Link>
-                      <Link to="/om-oss" onClick={closeMobileMenu} className="flex items-center justify-center h-11 text-sm font-medium text-foreground/80 rounded-xl hover:bg-secondary/50 transition-all duration-200">Om oss</Link>
-                      <Link to="/foretagsinformation" onClick={closeMobileMenu} className="flex items-center justify-center h-11 text-sm font-medium text-foreground/80 rounded-xl hover:bg-secondary/50 transition-all duration-200">Företagsinformation</Link>
-                      <Link to="/#kontakt" onClick={closeMobileMenu} className="col-span-2 flex items-center justify-center h-11 text-sm font-medium text-foreground/80 rounded-xl hover:bg-secondary/50 transition-all duration-200">Kontakt</Link>
-                    </nav>
-
                     <motion.div
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -188,6 +180,7 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
                         onClick={closeMobileMenu}
                         className="w-full flex items-center justify-center gap-2 h-12 text-sm font-medium bg-foreground text-background rounded-xl hover:bg-foreground/90 transition-all duration-200"
                       >
+                        <LogIn className="w-4 h-4" />
                         Logga in
                       </Link>
                     </motion.div>
