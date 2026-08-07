@@ -54,52 +54,68 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center gap-3">
-            {user && profile ? (
-              <button
-                onClick={handleDashboardClick}
-                className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors duration-200"
+          <div className="flex items-center gap-2 md:gap-3">
+            <motion.div
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ type: "spring", stiffness: 400, damping: 20 }}
+            >
+              <Link
+                to="/#kontakt"
+                onClick={closeMobileMenu}
+                className="inline-flex items-center justify-center h-9 md:h-10 px-3 md:px-5 text-sm font-medium border border-border/50 text-foreground/80 rounded-full transition-all duration-200 hover:bg-secondary/60 hover:border-border hover:text-foreground"
               >
-                <Avatar className="h-8 w-8 border border-border">
-                  <AvatarImage src={profile.avatar_url || undefined} alt={profile.full_name} />
-                  <AvatarFallback className="bg-secondary text-foreground text-xs">
-                    {getInitials(profile.full_name)}
-                  </AvatarFallback>
-                </Avatar>
-                <span className="max-w-[120px] truncate">{profile.full_name}</span>
-              </button>
-            ) : (
-              <>
-                <Link
-                  to="/frilansare/logga-in"
-                  className="inline-flex items-center justify-center h-10 px-5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors duration-200"
-                >
-                  Logga in
-                </Link>
-                <motion.div
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 20 }}
-                >
-                  <Link
-                    to="/frilansare/logga-in?mode=signup"
-                    className="inline-flex items-center justify-center h-10 px-5 text-sm font-medium bg-foreground text-background rounded-full transition-all duration-200 hover:bg-foreground/90 hover:shadow-[0_4px_20px_rgba(255,255,255,0.12)]"
-                  >
-                    Skapa konto
-                  </Link>
-                </motion.div>
-              </>
-            )}
-          </div>
+                Kontakta oss
+              </Link>
+            </motion.div>
 
-          {/* Mobile menu button */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-2 text-foreground z-[110] relative"
-            aria-label="Toggle menu"
-          >
-            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+            <div className="hidden md:flex items-center gap-3">
+              {user && profile ? (
+                <button
+                  onClick={handleDashboardClick}
+                  className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors duration-200"
+                >
+                  <Avatar className="h-8 w-8 border border-border">
+                    <AvatarImage src={profile.avatar_url || undefined} alt={profile.full_name} />
+                    <AvatarFallback className="bg-secondary text-foreground text-xs">
+                      {getInitials(profile.full_name)}
+                    </AvatarFallback>
+                  </Avatar>
+                  <span className="max-w-[120px] truncate">{profile.full_name}</span>
+                </button>
+              ) : (
+                <>
+                  <Link
+                    to="/frilansare/logga-in"
+                    className="inline-flex items-center justify-center h-10 px-5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors duration-200"
+                  >
+                    Logga in
+                  </Link>
+                  <motion.div
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                  >
+                    <Link
+                      to="/frilansare/logga-in?mode=signup"
+                      className="inline-flex items-center justify-center h-10 px-5 text-sm font-medium bg-foreground text-background rounded-full transition-all duration-200 hover:bg-foreground/90 hover:shadow-[0_4px_20px_rgba(255,255,255,0.12)]"
+                    >
+                      Skapa konto
+                    </Link>
+                  </motion.div>
+                </>
+              )}
+            </div>
+
+            {/* Mobile menu button */}
+            <button
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="md:hidden p-2 text-foreground z-[110] relative"
+              aria-label="Toggle menu"
+            >
+              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
         </div>
       </header>
 
