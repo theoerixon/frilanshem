@@ -78,28 +78,19 @@ const CATEGORY_LABELS: Record<string, string> = (() => {
 const TAB_ORDER: TabType[] = ["map", "assignments", "archive", "profile", "subscription", "community"];
 
 const tabTransitionVariants = {
-  enter: (direction: number) => ({
-    opacity: 0,
-    x: direction > 0 ? 24 : -24,
-    scale: 0.98,
-  }),
-  center: {
-    opacity: 1,
-    x: 0,
-    scale: 1,
-  },
-  exit: (direction: number) => ({
-    opacity: 0,
-    x: direction > 0 ? -24 : 24,
-    scale: 0.98,
-  }),
+  // Opacity-only + tiny vertical offset: no scale/x, which caused repaint
+  // jank and horizontal flicker on mobile with long lists.
+  enter: { opacity: 0, y: 6 },
+  center: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: -4 },
 };
 
 const tabTransition = {
   type: "tween" as const,
-  ease: [0.25, 0.46, 0.45, 0.94] as [number, number, number, number],
-  duration: 0.28,
+  ease: [0.22, 1, 0.36, 1] as [number, number, number, number],
+  duration: 0.22,
 };
+
 
 type TabType = "map" | "assignments" | "archive" | "profile" | "subscription" | "community";
 
