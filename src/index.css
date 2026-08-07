@@ -101,12 +101,11 @@
     overscroll-behavior: contain;
   }
 
-  /* Skip painting off-screen sections until they scroll near the viewport.
-     Massively reduces paint/composite cost while scrolling long landing pages. */
+  /* Sections render with their natural height to avoid scroll/layout shifts
+     caused by content-visibility intrinsic-size estimates. */
   main > section,
   main > div > section {
-    content-visibility: auto;
-    contain-intrinsic-size: 1px 800px;
+    content-visibility: visible;
   }
 
   /* Respect reduced motion — disable smooth scroll for those users */

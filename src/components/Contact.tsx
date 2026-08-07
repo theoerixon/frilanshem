@@ -62,13 +62,15 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
   };
 
   return (
-    <section id="kontakt" className="section-padding bg-background">
+    <section className="section-padding bg-background [content-visibility:visible]">
       <div className="container-custom">
         <div className="max-w-5xl mx-auto">
-          <SectionHeader
-            title="Hur kan vi hjälpa dig?"
-            subtitle="Beskriv vad du behöver hjälp med i formuläret så återkommer vi så fort vi kan."
-          />
+          <div id="kontakt">
+            <SectionHeader
+              title="Hur kan vi hjälpa dig?"
+              subtitle="Beskriv vad du behöver hjälp med i formuläret så återkommer vi så fort vi kan."
+            />
+          </div>
 
           <div className="grid lg:grid-cols-5 gap-8">
             {/* Contact Form */}
