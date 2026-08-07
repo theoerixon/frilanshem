@@ -1,7 +1,6 @@
 import { useEffect, useLayoutEffect, useState, useRef, useMemo } from "react";
 import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import PageTransition from "@/components/PageTransition";
 import SEO from "@/components/SEO";
 import {
   User,
@@ -804,7 +803,7 @@ const Dashboard = () => {
           pendingCount={acceptedAssignments.length}
         />
       </div>
-    </PageTransition>
+    </motion.div>
   );
 };
 
