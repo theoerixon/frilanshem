@@ -472,9 +472,18 @@ const Dashboard = () => {
         canonical="/dashboard"
         noindex
       />
+      <AnimatePresence>
+        {showWelcome && (
+          <GreetingOverlay
+            title={`Välkommen, ${profile.full_name.split(" ")[0]}!`}
+            subtitle="Här kan du hantera dina uppdrag och din profil."
+          />
+        )}
+      </AnimatePresence>
+
       <div className="min-h-screen bg-[#0F0F10]">
         {/* Premium Header */}
-        <header className="sticky top-0 z-50 bg-[#0F0F10]/80 backdrop-blur-xl border-b border-[#2A2A2E]">
+        <header className="sticky top-0 z-40 bg-[#0F0F10]/80 backdrop-blur-xl border-b border-[#2A2A2E]">
           <div className="container-custom flex items-center justify-between h-[72px] md:h-20">
             <Link to="/" className="flex items-center gap-3 group">
               <img src={logo} alt="Frilanshem" className="h-8 w-8 object-contain transition-transform group-hover:scale-105" />
@@ -505,14 +514,7 @@ const Dashboard = () => {
         </header>
 
         <main className="mx-auto w-full max-w-7xl px-5 pt-12 pb-12 sm:px-7 md:px-8 md:pt-12 md:pb-16 lg:px-12">
-          <AnimatePresence>
-            {showWelcome && (
-              <GreetingOverlay
-                title={`Välkommen, ${profile.full_name.split(" ")[0]}!`}
-                subtitle="Här kan du hantera dina uppdrag och din profil."
-              />
-            )}
-          </AnimatePresence>
+
 
 
 
