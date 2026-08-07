@@ -1,5 +1,6 @@
 import { Briefcase, User, CreditCard, MessageSquare, Filter, Archive } from "lucide-react";
 import { motion } from "framer-motion";
+import { createPortal } from "react-dom";
 
 type TabType = "map" | "assignments" | "archive" | "profile" | "subscription" | "community";
 
