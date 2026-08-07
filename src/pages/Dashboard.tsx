@@ -117,30 +117,43 @@ const Dashboard = () => {
   useEffect(() => {
     if (!showWelcome) return;
     sessionStorage.removeItem("fh_show_welcome");
-    const timer = setTimeout(() => setShowWelcome(false), 2200);
-    return () => clearTimeout(timer);
+    // Freeze the page underneath so nothing scrolls/reflows behind the overlay.
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.scrollTo(0, 0);
+    const timer = window.setTimeout(() => setShowWelcome(false), 1900);
+    return () => {
+      window.clearTimeout(timer);
+      document.body.style.overflow = prevOverflow;
+    };
   }, [showWelcome]);
 
+  const scrollTimersRef = useRef<number[]>([]);
 
+  useEffect(() => () => {
+    scrollTimersRef.current.forEach((id) => window.clearTimeout(id));
+  }, []);
 
   const scrollDashboardToTop = () => {
     if (typeof window === "undefined") return;
+    // Clear pending jumps so overlapping tab switches never fight each other
+    scrollTimersRef.current.forEach((id) => window.clearTimeout(id));
+    scrollTimersRef.current = [];
+
     const jump = () => {
       // `auto` inherits the global smooth-scroll rule and could leave mobile
       // browsers between positions while a tab transition was running.
       window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
-      document.scrollingElement?.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
       document.documentElement.scrollTop = 0;
       document.body.scrollTop = 0;
     };
     jump();
-    requestAnimationFrame(() => {
-      jump();
-      requestAnimationFrame(jump);
-    });
-    // Cover the tab exit/enter animation window
-    [80, 220, 500, 900].forEach((ms) => window.setTimeout(jump, ms));
+    requestAnimationFrame(jump);
+    // One short follow-up covers the enter animation; longer timers used to
+    // hijack the scroll position while the user was already interacting.
+    scrollTimersRef.current.push(window.setTimeout(jump, 120));
   };
+
 
   const handleTabChange = (tab: TabType) => {
     const oldIndex = TAB_ORDER.indexOf(prevTabRef.current);
