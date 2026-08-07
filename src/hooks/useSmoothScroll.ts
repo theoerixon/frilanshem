@@ -1,6 +1,31 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
+const HEADER_OFFSET = 24;
+
+const getHeaderHeight = () => {
+  const header = document.querySelector("header");
+  if (header) {
+    return header.getBoundingClientRect().height;
+  }
+  const rootHeight = parseFloat(
+    getComputedStyle(document.documentElement).getPropertyValue("--header-height")
+  );
+  return Number.isFinite(rootHeight) ? rootHeight : 80;
+};
+
+const scrollToElement = (element: HTMLElement, smooth = true) => {
+  const headerHeight = getHeaderHeight();
+  const yOffset = headerHeight + HEADER_OFFSET;
+  const elementTop = element.getBoundingClientRect().top + window.scrollY;
+  const targetY = elementTop - yOffset;
+
+  window.scrollTo({
+    top: Math.max(0, targetY),
+    behavior: smooth ? "smooth" : "auto",
+  });
+};
+
 /**
  * Scrolls to a hash target. Sections on the homepage are lazy-loaded, so the
  * element may not exist yet on first paint — we retry for a short while.
@@ -12,10 +37,7 @@ const scrollToHash = (hashPart: string, smooth = true) => {
   const tryScroll = () => {
     const element = document.getElementById(hashPart);
     if (element) {
-      element.scrollIntoView({
-        behavior: smooth ? "smooth" : "auto",
-        block: "start",
-      });
+      scrollToElement(element, smooth);
       return;
     }
     if (attempts++ < maxAttempts) {
@@ -51,7 +73,7 @@ export const useSmoothScroll = () => {
         const element = document.getElementById(hashPart);
         if (element) {
           e.preventDefault();
-          element.scrollIntoView({ behavior: "smooth", block: "start" });
+          scrollToElement(element);
           window.history.pushState(null, "", `/#${hashPart}`);
         }
       }
