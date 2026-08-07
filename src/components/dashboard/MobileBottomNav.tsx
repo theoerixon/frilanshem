@@ -21,9 +21,12 @@ const MobileBottomNav = ({ activeTab, onTabChange, showCommunity, pendingCount }
     ...(showCommunity ? [{ id: "community" as TabType, label: "Chatt", icon: MessageSquare, premium: true }] : []),
   ];
 
-  return (
+  // Rendered through a portal on <body>: any animated/transformed ancestor
+  // (page transitions) would otherwise become the containing block for
+  // `position: fixed` and the nav would disappear off-screen on mobile.
+  const nav = (
     <nav
-      className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#0F0F10]/95 backdrop-blur-xl border-t border-[#2A2A2E] safe-area-left safe-area-right"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-[60] bg-[#0F0F10]/95 backdrop-blur-xl border-t border-[#2A2A2E] safe-area-left safe-area-right"
       style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
     >
       <div className="flex items-center justify-around px-1 pt-2 pb-1">
