@@ -38,8 +38,8 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold mb-4 text-foreground">Utforska</h4>
             <ul className="space-y-3 text-sm text-muted-foreground">
-              <li><a href="/#hur-det-fungerar" className="hover:text-foreground transition-colors duration-200">Hur det fungerar</a></li>
-              <li><a href="/#faq" className="hover:text-foreground transition-colors duration-200">Vanliga frågor</a></li>
+              <li><Link to="/#hur-det-fungerar" className="hover:text-foreground transition-colors duration-200">Hur det fungerar</Link></li>
+              <li><Link to="/#faq" className="hover:text-foreground transition-colors duration-200">Vanliga frågor</Link></li>
               <li><Link to="/for-frilansare" className="hover:text-foreground transition-colors duration-200">För frilansare</Link></li>
               <li><Link to="/om-oss" className="hover:text-foreground transition-colors duration-200">Om oss</Link></li>
             </ul>
