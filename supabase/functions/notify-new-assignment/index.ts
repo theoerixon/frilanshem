@@ -74,12 +74,16 @@ serve(async (req) => {
     let sentCount = 0;
     const safeTitle = escapeHtml(data.title.slice(0, 200));
     const location = [data.county, data.municipality, data.city].filter(Boolean).join(", ");
+    const alreadyNotified = new Set<string>();
 
     for (const pref of matching) {
       const profile = (pref as any).freelancer_profiles;
       if (!profile) continue;
+      if (alreadyNotified.has(profile.email)) continue;
 
       if (pref.notify_email && profile.email) {
+        alreadyNotified.add(profile.email);
+
         const html = `
                 <!DOCTYPE html>
                 <html>
