@@ -265,14 +265,8 @@ const ProfileCard = ({
             </div>
           )}
 
-          {profile.bio && (
-            <div>
-              <label className="block text-sm font-medium text-muted-foreground mb-1">
-                Om mig
-              </label>
-              <p className="text-foreground">{profile.bio}</p>
-            </div>
-          )}
+
+
         </div>
       </div>
 
