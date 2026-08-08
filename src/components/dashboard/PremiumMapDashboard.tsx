@@ -31,6 +31,7 @@ interface PremiumMapDashboardProps {
   loading: boolean;
   categoryLabels: Record<string, string>;
   myCategories?: string[];
+  freelancerId?: string;
   onAccept?: (id: string) => void;
   canAccept: boolean;
   hasIncompleteAssignment: boolean;
@@ -47,6 +48,7 @@ export default function PremiumMapDashboard({
   loading,
   categoryLabels,
   myCategories = [],
+  freelancerId,
   onAccept,
   canAccept,
   hasIncompleteAssignment,
