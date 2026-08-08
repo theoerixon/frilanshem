@@ -31,6 +31,13 @@ import {
 const MAX_LENGTH = 1000;
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
 const ACCEPTED = ".pdf,.doc,.docx,application/pdf";
+const ALLOWED_EXTENSIONS = ["pdf", "doc", "docx"];
+const ALLOWED_MIME = [
+  "application/pdf",
+  "application/msword",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+];
+const MAX_LINK_LENGTH = 500;
 
 interface PresentationCardProps {
   freelancerId: string;
@@ -39,6 +46,71 @@ interface PresentationCardProps {
 }
 
 const isExternalLink = (value: string | null) => !!value && /^https?:\/\//i.test(value);
+
+const formatBytes = (bytes: number) =>
+  bytes >= 1024 * 1024
+    ? `${(bytes / (1024 * 1024)).toFixed(1).replace(".", ",")} MB`
+    : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+
+/** Returns an error message in Swedish, or null when the file is valid. */
+const validateFile = (file: File): string | null => {
+  const ext = file.name.split(".").pop()?.toLowerCase() || "";
+  if (!ALLOWED_EXTENSIONS.includes(ext)) {
+    return `Filtypen .${ext || "okänd"} stöds inte. Ladda upp en PDF-, DOC- eller DOCX-fil.`;
+  }
+  if (file.type && !ALLOWED_MIME.includes(file.type)) {
+    return "Filens innehåll matchar inte en PDF- eller Word-fil. Kontrollera dokumentet och försök igen.";
+  }
+  if (file.size === 0) {
+    return "Filen är tom. Välj ett dokument med innehåll.";
+  }
+  if (file.size > MAX_FILE_SIZE) {
+    return `Filen är ${formatBytes(file.size)} – max 10 MB är tillåtet. Komprimera dokumentet och försök igen.`;
+  }
+  return null;
+};
+
+/** Returns an error message in Swedish, or null when the link is valid. */
+const validateLink = (raw: string): string | null => {
+  const link = raw.trim();
+  if (!link) return null;
+  if (link.length > MAX_LINK_LENGTH) {
+    return `Länken är för lång (max ${MAX_LINK_LENGTH} tecken).`;
+  }
+  if (!/^https?:\/\//i.test(link)) {
+    return "Länken måste börja med https:// (t.ex. https://mitt-cv.se/cv.pdf).";
+  }
+  let url: URL;
+  try {
+    url = new URL(link);
+  } catch {
+    return "Länken är inte en giltig webbadress.";
+  }
+  if (url.protocol !== "https:" && url.protocol !== "http:") {
+    return "Endast https-länkar är tillåtna.";
+  }
+  if (!url.hostname.includes(".") || /\s/.test(link)) {
+    return "Webbadressen saknar en giltig domän (t.ex. mitt-cv.se).";
+  }
+  if (/^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/i.test(url.hostname)) {
+    return "Länken pekar på en lokal adress som uppdragsgivaren inte kan öppna.";
+  }
+  return null;
+};
+
+/** Best-effort reachability check. Returns false only when we are fairly sure it fails. */
+const checkLinkReachable = async (link: string): Promise<boolean> => {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 6000);
+  try {
+    await fetch(link, { method: "GET", mode: "no-cors", signal: controller.signal });
+    return true;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+};
 
 const PresentationCard = ({ freelancerId, initialBio, onSaved }: PresentationCardProps) => {
   const [value, setValue] = useState(initialBio ?? "");
