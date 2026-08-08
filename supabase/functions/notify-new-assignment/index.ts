@@ -173,7 +173,7 @@ serve(async (req) => {
             payload: {
               message_id: messageId,
               idempotency_key: `watch-${data.assignmentId}-${pref.id}`,
-              to: profile.email,
+              to: recipient,
               from: "Frilanshem <noreply@frilanshem.se>",
               sender_domain: "notify.frilanshem.se",
               subject: `Nytt uppdrag: ${data.title.slice(0, 120)}`,
@@ -181,7 +181,9 @@ serve(async (req) => {
               text,
               purpose: "transactional",
               label: "assignment_watch",
+              unsubscribe_token: unsubscribeToken,
               queued_at: new Date().toISOString(),
+
             },
           });
 
