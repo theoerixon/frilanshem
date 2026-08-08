@@ -11,6 +11,8 @@ import {
   Download,
   RefreshCw,
   Trash2,
+  AlertCircle,
+  AlertTriangle,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -31,6 +33,13 @@ import {
 const MAX_LENGTH = 1000;
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
 const ACCEPTED = ".pdf,.doc,.docx,application/pdf";
+const ALLOWED_EXTENSIONS = ["pdf", "doc", "docx"];
+const ALLOWED_MIME = [
+  "application/pdf",
+  "application/msword",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+];
+const MAX_LINK_LENGTH = 500;
 
 interface PresentationCardProps {
   freelancerId: string;
@@ -39,6 +48,71 @@ interface PresentationCardProps {
 }
 
 const isExternalLink = (value: string | null) => !!value && /^https?:\/\//i.test(value);
+
+const formatBytes = (bytes: number) =>
+  bytes >= 1024 * 1024
+    ? `${(bytes / (1024 * 1024)).toFixed(1).replace(".", ",")} MB`
+    : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+
+/** Returns an error message in Swedish, or null when the file is valid. */
+const validateFile = (file: File): string | null => {
+  const ext = file.name.split(".").pop()?.toLowerCase() || "";
+  if (!ALLOWED_EXTENSIONS.includes(ext)) {
+    return `Filtypen .${ext || "okänd"} stöds inte. Ladda upp en PDF-, DOC- eller DOCX-fil.`;
+  }
+  if (file.type && !ALLOWED_MIME.includes(file.type)) {
+    return "Filens innehåll matchar inte en PDF- eller Word-fil. Kontrollera dokumentet och försök igen.";
+  }
+  if (file.size === 0) {
+    return "Filen är tom. Välj ett dokument med innehåll.";
+  }
+  if (file.size > MAX_FILE_SIZE) {
+    return `Filen är ${formatBytes(file.size)} – max 10 MB är tillåtet. Komprimera dokumentet och försök igen.`;
+  }
+  return null;
+};
+
+/** Returns an error message in Swedish, or null when the link is valid. */
+const validateLink = (raw: string): string | null => {
+  const link = raw.trim();
+  if (!link) return null;
+  if (link.length > MAX_LINK_LENGTH) {
+    return `Länken är för lång (max ${MAX_LINK_LENGTH} tecken).`;
+  }
+  if (!/^https?:\/\//i.test(link)) {
+    return "Länken måste börja med https:// (t.ex. https://mitt-cv.se/cv.pdf).";
+  }
+  let url: URL;
+  try {
+    url = new URL(link);
+  } catch {
+    return "Länken är inte en giltig webbadress.";
+  }
+  if (url.protocol !== "https:" && url.protocol !== "http:") {
+    return "Endast https-länkar är tillåtna.";
+  }
+  if (!url.hostname.includes(".") || /\s/.test(link)) {
+    return "Webbadressen saknar en giltig domän (t.ex. mitt-cv.se).";
+  }
+  if (/^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/i.test(url.hostname)) {
+    return "Länken pekar på en lokal adress som uppdragsgivaren inte kan öppna.";
+  }
+  return null;
+};
+
+/** Best-effort reachability check. Returns false only when we are fairly sure it fails. */
+const checkLinkReachable = async (link: string): Promise<boolean> => {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 6000);
+  try {
+    await fetch(link, { method: "GET", mode: "no-cors", signal: controller.signal });
+    return true;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+};
 
 const PresentationCard = ({ freelancerId, initialBio, onSaved }: PresentationCardProps) => {
   const [value, setValue] = useState(initialBio ?? "");
@@ -54,6 +128,10 @@ const PresentationCard = ({ freelancerId, initialBio, onSaved }: PresentationCar
   const [isUploading, setIsUploading] = useState(false);
   const [confirmRemove, setConfirmRemove] = useState(false);
   const [editingLink, setEditingLink] = useState(false);
+  const [fileError, setFileError] = useState<string | null>(null);
+  const [linkError, setLinkError] = useState<string | null>(null);
+  const [linkWarning, setLinkWarning] = useState<string | null>(null);
+  const [isTestingLink, setIsTestingLink] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -83,10 +161,14 @@ const PresentationCard = ({ freelancerId, initialBio, onSaved }: PresentationCar
   const handleSave = async () => {
     if (!isDirty || isSaving) return;
     const link = linkValue.trim();
-    if (link && !/^https?:\/\/\S+\.\S+/i.test(link)) {
-      toast.error("Ange en giltig länk som börjar med https://");
+    const validationError = validateLink(link);
+    if (validationError) {
+      setLinkError(validationError);
+      setEditingLink(true);
+      toast.error(validationError);
       return;
     }
+    setLinkError(null);
     setIsSaving(true);
     try {
       const trimmed = value.trim().slice(0, MAX_LENGTH);
@@ -115,11 +197,22 @@ const PresentationCard = ({ freelancerId, initialBio, onSaved }: PresentationCar
         setCvFileName(null);
       } else if (!hasFile) {
         setCvUrl(null);
+        setLinkWarning(null);
       }
       setJustSaved(true);
       setTimeout(() => setJustSaved(false), 2500);
       toast.success("Din presentation är sparad");
       onSaved?.();
+
+      // Best-effort: varna om länken inte verkar gå att nå
+      if (link) {
+        const reachable = await checkLinkReachable(link);
+        setLinkWarning(
+          reachable
+            ? null
+            : "Vi kunde inte nå länken. Kontrollera att den är publik och fungerar – annars kan uppdragsgivaren inte öppna ditt CV.",
+        );
+      }
     } catch (err) {
       console.error("Failed to save presentation", err);
       toast.error("Kunde inte spara presentationen");
@@ -128,14 +221,43 @@ const PresentationCard = ({ freelancerId, initialBio, onSaved }: PresentationCar
     }
   };
 
+  const handleTestLink = async () => {
+    const link = linkValue.trim();
+    const validationError = validateLink(link);
+    if (!link) {
+      setLinkError("Ange en länk först.");
+      return;
+    }
+    if (validationError) {
+      setLinkError(validationError);
+      return;
+    }
+    setLinkError(null);
+    setIsTestingLink(true);
+    const reachable = await checkLinkReachable(link);
+    setIsTestingLink(false);
+    if (reachable) {
+      setLinkWarning(null);
+      toast.success("Länken svarar – den ser ut att fungera");
+    } else {
+      setLinkWarning(
+        "Vi kunde inte nå länken. Kontrollera att den är publik och inte kräver inloggning.",
+      );
+      toast.error("Länken verkar inte fungera");
+    }
+  };
+
   const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = "";
     if (!file) return;
-    if (file.size > MAX_FILE_SIZE) {
-      toast.error("Filen är för stor (max 10 MB)");
+    const fileValidationError = validateFile(file);
+    if (fileValidationError) {
+      setFileError(fileValidationError);
+      toast.error(fileValidationError);
       return;
     }
+    setFileError(null);
     setIsUploading(true);
     try {
       const { data: auth } = await supabase.auth.getUser();
@@ -167,11 +289,20 @@ const PresentationCard = ({ freelancerId, initialBio, onSaved }: PresentationCar
       setLinkValue("");
       setSavedLink("");
       setEditingLink(false);
+      setLinkError(null);
+      setLinkWarning(null);
       toast.success(previousPath ? "CV ersatt" : "CV uppladdat");
       onSaved?.();
     } catch (err) {
       console.error("CV upload failed", err);
-      toast.error("Kunde inte ladda upp filen");
+      const raw = err instanceof Error ? err.message : "";
+      const message = /exceeded|too large|payload/i.test(raw)
+        ? "Filen är för stor för att laddas upp (max 10 MB)."
+        : /network|fetch|timeout/i.test(raw)
+          ? "Uppladdningen avbröts – kontrollera din internetanslutning och försök igen."
+          : "Kunde inte ladda upp filen. Försök igen om en stund.";
+      setFileError(message);
+      toast.error(message);
     } finally {
       setIsUploading(false);
     }
@@ -195,6 +326,9 @@ const PresentationCard = ({ freelancerId, initialBio, onSaved }: PresentationCar
       setLinkValue("");
       setSavedLink("");
       setEditingLink(false);
+      setFileError(null);
+      setLinkError(null);
+      setLinkWarning(null);
       toast.success("CV borttaget");
       onSaved?.();
     } catch (err) {
@@ -352,22 +486,48 @@ const PresentationCard = ({ freelancerId, initialBio, onSaved }: PresentationCar
                         <LinkIcon className="w-4 h-4 text-[#A1A1A6] absolute left-3.5 top-1/2 -translate-y-1/2" />
                         <Input
                           value={linkValue}
-                          onChange={(e) => setLinkValue(e.target.value)}
+                          onChange={(e) => {
+                            setLinkValue(e.target.value);
+                            setLinkError(null);
+                            setLinkWarning(null);
+                          }}
+                          onBlur={() => setLinkError(validateLink(linkValue))}
                           inputMode="url"
+                          aria-invalid={!!linkError}
                           placeholder="https://länk-till-mitt-cv.se"
-                          className="h-12 pl-10 rounded-xl bg-[#1C1C1E] border-[#3A3A3E] text-[#F5F5F7] text-base focus-visible:ring-1 focus-visible:ring-white/30"
+                          className={`h-12 pl-10 rounded-xl bg-[#1C1C1E] text-[#F5F5F7] text-base focus-visible:ring-1 focus-visible:ring-white/30 ${
+                            linkError ? "border-red-500/60" : "border-[#3A3A3E]"
+                          }`}
                         />
                       </div>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        onClick={() => fileInputRef.current?.click()}
-                        disabled={isUploading}
-                        className="w-full justify-center rounded-xl h-11 bg-[#1C1C1E] border-[#3A3A3E] text-[#F5F5F7] hover:bg-[#333338] hover:text-[#F5F5F7]"
-                      >
-                        <Paperclip className="w-4 h-4 mr-2" />
-                        Ersätt med en fil istället
-                      </Button>
+                      <div className="flex gap-2">
+                        <Button
+                          type="button"
+                          variant="outline"
+                          onClick={handleTestLink}
+                          disabled={isTestingLink}
+                          className="flex-1 justify-center rounded-xl h-11 bg-[#1C1C1E] border-[#3A3A3E] text-[#F5F5F7] hover:bg-[#333338] hover:text-[#F5F5F7]"
+                        >
+                          {isTestingLink ? (
+                            <>
+                              <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                              Testar...
+                            </>
+                          ) : (
+                            "Testa länken"
+                          )}
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          onClick={() => fileInputRef.current?.click()}
+                          disabled={isUploading}
+                          className="flex-1 justify-center rounded-xl h-11 bg-[#1C1C1E] border-[#3A3A3E] text-[#F5F5F7] hover:bg-[#333338] hover:text-[#F5F5F7]"
+                        >
+                          <Paperclip className="w-4 h-4 mr-2" />
+                          Använd fil
+                        </Button>
+                      </div>
                       <p className="text-xs text-[#6E6E73]">
                         Klicka på ”Spara presentation” för att spara den nya länken.
                       </p>
@@ -415,15 +575,79 @@ const PresentationCard = ({ freelancerId, initialBio, onSaved }: PresentationCar
                 <LinkIcon className="w-4 h-4 text-[#A1A1A6] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <Input
                   value={linkValue}
-                  onChange={(e) => setLinkValue(e.target.value)}
+                  onChange={(e) => {
+                    setLinkValue(e.target.value);
+                    setLinkError(null);
+                    setLinkWarning(null);
+                  }}
+                  onBlur={() => setLinkError(validateLink(linkValue))}
                   inputMode="url"
+                  aria-invalid={!!linkError}
                   placeholder="https://länk-till-mitt-cv.se"
-                  className="h-12 pl-10 rounded-xl bg-[#2A2A2E] border-[#3A3A3E] text-[#F5F5F7] text-base focus-visible:ring-1 focus-visible:ring-white/30"
+                  className={`h-12 pl-10 rounded-xl bg-[#2A2A2E] text-[#F5F5F7] text-base focus-visible:ring-1 focus-visible:ring-white/30 ${
+                    linkError ? "border-red-500/60" : "border-[#3A3A3E]"
+                  }`}
                 />
               </div>
+
+              {linkValue.trim() && (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={handleTestLink}
+                  disabled={isTestingLink}
+                  className="h-9 px-3 rounded-full text-xs text-[#A1A1A6] hover:text-[#F5F5F7] hover:bg-white/5"
+                >
+                  {isTestingLink ? (
+                    <>
+                      <Loader2 className="w-3.5 h-3.5 mr-2 animate-spin" />
+                      Testar länken...
+                    </>
+                  ) : (
+                    "Testa länken"
+                  )}
+                </Button>
+              )}
             </motion.div>
           )}
         </AnimatePresence>
+
+        <AnimatePresence initial={false}>
+          {(fileError || linkError || linkWarning) && (
+            <motion.div
+              key="cv-errors"
+              initial={{ opacity: 0, y: -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.2 }}
+              className="mt-3 space-y-2"
+              role="alert"
+              aria-live="polite"
+            >
+              {[fileError, linkError].filter(Boolean).map((msg) => (
+                <div
+                  key={msg}
+                  className="flex items-start gap-2 rounded-xl bg-red-500/10 border border-red-500/30 px-3.5 py-2.5"
+                >
+                  <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                  <p className="text-xs leading-relaxed text-red-300">{msg}</p>
+                </div>
+              ))}
+              {linkWarning && !linkError && (
+                <div className="flex items-start gap-2 rounded-xl bg-amber-500/10 border border-amber-500/30 px-3.5 py-2.5">
+                  <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                  <p className="text-xs leading-relaxed text-amber-200">{linkWarning}</p>
+                </div>
+              )}
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <p className="mt-3 text-xs text-[#6E6E73]">
+          Tillåtna filformat: PDF, DOC och DOCX. Max 10 MB. Länken måste vara publik och
+          börja med https://.
+        </p>
+
 
         <input
           ref={fileInputRef}
