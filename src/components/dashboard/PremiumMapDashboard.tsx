@@ -7,6 +7,7 @@ import { getCountiesArray, getMunicipalitiesArray, getCitiesArray } from "@/data
 import { serviceCategories } from "@/data/serviceCategories";
 import { supabase } from "@/integrations/supabase/client";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Filter, X, Sparkles, ChevronDown } from "lucide-react";
 
 interface Assignment {
