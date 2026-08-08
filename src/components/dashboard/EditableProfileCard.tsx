@@ -18,7 +18,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import MyCategoriesPicker from "./MyCategoriesPicker";
+import PresentationCard from "./PresentationCard";
 
 interface FreelancerProfile {
   id: string;
@@ -165,7 +165,7 @@ const EditableProfileCard = ({
         .update({
           full_name: fullName.trim(),
           phone: phone.trim() || null,
-          bio: bio.trim() || null,
+          
         })
         .eq("id", profile.id);
       if (error) throw error;
@@ -312,11 +312,8 @@ const EditableProfileCard = ({
               <Label htmlFor="phone" className="text-sm font-medium text-[#A1A1A6]">Telefonnummer</Label>
               <Input id="phone" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="070-123 45 67" className="mt-1.5 bg-[#2A2A2E] border-[#3A3A3E] text-[#F5F5F7]" />
             </div>
-            <div>
-              <Label htmlFor="bio" className="text-sm font-medium text-[#A1A1A6]">Om mig</Label>
-              <Textarea id="bio" value={bio} onChange={(e) => setBio(e.target.value)} placeholder="Beskriv dig själv och din expertis..." className="mt-1.5 min-h-[100px] resize-none bg-[#2A2A2E] border-[#3A3A3E] text-[#F5F5F7]" maxLength={500} />
-              <p className="text-xs text-[#A1A1A6] mt-1">{bio.length}/500 tecken</p>
-            </div>
+
+
           </div>
         ) : (
           <div className="space-y-4">
@@ -339,23 +336,20 @@ const EditableProfileCard = ({
                 </div>
               )}
             </div>
-            {profile.bio && (
-              <div className="pt-4 border-t border-[#2A2A2E]">
-                <h3 className="text-sm font-medium text-[#A1A1A6] mb-2">Om mig</h3>
-                <p className="text-sm text-[#F5F5F7] leading-relaxed">{profile.bio}</p>
-              </div>
-            )}
+
+
           </div>
         )}
 
-        {/* My Categories */}
+        {/* Min presentation */}
         <div className="mt-6 pt-6 border-t border-[#2A2A2E]">
-          <MyCategoriesPicker
+          <PresentationCard
             freelancerId={profile.id}
-            initialCategories={[...verifiedCategories, ...pendingCategories].map((c) => c.category)}
+            initialBio={profile.bio}
             onSaved={() => onProfileUpdate?.()}
           />
         </div>
+
 
         {/* Average Rating */}
         <div className="mt-6 pt-6 border-t border-[#2A2A2E]">

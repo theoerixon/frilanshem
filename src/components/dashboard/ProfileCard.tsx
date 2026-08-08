@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import MyCategoriesPicker from "./MyCategoriesPicker";
+import PresentationCard from "./PresentationCard";
 
 interface FreelancerProfile {
   id: string;
@@ -265,25 +265,20 @@ const ProfileCard = ({
             </div>
           )}
 
-          {profile.bio && (
-            <div>
-              <label className="block text-sm font-medium text-muted-foreground mb-1">
-                Om mig
-              </label>
-              <p className="text-foreground">{profile.bio}</p>
-            </div>
-          )}
+
+
         </div>
       </div>
 
-      {/* Categories */}
+      {/* Min presentation */}
       <div className="bg-card rounded-xl p-6 border border-border mt-6">
-        <MyCategoriesPicker
+        <PresentationCard
           freelancerId={profile.id}
-          initialCategories={[...verifiedCategories, ...pendingCategories].map((c) => c.category)}
+          initialBio={profile.bio}
           onSaved={() => onProfileUpdate?.()}
         />
       </div>
+
 
       <div className="bg-card rounded-xl p-6 border border-border mt-6">
         <div className="flex items-center justify-between mb-4">
