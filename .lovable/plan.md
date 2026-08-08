@@ -1,36 +1,34 @@
 ## Mål
 
-Gör så att inloggade frilansare själva kan välja sina kategorier (samma lista som kunder ser när de söker frilansare). Eventuella egna kategorier som kunder skrivit in samlas under "Övriga kategorier". På fliken "Sök uppdrag" filtreras uppdrag automatiskt till frilansarens valda kategorier — men man kan enkelt byta filter för att leta efter andra kategorier.
+Under fliken "Sök" ska frilansaren kunna skapa en **bevakning** (kategori och/eller plats) och få mejl så fort ett nytt uppdrag matchar. Bevakningen ska ligga snyggt bredvid/under "Filtrera uppdrag" och vara lika enkel att öppna och fylla i.
 
 ## Vad som byggs
 
-### 1. Profilen — "Mina kategorier" blir interaktiv
-- I fliken **Profil** ersätts den nuvarande statiska rutan med en premium-väljare.
-- Två sektioner:
-  - **Standardkategorier** — grupperade (Bygg & Renovering, Städning, m.fl.) precis som i kundens ansökningsformulär.
-  - **Övriga kategorier** — visar unika "fria" kategorier som kunder skrivit in själva. Frilansaren kan välja vilka av dessa hen vill bevaka.
-- Val sparas direkt med en mjuk "Sparad ✓"-bekräftelse. Premium look: piller-knappar, dark mode, subtila hover/active states.
+### 1. Ny panel "Bevakning" i Sök
+- Samma premium-stil som "Filtrera uppdrag": ihopfälld ruta med ikon, rubrik och pil.
+- Öppnad visar den:
+  - Dina aktiva bevakningar som pillerkort (t.ex. "Snickare · Skövde") med möjlighet att ta bort.
+  - Knappen "Skapa bevakning" som öppnar ett litet formulär: **Kategori** (samma lista som filtret, inkl. "Alla kategorier") och **Plats** (län → kommun → stad, valfritt).
+  - Genväg: "Bevaka nuvarande filter" som förifyller formuläret med det man just filtrerat på — ett klick för att skapa.
+- Sparas direkt med bekräftelse ("Bevakning skapad ✓"). Max 10 bevakningar per frilansare.
 
-### 2. Sök uppdrag — smartare standardfilter
-- Filterraden får ett nytt **kategorifilter** (alla kategorier inkl. "Övriga").
-- När man öppnar fliken: filtret är förvalt till **"Mina kategorier"** (alla kategorier som freelancern valt).
-- Ett klick byter till "Alla kategorier" eller en specifik kategori — så man enkelt kan söka utanför sin egen lista.
-- Länsfiltret finns kvar.
+### 2. Mejlen ska faktiskt komma fram
+Bevakningar lagras i den befintliga tabellen för notisinställningar, som redan matchas av funktionen som körs när ett nytt uppdrag skapas. Två saker rättas där:
+- Notisfunktionen skickar idag via Resend direkt. Den byggs om att lägga mejlet i projektets e-postkö (samma väg som verifieringsmejlen, via notify.frilanshem.se) så att leverans, retry och logg fungerar.
+- Matchningen görs om så att en bevakning utan kategori/plats betyder "alla", och att kategorijämförelsen sker på textvärde (kategorier är numera fritext, inte de 6 gamla värdena).
+- Mejlet får samma svarta premium-mall som idag, med uppdragets titel, kategori, plats, tidsram och en knapp till dashboarden, plus en länk för att stänga av bevakningen.
 
-### 3. Kundflödet får stöd för "Övrigt"
-- När en kund väljer "Övrigt" och skriver en egen kategori sparas den med en flagga `is_custom_category=true` så den dyker upp under "Övriga kategorier" hos frilansare.
+### 3. Profil-fliken
+Den befintliga notisrutan i Profil pekas mot samma data, så bevakningar man skapar i Sök syns även där (ingen dubblerad, motstridig lista).
 
 ## Teknisk sammanfattning
 
-- **Databasmigrering**: Kolumnerna `freelancer_categories.category` och `assignments.required_category` byts från enum (endast 6 värden) till `TEXT` för att rymma hela katalogen + fria värden. Funktionen `is_verified_for_category`, vyn `assignments_public` och berörda funktioner skrivs om med `text`-parameter.
-- **Nytt fält**: `assignments.is_custom_category BOOLEAN DEFAULT false`.
-- **Ny RPC**: `set_my_categories(text[])` så frilansaren kan uppdatera sina egna kategorier säkert (SECURITY DEFINER, kontrollerar `auth.uid()`).
-- **Frontend**: `ProfileCard` får en ny `CategoryPicker`-sektion; `PremiumMapDashboard` får kategorifilter; `Dashboard.tsx` skickar in frilansarens kategorier; `RequestFreelancerModal` markerar custom-kategori vid insert.
+- Migrering: `freelancer_notification_preferences.category` byts från enum `freelancer_category` till `text` (tabellen är tom, så ingen datakonvertering behövs). Ev. index/CHECK ses över. RLS-policys behålls oförändrade.
+- Ny komponent `src/components/dashboard/WatchPanel.tsx` som används i `PremiumMapDashboard.tsx` direkt under filterpanelen; delar kategorikälla (`serviceCategories` + `get_custom_categories`) och geodata med filtret.
+- `supabase/functions/notify-new-assignment/index.ts` skrivs om: hämtar matchande preferenser + frilansarens e-post, loggar i `email_send_log` och anropar `enqueue_email` på kön `transactional_emails`. Deployas efter ändring.
+- DB-triggern `notify_freelancers_new_assignment` finns redan och behöver inte ändras.
 
 ## Påverkan
 
-- Befintliga data bevaras (enum-värden konverteras till text).
-- Ingen funktionalitet tas bort.
-- Designen följer Apple-monochrome-temat (mörk bakgrund, vita accenter, mjuka övergångar).
-
-Säg till om något ska justeras innan jag bygger.
+- Ingen befintlig funktionalitet tas bort; filtret fungerar som idag.
+- Bevakningsmejl skickas endast via e-post (ingen SMS), i linje med projektets policy.
