@@ -2,6 +2,7 @@ import { useState, useMemo, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import FilteredAssignmentList from "./FilteredAssignmentList";
 import AssignmentDetailModal from "./AssignmentDetailModal";
+import WatchPanel from "./WatchPanel";
 import { getCountiesArray, getMunicipalitiesArray, getCitiesArray } from "@/data/swedenGeoData";
 import { serviceCategories } from "@/data/serviceCategories";
 import { supabase } from "@/integrations/supabase/client";
@@ -31,6 +32,7 @@ interface PremiumMapDashboardProps {
   loading: boolean;
   categoryLabels: Record<string, string>;
   myCategories?: string[];
+  freelancerId?: string;
   onAccept?: (id: string) => void;
   canAccept: boolean;
   hasIncompleteAssignment: boolean;
@@ -47,6 +49,7 @@ export default function PremiumMapDashboard({
   loading,
   categoryLabels,
   myCategories = [],
+  freelancerId,
   onAccept,
   canAccept,
   hasIncompleteAssignment,
@@ -315,6 +318,23 @@ export default function PremiumMapDashboard({
           )}
         </AnimatePresence>
       </motion.div>
+
+
+      {/* Bevakning */}
+      {freelancerId && (
+        <WatchPanel
+          freelancerId={freelancerId}
+          categoryLabels={categoryLabels}
+          customCategories={customCategories}
+          currentCategory={
+            categoryFilter !== CATEGORY_ALL && categoryFilter !== CATEGORY_MINE ? categoryFilter : null
+          }
+          currentCounty={selectedCounty}
+          currentMunicipality={selectedMunicipality}
+          currentCity={selectedCity}
+        />
+      )}
+
 
       {/* Assignment list */}
       <motion.div

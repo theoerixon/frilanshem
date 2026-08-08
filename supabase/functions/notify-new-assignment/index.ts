@@ -74,24 +74,17 @@ serve(async (req) => {
     let sentCount = 0;
     const safeTitle = escapeHtml(data.title.slice(0, 200));
     const location = [data.county, data.municipality, data.city].filter(Boolean).join(", ");
+    const alreadyNotified = new Set<string>();
 
     for (const pref of matching) {
       const profile = (pref as any).freelancer_profiles;
       if (!profile) continue;
+      if (alreadyNotified.has(profile.email)) continue;
 
-      if (pref.notify_email && RESEND_API_KEY && profile.email) {
-        try {
-          await fetch("https://api.resend.com/emails", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${RESEND_API_KEY}`,
-            },
-            body: JSON.stringify({
-              from: "Frilanshem <noreply@frilanshem.se>",
-              to: [profile.email],
-              subject: `Nytt uppdrag: ${safeTitle}`,
-              html: `
+      if (pref.notify_email && profile.email) {
+        alreadyNotified.add(profile.email);
+
+        const html = `
                 <!DOCTYPE html>
                 <html>
                 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
@@ -115,7 +108,7 @@ serve(async (req) => {
                             ${location ? `<p style="margin: 0; color: #a0a0a0; font-size: 14px;">📍 ${escapeHtml(location)}</p>` : ""}
                           </div>
                           <div style="text-align: center;">
-                            <a href="https://frilanshem.lovable.app/dashboard" style="display: inline-block; background: #ffffff; color: #000000; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px;">Se uppdraget →</a>
+                            <a href="https://frilanshem.se/dashboard" style="display: inline-block; background: #ffffff; color: #000000; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px;">Se uppdraget →</a>
                           </div>
                         </td></tr>
                         <tr><td style="background: #000000; border-radius: 0 0 16px 16px; padding: 24px 32px; text-align: center; border-top: 1px solid #222;">
@@ -128,15 +121,48 @@ serve(async (req) => {
                   </table>
                 </body>
                 </html>
-              `,
-            }),
+              `;
+
+        const text = `Nytt uppdrag tillgängligt!\n\n${data.title}${location ? `\nPlats: ${location}` : ""}\n\nSe uppdraget: https://frilanshem.se/dashboard\n\nDu får detta mejl p.g.a. din uppdragsbevakning.`;
+
+        try {
+          const messageId = crypto.randomUUID();
+
+          await supabase.from("email_send_log").insert({
+            message_id: messageId,
+            template_name: "assignment_watch",
+            recipient_email: profile.email,
+            status: "pending",
           });
+
+          const { error: enqueueError } = await supabase.rpc("enqueue_email", {
+            queue_name: "transactional_emails",
+            payload: {
+              message_id: messageId,
+              idempotency_key: `watch-${data.assignmentId}-${pref.id}`,
+              to: profile.email,
+              from: "Frilanshem <noreply@frilanshem.se>",
+              sender_domain: "notify.frilanshem.se",
+              subject: `Nytt uppdrag: ${data.title.slice(0, 120)}`,
+              html,
+              text,
+              purpose: "transactional",
+              label: "assignment_watch",
+              queued_at: new Date().toISOString(),
+            },
+          });
+
+          if (enqueueError) {
+            console.error("Failed to enqueue watch email", enqueueError);
+            continue;
+          }
           sentCount++;
         } catch (e) {
           console.error("Email error:", e);
         }
       }
     }
+
 
     return new Response(JSON.stringify({ sent: sentCount }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
