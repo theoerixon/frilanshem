@@ -315,7 +315,9 @@ export default function PremiumMapDashboard({
               </div>
             </motion.div>
           )}
+        </AnimatePresence>
       </motion.div>
+
 
       {/* Bevakning */}
       {freelancerId && (
