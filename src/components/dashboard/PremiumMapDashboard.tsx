@@ -2,6 +2,7 @@ import { useState, useMemo, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import FilteredAssignmentList from "./FilteredAssignmentList";
 import AssignmentDetailModal from "./AssignmentDetailModal";
+import WatchPanel from "./WatchPanel";
 import { getCountiesArray, getMunicipalitiesArray, getCitiesArray } from "@/data/swedenGeoData";
 import { serviceCategories } from "@/data/serviceCategories";
 import { supabase } from "@/integrations/supabase/client";
