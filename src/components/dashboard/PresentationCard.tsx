@@ -324,6 +324,9 @@ const PresentationCard = ({ freelancerId, initialBio, onSaved }: PresentationCar
       setLinkValue("");
       setSavedLink("");
       setEditingLink(false);
+      setFileError(null);
+      setLinkError(null);
+      setLinkWarning(null);
       toast.success("CV borttaget");
       onSaved?.();
     } catch (err) {
