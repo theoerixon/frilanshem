@@ -7,7 +7,7 @@ import {
   Save,
   Paperclip,
   LinkIcon,
-  X,
+  
   Download,
   RefreshCw,
   Trash2,
