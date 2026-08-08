@@ -7,6 +7,7 @@ import { getCountiesArray, getMunicipalitiesArray, getCitiesArray } from "@/data
 import { serviceCategories } from "@/data/serviceCategories";
 import { supabase } from "@/integrations/supabase/client";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Filter, X, Sparkles, ChevronDown } from "lucide-react";
 
 interface Assignment {
@@ -65,7 +66,7 @@ export default function PremiumMapDashboard({
   );
   const [customCategories, setCustomCategories] = useState<Array<{ category: string; label: string }>>([]);
   const [selectedAssignment, setSelectedAssignment] = useState<Assignment | null>(null);
-  const [isFilterOpen, setIsFilterOpen] = useState(false);
+  const [filterSheetOpen, setFilterSheetOpen] = useState(false);
 
   const counties = useMemo(() => getCountiesArray(), []);
 
@@ -146,174 +147,213 @@ export default function PremiumMapDashboard({
 
   return (
     <div className="space-y-5">
-      {/* Filter bar — collapsible by default */}
+      {/* Filter icon trigger — compact, opens a bottom sheet */}
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-card border border-border rounded-2xl overflow-hidden"
+        className="flex items-center justify-between gap-3"
       >
-        <button
-          onClick={() => setIsFilterOpen((v) => !v)}
-          className="w-full flex items-center justify-between p-5 hover:bg-white/[0.02] transition-colors"
-          aria-expanded={isFilterOpen}
-        >
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-              <Filter className="w-4 h-4 text-primary" />
-            </div>
-            <div className="text-left min-w-0">
-              <h3 className="font-semibold text-sm text-foreground">Filtrera uppdrag</h3>
-              {!isFilterOpen && (
-                <p className="text-xs text-muted-foreground truncate mt-0.5">
-                  {activeFilterSummary.length > 0
-                    ? activeFilterSummary.join(" • ")
-                    : "Klicka för att välja filter"}
-                </p>
+        <Sheet open={filterSheetOpen} onOpenChange={setFilterSheetOpen}>
+          <SheetTrigger asChild>
+            <button
+              className="group relative inline-flex items-center gap-3 rounded-full bg-card border border-border pl-1.5 pr-4 py-1.5 text-sm font-medium text-foreground hover:bg-card/80 hover:border-border/80 transition-all"
+              aria-label="Öppna filter"
+            >
+              <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center group-hover:scale-105 transition-transform">
+                <Filter className="w-4 h-4 text-primary" />
+              </div>
+              <span className="hidden sm:inline">Filtrera uppdrag</span>
+              <span className="sm:hidden">
+                {hasActiveFilter
+                  ? `${activeFilterSummary.length} filter`
+                  : "Filter"}
+              </span>
+              <ChevronDown className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors" />
+              {hasActiveFilter && (
+                <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-primary text-primary-foreground text-[10px] font-semibold flex items-center justify-center ring-2 ring-background">
+                  {activeFilterSummary.length}
+                </span>
               )}
-            </div>
-          </div>
-          <div className="flex items-center gap-2 shrink-0">
-            {hasActiveFilter && !isFilterOpen && (
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleReset();
-                }}
-                className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors px-3 py-1.5 rounded-full bg-muted hover:bg-muted/80"
-              >
-                <X className="w-3.5 h-3.5" />
-                Rensa
-              </button>
-            )}
-            <motion.div
-              animate={{ rotate: isFilterOpen ? 180 : 0 }}
-              transition={{ duration: 0.25, ease: [0.25, 0.46, 0.45, 0.94] }}
-            >
-              <ChevronDown className="w-5 h-5 text-muted-foreground" />
-            </motion.div>
-          </div>
-        </button>
+            </button>
+          </SheetTrigger>
 
-        <AnimatePresence initial={false}>
-          {isFilterOpen && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.25, ease: [0.25, 0.46, 0.45, 0.94] }}
-              className="overflow-hidden"
-            >
-              <div className="px-4 pb-5 pt-0 sm:px-5">
-                <div className="flex flex-col gap-4">
-                  {/* Category filter */}
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-                      Kategori
-                    </label>
-                    <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-                      <SelectTrigger className="w-full bg-background border-border text-foreground focus:ring-1 focus:ring-primary focus:ring-offset-0">
-                        <SelectValue placeholder="Välj kategori" />
-                      </SelectTrigger>
-                      <SelectContent position="popper" side="bottom" sideOffset={6} avoidCollisions={false} className="bg-popover z-50 max-h-[min(400px,var(--radix-select-content-available-height))]">
-                        {myCategories.length > 0 && (
-                          <SelectItem value={CATEGORY_MINE}>
-                            <span className="inline-flex items-center gap-2">
-                              <Sparkles className="w-3.5 h-3.5" />
-                              Mina kategorier ({myCategories.length})
-                            </span>
+          <SheetContent
+            side="bottom"
+            className="bg-card border-border rounded-t-[2rem] px-0 pb-8 pt-4 max-h-[85dvh] overflow-y-auto"
+          >
+            <SheetHeader className="px-5 pb-4 text-left">
+              <SheetTitle className="text-base font-semibold text-foreground flex items-center gap-2">
+                <Filter className="w-4 h-4 text-primary" />
+                Filtrera uppdrag
+              </SheetTitle>
+            </SheetHeader>
+
+            <div className="px-5 space-y-5">
+              {/* Category filter */}
+              <div className="space-y-1.5">
+                <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                  Kategori
+                </label>
+                <Select value={categoryFilter} onValueChange={setCategoryFilter}>
+                  <SelectTrigger className="w-full bg-background border-border text-foreground focus:ring-1 focus:ring-primary focus:ring-offset-0">
+                    <SelectValue placeholder="Välj kategori" />
+                  </SelectTrigger>
+                  <SelectContent position="popper" side="bottom" sideOffset={6} avoidCollisions={false} className="bg-popover z-50 max-h-[min(400px,var(--radix-select-content-available-height))]">
+                    {myCategories.length > 0 && (
+                      <SelectItem value={CATEGORY_MINE}>
+                        <span className="inline-flex items-center gap-2">
+                          <Sparkles className="w-3.5 h-3.5" />
+                          Mina kategorier ({myCategories.length})
+                        </span>
+                      </SelectItem>
+                    )}
+                    <SelectItem value={CATEGORY_ALL}>Alla kategorier</SelectItem>
+                    {serviceCategories.map((group) => (
+                      <div key={group.id}>
+                        <div className="px-2 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                          {group.label}
+                        </div>
+                        {group.subcategories.map((sub) => (
+                          <SelectItem key={sub.value} value={sub.value}>
+                            {sub.emoji ? `${sub.emoji} ${sub.label}` : sub.label}
                           </SelectItem>
-                        )}
-                        <SelectItem value={CATEGORY_ALL}>Alla kategorier</SelectItem>
-                        {serviceCategories.map((group) => (
-                          <div key={group.id}>
-                            <div className="px-2 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                              {group.label}
-                            </div>
-                            {group.subcategories.map((sub) => (
-                              <SelectItem key={sub.value} value={sub.value}>
-                                {sub.emoji ? `${sub.emoji} ${sub.label}` : sub.label}
-                              </SelectItem>
-                            ))}
-                          </div>
                         ))}
-                        {customCategories.length > 0 && (
-                          <>
-                            <div className="px-2 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                              Övriga kategorier
-                            </div>
-                            {customCategories.map((c) => (
-                              <SelectItem key={c.category} value={c.category}>
-                                {c.label}
-                              </SelectItem>
-                            ))}
-                          </>
-                        )}
+                      </div>
+                    ))}
+                    {customCategories.length > 0 && (
+                      <>
+                        <div className="px-2 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                          Övriga kategorier
+                        </div>
+                        {customCategories.map((c) => (
+                          <SelectItem key={c.category} value={c.category}>
+                            {c.label}
+                          </SelectItem>
+                        ))}
+                      </>
+                    )}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* Location filters */}
+              <div className="space-y-1.5">
+                <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                  Plats
+                </label>
+                <div className="grid grid-cols-1 gap-3">
+                  <Select
+                    value={selectedCounty || ""}
+                    onValueChange={(value) => {
+                      setSelectedCounty(value || null);
+                      setSelectedMunicipality(null);
+                      setSelectedCity(null);
+                    }}
+                  >
+                    <SelectTrigger className="w-full bg-background border-border text-foreground focus:ring-1 focus:ring-primary focus:ring-offset-0">
+                      <SelectValue placeholder="Välj län" />
+                    </SelectTrigger>
+                    <SelectContent position="popper" side="bottom" sideOffset={6} avoidCollisions={false} className="bg-popover z-50 max-h-[min(320px,var(--radix-select-content-available-height))]">
+                      {counties.map((county) => (
+                        <SelectItem key={county.id} value={county.id}>{county.name}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+
+                  {selectedCounty && availableMunicipalities.length > 0 && (
+                    <Select
+                      value={selectedMunicipality || ""}
+                      onValueChange={(value) => {
+                        setSelectedMunicipality(value || null);
+                        setSelectedCity(null);
+                      }}
+                    >
+                      <SelectTrigger className="w-full bg-background border-border text-foreground focus:ring-1 focus:ring-primary focus:ring-offset-0">
+                        <SelectValue placeholder="Välj kommun" />
+                      </SelectTrigger>
+                      <SelectContent position="popper" side="bottom" sideOffset={6} avoidCollisions={false} className="bg-popover z-50 max-h-[min(320px,var(--radix-select-content-available-height))]">
+                        {availableMunicipalities.map((m) => (
+                          <SelectItem key={m.id} value={m.id}>{m.name}</SelectItem>
+                        ))}
                       </SelectContent>
                     </Select>
-                  </div>
+                  )}
 
-                  {/* Location filters */}
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-                      Plats
-                    </label>
-                    <div className="grid grid-cols-1 gap-3">
-                      <Select
-                        value={selectedCounty || ""}
-                        onValueChange={(value) => {
-                          setSelectedCounty(value || null);
-                          setSelectedMunicipality(null);
-                          setSelectedCity(null);
-                        }}
-                      >
-                        <SelectTrigger className="w-full bg-background border-border text-foreground focus:ring-1 focus:ring-primary focus:ring-offset-0">
-                          <SelectValue placeholder="Välj län" />
-                        </SelectTrigger>
-                        <SelectContent position="popper" side="bottom" sideOffset={6} avoidCollisions={false} className="bg-popover z-50 max-h-[min(320px,var(--radix-select-content-available-height))]">
-                          {counties.map((county) => (
-                            <SelectItem key={county.id} value={county.id}>{county.name}</SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-
-                      {selectedCounty && availableMunicipalities.length > 0 && (
-                        <Select
-                          value={selectedMunicipality || ""}
-                          onValueChange={(value) => {
-                            setSelectedMunicipality(value || null);
-                            setSelectedCity(null);
-                          }}
-                        >
-                          <SelectTrigger className="w-full bg-background border-border text-foreground focus:ring-1 focus:ring-primary focus:ring-offset-0">
-                            <SelectValue placeholder="Välj kommun" />
-                          </SelectTrigger>
-                          <SelectContent position="popper" side="bottom" sideOffset={6} avoidCollisions={false} className="bg-popover z-50 max-h-[min(320px,var(--radix-select-content-available-height))]">
-                            {availableMunicipalities.map((m) => (
-                              <SelectItem key={m.id} value={m.id}>{m.name}</SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      )}
-
-                      {selectedMunicipality && availableCities.length > 0 && (
-                        <Select
-                          value={selectedCity || ""}
-                          onValueChange={(value) => setSelectedCity(value || null)}
-                        >
-                          <SelectTrigger className="w-full bg-background border-border text-foreground focus:ring-1 focus:ring-primary focus:ring-offset-0">
-                            <SelectValue placeholder="Välj stad" />
-                          </SelectTrigger>
-                          <SelectContent position="popper" side="bottom" sideOffset={6} avoidCollisions={false} className="bg-popover z-50 max-h-[min(320px,var(--radix-select-content-available-height))]">
-                            {availableCities.map((city) => (
-                              <SelectItem key={city} value={city}>{city}</SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      )}
-                    </div>
-                  </div>
+                  {selectedMunicipality && availableCities.length > 0 && (
+                    <Select
+                      value={selectedCity || ""}
+                      onValueChange={(value) => setSelectedCity(value || null)}
+                    >
+                      <SelectTrigger className="w-full bg-background border-border text-foreground focus:ring-1 focus:ring-primary focus:ring-offset-0">
+                        <SelectValue placeholder="Välj stad" />
+                      </SelectTrigger>
+                      <SelectContent position="popper" side="bottom" sideOffset={6} avoidCollisions={false} className="bg-popover z-50 max-h-[min(320px,var(--radix-select-content-available-height))]">
+                        {availableCities.map((city) => (
+                          <SelectItem key={city} value={city}>{city}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  )}
                 </div>
               </div>
+
+              {/* Active filter chips + reset */}
+              {hasActiveFilter && (
+                <div className="space-y-2">
+                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Aktiva filter</p>
+                  <div className="flex flex-wrap gap-2">
+                    {activeFilterSummary.map((part, i) => (
+                      <span
+                        key={`${part}-${i}`}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1.5 text-xs text-foreground"
+                      >
+                        {part}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="flex items-center gap-3 pt-2">
+                {hasActiveFilter && (
+                  <button
+                    onClick={handleReset}
+                    className="flex-1 inline-flex items-center justify-center gap-2 rounded-full border border-border bg-background px-4 py-2.5 text-sm font-medium text-foreground hover:bg-muted transition-colors"
+                  >
+                    <X className="w-4 h-4" />
+                    Rensa filter
+                  </button>
+                )}
+                <button
+                  onClick={() => setFilterSheetOpen(false)}
+                  className="flex-1 inline-flex items-center justify-center rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
+                >
+                  Visa uppdrag
+                </button>
+              </div>
+            </div>
+          </SheetContent>
+        </Sheet>
+
+        {/* Active filter summary inline */}
+        <AnimatePresence mode="popLayout">
+          {hasActiveFilter && (
+            <motion.div
+              initial={{ opacity: 0, x: 10 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 10 }}
+              className="flex items-center gap-2 min-w-0 overflow-hidden"
+            >
+              <p className="text-xs text-muted-foreground truncate">
+                {activeFilterSummary.join(" · ")}
+              </p>
+              <button
+                onClick={handleReset}
+                aria-label="Rensa filter"
+                className="shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
             </motion.div>
           )}
         </AnimatePresence>
