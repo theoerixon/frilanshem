@@ -165,7 +165,7 @@ const EditableProfileCard = ({
         .update({
           full_name: fullName.trim(),
           phone: phone.trim() || null,
-          bio: bio.trim() || null,
+          
         })
         .eq("id", profile.id);
       if (error) throw error;
