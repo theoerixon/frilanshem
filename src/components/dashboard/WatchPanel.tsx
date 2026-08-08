@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Bell, BellPlus, ChevronDown, Loader2, MapPin, Tag, Trash2, Wand2, X } from "lucide-react";
+import { Bell, BellPlus, ChevronDown, Loader2, MailCheck, MapPin, RefreshCw, Tag, Wand2, X } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
 import { serviceCategories } from "@/data/serviceCategories";
