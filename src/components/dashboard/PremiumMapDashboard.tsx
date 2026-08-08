@@ -66,7 +66,7 @@ export default function PremiumMapDashboard({
   );
   const [customCategories, setCustomCategories] = useState<Array<{ category: string; label: string }>>([]);
   const [selectedAssignment, setSelectedAssignment] = useState<Assignment | null>(null);
-  const [isFilterOpen, setIsFilterOpen] = useState(false);
+  const [filterSheetOpen, setFilterSheetOpen] = useState(false);
 
   const counties = useMemo(() => getCountiesArray(), []);
 
