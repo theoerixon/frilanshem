@@ -547,15 +547,79 @@ const PresentationCard = ({ freelancerId, initialBio, onSaved }: PresentationCar
                 <LinkIcon className="w-4 h-4 text-[#A1A1A6] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <Input
                   value={linkValue}
-                  onChange={(e) => setLinkValue(e.target.value)}
+                  onChange={(e) => {
+                    setLinkValue(e.target.value);
+                    setLinkError(null);
+                    setLinkWarning(null);
+                  }}
+                  onBlur={() => setLinkError(validateLink(linkValue))}
                   inputMode="url"
+                  aria-invalid={!!linkError}
                   placeholder="https://länk-till-mitt-cv.se"
-                  className="h-12 pl-10 rounded-xl bg-[#2A2A2E] border-[#3A3A3E] text-[#F5F5F7] text-base focus-visible:ring-1 focus-visible:ring-white/30"
+                  className={`h-12 pl-10 rounded-xl bg-[#2A2A2E] text-[#F5F5F7] text-base focus-visible:ring-1 focus-visible:ring-white/30 ${
+                    linkError ? "border-red-500/60" : "border-[#3A3A3E]"
+                  }`}
                 />
               </div>
+
+              {linkValue.trim() && (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={handleTestLink}
+                  disabled={isTestingLink}
+                  className="h-9 px-3 rounded-full text-xs text-[#A1A1A6] hover:text-[#F5F5F7] hover:bg-white/5"
+                >
+                  {isTestingLink ? (
+                    <>
+                      <Loader2 className="w-3.5 h-3.5 mr-2 animate-spin" />
+                      Testar länken...
+                    </>
+                  ) : (
+                    "Testa länken"
+                  )}
+                </Button>
+              )}
             </motion.div>
           )}
         </AnimatePresence>
+
+        <AnimatePresence initial={false}>
+          {(fileError || linkError || linkWarning) && (
+            <motion.div
+              key="cv-errors"
+              initial={{ opacity: 0, y: -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.2 }}
+              className="mt-3 space-y-2"
+              role="alert"
+              aria-live="polite"
+            >
+              {[fileError, linkError].filter(Boolean).map((msg) => (
+                <div
+                  key={msg}
+                  className="flex items-start gap-2 rounded-xl bg-red-500/10 border border-red-500/30 px-3.5 py-2.5"
+                >
+                  <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                  <p className="text-xs leading-relaxed text-red-300">{msg}</p>
+                </div>
+              ))}
+              {linkWarning && !linkError && (
+                <div className="flex items-start gap-2 rounded-xl bg-amber-500/10 border border-amber-500/30 px-3.5 py-2.5">
+                  <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                  <p className="text-xs leading-relaxed text-amber-200">{linkWarning}</p>
+                </div>
+              )}
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <p className="mt-3 text-xs text-[#6E6E73]">
+          Tillåtna filformat: PDF, DOC och DOCX. Max 10 MB. Länken måste vara publik och
+          börja med https://.
+        </p>
+
 
         <input
           ref={fileInputRef}
