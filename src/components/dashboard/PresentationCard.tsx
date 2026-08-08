@@ -486,22 +486,48 @@ const PresentationCard = ({ freelancerId, initialBio, onSaved }: PresentationCar
                         <LinkIcon className="w-4 h-4 text-[#A1A1A6] absolute left-3.5 top-1/2 -translate-y-1/2" />
                         <Input
                           value={linkValue}
-                          onChange={(e) => setLinkValue(e.target.value)}
+                          onChange={(e) => {
+                            setLinkValue(e.target.value);
+                            setLinkError(null);
+                            setLinkWarning(null);
+                          }}
+                          onBlur={() => setLinkError(validateLink(linkValue))}
                           inputMode="url"
+                          aria-invalid={!!linkError}
                           placeholder="https://länk-till-mitt-cv.se"
-                          className="h-12 pl-10 rounded-xl bg-[#1C1C1E] border-[#3A3A3E] text-[#F5F5F7] text-base focus-visible:ring-1 focus-visible:ring-white/30"
+                          className={`h-12 pl-10 rounded-xl bg-[#1C1C1E] text-[#F5F5F7] text-base focus-visible:ring-1 focus-visible:ring-white/30 ${
+                            linkError ? "border-red-500/60" : "border-[#3A3A3E]"
+                          }`}
                         />
                       </div>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        onClick={() => fileInputRef.current?.click()}
-                        disabled={isUploading}
-                        className="w-full justify-center rounded-xl h-11 bg-[#1C1C1E] border-[#3A3A3E] text-[#F5F5F7] hover:bg-[#333338] hover:text-[#F5F5F7]"
-                      >
-                        <Paperclip className="w-4 h-4 mr-2" />
-                        Ersätt med en fil istället
-                      </Button>
+                      <div className="flex gap-2">
+                        <Button
+                          type="button"
+                          variant="outline"
+                          onClick={handleTestLink}
+                          disabled={isTestingLink}
+                          className="flex-1 justify-center rounded-xl h-11 bg-[#1C1C1E] border-[#3A3A3E] text-[#F5F5F7] hover:bg-[#333338] hover:text-[#F5F5F7]"
+                        >
+                          {isTestingLink ? (
+                            <>
+                              <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                              Testar...
+                            </>
+                          ) : (
+                            "Testa länken"
+                          )}
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          onClick={() => fileInputRef.current?.click()}
+                          disabled={isUploading}
+                          className="flex-1 justify-center rounded-xl h-11 bg-[#1C1C1E] border-[#3A3A3E] text-[#F5F5F7] hover:bg-[#333338] hover:text-[#F5F5F7]"
+                        >
+                          <Paperclip className="w-4 h-4 mr-2" />
+                          Använd fil
+                        </Button>
+                      </div>
                       <p className="text-xs text-[#6E6E73]">
                         Klicka på ”Spara presentation” för att spara den nya länken.
                       </p>
