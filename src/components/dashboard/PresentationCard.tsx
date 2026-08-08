@@ -287,11 +287,20 @@ const PresentationCard = ({ freelancerId, initialBio, onSaved }: PresentationCar
       setLinkValue("");
       setSavedLink("");
       setEditingLink(false);
+      setLinkError(null);
+      setLinkWarning(null);
       toast.success(previousPath ? "CV ersatt" : "CV uppladdat");
       onSaved?.();
     } catch (err) {
       console.error("CV upload failed", err);
-      toast.error("Kunde inte ladda upp filen");
+      const raw = err instanceof Error ? err.message : "";
+      const message = /exceeded|too large|payload/i.test(raw)
+        ? "Filen är för stor för att laddas upp (max 10 MB)."
+        : /network|fetch|timeout/i.test(raw)
+          ? "Uppladdningen avbröts – kontrollera din internetanslutning och försök igen."
+          : "Kunde inte ladda upp filen. Försök igen om en stund.";
+      setFileError(message);
+      toast.error(message);
     } finally {
       setIsUploading(false);
     }
