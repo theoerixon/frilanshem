@@ -453,6 +453,30 @@ const PresentationCard = ({ freelancerId, initialBio, onSaved }: PresentationCar
           )}
         </Button>
       </div>
+
+      <AlertDialog open={confirmRemove} onOpenChange={setConfirmRemove}>
+        <AlertDialogContent className="bg-[#1C1C1E] border-[#2A2A2E] rounded-2xl">
+          <AlertDialogHeader>
+            <AlertDialogTitle className="text-[#F5F5F7]">Ta bort CV?</AlertDialogTitle>
+            <AlertDialogDescription className="text-[#A1A1A6]">
+              {hasFile
+                ? "Dokumentet raderas permanent och skickas inte längre med när du godkänner ett uppdrag."
+                : "Länken tas bort och skickas inte längre med när du godkänner ett uppdrag."}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel className="rounded-full bg-[#2A2A2E] border-[#3A3A3E] text-[#F5F5F7] hover:bg-[#333338] hover:text-[#F5F5F7]">
+              Avbryt
+            </AlertDialogCancel>
+            <AlertDialogAction
+              onClick={handleRemoveFile}
+              className="rounded-full bg-red-500 text-white hover:bg-red-600"
+            >
+              Ta bort
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </motion.div>
   );
 };
