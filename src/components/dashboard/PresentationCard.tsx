@@ -282,41 +282,99 @@ const PresentationCard = ({ freelancerId, initialBio, onSaved }: PresentationCar
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="flex items-center gap-3 rounded-xl bg-[#2A2A2E] border border-[#3A3A3E] px-4 py-3"
+              className="rounded-xl bg-[#2A2A2E] border border-[#3A3A3E] overflow-hidden"
             >
-              <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center shrink-0">
-                {hasFile ? (
-                  <Paperclip className="w-4 h-4 text-[#F5F5F7]" />
-                ) : (
-                  <LinkIcon className="w-4 h-4 text-[#F5F5F7]" />
+              <div className="flex items-center gap-3 px-4 py-3">
+                <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center shrink-0">
+                  {hasFile ? (
+                    <Paperclip className="w-4 h-4 text-[#F5F5F7]" />
+                  ) : (
+                    <LinkIcon className="w-4 h-4 text-[#F5F5F7]" />
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={handleOpenFile}
+                  className="min-w-0 flex-1 text-left"
+                >
+                  <p className="text-sm text-[#F5F5F7] truncate">
+                    {cvFileName || cvUrl}
+                  </p>
+                  <span className="text-xs text-[#A1A1A6] inline-flex items-center gap-1 mt-0.5">
+                    <Download className="w-3 h-3" />
+                    Öppna
+                  </span>
+                </button>
+                {isUploading && (
+                  <Loader2 className="w-4 h-4 animate-spin text-[#A1A1A6] shrink-0" />
                 )}
               </div>
-              <button
-                type="button"
-                onClick={handleOpenFile}
-                className="min-w-0 flex-1 text-left"
-              >
-                <p className="text-sm text-[#F5F5F7] truncate">
-                  {cvFileName || cvUrl}
-                </p>
-                <span className="text-xs text-[#A1A1A6] inline-flex items-center gap-1 mt-0.5">
-                  <Download className="w-3 h-3" />
-                  Öppna
-                </span>
-              </button>
-              <button
-                type="button"
-                onClick={handleRemoveFile}
-                disabled={isUploading}
-                aria-label="Ta bort CV"
-                className="w-8 h-8 rounded-full flex items-center justify-center text-[#A1A1A6] hover:text-[#F5F5F7] hover:bg-white/5 transition-colors disabled:opacity-40"
-              >
-                {isUploading ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : (
-                  <X className="w-4 h-4" />
+
+              <div className="grid grid-cols-2 gap-px bg-[#3A3A3E] border-t border-[#3A3A3E]">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (hasFile) {
+                      fileInputRef.current?.click();
+                    } else {
+                      setEditingLink((v) => !v);
+                    }
+                  }}
+                  disabled={isUploading}
+                  className="flex items-center justify-center gap-2 bg-[#2A2A2E] py-3 text-sm font-medium text-[#F5F5F7] hover:bg-[#333338] transition-colors disabled:opacity-40"
+                >
+                  <RefreshCw className="w-4 h-4" />
+                  {hasFile ? "Byt ut" : editingLink ? "Stäng" : "Ändra länk"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmRemove(true)}
+                  disabled={isUploading}
+                  className="flex items-center justify-center gap-2 bg-[#2A2A2E] py-3 text-sm font-medium text-red-400 hover:bg-[#333338] transition-colors disabled:opacity-40"
+                >
+                  <Trash2 className="w-4 h-4" />
+                  Ta bort
+                </button>
+              </div>
+
+              <AnimatePresence initial={false}>
+                {!hasFile && editingLink && (
+                  <motion.div
+                    key="link-edit"
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                    className="overflow-hidden border-t border-[#3A3A3E]"
+                  >
+                    <div className="p-4 space-y-3">
+                      <div className="relative">
+                        <LinkIcon className="w-4 h-4 text-[#A1A1A6] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                        <Input
+                          value={linkValue}
+                          onChange={(e) => setLinkValue(e.target.value)}
+                          inputMode="url"
+                          placeholder="https://länk-till-mitt-cv.se"
+                          className="h-12 pl-10 rounded-xl bg-[#1C1C1E] border-[#3A3A3E] text-[#F5F5F7] text-base focus-visible:ring-1 focus-visible:ring-white/30"
+                        />
+                      </div>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => fileInputRef.current?.click()}
+                        disabled={isUploading}
+                        className="w-full justify-center rounded-xl h-11 bg-[#1C1C1E] border-[#3A3A3E] text-[#F5F5F7] hover:bg-[#333338] hover:text-[#F5F5F7]"
+                      >
+                        <Paperclip className="w-4 h-4 mr-2" />
+                        Ersätt med en fil istället
+                      </Button>
+                      <p className="text-xs text-[#6E6E73]">
+                        Klicka på ”Spara presentation” för att spara den nya länken.
+                      </p>
+                    </div>
+                  </motion.div>
                 )}
-              </button>
+              </AnimatePresence>
             </motion.div>
           ) : (
             <motion.div
