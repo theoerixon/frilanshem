@@ -127,20 +127,53 @@ serve(async (req) => {
 
         try {
           const messageId = crypto.randomUUID();
+          const recipient = String(profile.email).toLowerCase();
+
+          // Transactional emails require an unsubscribe token; reuse one per address.
+          let unsubscribeToken: string | undefined;
+          const { data: existingToken } = await supabase
+            .from("email_unsubscribe_tokens")
+            .select("token")
+            .eq("email", recipient)
+            .maybeSingle();
+          unsubscribeToken = existingToken?.token as string | undefined;
+
+          if (!unsubscribeToken) {
+            const newToken = crypto.randomUUID();
+            const { error: tokenInsertError } = await supabase
+              .from("email_unsubscribe_tokens")
+              .insert({ email: recipient, token: newToken });
+            if (tokenInsertError) {
+              const { data: racedToken } = await supabase
+                .from("email_unsubscribe_tokens")
+                .select("token")
+                .eq("email", recipient)
+                .maybeSingle();
+              unsubscribeToken = racedToken?.token as string | undefined;
+            } else {
+              unsubscribeToken = newToken;
+            }
+          }
+
+          if (!unsubscribeToken) {
+            console.error("Could not resolve unsubscribe token for", recipient);
+            continue;
+          }
 
           await supabase.from("email_send_log").insert({
             message_id: messageId,
             template_name: "assignment_watch",
-            recipient_email: profile.email,
+            recipient_email: recipient,
             status: "pending",
           });
+
 
           const { error: enqueueError } = await supabase.rpc("enqueue_email", {
             queue_name: "transactional_emails",
             payload: {
               message_id: messageId,
               idempotency_key: `watch-${data.assignmentId}-${pref.id}`,
-              to: profile.email,
+              to: recipient,
               from: "Frilanshem <noreply@frilanshem.se>",
               sender_domain: "notify.frilanshem.se",
               subject: `Nytt uppdrag: ${data.title.slice(0, 120)}`,
@@ -148,7 +181,9 @@ serve(async (req) => {
               text,
               purpose: "transactional",
               label: "assignment_watch",
+              unsubscribe_token: unsubscribeToken,
               queued_at: new Date().toISOString(),
+
             },
           });
 

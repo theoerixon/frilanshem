@@ -1481,6 +1481,15 @@ export type Database = {
           sender_type: string
         }[]
       }
+      get_my_watch_email_status: {
+        Args: { p_limit?: number }
+        Returns: {
+          created_at: string
+          error_message: string
+          message_id: string
+          status: string
+        }[]
+      }
       get_negotiation_status: {
         Args: { p_code: string }
         Returns: {

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Bell, BellPlus, ChevronDown, Loader2, MapPin, Tag, Trash2, Wand2, X } from "lucide-react";
+import { Bell, BellPlus, ChevronDown, Loader2, MailCheck, MapPin, RefreshCw, Tag, Wand2, X } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
 import { serviceCategories } from "@/data/serviceCategories";
@@ -17,6 +17,14 @@ interface Watch {
   municipality: string | null;
   city: string | null;
 }
+
+interface EmailStatus {
+  message_id: string;
+  status: string;
+  error_message: string | null;
+  created_at: string;
+}
+
 
 interface WatchPanelProps {
   freelancerId: string;
@@ -43,6 +51,8 @@ export default function WatchPanel({
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [formOpen, setFormOpen] = useState(false);
+  const [emailStatus, setEmailStatus] = useState<EmailStatus[]>([]);
+  const [statusLoading, setStatusLoading] = useState(true);
 
   const [category, setCategory] = useState<string>(ANY);
   const [county, setCounty] = useState<string>(ANY);
@@ -69,9 +79,19 @@ export default function WatchPanel({
     setLoading(false);
   }, [freelancerId]);
 
+  const loadStatus = useCallback(async () => {
+    setStatusLoading(true);
+    const { data } = await supabase.rpc("get_my_watch_email_status" as any, { p_limit: 5 });
+    setEmailStatus((data as EmailStatus[]) || []);
+    setStatusLoading(false);
+  }, []);
+
   useEffect(() => {
     load();
-  }, [load]);
+    loadStatus();
+  }, [load, loadStatus]);
+
+
 
   const labelForCategory = (value: string) =>
     categoryLabels[value] ||
@@ -237,6 +257,65 @@ export default function WatchPanel({
                   Du har inga bevakningar än. Skapa en så mejlar vi dig så fort ett matchande uppdrag publiceras.
                 </p>
               )}
+
+              {/* Mejlstatus */}
+              <div className="rounded-xl border border-border bg-background/50 p-4">
+                <div className="flex items-center justify-between gap-3 mb-2">
+                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide flex items-center gap-1.5">
+                    <MailCheck className="w-3.5 h-3.5" /> Mejlstatus
+                  </p>
+                  <button
+                    onClick={loadStatus}
+                    className="text-[11px] text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1"
+                  >
+                    <RefreshCw className={`w-3 h-3 ${statusLoading ? "animate-spin" : ""}`} />
+                    Uppdatera
+                  </button>
+                </div>
+
+                {statusLoading ? (
+                  <p className="text-xs text-muted-foreground">Hämtar status…</p>
+                ) : emailStatus.length === 0 ? (
+                  <p className="text-xs text-muted-foreground">
+                    Inga bevakningsmejl skickade än. Så fort ett uppdrag matchar en bevakning visas leveransstatusen här.
+                  </p>
+                ) : (
+                  <ul className="space-y-2">
+                    {emailStatus.map((s) => {
+                      const sent = s.status === "sent";
+                      const pending = s.status === "pending";
+                      return (
+                        <li key={s.message_id} className="flex items-start gap-2 text-xs">
+                          <span
+                            className={`mt-1 w-1.5 h-1.5 rounded-full shrink-0 ${
+                              sent ? "bg-emerald-500" : pending ? "bg-amber-500" : "bg-destructive"
+                            }`}
+                          />
+                          <span className="min-w-0">
+                            <span className="text-foreground font-medium">
+                              {sent ? "Skickat" : pending ? "Skickas…" : "Misslyckades"}
+                            </span>
+                            <span className="text-muted-foreground">
+                              {" · "}
+                              {new Date(s.created_at).toLocaleString("sv-SE", {
+                                dateStyle: "short",
+                                timeStyle: "short",
+                              })}
+                            </span>
+                            {!sent && !pending && s.error_message && (
+                              <span className="block text-muted-foreground truncate max-w-[260px]">
+                                {s.error_message}
+                              </span>
+                            )}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </div>
+
+
 
               {/* Form */}
               <AnimatePresence initial={false}>
