@@ -348,14 +348,15 @@ const EditableProfileCard = ({
           </div>
         )}
 
-        {/* My Categories */}
+        {/* Min presentation */}
         <div className="mt-6 pt-6 border-t border-[#2A2A2E]">
-          <MyCategoriesPicker
+          <PresentationCard
             freelancerId={profile.id}
-            initialCategories={[...verifiedCategories, ...pendingCategories].map((c) => c.category)}
+            initialBio={profile.bio}
             onSaved={() => onProfileUpdate?.()}
           />
         </div>
+
 
         {/* Average Rating */}
         <div className="mt-6 pt-6 border-t border-[#2A2A2E]">
