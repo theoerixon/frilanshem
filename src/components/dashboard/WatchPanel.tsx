@@ -18,6 +18,14 @@ interface Watch {
   city: string | null;
 }
 
+interface EmailStatus {
+  message_id: string;
+  status: string;
+  error_message: string | null;
+  created_at: string;
+}
+
+
 interface WatchPanelProps {
   freelancerId: string;
   categoryLabels: Record<string, string>;
