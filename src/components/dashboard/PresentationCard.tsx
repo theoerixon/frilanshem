@@ -159,10 +159,14 @@ const PresentationCard = ({ freelancerId, initialBio, onSaved }: PresentationCar
   const handleSave = async () => {
     if (!isDirty || isSaving) return;
     const link = linkValue.trim();
-    if (link && !/^https?:\/\/\S+\.\S+/i.test(link)) {
-      toast.error("Ange en giltig länk som börjar med https://");
+    const validationError = validateLink(link);
+    if (validationError) {
+      setLinkError(validationError);
+      setEditingLink(true);
+      toast.error(validationError);
       return;
     }
+    setLinkError(null);
     setIsSaving(true);
     try {
       const trimmed = value.trim().slice(0, MAX_LENGTH);
@@ -191,11 +195,22 @@ const PresentationCard = ({ freelancerId, initialBio, onSaved }: PresentationCar
         setCvFileName(null);
       } else if (!hasFile) {
         setCvUrl(null);
+        setLinkWarning(null);
       }
       setJustSaved(true);
       setTimeout(() => setJustSaved(false), 2500);
       toast.success("Din presentation är sparad");
       onSaved?.();
+
+      // Best-effort: varna om länken inte verkar gå att nå
+      if (link) {
+        const reachable = await checkLinkReachable(link);
+        setLinkWarning(
+          reachable
+            ? null
+            : "Vi kunde inte nå länken. Kontrollera att den är publik och fungerar – annars kan uppdragsgivaren inte öppna ditt CV.",
+        );
+      }
     } catch (err) {
       console.error("Failed to save presentation", err);
       toast.error("Kunde inte spara presentationen");
@@ -204,14 +219,43 @@ const PresentationCard = ({ freelancerId, initialBio, onSaved }: PresentationCar
     }
   };
 
+  const handleTestLink = async () => {
+    const link = linkValue.trim();
+    const validationError = validateLink(link);
+    if (!link) {
+      setLinkError("Ange en länk först.");
+      return;
+    }
+    if (validationError) {
+      setLinkError(validationError);
+      return;
+    }
+    setLinkError(null);
+    setIsTestingLink(true);
+    const reachable = await checkLinkReachable(link);
+    setIsTestingLink(false);
+    if (reachable) {
+      setLinkWarning(null);
+      toast.success("Länken svarar – den ser ut att fungera");
+    } else {
+      setLinkWarning(
+        "Vi kunde inte nå länken. Kontrollera att den är publik och inte kräver inloggning.",
+      );
+      toast.error("Länken verkar inte fungera");
+    }
+  };
+
   const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = "";
     if (!file) return;
-    if (file.size > MAX_FILE_SIZE) {
-      toast.error("Filen är för stor (max 10 MB)");
+    const fileValidationError = validateFile(file);
+    if (fileValidationError) {
+      setFileError(fileValidationError);
+      toast.error(fileValidationError);
       return;
     }
+    setFileError(null);
     setIsUploading(true);
     try {
       const { data: auth } = await supabase.auth.getUser();
