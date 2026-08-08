@@ -315,8 +315,23 @@ export default function PremiumMapDashboard({
               </div>
             </motion.div>
           )}
-        </AnimatePresence>
       </motion.div>
+
+      {/* Bevakning */}
+      {freelancerId && (
+        <WatchPanel
+          freelancerId={freelancerId}
+          categoryLabels={categoryLabels}
+          customCategories={customCategories}
+          currentCategory={
+            categoryFilter !== CATEGORY_ALL && categoryFilter !== CATEGORY_MINE ? categoryFilter : null
+          }
+          currentCounty={selectedCounty}
+          currentMunicipality={selectedMunicipality}
+          currentCity={selectedCity}
+        />
+      )}
+
 
       {/* Assignment list */}
       <motion.div
