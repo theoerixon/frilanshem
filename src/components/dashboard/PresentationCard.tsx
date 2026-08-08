@@ -52,6 +52,8 @@ const PresentationCard = ({ freelancerId, initialBio, onSaved }: PresentationCar
   const [linkValue, setLinkValue] = useState("");
   const [savedLink, setSavedLink] = useState("");
   const [isUploading, setIsUploading] = useState(false);
+  const [confirmRemove, setConfirmRemove] = useState(false);
+  const [editingLink, setEditingLink] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
