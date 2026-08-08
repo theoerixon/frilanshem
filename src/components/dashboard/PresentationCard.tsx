@@ -126,6 +126,10 @@ const PresentationCard = ({ freelancerId, initialBio, onSaved }: PresentationCar
   const [isUploading, setIsUploading] = useState(false);
   const [confirmRemove, setConfirmRemove] = useState(false);
   const [editingLink, setEditingLink] = useState(false);
+  const [fileError, setFileError] = useState<string | null>(null);
+  const [linkError, setLinkError] = useState<string | null>(null);
+  const [linkWarning, setLinkWarning] = useState<string | null>(null);
+  const [isTestingLink, setIsTestingLink] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
