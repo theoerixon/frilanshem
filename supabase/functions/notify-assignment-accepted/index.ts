@@ -60,11 +60,12 @@ const contactCard = (label: string, name: string, email: string, phone: string |
     </table>
   </div>`;
 
-const presentationCard = (name: string, bio: string) => `
+const presentationCard = (name: string, bio: string, cvLink?: string | null, cvLabel?: string | null) => `
   <div style="background:#151515;border:1px solid #2a2a2a;border-radius:12px;padding:22px;margin-bottom:22px;">
     <p style="margin:0 0 8px;color:#888;font-size:11px;text-transform:uppercase;letter-spacing:1.5px;font-weight:600;">Om frilansaren</p>
     <p style="margin:0 0 12px;color:#fff;font-size:16px;font-weight:600;">${escapeHtml(name)}</p>
-    <p style="margin:0;color:#a0a0a0;font-size:14px;line-height:1.6;white-space:pre-wrap;">${escapeHtml(bio)}</p>
+    ${bio ? `<p style="margin:0;color:#a0a0a0;font-size:14px;line-height:1.6;white-space:pre-wrap;">${escapeHtml(bio)}</p>` : ""}
+    ${cvLink ? `<p style="margin:16px 0 0;"><a href="${escapeHtml(cvLink)}" style="display:inline-block;background:#1f1f1f;border:1px solid #333;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;">📄 ${escapeHtml(cvLabel || "Visa CV")}</a></p>` : ""}
   </div>`;
 
 const assignmentCard = (title: string, description: string) => `
@@ -138,7 +139,7 @@ const handler = async (req: Request): Promise<Response> => {
 
     const { data: freelancer, error: fErr } = await supabase
       .from("freelancer_profiles")
-      .select("full_name, email, phone, bio")
+      .select("full_name, email, phone, bio, cv_url, cv_file_name")
       .eq("id", assignment.assigned_freelancer_id)
       .single();
 
@@ -147,6 +148,27 @@ const handler = async (req: Request): Promise<Response> => {
         status: 404,
         headers: { "Content-Type": "application/json", ...corsHeaders },
       });
+    }
+
+    // Resolve CV link: external link as-is, uploaded file as a time-limited signed URL (30 days)
+    let cvLink: string | null = null;
+    let cvLabel: string | null = null;
+    const rawCv = freelancer.cv_url ? String(freelancer.cv_url).trim() : "";
+    if (rawCv) {
+      if (/^https?:\/\//i.test(rawCv)) {
+        cvLink = rawCv;
+        cvLabel = "Visa CV (länk)";
+      } else {
+        const { data: signed, error: signErr } = await supabase.storage
+          .from("cv-files")
+          .createSignedUrl(rawCv, 60 * 60 * 24 * 30);
+        if (signErr) {
+          console.error("Failed to sign CV url:", signErr.message);
+        } else if (signed?.signedUrl) {
+          cvLink = signed.signedUrl;
+          cvLabel = freelancer.cv_file_name ? `Ladda ner ${freelancer.cv_file_name}` : "Ladda ner CV";
+        }
+      }
     }
 
     const customerName = assignment.company_name || "Uppdragsgivare";
@@ -163,7 +185,7 @@ const handler = async (req: Request): Promise<Response> => {
         Hej <strong style="color:#fff;">${escapeHtml(customerName)}</strong>, vi har goda nyheter — <strong style="color:#fff;">${escapeHtml(freelancer.full_name)}</strong> har accepterat ditt uppdrag och är redo att sätta igång.
       </p>
       ${contactCard("Din frilansare", freelancer.full_name, freelancer.email, freelancer.phone)}
-      ${freelancer.bio && String(freelancer.bio).trim() ? presentationCard(freelancer.full_name, String(freelancer.bio).trim()) : ""}
+      ${(freelancer.bio && String(freelancer.bio).trim()) || cvLink ? presentationCard(freelancer.full_name, String(freelancer.bio ?? "").trim(), cvLink, cvLabel) : ""}
       ${assignmentCard(title, description)}
       <div style="background:#0f1a12;border:1px solid #1f3a26;border-radius:10px;padding:14px 18px;margin-bottom:24px;">
         <p style="margin:0;color:#a8d4b5;font-size:13px;line-height:1.6;">✓ Ni kan nu kontakta varandra direkt via e-post eller telefon för att komma överens om detaljer.</p>

@@ -1,12 +1,24 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FileText, Loader2, Check, Save } from "lucide-react";
+import {
+  FileText,
+  Loader2,
+  Check,
+  Save,
+  Paperclip,
+  LinkIcon,
+  X,
+  Download,
+} from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
 const MAX_LENGTH = 1000;
+const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
+const ACCEPTED = ".pdf,.doc,.docx,application/pdf";
 
 interface PresentationCardProps {
   freelancerId: string;
@@ -14,28 +26,82 @@ interface PresentationCardProps {
   onSaved?: () => void;
 }
 
+const isExternalLink = (value: string | null) => !!value && /^https?:\/\//i.test(value);
+
 const PresentationCard = ({ freelancerId, initialBio, onSaved }: PresentationCardProps) => {
   const [value, setValue] = useState(initialBio ?? "");
   const [savedValue, setSavedValue] = useState(initialBio ?? "");
   const [isSaving, setIsSaving] = useState(false);
   const [justSaved, setJustSaved] = useState(false);
 
-  const isDirty = value.trim() !== (savedValue ?? "").trim();
+  // CV: cv_url holds either an external https link or a storage path in the cv-files bucket
+  const [cvUrl, setCvUrl] = useState<string | null>(null);
+  const [cvFileName, setCvFileName] = useState<string | null>(null);
+  const [linkValue, setLinkValue] = useState("");
+  const [savedLink, setSavedLink] = useState("");
+  const [isUploading, setIsUploading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      const { data } = await supabase
+        .from("freelancer_profiles")
+        .select("cv_url, cv_file_name")
+        .eq("id", freelancerId)
+        .maybeSingle();
+      if (!active || !data) return;
+      setCvUrl(data.cv_url ?? null);
+      setCvFileName(data.cv_file_name ?? null);
+      const link = isExternalLink(data.cv_url) ? (data.cv_url as string) : "";
+      setLinkValue(link);
+      setSavedLink(link);
+    })();
+    return () => {
+      active = false;
+    };
+  }, [freelancerId]);
+
+  const hasFile = !!cvUrl && !isExternalLink(cvUrl);
+  const isDirty =
+    value.trim() !== (savedValue ?? "").trim() || linkValue.trim() !== savedLink.trim();
 
   const handleSave = async () => {
     if (!isDirty || isSaving) return;
+    const link = linkValue.trim();
+    if (link && !/^https?:\/\/\S+\.\S+/i.test(link)) {
+      toast.error("Ange en giltig länk som börjar med https://");
+      return;
+    }
     setIsSaving(true);
     try {
       const trimmed = value.trim().slice(0, MAX_LENGTH);
+      const update: Record<string, string | null> = { bio: trimmed || null };
+
+      // A link replaces a previously uploaded file reference (and vice versa)
+      if (link) {
+        update.cv_url = link;
+        update.cv_file_name = null;
+      } else if (!hasFile) {
+        update.cv_url = null;
+        update.cv_file_name = null;
+      }
+
       const { error } = await supabase
         .from("freelancer_profiles")
-        .update({ bio: trimmed || null })
+        .update(update)
         .eq("id", freelancerId);
-
       if (error) throw error;
 
       setSavedValue(trimmed);
       setValue(trimmed);
+      setSavedLink(link);
+      if (link) {
+        setCvUrl(link);
+        setCvFileName(null);
+      } else if (!hasFile) {
+        setCvUrl(null);
+      }
       setJustSaved(true);
       setTimeout(() => setJustSaved(false), 2500);
       toast.success("Din presentation är sparad");
@@ -46,6 +112,90 @@ const PresentationCard = ({ freelancerId, initialBio, onSaved }: PresentationCar
     } finally {
       setIsSaving(false);
     }
+  };
+
+  const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    if (file.size > MAX_FILE_SIZE) {
+      toast.error("Filen är för stor (max 10 MB)");
+      return;
+    }
+    setIsUploading(true);
+    try {
+      const { data: auth } = await supabase.auth.getUser();
+      const userId = auth.user?.id;
+      if (!userId) throw new Error("Not authenticated");
+
+      const ext = file.name.split(".").pop()?.toLowerCase() || "pdf";
+      const path = `${userId}/cv-${Date.now()}.${ext}`;
+
+      const { error: upErr } = await supabase.storage
+        .from("cv-files")
+        .upload(path, file, { upsert: true, contentType: file.type || undefined });
+      if (upErr) throw upErr;
+
+      const { error } = await supabase
+        .from("freelancer_profiles")
+        .update({ cv_url: path, cv_file_name: file.name })
+        .eq("id", freelancerId);
+      if (error) throw error;
+
+      setCvUrl(path);
+      setCvFileName(file.name);
+      setLinkValue("");
+      setSavedLink("");
+      toast.success("CV uppladdat");
+      onSaved?.();
+    } catch (err) {
+      console.error("CV upload failed", err);
+      toast.error("Kunde inte ladda upp filen");
+    } finally {
+      setIsUploading(false);
+    }
+  };
+
+  const handleRemoveFile = async () => {
+    if (!cvUrl) return;
+    setIsUploading(true);
+    try {
+      if (hasFile) {
+        await supabase.storage.from("cv-files").remove([cvUrl]);
+      }
+      const { error } = await supabase
+        .from("freelancer_profiles")
+        .update({ cv_url: null, cv_file_name: null })
+        .eq("id", freelancerId);
+      if (error) throw error;
+      setCvUrl(null);
+      setCvFileName(null);
+      setLinkValue("");
+      setSavedLink("");
+      toast.success("CV borttaget");
+      onSaved?.();
+    } catch (err) {
+      console.error("Failed to remove CV", err);
+      toast.error("Kunde inte ta bort filen");
+    } finally {
+      setIsUploading(false);
+    }
+  };
+
+  const handleOpenFile = async () => {
+    if (!cvUrl) return;
+    if (isExternalLink(cvUrl)) {
+      window.open(cvUrl, "_blank", "noopener,noreferrer");
+      return;
+    }
+    const { data, error } = await supabase.storage
+      .from("cv-files")
+      .createSignedUrl(cvUrl, 60 * 10);
+    if (error || !data?.signedUrl) {
+      toast.error("Kunde inte öppna filen");
+      return;
+    }
+    window.open(data.signedUrl, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -61,8 +211,8 @@ const PresentationCard = ({ freelancerId, initialBio, onSaved }: PresentationCar
         <div className="min-w-0">
           <h3 className="text-base font-semibold text-[#F5F5F7]">Min presentation</h3>
           <p className="text-sm text-[#A1A1A6] mt-0.5">
-            Beskriv dig själv, din erfarenhet och vad du är bäst på. Texten skickas som ditt CV
-            till uppdragsgivaren när du godkänner ett uppdrag.
+            Beskriv dig själv, din erfarenhet och vad du är bäst på. Texten – och ditt CV –
+            skickas till uppdragsgivaren när du godkänner ett uppdrag.
           </p>
         </div>
       </div>
@@ -95,7 +245,115 @@ const PresentationCard = ({ freelancerId, initialBio, onSaved }: PresentationCar
         </div>
       </div>
 
-      <div className="mt-4 flex justify-end">
+      {/* CV-bilaga */}
+      <div className="mt-6 pt-5 border-t border-[#2A2A2E]">
+        <p className="text-xs uppercase tracking-widest text-[#A1A1A6] font-medium mb-3">
+          CV (valfritt)
+        </p>
+
+        <AnimatePresence initial={false} mode="wait">
+          {cvUrl ? (
+            <motion.div
+              key="attached"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="flex items-center gap-3 rounded-xl bg-[#2A2A2E] border border-[#3A3A3E] px-4 py-3"
+            >
+              <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center shrink-0">
+                {hasFile ? (
+                  <Paperclip className="w-4 h-4 text-[#F5F5F7]" />
+                ) : (
+                  <LinkIcon className="w-4 h-4 text-[#F5F5F7]" />
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={handleOpenFile}
+                className="min-w-0 flex-1 text-left"
+              >
+                <p className="text-sm text-[#F5F5F7] truncate">
+                  {cvFileName || cvUrl}
+                </p>
+                <span className="text-xs text-[#A1A1A6] inline-flex items-center gap-1 mt-0.5">
+                  <Download className="w-3 h-3" />
+                  Öppna
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={handleRemoveFile}
+                disabled={isUploading}
+                aria-label="Ta bort CV"
+                className="w-8 h-8 rounded-full flex items-center justify-center text-[#A1A1A6] hover:text-[#F5F5F7] hover:bg-white/5 transition-colors disabled:opacity-40"
+              >
+                {isUploading ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  <X className="w-4 h-4" />
+                )}
+              </button>
+            </motion.div>
+          ) : (
+            <motion.div
+              key="empty"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="space-y-3"
+            >
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => fileInputRef.current?.click()}
+                disabled={isUploading}
+                className="w-full justify-center rounded-xl h-12 bg-[#2A2A2E] border-[#3A3A3E] text-[#F5F5F7] hover:bg-[#333338] hover:text-[#F5F5F7]"
+              >
+                {isUploading ? (
+                  <>
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    Laddar upp...
+                  </>
+                ) : (
+                  <>
+                    <Paperclip className="w-4 h-4 mr-2" />
+                    Ladda upp CV (PDF, max 10 MB)
+                  </>
+                )}
+              </Button>
+
+              <div className="flex items-center gap-3">
+                <div className="h-px flex-1 bg-[#2A2A2E]" />
+                <span className="text-xs text-[#6E6E73]">eller</span>
+                <div className="h-px flex-1 bg-[#2A2A2E]" />
+              </div>
+
+              <div className="relative">
+                <LinkIcon className="w-4 h-4 text-[#A1A1A6] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Input
+                  value={linkValue}
+                  onChange={(e) => setLinkValue(e.target.value)}
+                  inputMode="url"
+                  placeholder="https://länk-till-mitt-cv.se"
+                  className="h-12 pl-10 rounded-xl bg-[#2A2A2E] border-[#3A3A3E] text-[#F5F5F7] text-base focus-visible:ring-1 focus-visible:ring-white/30"
+                />
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept={ACCEPTED}
+          onChange={handleFileSelect}
+          className="hidden"
+        />
+      </div>
+
+      <div className="mt-5 flex justify-end">
         <Button
           onClick={handleSave}
           disabled={!isDirty || isSaving}
