@@ -51,6 +51,8 @@ export default function WatchPanel({
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [formOpen, setFormOpen] = useState(false);
+  const [emailStatus, setEmailStatus] = useState<EmailStatus[]>([]);
+  const [statusLoading, setStatusLoading] = useState(true);
 
   const [category, setCategory] = useState<string>(ANY);
   const [county, setCounty] = useState<string>(ANY);
