@@ -144,6 +144,7 @@ const PresentationCard = ({ freelancerId, initialBio, onSaved }: PresentationCar
 
       const ext = file.name.split(".").pop()?.toLowerCase() || "pdf";
       const path = `${userId}/cv-${Date.now()}.${ext}`;
+      const previousPath = cvUrl && !isExternalLink(cvUrl) ? cvUrl : null;
 
       const { error: upErr } = await supabase.storage
         .from("cv-files")
@@ -156,11 +157,17 @@ const PresentationCard = ({ freelancerId, initialBio, onSaved }: PresentationCar
         .eq("id", freelancerId);
       if (error) throw error;
 
+      // Städa bort det gamla dokumentet först när det nya är sparat
+      if (previousPath && previousPath !== path) {
+        await supabase.storage.from("cv-files").remove([previousPath]);
+      }
+
       setCvUrl(path);
       setCvFileName(file.name);
       setLinkValue("");
       setSavedLink("");
-      toast.success("CV uppladdat");
+      setEditingLink(false);
+      toast.success(previousPath ? "CV ersatt" : "CV uppladdat");
       onSaved?.();
     } catch (err) {
       console.error("CV upload failed", err);
@@ -172,6 +179,7 @@ const PresentationCard = ({ freelancerId, initialBio, onSaved }: PresentationCar
 
   const handleRemoveFile = async () => {
     if (!cvUrl) return;
+    setConfirmRemove(false);
     setIsUploading(true);
     try {
       if (hasFile) {
@@ -186,6 +194,7 @@ const PresentationCard = ({ freelancerId, initialBio, onSaved }: PresentationCar
       setCvFileName(null);
       setLinkValue("");
       setSavedLink("");
+      setEditingLink(false);
       toast.success("CV borttaget");
       onSaved?.();
     } catch (err) {
