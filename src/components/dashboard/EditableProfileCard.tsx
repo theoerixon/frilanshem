@@ -336,12 +336,8 @@ const EditableProfileCard = ({
                 </div>
               )}
             </div>
-            {profile.bio && (
-              <div className="pt-4 border-t border-[#2A2A2E]">
-                <h3 className="text-sm font-medium text-[#A1A1A6] mb-2">Om mig</h3>
-                <p className="text-sm text-[#F5F5F7] leading-relaxed">{profile.bio}</p>
-              </div>
-            )}
+
+
           </div>
         )}
 
