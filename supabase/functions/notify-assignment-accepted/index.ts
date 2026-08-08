@@ -60,6 +60,13 @@ const contactCard = (label: string, name: string, email: string, phone: string |
     </table>
   </div>`;
 
+const presentationCard = (name: string, bio: string) => `
+  <div style="background:#151515;border:1px solid #2a2a2a;border-radius:12px;padding:22px;margin-bottom:22px;">
+    <p style="margin:0 0 8px;color:#888;font-size:11px;text-transform:uppercase;letter-spacing:1.5px;font-weight:600;">Om frilansaren</p>
+    <p style="margin:0 0 12px;color:#fff;font-size:16px;font-weight:600;">${escapeHtml(name)}</p>
+    <p style="margin:0;color:#a0a0a0;font-size:14px;line-height:1.6;white-space:pre-wrap;">${escapeHtml(bio)}</p>
+  </div>`;
+
 const assignmentCard = (title: string, description: string) => `
   <div style="background:#151515;border:1px solid #2a2a2a;border-radius:12px;padding:22px;margin-bottom:22px;">
     <p style="margin:0 0 8px;color:#888;font-size:11px;text-transform:uppercase;letter-spacing:1.5px;font-weight:600;">Uppdrag</p>
@@ -131,7 +138,7 @@ const handler = async (req: Request): Promise<Response> => {
 
     const { data: freelancer, error: fErr } = await supabase
       .from("freelancer_profiles")
-      .select("full_name, email, phone")
+      .select("full_name, email, phone, bio")
       .eq("id", assignment.assigned_freelancer_id)
       .single();
 
@@ -156,6 +163,7 @@ const handler = async (req: Request): Promise<Response> => {
         Hej <strong style="color:#fff;">${escapeHtml(customerName)}</strong>, vi har goda nyheter — <strong style="color:#fff;">${escapeHtml(freelancer.full_name)}</strong> har accepterat ditt uppdrag och är redo att sätta igång.
       </p>
       ${contactCard("Din frilansare", freelancer.full_name, freelancer.email, freelancer.phone)}
+      ${freelancer.bio && String(freelancer.bio).trim() ? presentationCard(freelancer.full_name, String(freelancer.bio).trim()) : ""}
       ${assignmentCard(title, description)}
       <div style="background:#0f1a12;border:1px solid #1f3a26;border-radius:10px;padding:14px 18px;margin-bottom:24px;">
         <p style="margin:0;color:#a8d4b5;font-size:13px;line-height:1.6;">✓ Ni kan nu kontakta varandra direkt via e-post eller telefon för att komma överens om detaljer.</p>
