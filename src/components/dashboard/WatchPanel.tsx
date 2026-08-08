@@ -69,9 +69,19 @@ export default function WatchPanel({
     setLoading(false);
   }, [freelancerId]);
 
+  const loadStatus = useCallback(async () => {
+    setStatusLoading(true);
+    const { data } = await supabase.rpc("get_my_watch_email_status" as any, { p_limit: 5 });
+    setEmailStatus((data as EmailStatus[]) || []);
+    setStatusLoading(false);
+  }, []);
+
   useEffect(() => {
     load();
-  }, [load]);
+    loadStatus();
+  }, [load, loadStatus]);
+
+
 
   const labelForCategory = (value: string) =>
     categoryLabels[value] ||
