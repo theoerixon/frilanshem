@@ -600,6 +600,7 @@ const Dashboard = () => {
                   loading={loadingAssignments}
                   categoryLabels={CATEGORY_LABELS}
                   myCategories={categories.map((c) => c.category)}
+                  freelancerId={profile.id}
                   onAccept={handleAcceptAssignment}
                   canAccept={!hasIncompleteAssignment && subscribed && canAcceptAssignments}
                   hasIncompleteAssignment={hasIncompleteAssignment}
