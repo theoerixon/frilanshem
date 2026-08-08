@@ -276,14 +276,15 @@ const ProfileCard = ({
         </div>
       </div>
 
-      {/* Categories */}
+      {/* Min presentation */}
       <div className="bg-card rounded-xl p-6 border border-border mt-6">
-        <MyCategoriesPicker
+        <PresentationCard
           freelancerId={profile.id}
-          initialCategories={[...verifiedCategories, ...pendingCategories].map((c) => c.category)}
+          initialBio={profile.bio}
           onSaved={() => onProfileUpdate?.()}
         />
       </div>
+
 
       <div className="bg-card rounded-xl p-6 border border-border mt-6">
         <div className="flex items-center justify-between mb-4">
