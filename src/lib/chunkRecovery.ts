@@ -62,6 +62,8 @@ const paintRecoveryFallback = () => {
     </div>
     <style>@keyframes frilanshem-spin{to{transform:rotate(360deg)}}</style>
   `;
+
+  document.body.appendChild(overlay);
 };
 
 const getFailureId = (value?: unknown) => {
