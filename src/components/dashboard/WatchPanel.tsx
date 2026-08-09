@@ -35,6 +35,9 @@ interface WatchPanelProps {
   currentCounty?: string | null;
   currentMunicipality?: string | null;
   currentCity?: string | null;
+  /** Render only the content (no card/header) — the parent controls expansion */
+  embedded?: boolean;
+  onCountChange?: (count: number) => void;
 }
 
 export default function WatchPanel({
@@ -45,6 +48,8 @@ export default function WatchPanel({
   currentCounty,
   currentMunicipality,
   currentCity,
+  embedded = false,
+  onCountChange,
 }: WatchPanelProps) {
   const [open, setOpen] = useState(false);
   const [watches, setWatches] = useState<Watch[]>([]);
