@@ -35,6 +35,9 @@ interface WatchPanelProps {
   currentCounty?: string | null;
   currentMunicipality?: string | null;
   currentCity?: string | null;
+  /** Render only the content (no card/header) — the parent controls expansion */
+  embedded?: boolean;
+  onCountChange?: (count: number) => void;
 }
 
 export default function WatchPanel({
@@ -45,6 +48,8 @@ export default function WatchPanel({
   currentCounty,
   currentMunicipality,
   currentCity,
+  embedded = false,
+  onCountChange,
 }: WatchPanelProps) {
   const [open, setOpen] = useState(false);
   const [watches, setWatches] = useState<Watch[]>([]);
@@ -90,6 +95,11 @@ export default function WatchPanel({
     load();
     loadStatus();
   }, [load, loadStatus]);
+
+  useEffect(() => {
+    if (!loading) onCountChange?.(watches.length);
+  }, [watches.length, loading, onCountChange]);
+
 
 
 
@@ -181,50 +191,9 @@ export default function WatchPanel({
     }
   };
 
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: -10 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="bg-card border border-border rounded-2xl overflow-hidden"
-    >
-      <button
-        onClick={() => setOpen((v) => !v)}
-        className="w-full flex items-center justify-between p-5 hover:bg-white/[0.02] transition-colors"
-        aria-expanded={open}
-      >
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-            <Bell className="w-4 h-4 text-primary" />
-          </div>
-          <div className="text-left min-w-0">
-            <h3 className="font-semibold text-sm text-foreground">Bevakning</h3>
-            <p className="text-xs text-muted-foreground truncate mt-0.5">
-              {loading
-                ? "Laddar…"
-                : watches.length === 0
-                ? "Få mejl när nya uppdrag matchar"
-                : `${watches.length} aktiv${watches.length === 1 ? "" : "a"} bevakning${watches.length === 1 ? "" : "ar"}`}
-            </p>
-          </div>
-        </div>
-        <motion.div
-          animate={{ rotate: open ? 180 : 0 }}
-          transition={{ duration: 0.25, ease: [0.25, 0.46, 0.45, 0.94] }}
-        >
-          <ChevronDown className="w-5 h-5 text-muted-foreground" />
-        </motion.div>
-      </button>
+  const body = (
+    <div className="px-4 pb-5 sm:px-5 space-y-4">
 
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="overflow-hidden"
-          >
-            <div className="px-4 pb-5 sm:px-5 space-y-4">
               {/* Active watches */}
               {loading ? (
                 <div className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -504,10 +473,52 @@ export default function WatchPanel({
               <p className="text-[11px] text-muted-foreground">
                 Bevakningar skickas via e-post till din registrerade adress.
               </p>
-            </div>
+    </div>
+  );
+
+  if (embedded) return body;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: -10 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="bg-card border border-border rounded-2xl overflow-hidden"
+    >
+      <button
+        onClick={() => setOpen((v) => !v)}
+        className="w-full flex items-center justify-between p-5 hover:bg-white/[0.02] transition-colors"
+        aria-expanded={open}
+      >
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+            <Bell className="w-4 h-4 text-primary" />
+          </div>
+          <div className="text-left min-w-0">
+            <h3 className="font-semibold text-sm text-foreground">Bevakning</h3>
+            <p className="text-xs text-muted-foreground truncate mt-0.5">
+              {loading ? "Laddar…" : `${watches.length} aktiva`}
+            </p>
+          </div>
+        </div>
+        <motion.div animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.25 }}>
+          <ChevronDown className="w-5 h-5 text-muted-foreground" />
+        </motion.div>
+      </button>
+
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25, ease: [0.25, 0.46, 0.45, 0.94] }}
+            className="overflow-hidden"
+          >
+            {body}
           </motion.div>
         )}
       </AnimatePresence>
     </motion.div>
   );
 }
+
