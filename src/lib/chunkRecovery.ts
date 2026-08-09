@@ -43,10 +43,15 @@ const reloadWithCacheBust = () => {
 };
 
 const paintRecoveryFallback = () => {
-  const root = document.getElementById("root");
-  if (!root) return;
+  // Never mutate #root directly — React owns those nodes and removing them
+  // causes "NotFoundError: The object can not be found here" on the next commit.
+  if (document.getElementById("frilanshem-recovery-overlay")) return;
 
-  root.innerHTML = `
+  const overlay = document.createElement("div");
+  overlay.id = "frilanshem-recovery-overlay";
+  overlay.style.cssText = "position:fixed;inset:0;z-index:2147483647";
+
+  overlay.innerHTML = `
     <div style="min-height:100vh;background:#0F0F10;color:#F5F5F7;display:flex;align-items:center;justify-content:center;padding:24px;font-family:-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;text-align:center">
       <div style="max-width:420px">
         <div style="width:40px;height:40px;margin:0 auto 18px;border:2px solid rgba(245,245,247,.22);border-top-color:#F5F5F7;border-radius:999px;animation:frilanshem-spin .8s linear infinite"></div>
