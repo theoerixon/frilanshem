@@ -72,6 +72,14 @@ interface AssignmentDetailModalProps {
   isSubscribed: boolean;
 }
 
+function SectionLabel({ children }: { children: string }) {
+  return (
+    <p className="text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#A1A1A6] mb-2.5">
+      {children}
+    </p>
+  );
+}
+
 function DetailRow({
   icon: Icon,
   label,
@@ -82,10 +90,10 @@ function DetailRow({
   value: string;
 }) {
   return (
-    <div className="flex items-start gap-3 py-3">
-      <Icon className="w-4 h-4 mt-0.5 text-muted-foreground shrink-0" strokeWidth={1.75} />
-      <p className="text-[13px] text-muted-foreground shrink-0 w-[92px]">{label}</p>
-      <p className="text-[14px] text-foreground leading-snug flex-1 min-w-0 text-right">{value}</p>
+    <div className="flex items-start gap-3 py-3.5">
+      <Icon className="w-4 h-4 mt-0.5 text-[#A1A1A6] shrink-0" strokeWidth={1.75} />
+      <p className="text-[13px] text-[#A1A1A6] shrink-0">{label}</p>
+      <p className="text-[14px] text-[#F5F5F7] leading-snug flex-1 min-w-0 text-right">{value}</p>
     </div>
   );
 }
