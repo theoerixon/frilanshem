@@ -655,11 +655,11 @@ const PresentationCard = ({ freelancerId, initialBio, onSaved }: PresentationCar
         />
       </div>
 
-      <div className="mt-5 flex justify-end">
+      <div className="mt-6 flex justify-center">
         <Button
           onClick={handleSave}
           disabled={!isDirty || isSaving}
-          className="rounded-full px-6 bg-[#F5F5F7] text-[#0F0F10] hover:bg-white disabled:opacity-40"
+          className="rounded-full px-6 w-full sm:w-auto bg-[#F5F5F7] text-[#0F0F10] hover:bg-white disabled:opacity-40"
         >
           {isSaving ? (
             <>
