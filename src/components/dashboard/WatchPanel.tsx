@@ -96,6 +96,11 @@ export default function WatchPanel({
     loadStatus();
   }, [load, loadStatus]);
 
+  useEffect(() => {
+    if (!loading) onCountChange?.(watches.length);
+  }, [watches.length, loading, onCountChange]);
+
+
 
 
   const labelForCategory = (value: string) =>
