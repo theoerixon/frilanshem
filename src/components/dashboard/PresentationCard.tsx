@@ -367,11 +367,8 @@ const PresentationCard = ({ freelancerId, initialBio, onSaved }: PresentationCar
         </div>
         <div className="min-w-0">
           <h3 className="text-base font-semibold text-[#F5F5F7]">Min presentation</h3>
-          <p className="text-sm text-[#A1A1A6] mt-0.5">
-            Beskriv dig själv, din erfarenhet och vad du är bäst på. Texten – och ditt CV –
-            skickas till uppdragsgivaren när du godkänner ett uppdrag.
-          </p>
         </div>
+
       </div>
 
       <div className="mt-4">
