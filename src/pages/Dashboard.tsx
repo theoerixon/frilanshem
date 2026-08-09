@@ -511,10 +511,10 @@ const Dashboard = () => {
               </span>
               <button
                 onClick={handleSignOut}
-                className="flex items-center gap-2 text-sm font-medium text-[#A1A1A6] hover:text-[#F5F5F7] transition-colors"
+                className="text-sm font-medium text-[#A1A1A6] hover:text-[#F5F5F7] transition-colors tracking-tight"
+                aria-label="Logga ut"
               >
-                <LogOut className="w-4 h-4" />
-                <span className="hidden sm:inline">Logga ut</span>
+                Logga ut
               </button>
             </div>
           </div>
