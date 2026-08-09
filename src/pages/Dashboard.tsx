@@ -519,7 +519,7 @@ const Dashboard = () => {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-7xl px-5 pt-12 pb-12 sm:px-7 md:px-8 md:pt-12 md:pb-16 lg:px-12">
+        <main className="mx-auto w-full max-w-7xl px-5 pt-4 pb-12 sm:px-7 md:px-8 md:pt-12 md:pb-16 lg:px-12">
 
 
 
