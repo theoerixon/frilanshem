@@ -650,7 +650,7 @@ const FreelancerAuth = () => {
           <div className="w-full max-w-md">
             {/* Logo */}
             <div className="flex justify-center mb-8">
-              <img src={logo} alt="Frilanshem logotyp" className="h-12 w-auto" />
+              <img src={logo} alt="Frilanshem – hitta kvalitetsgranskade frilansare i Sverige" className="h-12 w-auto" />
             </div>
 
             {/* Title */}
