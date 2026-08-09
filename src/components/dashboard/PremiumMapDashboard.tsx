@@ -7,8 +7,7 @@ import { getCountiesArray, getMunicipalitiesArray, getCitiesArray } from "@/data
 import { serviceCategories } from "@/data/serviceCategories";
 import { supabase } from "@/integrations/supabase/client";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { Filter, X, Sparkles, ChevronDown } from "lucide-react";
+import { Filter, X, Sparkles, ChevronDown, Bell } from "lucide-react";
 
 interface Assignment {
   id: string;
@@ -66,7 +65,8 @@ export default function PremiumMapDashboard({
   );
   const [customCategories, setCustomCategories] = useState<Array<{ category: string; label: string }>>([]);
   const [selectedAssignment, setSelectedAssignment] = useState<Assignment | null>(null);
-  const [filterSheetOpen, setFilterSheetOpen] = useState(false);
+  const [activePanel, setActivePanel] = useState<"filter" | "watch" | null>(null);
+  const [watchCount, setWatchCount] = useState(0);
 
   const counties = useMemo(() => getCountiesArray(), []);
 
