@@ -5,7 +5,6 @@ import SEO from "@/components/SEO";
 import {
   User,
   Briefcase,
-  LogOut,
   CheckCircle2,
   Clock,
   AlertCircle,
