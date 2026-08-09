@@ -9,6 +9,7 @@ import { AuthProvider } from "@/hooks/useAuth";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { HelmetProvider } from "react-helmet-async";
 import AnimatedRoutes from "@/components/AnimatedRoutes";
+import ChunkErrorBoundary from "@/components/ChunkErrorBoundary";
 
 const CookieBanner = lazy(() => import("./components/CookieBanner"));
 
@@ -23,7 +24,9 @@ const App = () => (
           <Sonner />
           <BrowserRouter>
             <AuthProvider>
-              <AnimatedRoutes />
+              <ChunkErrorBoundary>
+                <AnimatedRoutes />
+              </ChunkErrorBoundary>
               <Suspense fallback={null}>
                 <CookieBanner />
               </Suspense>
