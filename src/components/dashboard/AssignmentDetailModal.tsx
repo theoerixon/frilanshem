@@ -18,7 +18,6 @@ import {
   Clock,
   Timer,
   User,
-  Store,
 } from "lucide-react";
 
 const TIMELINE_LABELS: Record<string, string> = {
@@ -28,7 +27,6 @@ const TIMELINE_LABELS: Record<string, string> = {
   "1month": "Inom 1 månad",
   flexible: "Flexibelt",
 };
-import { cn } from "@/lib/utils";
 import { getCountyName, getMunicipalityName } from "@/data/swedenGeoData";
 
 
