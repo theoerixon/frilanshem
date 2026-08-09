@@ -49,7 +49,7 @@ export default function ChatMessage({ message, isOwnMessage }: ChatMessageProps)
               >
                 <img
                   src={message.attachment_url}
-                  alt={message.attachment_name || "Bild"}
+                  alt="Bifogad bild i konversationen om uppdraget"
                   className="max-w-full rounded-lg max-h-64 object-cover cursor-pointer hover:opacity-90 transition-opacity"
                 />
               </a>
