@@ -243,22 +243,27 @@ export default function AssignmentDetailModal({
         {assignment.status === "pending" && (
           <div className="bg-[#0F0F10] border-t border-[#2A2A2E] px-6 pt-4 pb-5 space-y-3">
             {cantAcceptReason && (
-              <div className="flex items-start gap-2.5 rounded-xl bg-destructive/10 border border-destructive/30 px-3.5 py-3">
-                <AlertTriangle className="w-4 h-4 text-destructive shrink-0 mt-px" strokeWidth={2} />
-                <p className="text-[12.5px] text-destructive leading-snug font-medium">{cantAcceptReason}</p>
+              <div className="rounded-2xl bg-[#1C1C1E] border border-[#2A2A2E] px-4 py-3.5">
+                <div className="flex items-start gap-2.5">
+                  <AlertTriangle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" strokeWidth={2} />
+                  <p className="text-[12.5px] text-red-400 leading-snug font-medium">{cantAcceptReason}</p>
+                </div>
               </div>
             )}
-            <Button
-              onClick={handleAccept}
-              disabled={!!cantAcceptReason}
-              className="w-full h-12 rounded-xl text-[14px] font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/20 transition-colors disabled:opacity-60 disabled:shadow-none disabled:bg-emerald-600/50 disabled:text-white/70"
-            >
-              <CheckCircle2 className="w-4 h-4 mr-2" strokeWidth={2.25} />
-              Godkänn uppdraget
-            </Button>
-            <p className="text-[11px] text-center text-[#A1A1A6]/80 leading-relaxed">
-              Genom att ta dig an uppdraget binder du dig till det. Ingen annan kan ta det.
-            </p>
+
+            <div className="rounded-2xl bg-[#1C1C1E] border border-[#2A2A2E] p-4 space-y-3">
+              <Button
+                onClick={handleAccept}
+                disabled={!!cantAcceptReason}
+                className="w-full h-12 rounded-xl text-[14px] font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/20 transition-colors disabled:opacity-60 disabled:shadow-none disabled:bg-emerald-600/50 disabled:text-white/70"
+              >
+                <CheckCircle2 className="w-4 h-4 mr-2" strokeWidth={2.25} />
+                Godkänn uppdraget
+              </Button>
+              <p className="text-[11px] text-center text-[#A1A1A6]/80 leading-relaxed">
+                Genom att ta dig an uppdraget binder du dig till det. Ingen annan kan ta det.
+              </p>
+            </div>
           </div>
         )}
       </DialogContent>
