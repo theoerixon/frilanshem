@@ -413,7 +413,7 @@ const PresentationCard = ({ freelancerId, initialBio, onSaved }: PresentationCar
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="rounded-xl bg-[#2A2A2E] border border-[#3A3A3E] overflow-hidden"
+              className="premium-subcard overflow-hidden"
             >
               <div className="flex items-center gap-3 px-4 py-3">
                 <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center shrink-0">
