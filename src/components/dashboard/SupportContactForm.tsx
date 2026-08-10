@@ -84,8 +84,8 @@ export default function SupportContactForm({ open, onOpenChange, profile }: Supp
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="premium-card p-0 gap-0 max-w-lg w-[calc(100%-1.5rem)] z-[200] max-h-[88dvh] overflow-y-auto overscroll-contain">
-        <div className="p-5 pt-8 sm:p-8" style={{ paddingBottom: "calc(1.25rem + env(safe-area-inset-bottom, 0px))" }}>
+      <DialogContent className="premium-card p-0 gap-0 max-w-lg w-[calc(100%-1rem)] z-[200] top-2 translate-y-0 sm:top-1/2 sm:-translate-y-1/2 max-h-[calc(100dvh-1rem)] sm:max-h-[88dvh] overflow-y-auto overscroll-contain">
+        <div className="p-5 pt-7 sm:p-8" style={{ paddingBottom: "calc(1.5rem + env(safe-area-inset-bottom, 0px))" }}>
           <DialogHeader className="text-center sm:text-center mb-6">
             <div className="mx-auto w-12 h-12 rounded-full bg-white/[0.06] border border-white/[0.08] flex items-center justify-center mb-4">
               <Mail className="w-5 h-5 text-[#F5F5F7]" />
