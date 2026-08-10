@@ -209,7 +209,7 @@ const EditableProfileCard = ({
   };
 
   return (
-    <div className="bg-[#1C1C1E] rounded-2xl border border-[#2A2A2E] overflow-hidden">
+    <div className="premium-card overflow-hidden">
       {/* Header with subtle gradient */}
       <div className="relative h-24 bg-gradient-to-br from-white/5 via-white/[0.02] to-transparent">
 

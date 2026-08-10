@@ -570,7 +570,7 @@ const Dashboard = () => {
 
           {/* Warnings - only show if subscribed */}
           {subscribed && hasIncompleteAssignment && (
-            <div className="bg-[#1C1C1E] border border-[#2A2A2E] rounded-2xl p-4 mb-6 flex items-start gap-3">
+            <div className="premium-card p-4 mb-6 flex items-start gap-3">
               <AlertCircle className="w-5 h-5 text-[#A1A1A6] flex-shrink-0 mt-0.5" />
               <div>
                 <p className="font-medium text-[#F5F5F7]">Du har ett pågående uppdrag</p>
@@ -625,7 +625,7 @@ const Dashboard = () => {
                       <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
                     </div>
                   ) : acceptedAssignments.length === 0 ? (
-                    <div className="text-center py-16 px-6 bg-[#1C1C1E] rounded-2xl border border-[#2A2A2E]">
+                    <div className="premium-card text-center py-16 px-6">
                       <Briefcase className="w-12 h-12 text-[#A1A1A6] mx-auto mb-4" />
                       <h3 className="text-lg font-medium mb-2 text-[#F5F5F7]">Inga aktiva uppdrag</h3>
                       <p className="text-[#A1A1A6] text-sm leading-relaxed max-w-xs mx-auto">
@@ -633,7 +633,7 @@ const Dashboard = () => {
                       </p>
                     </div>
                   ) : (
-                    <div className="bg-[#1C1C1E] rounded-2xl p-5 md:p-6 border border-[#2A2A2E]">
+                    <div className="premium-card p-5 md:p-6">
                       <h2 className="text-lg font-semibold mb-5 flex items-center gap-2 text-[#F5F5F7]">
                         <Briefcase className="w-5 h-5 text-[#A1A1A6]" />
                         Pågående uppdrag
@@ -677,7 +677,7 @@ const Dashboard = () => {
                       <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
                     </div>
                   ) : completedAssignments.length === 0 ? (
-                    <div className="text-center py-16 px-6 bg-[#1C1C1E] rounded-2xl border border-[#2A2A2E]">
+                    <div className="premium-card text-center py-16 px-6">
                       <Archive className="w-12 h-12 text-[#A1A1A6] mx-auto mb-4" />
                       <h3 className="text-lg font-medium mb-2 text-[#F5F5F7]">Inga avklarade uppdrag</h3>
                       <p className="text-[#A1A1A6] text-sm leading-relaxed max-w-xs mx-auto">
@@ -685,7 +685,7 @@ const Dashboard = () => {
                       </p>
                     </div>
                   ) : (
-                    <div className="bg-[#1C1C1E] rounded-2xl p-5 md:p-6 border border-[#2A2A2E]">
+                    <div className="premium-card p-5 md:p-6">
                       <h2 className="text-lg font-semibold mb-5 flex items-center gap-2 text-[#F5F5F7]">
                         <CheckCircle2 className="w-5 h-5 text-[#A1A1A6]" />
                         Avklarade uppdrag
@@ -732,14 +732,14 @@ const Dashboard = () => {
                       onProfileUpdate={refreshProfile}
                     />
                     {subscribed && (
-                      <div className="bg-[#1C1C1E] rounded-2xl p-5 border border-[#2A2A2E]">
+                      <div className="premium-card p-5">
                         <NotificationPreferences />
                       </div>
                     )}
                   </div>
                 ) : (
                   <div className="space-y-6">
-                    <div className="bg-[#1C1C1E] rounded-2xl border border-[#2A2A2E]">
+                    <div className="premium-card">
                       <ProfileCard
                         profile={profile}
                         verifiedCategories={verifiedCategories}
@@ -749,7 +749,7 @@ const Dashboard = () => {
                       />
                     </div>
                     {subscribed && (
-                      <div className="bg-[#1C1C1E] rounded-2xl p-6 border border-[#2A2A2E]">
+                      <div className="premium-card p-6">
                         <NotificationPreferences />
                       </div>
                     )}
@@ -768,7 +768,7 @@ const Dashboard = () => {
                 exit="exit"
                 transition={tabTransition}
               >
-                <div className="md:bg-[#1C1C1E] md:rounded-2xl md:p-6 md:border md:border-[#2A2A2E]">
+                <div className="md:premium-card md:p-6">
                   <SubscriptionTab />
                 </div>
               </motion.div>
@@ -784,7 +784,7 @@ const Dashboard = () => {
                 exit="exit"
                 transition={tabTransition}
               >
-                <div className="bg-[#1C1C1E] rounded-2xl p-5 md:p-6 border border-[#2A2A2E]">
+                <div className="premium-card p-5 md:p-6">
                   <CommunityChat />
                 </div>
               </motion.div>
