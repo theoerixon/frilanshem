@@ -15,6 +15,7 @@ const ForFreelancersPage = lazy(() => import("@/pages/ForFreelancersPage"));
 const AboutUs = lazy(() => import("@/pages/AboutUs"));
 const SubscriptionSuccess = lazy(() => import("@/pages/SubscriptionSuccess"));
 const CompanyInfo = lazy(() => import("@/pages/CompanyInfo"));
+const SupportTest = lazy(() => import("@/pages/__SupportTest"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 const Logout = lazy(() => import("@/pages/Logout"));
 const VerificationSuccess = lazy(() => import("@/pages/VerificationSuccess"));
@@ -69,6 +70,7 @@ export default function AnimatedRoutes() {
           <Route path="/logga-ut" element={<Logout />} />
           <Route path="/verifierad" element={<VerificationSuccess />} />
           <Route path="/kontakt" element={<Navigate to="/#kontakt" replace />} />
+          <Route path="/__supporttest" element={<SupportTest />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
