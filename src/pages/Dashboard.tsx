@@ -518,8 +518,7 @@ const Dashboard = () => {
                 aria-label="Kontakta oss"
               >
                 <Mail className="w-4 h-4" />
-                <span className="hidden sm:inline">Kontakta oss</span>
-                <span className="sm:hidden">Kontakta oss</span>
+                Kontakta oss
               </button>
 
               <button
