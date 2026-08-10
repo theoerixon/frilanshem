@@ -499,7 +499,7 @@ const Dashboard = () => {
               <span className="text-lg font-semibold tracking-tight text-[#F5F5F7]">Frilanshem</span>
             </Link>
 
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3 sm:gap-4">
               {/* Subscription badge */}
               {subscribed && (
                 <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-[#1C1C1E] text-[#A1A1A6] border border-[#2A2A2E]">
@@ -511,6 +511,17 @@ const Dashboard = () => {
               <span className="text-sm text-[#A1A1A6] hidden sm:block">
                 {profile.full_name}
               </span>
+
+              <button
+                onClick={() => setSupportOpen(true)}
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#A1A1A6] hover:text-[#F5F5F7] transition-colors tracking-tight"
+                aria-label="Kontakta oss"
+              >
+                <Mail className="w-4 h-4" />
+                <span className="hidden sm:inline">Kontakta oss</span>
+                <span className="sm:hidden">Kontakta oss</span>
+              </button>
+
               <button
                 onClick={handleSignOut}
                 className="text-sm font-medium text-[#A1A1A6] hover:text-[#F5F5F7] transition-colors tracking-tight"
