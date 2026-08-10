@@ -131,16 +131,9 @@ export default function FilteredAssignmentList({
   };
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <p className="text-sm text-muted-foreground">
-          {assignments.length} uppdrag{" "}
-          {selectedCounty && `i ${getCountyName(selectedCounty)}`}
-          {selectedMunicipality && selectedCounty && `, ${getMunicipalityName(selectedCounty, selectedMunicipality)}`}
-        </p>
-      </div>
+    <div>
+      <div className="space-y-3.5">
 
-      <div className="space-y-4">
         <AnimatePresence mode="popLayout" initial={false}>
           {assignments.map((assignment, index) => {
             const isNew = newAssignmentIds?.has(assignment.id) ?? false;
