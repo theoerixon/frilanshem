@@ -292,7 +292,7 @@ const NotificationPreferences = () => {
             ) : (
               <div
                 key={p.id}
-                className="flex items-center justify-between bg-muted/50 rounded-xl px-4 py-3"
+                className="flex items-center justify-between premium-subcard px-4 py-3"
               >
                 <div className="text-sm">
                   <span className="font-medium">
@@ -353,7 +353,7 @@ const NotificationPreferences = () => {
       )}
 
       {/* Add new preference */}
-      <div className="border border-border rounded-xl p-4">
+      <div className="premium-subcard p-4">
         <p className="text-sm font-medium mb-4">Lägg till bevakning</p>
         <PrefForm
           form={addForm}

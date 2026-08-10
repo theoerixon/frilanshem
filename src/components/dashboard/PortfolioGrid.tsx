@@ -82,7 +82,7 @@ const PortfolioGrid = ({ items, loading, categoryLabels, onRefresh }: PortfolioG
         {items.map((item) => (
           <div
             key={item.id}
-            className="bg-card rounded-xl border border-border overflow-hidden group"
+            className="premium-card premium-card-hover overflow-hidden group"
           >
             {item.image_url ? (
               <div className="aspect-video bg-secondary overflow-hidden">

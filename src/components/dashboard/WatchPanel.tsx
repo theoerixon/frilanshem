@@ -228,7 +228,7 @@ export default function WatchPanel({
               )}
 
               {/* Mejlstatus */}
-              <div className="rounded-xl border border-border bg-background/50 p-4">
+              <div className="premium-subcard p-4">
                 <div className="flex items-center justify-between gap-3 mb-2">
                   <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide flex items-center gap-1.5">
                     <MailCheck className="w-3.5 h-3.5" /> Mejlstatus
@@ -296,7 +296,7 @@ export default function WatchPanel({
                     transition={{ duration: 0.22 }}
                     className="overflow-hidden"
                   >
-                    <div className="rounded-xl border border-border bg-background/50 p-4 space-y-4">
+                    <div className="premium-subcard p-4 space-y-4">
                       <div className="space-y-1.5">
                         <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide flex items-center gap-1.5">
                           <Tag className="w-3 h-3" /> Kategori
@@ -482,7 +482,7 @@ export default function WatchPanel({
     <motion.div
       initial={{ opacity: 0, y: -10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-card border border-border rounded-2xl overflow-hidden"
+      className="premium-card overflow-hidden"
     >
       <button
         onClick={() => setOpen((v) => !v)}
