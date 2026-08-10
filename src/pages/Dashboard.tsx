@@ -532,6 +532,12 @@ const Dashboard = () => {
           </div>
         </header>
 
+        <SupportContactForm
+          open={supportOpen}
+          onOpenChange={setSupportOpen}
+          profile={profile}
+        />
+
         <main className="mx-auto w-full max-w-7xl px-5 pt-4 pb-12 sm:px-7 md:px-8 md:pt-12 md:pb-16 lg:px-12">
 
 
