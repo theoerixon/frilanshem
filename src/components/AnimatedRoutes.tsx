@@ -1,4 +1,3 @@
-import SupportTestPage from "@/pages/__SupportTest";
 import { lazy, Suspense, useEffect, useLayoutEffect } from "react";
 import { Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
@@ -70,7 +69,6 @@ export default function AnimatedRoutes() {
           <Route path="/logga-ut" element={<Logout />} />
           <Route path="/verifierad" element={<VerificationSuccess />} />
           <Route path="/kontakt" element={<Navigate to="/#kontakt" replace />} />
-          <Route path="/__supporttest" element={<SupportTestPage />} />
 
           <Route path="*" element={<NotFound />} />
         </Routes>
