@@ -69,6 +69,8 @@ export default function AnimatedRoutes() {
           <Route path="/logga-ut" element={<Logout />} />
           <Route path="/verifierad" element={<VerificationSuccess />} />
           <Route path="/kontakt" element={<Navigate to="/#kontakt" replace />} />
+          <Route path="/__supporttest" element={<SupportTestPage />} />
+
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
