@@ -158,7 +158,16 @@ export default function FilteredAssignmentList({
                   damping: 28,
                   delay: isNew ? 0 : Math.min(index, 6) * 0.03,
                 }}
+                role="button"
+                tabIndex={0}
+                aria-label={`Visa uppdrag: ${assignment.title}`}
                 onClick={() => onSelect?.(assignment)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onSelect?.(assignment);
+                  }
+                }}
                 className={`relative rounded-[22px] overflow-hidden cursor-pointer group transition-all duration-500 bg-gradient-to-b from-white/[0.055] to-white/[0.015] border shadow-[0_1px_0_hsl(0_0%_100%/0.05)_inset,0_18px_40px_-28px_hsl(0_0%_0%/0.9)] hover:-translate-y-[3px] hover:shadow-[0_1px_0_hsl(0_0%_100%/0.08)_inset,0_28px_60px_-30px_hsl(0_0%_0%/1)] ${
                   isNew
                     ? "border-white/25"
