@@ -512,14 +512,18 @@ const Dashboard = () => {
                 {profile.full_name}
               </span>
 
-              <button
+              <motion.button
                 onClick={() => setSupportOpen(true)}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#A1A1A6] hover:text-[#F5F5F7] transition-colors tracking-tight"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                className="inline-flex items-center gap-1.5 h-9 px-4 text-sm font-semibold rounded-full bg-[#F5F5F7] text-[#0F0F10] hover:bg-[#FFFFFF] transition-all duration-200 hover:shadow-[0_4px_20px_rgba(255,255,255,0.16)]"
                 aria-label="Kontakta oss"
               >
                 <Mail className="w-4 h-4" />
-                Kontakta oss
-              </button>
+                <span className="hidden sm:inline">Kontakta oss</span>
+                <span className="sm:hidden">Support</span>
+              </motion.button>
 
               <button
                 onClick={handleSignOut}
