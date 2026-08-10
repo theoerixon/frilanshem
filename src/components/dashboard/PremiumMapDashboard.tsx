@@ -410,14 +410,17 @@ export default function PremiumMapDashboard({
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-card border border-border rounded-2xl p-5"
+        className="pt-1"
       >
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-semibold text-foreground">Tillgängliga uppdrag</h2>
-          <span className="text-sm text-muted-foreground bg-muted px-3 py-1 rounded-full">
+        <div className="flex items-baseline justify-between mb-4 px-1">
+          <h2 className="text-[15px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+            Tillgängliga uppdrag
+          </h2>
+          <span className="text-sm font-medium text-foreground/80 tabular-nums">
             {filteredAssignments.length} st
           </span>
         </div>
+
 
         <FilteredAssignmentList
           assignments={filteredAssignments}
