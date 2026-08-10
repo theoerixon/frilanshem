@@ -143,7 +143,7 @@ const CommunityChat = () => {
 
   if (!isPremium) {
     return (
-      <div className="bg-card rounded-2xl border border-border p-8 text-center">
+      <div className="premium-card p-8 text-center">
         <div className="w-16 h-16 rounded-full bg-amber-500/10 flex items-center justify-center mx-auto mb-4">
           <Lock className="w-8 h-8 text-amber-500" />
         </div>
@@ -163,7 +163,7 @@ const CommunityChat = () => {
   }
 
   return (
-    <div className="bg-card rounded-2xl border border-border overflow-hidden flex flex-col h-[600px]">
+    <div className="premium-card overflow-hidden flex flex-col h-[600px]">
       {/* Header */}
       <div className="bg-gradient-to-r from-amber-500/10 to-yellow-500/10 border-b border-amber-500/20 px-6 py-4">
         <div className="flex items-center gap-3">

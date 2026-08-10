@@ -81,7 +81,7 @@ const InvoicesList = () => {
         return (
           <div
             key={inv.id}
-            className="bg-[#2A2A2E]/40 border border-[#2A2A2E] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center gap-4"
+            className="premium-subcard p-4 flex flex-col sm:flex-row sm:items-center gap-4"
           >
             <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center flex-shrink-0">
               <FileText className="w-5 h-5 text-[#F5F5F7]" />

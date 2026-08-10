@@ -165,7 +165,7 @@ export default function PremiumMapDashboard({
           className={`group relative inline-flex items-center gap-2.5 rounded-full border pl-1.5 pr-3.5 py-1.5 text-sm font-medium transition-all duration-300 ${
             activePanel === "filter"
               ? "bg-foreground text-background border-foreground"
-              : "bg-card text-foreground border-border hover:border-border/80"
+              : "bg-white/[0.04] text-foreground border-white/[0.09] hover:border-white/20"
           }`}
         >
           <span
@@ -194,7 +194,7 @@ export default function PremiumMapDashboard({
             className={`group relative inline-flex items-center gap-2.5 rounded-full border pl-1.5 pr-3.5 py-1.5 text-sm font-medium transition-all duration-300 ${
               activePanel === "watch"
                 ? "bg-foreground text-background border-foreground"
-                : "bg-card text-foreground border-border hover:border-border/80"
+                : "bg-white/[0.04] text-foreground border-white/[0.09] hover:border-white/20"
             }`}
           >
             <span
@@ -232,7 +232,7 @@ export default function PremiumMapDashboard({
               initial={{ y: -8, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ ...panelTransition, delay: 0.04 }}
-              className="bg-card border border-border rounded-2xl overflow-hidden"
+              className="premium-card overflow-hidden"
             >
               {activePanel === "filter" ? (
                 <div className="p-5 space-y-5">

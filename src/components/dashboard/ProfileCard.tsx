@@ -189,7 +189,7 @@ const ProfileCard = ({
 
   return (
     <div className="max-w-2xl">
-      <div className="bg-card rounded-xl p-6 border border-border">
+      <div className="premium-card p-6">
         <div className="flex items-start gap-4 mb-6">
           <div 
             className="relative w-16 h-16 rounded-full bg-secondary flex items-center justify-center cursor-pointer group"
@@ -271,7 +271,7 @@ const ProfileCard = ({
       </div>
 
       {/* Min presentation */}
-      <div className="bg-card rounded-xl p-6 border border-border mt-6">
+      <div className="premium-card p-6 mt-6">
         <PresentationCard
           freelancerId={profile.id}
           initialBio={profile.bio}
@@ -280,7 +280,7 @@ const ProfileCard = ({
       </div>
 
 
-      <div className="bg-card rounded-xl p-6 border border-border mt-6">
+      <div className="premium-card p-6 mt-6">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-lg font-semibold flex items-center gap-2">
             <MessageSquare className="w-5 h-5 text-primary" />
@@ -325,7 +325,7 @@ const ProfileCard = ({
             {reviews.map((review) => (
               <div
                 key={review.id}
-                className="bg-muted/30 rounded-lg p-4 border border-border/50"
+                className="premium-subcard p-4"
               >
                 <div className="flex items-start justify-between mb-2">
                   <div>

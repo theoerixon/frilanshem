@@ -80,8 +80,8 @@ const SubscriptionTab = () => {
 
   return (
     <div className="space-y-6">
-      <div className="relative overflow-hidden rounded-2xl border border-[#2A2A2E]">
-        <div className="relative bg-[#1C1C1E] rounded-2xl p-6">
+      <div className="premium-card overflow-hidden">
+        <div className="relative p-6">
           <div className="flex items-start justify-between mb-6">
             <div className="flex items-center gap-4">
               <div className="w-14 h-14 rounded-full bg-white/5 flex items-center justify-center">
@@ -109,11 +109,11 @@ const SubscriptionTab = () => {
           </div>
 
           <div className="grid sm:grid-cols-2 gap-4 mb-6">
-            <div className="bg-[#2A2A2E]/50 rounded-xl p-4">
+            <div className="premium-subcard p-4">
               <p className="text-sm text-[#A1A1A6] mb-1">{cancelAtPeriodEnd ? "Abonnemang avslutas" : isTrialing ? "Provperiod slutar" : "Nästa betalning"}</p>
               <p className="font-medium text-[#F5F5F7]">{formattedEndDate}</p>
             </div>
-            <div className="bg-[#2A2A2E]/50 rounded-xl p-4">
+            <div className="premium-subcard p-4">
               <p className="text-sm text-[#A1A1A6] mb-1">Uppdrag denna månad</p>
               <p className="font-medium text-[#F5F5F7]">{monthlyUsage} {monthlyLimit > 0 ? `/ ${monthlyLimit}` : "(obegränsat)"}</p>
             </div>
@@ -143,7 +143,7 @@ const SubscriptionTab = () => {
           )}
 
           {!cancelAtPeriodEnd && plan === "bas" && monthlyUsage >= 3 && (
-            <div className="bg-white/5 border border-[#2A2A2E] rounded-xl p-4 mb-6 flex items-start gap-3">
+            <div className="premium-subcard p-4 mb-6 flex items-start gap-3">
               <AlertCircle className="w-5 h-5 text-[#A1A1A6] flex-shrink-0 mt-0.5" />
               <div>
                 <p className="font-medium text-[#F5F5F7]">Månadsgräns nådd</p>
@@ -153,7 +153,7 @@ const SubscriptionTab = () => {
           )}
 
           {!cancelAtPeriodEnd && plan === "pro" && monthlyUsage >= 5 && (
-            <div className="bg-white/5 border border-[#2A2A2E] rounded-xl p-4 mb-6 flex items-start gap-3">
+            <div className="premium-subcard p-4 mb-6 flex items-start gap-3">
               <AlertCircle className="w-5 h-5 text-[#A1A1A6] flex-shrink-0 mt-0.5" />
               <div>
                 <p className="font-medium text-[#F5F5F7]">Månadsgräns nådd</p>
@@ -202,7 +202,7 @@ const SubscriptionTab = () => {
         </div>
       </div>
 
-      <div className="bg-[#1C1C1E] border border-[#2A2A2E] rounded-2xl p-6">
+      <div className="premium-card p-6">
         <div className="flex items-center gap-3 mb-4">
           <Receipt className="w-5 h-5 text-[#F5F5F7]" />
           <h4 className="font-semibold text-[#F5F5F7]">Fakturor & kvitton</h4>
@@ -211,7 +211,7 @@ const SubscriptionTab = () => {
       </div>
 
       {plan !== "premium" && (
-        <div className="bg-[#1C1C1E] border border-[#2A2A2E] rounded-2xl p-6">
+        <div className="premium-card p-6">
           <div className="flex items-center gap-3 mb-4">
             <Crown className="w-6 h-6 text-[#F5F5F7]" />
             <h4 className="font-semibold text-[#F5F5F7]">Fördelar med Premium</h4>

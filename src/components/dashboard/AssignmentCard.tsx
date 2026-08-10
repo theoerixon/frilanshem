@@ -221,7 +221,7 @@ const AssignmentCard = ({
 
   return (
     <>
-      <div className="bg-card rounded-xl p-6 border border-border">
+      <div className="premium-card p-6">
         <div className="flex items-start justify-between gap-4 mb-4">
           <div>
             <h3 className="text-lg font-semibold mb-1">{assignment.title}</h3>
@@ -276,7 +276,7 @@ const AssignmentCard = ({
 
         {/* Info about contact details for pending assignments */}
         {!isAccepted && assignment.status === "pending" && (
-          <div className="flex items-center gap-2 p-3 rounded-lg bg-muted/50 border border-border text-xs text-muted-foreground mb-4">
+          <div className="flex items-center gap-2 p-3 premium-subcard text-xs text-muted-foreground mb-4">
             <Info className="w-4 h-4 flex-shrink-0" />
             <span>Kontaktuppgifter delas med dig när du accepterat uppdraget.</span>
           </div>
@@ -342,7 +342,7 @@ const AssignmentCard = ({
         )}
 
         {!isAccepted && assignment.status === "pending" && onAccept && onDecline && (
-          <div className="flex gap-3 pt-4 border-t border-border">
+          <div className="flex gap-3 pt-4 border-t border-white/[0.07]">
             <button
               onClick={() => setConfirmDialog("accept")}
               className="flex-1 inline-flex items-center justify-center gap-2 h-10 px-4 bg-primary text-primary-foreground rounded-full text-sm font-medium hover:opacity-90 transition-opacity"
