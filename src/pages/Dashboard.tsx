@@ -13,6 +13,7 @@ import {
   Filter,
   Sparkles,
   Archive,
+  Mail,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useSubscription } from "@/hooks/useSubscription";
@@ -31,6 +32,7 @@ import SubscriptionGate from "@/components/dashboard/SubscriptionGate";
 
 import MobileBottomNav from "@/components/dashboard/MobileBottomNav";
 import GreetingOverlay from "@/components/GreetingOverlay";
+import SupportContactForm from "@/components/dashboard/SupportContactForm";
 
 
 interface Assignment {
@@ -101,6 +103,7 @@ const Dashboard = () => {
   const isMobile = useIsMobile();
 
   const [activeTab, setActiveTab] = useState<TabType>("assignments");
+  const [supportOpen, setSupportOpen] = useState(false);
   const [tabDirection, setTabDirection] = useState(0);
   const prevTabRef = useRef<TabType>("assignments");
   const [assignments, setAssignments] = useState<Assignment[]>([]);
@@ -496,7 +499,7 @@ const Dashboard = () => {
               <span className="text-lg font-semibold tracking-tight text-[#F5F5F7]">Frilanshem</span>
             </Link>
 
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3 sm:gap-4">
               {/* Subscription badge */}
               {subscribed && (
                 <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-[#1C1C1E] text-[#A1A1A6] border border-[#2A2A2E]">
@@ -508,6 +511,16 @@ const Dashboard = () => {
               <span className="text-sm text-[#A1A1A6] hidden sm:block">
                 {profile.full_name}
               </span>
+
+              <button
+                onClick={() => setSupportOpen(true)}
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#A1A1A6] hover:text-[#F5F5F7] transition-colors tracking-tight"
+                aria-label="Kontakta oss"
+              >
+                <Mail className="w-4 h-4" />
+                Kontakta oss
+              </button>
+
               <button
                 onClick={handleSignOut}
                 className="text-sm font-medium text-[#A1A1A6] hover:text-[#F5F5F7] transition-colors tracking-tight"
@@ -518,6 +531,12 @@ const Dashboard = () => {
             </div>
           </div>
         </header>
+
+        <SupportContactForm
+          open={supportOpen}
+          onOpenChange={setSupportOpen}
+          profile={profile}
+        />
 
         <main className="mx-auto w-full max-w-7xl px-5 pt-4 pb-12 sm:px-7 md:px-8 md:pt-12 md:pb-16 lg:px-12">
 
