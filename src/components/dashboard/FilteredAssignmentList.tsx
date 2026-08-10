@@ -166,10 +166,10 @@ export default function FilteredAssignmentList({
                   delay: isNew ? 0 : Math.min(index, 6) * 0.03,
                 }}
                 onClick={() => onSelect?.(assignment)}
-                className={`relative bg-[#1C1C1E] border rounded-2xl overflow-hidden cursor-pointer group transition-all duration-300 shadow-[0_1px_0_hsl(0_0%_100%/0.03)_inset,0_10px_30px_-20px_hsl(0_0%_0%/0.9)] hover:bg-[#212124] hover:-translate-y-0.5 ${
+                className={`relative bg-card border rounded-2xl overflow-hidden cursor-pointer group transition-all duration-300 shadow-[0_1px_0_hsl(0_0%_100%/0.04)_inset,0_8px_24px_-16px_hsl(0_0%_0%/0.8)] hover:shadow-lg hover:-translate-y-0.5 ${
                   isNew
-                    ? "border-primary/50 shadow-[0_0_0_1px_hsl(var(--primary)/0.28),0_10px_40px_-12px_hsl(var(--primary)/0.35)]"
-                    : "border-[#2A2A2E] hover:border-[#3A3A3F]"
+                    ? "border-primary/60 shadow-[0_0_0_1px_hsl(var(--primary)/0.35),0_10px_40px_-10px_hsl(var(--primary)/0.4)]"
+                    : "border-white/[0.12] hover:border-primary/40"
                 }`}
               >
                 {isNew && (
