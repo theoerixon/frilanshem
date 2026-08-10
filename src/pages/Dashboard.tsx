@@ -13,6 +13,7 @@ import {
   Filter,
   Sparkles,
   Archive,
+  Mail,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useSubscription } from "@/hooks/useSubscription";
