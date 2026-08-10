@@ -103,6 +103,7 @@ const Dashboard = () => {
   const isMobile = useIsMobile();
 
   const [activeTab, setActiveTab] = useState<TabType>("assignments");
+  const [supportOpen, setSupportOpen] = useState(false);
   const [tabDirection, setTabDirection] = useState(0);
   const prevTabRef = useRef<TabType>("assignments");
   const [assignments, setAssignments] = useState<Assignment[]>([]);
