@@ -84,7 +84,7 @@ export default function SupportContactForm({ open, onOpenChange, profile }: Supp
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="premium-card p-0 gap-0 overflow-hidden max-w-lg w-[calc(100%-2rem)] border-0">
+      <DialogContent className="premium-card p-0 gap-0 overflow-hidden max-w-lg w-[calc(100%-2rem)]">
         <div className="p-6 sm:p-8">
           <DialogHeader className="text-center sm:text-center mb-6">
             <div className="mx-auto w-12 h-12 rounded-full bg-white/[0.06] border border-white/[0.08] flex items-center justify-center mb-4">
