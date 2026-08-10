@@ -163,13 +163,17 @@ export default function SupportContactForm({ open, onOpenChange, profile }: Supp
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel className="text-[#A1A1A6] text-sm">Ämne</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger className="bg-[#161618] border-[#2A2A2E] focus:border-[#F5F5F7]/30 text-[#F5F5F7] rounded-xl h-11">
                           <SelectValue placeholder="Välj ämne" />
                         </SelectTrigger>
                       </FormControl>
-                      <SelectContent className="bg-[#161618] border-[#2A2A2E] rounded-xl">
+                      <SelectContent
+                        position="popper"
+                        sideOffset={6}
+                        className="z-[300] bg-[#161618] border-[#2A2A2E] rounded-xl max-h-[45dvh] overflow-y-auto"
+                      >
                         {SUBJECTS.map((subject) => {
                           const Icon = subject.icon;
                           return (
