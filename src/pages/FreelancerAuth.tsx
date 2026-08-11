@@ -720,9 +720,12 @@ const FreelancerAuth = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-2">Nytt lösenord</label>
+                  <label htmlFor="resetNewPassword" className="block text-sm font-medium mb-2">Nytt lösenord</label>
                   <div className="relative">
                     <input
+                      id="resetNewPassword"
+                      name="new-password"
+                      autoComplete="new-password"
                       type={showResetPassword ? "text" : "password"}
                       value={resetNewPassword}
                       onChange={(e) => setResetNewPassword(e.target.value)}
@@ -741,8 +744,11 @@ const FreelancerAuth = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-2">Bekräfta nytt lösenord</label>
+                  <label htmlFor="resetConfirmPassword" className="block text-sm font-medium mb-2">Bekräfta nytt lösenord</label>
                   <input
+                    id="resetConfirmPassword"
+                    name="confirm-new-password"
+                    autoComplete="new-password"
                     type="password"
                     value={resetConfirmPassword}
                     onChange={(e) => setResetConfirmPassword(e.target.value)}
@@ -750,6 +756,7 @@ const FreelancerAuth = () => {
                     placeholder="Upprepa lösenordet"
                   />
                 </div>
+
 
                 {resetOtpError && (
                   <div
