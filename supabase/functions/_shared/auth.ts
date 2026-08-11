@@ -79,3 +79,41 @@ export function forbidden(corsHeaders: Record<string, string>, message = "Forbid
     headers: { ...corsHeaders, "Content-Type": "application/json" },
   });
 }
+
+/**
+ * HMAC-signed unsubscribe links so a raw user id cannot be guessed/enumerated.
+ */
+const encoder = new TextEncoder();
+
+async function hmacKey(): Promise<CryptoKey> {
+  const secret = Deno.env.get("UNSUBSCRIBE_SIGNING_SECRET") ?? "";
+  return await crypto.subtle.importKey(
+    "raw",
+    encoder.encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+}
+
+function toHex(buf: ArrayBuffer): string {
+  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+export async function signUnsubscribe(userId: string, expiresAt: number): Promise<string> {
+  const key = await hmacKey();
+  const sig = await crypto.subtle.sign("HMAC", key, encoder.encode(`${userId}.${expiresAt}`));
+  return toHex(sig);
+}
+
+export async function verifyUnsubscribe(
+  userId: string,
+  expiresAt: number,
+  signature: string,
+): Promise<boolean> {
+  if (!Deno.env.get("UNSUBSCRIBE_SIGNING_SECRET")) return false;
+  if (!userId || !expiresAt || !signature) return false;
+  if (Date.now() > expiresAt) return false;
+  const expected = await signUnsubscribe(userId, expiresAt);
+  return expected === signature;
+}
