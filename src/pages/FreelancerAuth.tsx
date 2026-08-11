@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { Eye, EyeOff, ArrowLeft, Loader2, CheckCircle, Mail, RefreshCw, ExternalLink, ChevronDown, ChevronUp, AlertCircle } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -43,6 +43,8 @@ const resetPasswordSchema = z.object({
 type ViewMode = "login" | "signup" | "forgot-password" | "reset-code" | "reset-success" | "email-verification" | "plan-selection" | "subscription-success";
 
 const FreelancerAuth = () => {
+  // Kept in memory only – never persisted to localStorage (plaintext credential).
+  const pendingPasswordRef = useRef<string>("");
   const [searchParams] = useSearchParams();
   const subscriptionSuccess = searchParams.get("subscription_success") === "true";
   const subscriptionPlan = searchParams.get("plan");
@@ -243,7 +245,7 @@ const FreelancerAuth = () => {
 
               localStorage.removeItem("pending_verification_user_id");
               localStorage.removeItem("pending_verification_email");
-              localStorage.removeItem("pending_verification_password");
+              pendingPasswordRef.current = "";
 
               toast({
                 title: payload?.error === "already_verified" || payload?.error === "account_not_available" ? "Kontot finns redan" : "Kunde inte skicka kod",
@@ -259,7 +261,7 @@ const FreelancerAuth = () => {
 
             localStorage.setItem("pending_verification_user_id", userId);
             localStorage.setItem("pending_verification_email", formData.email.trim().toLowerCase());
-            localStorage.setItem("pending_verification_password", formData.password);
+            pendingPasswordRef.current = formData.password;
           } else {
             toast({
               title: "Kontot finns redan",
@@ -419,12 +421,15 @@ const FreelancerAuth = () => {
       }
 
       // Sign in user with stored password
-      const password = localStorage.getItem("pending_verification_password") || formData.password;
-      await supabase.auth.signInWithPassword({ email: verificationEmail, password });
+      const password = pendingPasswordRef.current || formData.password;
+      if (password) {
+        await supabase.auth.signInWithPassword({ email: verificationEmail, password });
+      }
+      pendingPasswordRef.current = "";
 
       localStorage.removeItem("pending_verification_user_id");
       localStorage.removeItem("pending_verification_email");
-      localStorage.removeItem("pending_verification_password");
+
 
       // Send welcome email (fire and forget)
       supabase.functions.invoke("send-welcome-email", {
