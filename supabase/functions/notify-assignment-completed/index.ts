@@ -1,4 +1,6 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { getAuthUser, unauthorized } from "../_shared/auth.ts";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
 
@@ -40,8 +42,63 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
-    const data: CompletionNotification = await req.json();
-    console.log("Received completion notification for:", data.customerEmail);
+    // Only the freelancer assigned to the assignment may trigger this email,
+    // and all recipient data is read from the database (never from the client).
+    const authUser = await getAuthUser(req);
+    if (!authUser) return unauthorized(corsHeaders);
+
+    const body = await req.json();
+    const assignmentId = String(body?.assignmentId ?? "").trim();
+    if (!/^[0-9a-fA-F-]{36}$/.test(assignmentId)) {
+      return new Response(
+        JSON.stringify({ error: "Invalid request" }),
+        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } },
+      );
+    }
+
+    const adminClient = createClient(
+      Deno.env.get("SUPABASE_URL") ?? "",
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
+      { auth: { persistSession: false } },
+    );
+
+    const { data: profile } = await adminClient
+      .from("freelancer_profiles")
+      .select("id, full_name, email")
+      .eq("user_id", authUser.id)
+      .maybeSingle();
+
+    if (!profile) return unauthorized(corsHeaders);
+
+    const { data: assignment } = await adminClient
+      .from("assignments")
+      .select("id, title, company_name, contact_email, assigned_freelancer_id")
+      .eq("id", assignmentId)
+      .maybeSingle();
+
+    if (!assignment || assignment.assigned_freelancer_id !== profile.id) {
+      return new Response(
+        JSON.stringify({ error: "Not allowed" }),
+        { status: 403, headers: { "Content-Type": "application/json", ...corsHeaders } },
+      );
+    }
+
+    const { data: conversation } = await adminClient
+      .from("conversations")
+      .select("unique_code")
+      .eq("assignment_id", assignmentId)
+      .maybeSingle();
+
+    const data: CompletionNotification = {
+      assignmentId,
+      customerName: assignment.company_name ?? "",
+      customerEmail: assignment.contact_email ?? "",
+      freelancerName: profile.full_name || "Frilansare",
+      freelancerEmail: profile.email ?? "",
+      assignmentTitle: assignment.title ?? "",
+      conversationCode: conversation?.unique_code ?? "",
+    };
+    console.log("Received completion notification for assignment:", assignmentId);
 
     if (!RESEND_API_KEY) {
       console.error("RESEND_API_KEY not configured");
