@@ -39,7 +39,7 @@ serve(async (req) => {
   );
 
   try {
-    const { plan, freelancerEmail, freelancerName } = await req.json();
+    const { plan, freelancerName } = await req.json();
 
     if (!plan || !PLANS[plan as keyof typeof PLANS]) {
       throw new Error("Invalid plan selected");
