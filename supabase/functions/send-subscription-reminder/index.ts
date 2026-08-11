@@ -47,9 +47,8 @@ const REMINDERS: ReminderConfig[] = [
   },
 ];
 
-function buildEmailHtml(firstName: string, bodyText: string, userId: string): string {
+function buildEmailHtml(firstName: string, bodyText: string, userId: string, unsubscribeUrl: string): string {
   const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/logo.png";
-  const unsubscribeUrl = `https://erepyjwzrwhyvrnttale.supabase.co/functions/v1/unsubscribe-reminders?uid=${userId}`;
 
   return `
     <!DOCTYPE html>
