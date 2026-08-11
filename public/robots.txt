@@ -1,5 +1,5 @@
 # Frilanshem robots.txt
-# https://frilanshem.se
+# https://www.frilanshem.se
 
 User-agent: Googlebot
 Allow: /
@@ -19,4 +19,4 @@ Disallow: /dashboard
 Disallow: /admin
 
 # Sitemap
-Sitemap: https://frilanshem.se/sitemap.xml
+Sitemap: https://www.frilanshem.se/sitemap.xml
