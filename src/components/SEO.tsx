@@ -9,7 +9,7 @@ interface SEOProps {
   noindex?: boolean;
 }
 
-const BASE_URL = "https://frilanshem.se";
+const BASE_URL = "https://www.frilanshem.se";
 
 const SEO = ({ title, description, canonical, type = "website", jsonLd, noindex }: SEOProps) => {
   const fullTitle = title.includes("Frilanshem") ? title : `${title} | Frilanshem`;
