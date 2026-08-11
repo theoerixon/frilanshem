@@ -68,7 +68,57 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
-    const data: CustomerConfirmation = await req.json();
+    const body = await req.json();
+    const requestId = String(body?.requestId ?? "").trim();
+
+    if (!/^[0-9a-fA-F-]{36}$/.test(requestId)) {
+      return new Response(
+        JSON.stringify({ error: "Invalid request" }),
+        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } },
+      );
+    }
+
+    const adminClient = createClient(
+      Deno.env.get("SUPABASE_URL") ?? "",
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
+      { auth: { persistSession: false } },
+    );
+
+    // Never trust the client payload: everything (including the recipient
+    // address) is read from the stored request so this cannot be used as a
+    // relay to arbitrary addresses.
+    const { data: request, error: requestError } = await adminClient
+      .from("freelancer_requests")
+      .select("id, name, email, title, category, budget, timeline, description, created_at")
+      .eq("id", requestId)
+      .maybeSingle();
+
+    if (requestError || !request) {
+      return new Response(
+        JSON.stringify({ error: "Request not found" }),
+        { status: 404, headers: { "Content-Type": "application/json", ...corsHeaders } },
+      );
+    }
+
+    // Only confirm freshly created requests (guards against replay/spam).
+    const createdAt = request.created_at ? new Date(request.created_at).getTime() : 0;
+    if (!createdAt || Date.now() - createdAt > 60 * 60 * 1000) {
+      return new Response(
+        JSON.stringify({ error: "Request no longer eligible for confirmation" }),
+        { status: 403, headers: { "Content-Type": "application/json", ...corsHeaders } },
+      );
+    }
+
+    const data: CustomerConfirmation = {
+      name: request.name ?? "",
+      email: request.email ?? "",
+      title: request.title ?? "",
+      category: request.category ?? "",
+      budget: String(request.budget ?? ""),
+      timeline: request.timeline ?? "",
+      description: request.description ?? "",
+      requestId,
+    };
 
     if (!isValidEmail(data.email)) {
       return new Response(
