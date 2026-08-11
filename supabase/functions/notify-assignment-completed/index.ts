@@ -87,6 +87,8 @@ const handler = async (req: Request): Promise<Response> => {
       .from("conversations")
       .select("unique_code")
       .eq("assignment_id", assignmentId)
+      .order("created_at", { ascending: false })
+      .limit(1)
       .maybeSingle();
 
     const data: CompletionNotification = {
