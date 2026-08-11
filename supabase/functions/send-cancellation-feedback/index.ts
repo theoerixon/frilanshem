@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 import { Resend } from "https://esm.sh/resend@4.0.0";
+import { escapeHtml } from "../_shared/auth.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -104,8 +105,15 @@ serve(async (req) => {
 
     // Send feedback to admin
     if (feedback || feedbackText) {
-      const feedbackItems = Array.isArray(feedback) ? feedback : [feedback].filter(Boolean);
-      const feedbackListHtml = feedbackItems.map((f: string) => `<li style="color: #a0a0a0; padding: 4px 0;">${f}</li>`).join("");
+      const feedbackItems = (Array.isArray(feedback) ? feedback : [feedback])
+        .filter(Boolean)
+        .slice(0, 20)
+        .map((f: unknown) => escapeHtml(String(f).slice(0, 200)));
+      const feedbackListHtml = feedbackItems
+        .map((f: string) => `<li style="color: #a0a0a0; padding: 4px 0;">${f}</li>`)
+        .join("");
+      const safeFeedbackText = feedbackText ? escapeHtml(String(feedbackText).slice(0, 2000)) : "";
+      const safeEmail = escapeHtml(email);
 
       await resend.emails.send({
         from: "Frilanshem <noreply@frilanshem.se>",
@@ -113,16 +121,16 @@ serve(async (req) => {
         subject: `Uppsägning feedback – ${email}`,
         html: darkEmailWrapper(
           "Uppsägning – Feedback",
-          `Frilansaren ${email} har sagt upp sitt abonnemang.`,
+          `Frilansaren ${safeEmail} har sagt upp sitt abonnemang.`,
           `
           <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
             <p style="margin: 0 0 12px; color: #888888; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Anledningar</p>
             <ul style="margin: 0; padding-left: 20px;">${feedbackListHtml}</ul>
           </div>
-          ${feedbackText ? `
+          ${safeFeedbackText ? `
           <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 24px;">
             <p style="margin: 0 0 12px; color: #888888; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Övrig kommentar</p>
-            <p style="color: #a0a0a0; font-size: 14px; line-height: 1.6; margin: 0;">${feedbackText}</p>
+            <p style="color: #a0a0a0; font-size: 14px; line-height: 1.6; margin: 0;">${safeFeedbackText}</p>
           </div>` : ""}
           `
         ),
