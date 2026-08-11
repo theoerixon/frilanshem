@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import { getAuthUser, unauthorized } from "../_shared/auth.ts";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
 
@@ -29,7 +30,15 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
-    const { name, email } = await req.json();
+    // Only an authenticated user can trigger a welcome email, and it is always
+    // sent to that user's own address (prevents using this as an email relay).
+    const authUser = await getAuthUser(req);
+    if (!authUser?.email) {
+      return unauthorized(corsHeaders);
+    }
+
+    const { name } = await req.json();
+    const email = authUser.email;
 
     if (!name || !email) {
       return new Response(

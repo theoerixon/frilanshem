@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.2";
+import { signUnsubscribe } from "../_shared/auth.ts";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
 
@@ -47,9 +48,8 @@ const REMINDERS: ReminderConfig[] = [
   },
 ];
 
-function buildEmailHtml(firstName: string, bodyText: string, userId: string): string {
+function buildEmailHtml(firstName: string, bodyText: string, userId: string, unsubscribeUrl: string): string {
   const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/logo.png";
-  const unsubscribeUrl = `https://erepyjwzrwhyvrnttale.supabase.co/functions/v1/unsubscribe-reminders?uid=${userId}`;
 
   return `
     <!DOCTYPE html>
@@ -154,7 +154,10 @@ const handler = async (req: Request): Promise<Response> => {
 
         const safeName = escapeHtml(freelancer.full_name.slice(0, 100));
         const firstName = safeName.split(" ")[0];
-        const emailHtml = buildEmailHtml(firstName, reminder.bodyText, freelancer.user_id);
+        const unsubscribeExpiry = Date.now() + 1000 * 60 * 60 * 24 * 60; // 60 days
+        const unsubscribeSig = await signUnsubscribe(freelancer.user_id, unsubscribeExpiry);
+        const unsubscribeUrl = `https://erepyjwzrwhyvrnttale.supabase.co/functions/v1/unsubscribe-reminders?uid=${freelancer.user_id}&exp=${unsubscribeExpiry}&sig=${unsubscribeSig}`;
+        const emailHtml = buildEmailHtml(firstName, reminder.bodyText, freelancer.user_id, unsubscribeUrl);
 
         const res = await fetch("https://api.resend.com/emails", {
           method: "POST",

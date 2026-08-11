@@ -77,10 +77,19 @@ serve(async (req) => {
     // Send to external API
     console.log("Retrying payout to:", apiSettings.value.url);
 
+    const payrollApiKey = Deno.env.get("PAYROLL_API_KEY");
+    if (!payrollApiKey) {
+      throw new Error("PAYROLL_API_KEY is not configured");
+    }
+    if (!String(apiSettings.value.url).startsWith("https://")) {
+      throw new Error("Payroll API URL must use HTTPS");
+    }
+
     const response = await fetch(apiSettings.value.url, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        Authorization: `Bearer ${payrollApiKey}`,
       },
       body: JSON.stringify(payoutRequest.request_payload),
     });

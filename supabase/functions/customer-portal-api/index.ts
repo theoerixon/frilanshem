@@ -480,7 +480,10 @@ const handler = async (req: Request): Promise<Response> => {
           const supabaseUrl = Deno.env.get("SUPABASE_URL");
           await fetch(`${supabaseUrl}/functions/v1/notify-freelancer-decision`, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}`,
+            },
             body: JSON.stringify({
               freelancerId: requestData[0].assigned_freelancer_id,
               customerName: requestData[0].customer_name,
@@ -534,7 +537,10 @@ const handler = async (req: Request): Promise<Response> => {
           const supabaseUrl = Deno.env.get("SUPABASE_URL");
           await fetch(`${supabaseUrl}/functions/v1/notify-freelancer-decision`, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}`,
+            },
             body: JSON.stringify({
               freelancerId: requestData[0].assigned_freelancer_id,
               customerName: requestData[0].customer_name,

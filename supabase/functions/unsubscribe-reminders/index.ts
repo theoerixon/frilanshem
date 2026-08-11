@@ -1,16 +1,22 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.2";
+import { verifyUnsubscribe } from "../_shared/auth.ts";
 
 const handler = async (req: Request): Promise<Response> => {
   try {
     const url = new URL(req.url);
     const userId = url.searchParams.get("uid");
+    const expires = Number(url.searchParams.get("exp") ?? "0");
+    const signature = url.searchParams.get("sig") ?? "";
 
-    if (!userId) {
-      return new Response(buildHtml("Ogiltig länk", "Avregistreringslänken är ogiltig."), {
-        status: 400,
-        headers: { "Content-Type": "text/html; charset=utf-8" },
-      });
+    // Require a valid HMAC signature so links cannot be forged for other users.
+    const valid = userId ? await verifyUnsubscribe(userId, expires, signature) : false;
+
+    if (!valid) {
+      return new Response(
+        buildHtml("Ogiltig länk", "Avregistreringslänken är ogiltig eller har upphört att gälla."),
+        { status: 400, headers: { "Content-Type": "text/html; charset=utf-8" } },
+      );
     }
 
     const supabase = createClient(

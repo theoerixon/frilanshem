@@ -39,7 +39,7 @@ serve(async (req) => {
   );
 
   try {
-    const { plan, freelancerEmail, freelancerName } = await req.json();
+    const { plan, freelancerName } = await req.json();
 
     if (!plan || !PLANS[plan as keyof typeof PLANS]) {
       throw new Error("Invalid plan selected");
@@ -47,21 +47,28 @@ serve(async (req) => {
 
     const selectedPlan = PLANS[plan as keyof typeof PLANS];
     
-    // Check for authenticated user
+    // Require an authenticated user – the email is always taken from the JWT
+    // so nobody can start a subscription (or burn a trial spot) for someone else.
     const authHeader = req.headers.get("Authorization");
-    let userEmail = freelancerEmail;
-    
-    if (authHeader) {
-      const token = authHeader.replace("Bearer ", "");
-      const { data } = await supabaseClient.auth.getUser(token);
-      if (data.user?.email) {
-        userEmail = data.user.email;
-      }
+    if (!authHeader) {
+      return new Response(JSON.stringify({ error: "Unauthorized" }), {
+        status: 401,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
     }
 
-    if (!userEmail) {
-      throw new Error("Email is required");
+    const token = authHeader.replace("Bearer ", "");
+    const { data: authData } = await supabaseClient.auth.getUser(token);
+    const authUser = authData?.user;
+
+    if (!authUser?.email) {
+      return new Response(JSON.stringify({ error: "Unauthorized" }), {
+        status: 401,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
     }
+
+    const userEmail = authUser.email;
 
     // Initialize Stripe
     const stripeKey = Deno.env.get("STRIPE_SECRET_KEY");
@@ -78,7 +85,7 @@ serve(async (req) => {
     // Determine trial period - only if spots remain (bas/pro only)
     let trialDays: number | undefined;
     if (plan === "bas" || plan === "pro") {
-      const { data: claimed, error: claimErr } = await supabaseAdmin.rpc("claim_trial_spot");
+      const { data: claimed, error: claimErr } = await supabaseAdmin.rpc("claim_trial_spot_for_user", { _user_id: authUser.id });
       if (claimErr) {
         console.error("Error claiming trial spot:", claimErr);
       }

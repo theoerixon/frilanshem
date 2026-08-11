@@ -799,6 +799,24 @@ export type Database = {
           },
         ]
       }
+      internal_secrets: {
+        Row: {
+          created_at: string
+          key: string
+          value: string
+        }
+        Insert: {
+          created_at?: string
+          key: string
+          value: string
+        }
+        Update: {
+          created_at?: string
+          key?: string
+          value?: string
+        }
+        Relationships: []
+      }
       monthly_assignment_usage: {
         Row: {
           accepted_count: number
@@ -1398,6 +1416,10 @@ export type Database = {
         Returns: boolean
       }
       claim_trial_spot: { Args: never; Returns: boolean }
+      claim_trial_spot_for_user: {
+        Args: { _user_id: string }
+        Returns: boolean
+      }
       create_conversation_for_assignment: {
         Args: {
           p_assignment_id: string

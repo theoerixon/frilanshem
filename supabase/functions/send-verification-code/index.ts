@@ -1,4 +1,5 @@
 import { createClient } from 'npm:@supabase/supabase-js@2'
+import { getAuthUser } from '../_shared/auth.ts'
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -65,6 +66,28 @@ Deno.serve(async (req) => {
         }),
         { status: 409, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
       )
+    }
+
+    // Authorization: either the caller holds a session for this exact user,
+    // or this is a brand new signup still inside the verification window.
+    const caller = await getAuthUser(req)
+    const createdAt = realUser.created_at ? new Date(realUser.created_at).getTime() : 0
+    const isFreshSignup = createdAt > 0 && Date.now() - createdAt < 24 * 60 * 60 * 1000
+
+    if (caller && caller.id !== userId) {
+      console.warn('Blocked verification code requested for another user', { user_id: userId })
+      return new Response(JSON.stringify({ error: 'Invalid verification session' }), {
+        status: 403,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
+
+    if (!caller && !isFreshSignup) {
+      console.warn('Blocked verification code outside signup window', { user_id: userId })
+      return new Response(JSON.stringify({ error: 'Invalid verification session' }), {
+        status: 403,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
     }
 
     // Rate-limit: block if too many codes sent recently
