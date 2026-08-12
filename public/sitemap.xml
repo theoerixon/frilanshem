@@ -1,52 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.frilanshem.se/</loc>
+    <loc>https://frilanshem.se/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.frilanshem.se/for-frilansare</loc>
+    <loc>https://frilanshem.se/for-frilansare</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.frilanshem.se/om-oss</loc>
+    <loc>https://frilanshem.se/om-oss</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.frilanshem.se/kontakt</loc>
+    <loc>https://frilanshem.se/kontakt</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.frilanshem.se/frilansare/logga-in</loc>
+    <loc>https://frilanshem.se/frilansare/logga-in</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.frilanshem.se/villkor</loc>
+    <loc>https://frilanshem.se/villkor</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.frilanshem.se/integritetspolicy</loc>
+    <loc>https://frilanshem.se/integritetspolicy</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.frilanshem.se/gdpr</loc>
+    <loc>https://frilanshem.se/gdpr</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://www.frilanshem.se/cookiepolicy</loc>
+    <loc>https://frilanshem.se/cookiepolicy</loc>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.frilanshem.se/foretagsinformation</loc>
+    <loc>https://frilanshem.se/foretagsinformation</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
