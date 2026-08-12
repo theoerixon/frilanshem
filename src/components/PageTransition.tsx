@@ -67,8 +67,8 @@ export default function PageTransition({ children, className = "" }: PageTransit
       variants={mobile ? mobileVariants : desktopVariants}
       transition={pageTransition}
       onAnimationComplete={settle}
-      style={{ willChange: "opacity" }}
       className={className}
+
     >
       {children}
     </motion.div>
