@@ -779,7 +779,11 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
   if (isSubmitted) {
     return (
       <Dialog open={open} onOpenChange={handleClose}>
-        <DialogContent className="max-w-md bg-background rounded-2xl">{renderConfirmation()}</DialogContent>
+        <DialogContent className="max-w-md bg-background rounded-2xl">
+          <DialogTitle className="sr-only">Förfrågan skickad</DialogTitle>
+          <DialogDescription className="sr-only">Bekräftelse på din skickade förfrågan.</DialogDescription>
+          {renderConfirmation()}
+        </DialogContent>
       </Dialog>
     );
   }
