@@ -190,7 +190,7 @@ export const generateAgreementPdf = (data: AgreementData): void => {
   doc.setFontSize(8);
   doc.setTextColor(150, 150, 150);
   doc.text("Frilanshem - Kopplar samman företag med Sveriges bästa frilansare", pageWidth / 2, y, { align: "center" });
-  doc.text("www.frilanshem.se", pageWidth / 2, y + 5, { align: "center" });
+  doc.text("frilanshem.se", pageWidth / 2, y + 5, { align: "center" });
 
   // Save the PDF
   const fileName = `Avtal_${data.assignmentTitle.replace(/[^a-zA-ZåäöÅÄÖ0-9]/g, "_").slice(0, 30)}_${new Date().toISOString().split("T")[0]}.pdf`;
