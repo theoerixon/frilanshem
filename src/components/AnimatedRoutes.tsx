@@ -52,8 +52,11 @@ export default function AnimatedRoutes() {
   }, [location.pathname, location.hash]);
 
   return (
-    <AnimatePresence mode="wait" initial={false}>
-      <Suspense fallback={<PageLoader />} key={location.pathname}>
+    // Suspense must sit OUTSIDE AnimatePresence: framer-motion attaches a ref to
+    // its direct child, and <Suspense> cannot hold one (dev warning + broken
+    // exit animations). Each page supplies its own PageTransition wrapper.
+    <Suspense fallback={<PageLoader />}>
+      <AnimatePresence mode="wait" initial={false}>
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Index />} />
           <Route path="/villkor" element={<Terms />} />
@@ -72,7 +75,7 @@ export default function AnimatedRoutes() {
 
           <Route path="*" element={<NotFound />} />
         </Routes>
-      </Suspense>
-    </AnimatePresence>
+      </AnimatePresence>
+    </Suspense>
   );
 }
