@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { Menu, X, LogIn } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import logo from "@/assets/logo-small.png";
@@ -15,6 +15,51 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { user, profile } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  // Premium, eased scroll to top (slower & softer than native "smooth")
+  const smoothScrollToTop = () => {
+    const start = window.scrollY || document.documentElement.scrollTop;
+    if (start <= 0) return;
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      window.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
+
+    // Duration scales with distance, clamped for a controlled, luxurious feel
+    const duration = Math.min(1400, Math.max(650, start * 0.6));
+    const startTime = performance.now();
+    // easeOutExpo — fast, confident start with a silky settle
+    const ease = (t: number) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
+
+    let cancelled = false;
+    const cancel = () => {
+      cancelled = true;
+    };
+    window.addEventListener("wheel", cancel, { passive: true, once: true });
+    window.addEventListener("touchstart", cancel, { passive: true, once: true });
+
+    const step = (now: number) => {
+      if (cancelled) return;
+      const t = Math.min(1, (now - startTime) / duration);
+      window.scrollTo(0, start * (1 - ease(t)));
+      if (t < 1) requestAnimationFrame(step);
+      else {
+        window.removeEventListener("wheel", cancel);
+        window.removeEventListener("touchstart", cancel);
+      }
+    };
+    requestAnimationFrame(step);
+  };
+
+  const handleLogoClick = (e: React.MouseEvent) => {
+    if (location.pathname === "/") {
+      e.preventDefault();
+      smoothScrollToTop();
+    }
+  };
 
   const navLinks: { href: string; label: string }[] = [];
 
@@ -37,7 +82,15 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
     <>
       <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 border-b border-border/50">
         <div className="container-custom flex items-center justify-between h-20">
-          <Link to="/" className="flex items-center gap-3" onClick={() => window.scrollTo({ top: 0, behavior: 'instant' })}>
+          <Link
+            to="/"
+            aria-label="Frilanshem – till toppen"
+            className="flex items-center gap-3 rounded-full transition-opacity duration-300 active:opacity-70"
+            onClick={(e) => {
+              if (location.pathname === "/") handleLogoClick(e);
+              else window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+            }}
+          >
             <img src={logo} alt="Frilanshem – hitta kvalitetsgranskade frilansare i Sverige" className="h-10 w-10 object-contain" width={40} height={40} loading="eager" />
             <span className="text-xl font-semibold tracking-tight text-foreground">Frilanshem</span>
           </Link>
