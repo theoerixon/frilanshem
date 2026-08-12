@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ReactNode } from "react";
+import { ReactNode, useRef } from "react";
 
 interface PageTransitionProps {
   children: ReactNode;
@@ -28,13 +28,34 @@ const pageTransition = {
 };
 
 export default function PageTransition({ children, className = "" }: PageTransitionProps) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  // On mobile Safari/Chrome the composited layer created by the enter
+  // animation (transform + opacity) survives after the animation finishes and
+  // causes ghosted/duplicated sections while scrolling. Once the page has
+  // animated in we strip every compositing hint so the element goes back to
+  // being painted normally in the document flow.
+  const settle = (definition: string) => {
+    if (definition !== "animate") return;
+    const el = ref.current;
+    if (!el) return;
+    el.style.transform = "none";
+    el.style.opacity = "";
+    el.style.willChange = "auto";
+    el.style.backfaceVisibility = "";
+    el.style.perspective = "";
+  };
+
   return (
     <motion.div
+      ref={ref}
       initial="initial"
       animate="animate"
       exit="exit"
       variants={pageVariants}
       transition={pageTransition}
+      onAnimationComplete={settle}
+      style={{ willChange: "opacity, transform" }}
       className={className}
     >
       {children}
