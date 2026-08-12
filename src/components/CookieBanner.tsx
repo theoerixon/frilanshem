@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const CookieBanner = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const isDashboard = useLocation().pathname.startsWith("/dashboard");
 
   useEffect(() => {
     const consent = localStorage.getItem("cookie-consent");
@@ -33,7 +34,10 @@ const CookieBanner = () => {
           animate={{ y: 0, opacity: 1, scale: 1 }}
           exit={{ y: 60, opacity: 0, scale: 0.95 }}
           transition={{ type: "spring", damping: 26, stiffness: 300, delay: 0.1 }}
-          className="fixed bottom-4 left-4 right-4 md:bottom-8 md:left-auto md:right-8 z-50 md:max-w-[420px]"
+          className={`fixed left-4 right-4 md:left-auto md:right-8 md:bottom-8 z-50 md:max-w-[420px] ${
+            // Lift above the dashboard's mobile bottom nav so it never covers it
+            isDashboard ? "bottom-[calc(5.25rem+env(safe-area-inset-bottom,0px))]" : "bottom-4"
+          }`}
         >
           <div className="relative overflow-hidden rounded-2xl border border-border bg-card/95 backdrop-blur-2xl shadow-[0_20px_60px_-10px_rgba(0,0,0,0.5)]">
             {/* Top accent line */}

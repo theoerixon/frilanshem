@@ -670,6 +670,8 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
       return (
         <Dialog open={open} onOpenChange={handleClose}>
           <DialogContent className="w-[calc(100%-2rem)] max-w-md max-h-[85dvh] overflow-y-auto p-0 bg-background rounded-2xl border border-border/40">
+            <DialogTitle className="sr-only">Förfrågan skickad</DialogTitle>
+            <DialogDescription className="sr-only">Bekräftelse på din skickade förfrågan.</DialogDescription>
             {renderConfirmation()}
           </DialogContent>
         </Dialog>
@@ -679,6 +681,8 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
     return (
       <Dialog open={open} onOpenChange={(val) => { if (!val) handleClearAndClose(); else onOpenChange(val); }}>
         <DialogContent className="w-full h-[100dvh] max-w-full max-h-full p-0 bg-background rounded-none left-0 top-0 translate-x-0 translate-y-0 border-0 [&>button:last-child]:hidden">
+          <DialogTitle className="sr-only">Ansök om frilansare</DialogTitle>
+          <DialogDescription className="sr-only">Fyll i formuläret steg för steg för att skicka din förfrågan.</DialogDescription>
           <Form {...form}>
             <form className="h-full flex flex-col" style={{ height: '100dvh' }}>
               {/* Top bar: close + progress - fixed */}
@@ -775,7 +779,11 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
   if (isSubmitted) {
     return (
       <Dialog open={open} onOpenChange={handleClose}>
-        <DialogContent className="max-w-md bg-background rounded-2xl">{renderConfirmation()}</DialogContent>
+        <DialogContent className="max-w-md bg-background rounded-2xl">
+          <DialogTitle className="sr-only">Förfrågan skickad</DialogTitle>
+          <DialogDescription className="sr-only">Bekräftelse på din skickade förfrågan.</DialogDescription>
+          {renderConfirmation()}
+        </DialogContent>
       </Dialog>
     );
   }
