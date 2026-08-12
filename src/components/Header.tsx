@@ -15,6 +15,51 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { user, profile } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  // Premium, eased scroll to top (slower & softer than native "smooth")
+  const smoothScrollToTop = () => {
+    const start = window.scrollY || document.documentElement.scrollTop;
+    if (start <= 0) return;
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      window.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
+
+    // Duration scales with distance, clamped for a controlled, luxurious feel
+    const duration = Math.min(1400, Math.max(650, start * 0.6));
+    const startTime = performance.now();
+    // easeOutExpo — fast, confident start with a silky settle
+    const ease = (t: number) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
+
+    let cancelled = false;
+    const cancel = () => {
+      cancelled = true;
+    };
+    window.addEventListener("wheel", cancel, { passive: true, once: true });
+    window.addEventListener("touchstart", cancel, { passive: true, once: true });
+
+    const step = (now: number) => {
+      if (cancelled) return;
+      const t = Math.min(1, (now - startTime) / duration);
+      window.scrollTo(0, start * (1 - ease(t)));
+      if (t < 1) requestAnimationFrame(step);
+      else {
+        window.removeEventListener("wheel", cancel);
+        window.removeEventListener("touchstart", cancel);
+      }
+    };
+    requestAnimationFrame(step);
+  };
+
+  const handleLogoClick = (e: React.MouseEvent) => {
+    if (location.pathname === "/") {
+      e.preventDefault();
+      smoothScrollToTop();
+    }
+  };
 
   const navLinks: { href: string; label: string }[] = [];
 
