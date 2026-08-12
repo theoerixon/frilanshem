@@ -82,7 +82,15 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
     <>
       <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 border-b border-border/50">
         <div className="container-custom flex items-center justify-between h-20">
-          <Link to="/" className="flex items-center gap-3" onClick={() => window.scrollTo({ top: 0, behavior: 'instant' })}>
+          <Link
+            to="/"
+            aria-label="Frilanshem – till toppen"
+            className="flex items-center gap-3 rounded-full transition-opacity duration-300 active:opacity-70"
+            onClick={(e) => {
+              if (location.pathname === "/") handleLogoClick(e);
+              else window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+            }}
+          >
             <img src={logo} alt="Frilanshem – hitta kvalitetsgranskade frilansare i Sverige" className="h-10 w-10 object-contain" width={40} height={40} loading="eager" />
             <span className="text-xl font-semibold tracking-tight text-foreground">Frilanshem</span>
           </Link>
