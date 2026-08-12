@@ -1568,6 +1568,10 @@ export type Database = {
         Args: { p_freelancer_id: string }
         Returns: boolean
       }
+      has_incomplete_assignment_excluding: {
+        Args: { p_exclude_assignment_id: string; p_freelancer_id: string }
+        Returns: boolean
+      }
       has_premium_subscription: {
         Args: { p_user_id: string }
         Returns: boolean
