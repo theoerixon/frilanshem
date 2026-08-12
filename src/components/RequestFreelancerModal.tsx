@@ -681,6 +681,8 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
     return (
       <Dialog open={open} onOpenChange={(val) => { if (!val) handleClearAndClose(); else onOpenChange(val); }}>
         <DialogContent className="w-full h-[100dvh] max-w-full max-h-full p-0 bg-background rounded-none left-0 top-0 translate-x-0 translate-y-0 border-0 [&>button:last-child]:hidden">
+          <DialogTitle className="sr-only">Ansök om frilansare</DialogTitle>
+          <DialogDescription className="sr-only">Fyll i formuläret steg för steg för att skicka din förfrågan.</DialogDescription>
           <Form {...form}>
             <form className="h-full flex flex-col" style={{ height: '100dvh' }}>
               {/* Top bar: close + progress - fixed */}
