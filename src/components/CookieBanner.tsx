@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 
 const CookieBanner = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const isDashboard = useLocation().pathname.startsWith("/dashboard");
 
   useEffect(() => {
     const consent = localStorage.getItem("cookie-consent");
