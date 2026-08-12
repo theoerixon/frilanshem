@@ -171,6 +171,23 @@ const Dashboard = () => {
     scrollDashboardToTop();
   }, [activeTab, profile?.id]);
 
+  // On first mount (e.g. straight after login) the browser can restore the
+  // scroll offset from the previous page, or the welcome overlay's scroll lock
+  // can release into an old offset. Pin to top until the first paint settles.
+  useLayoutEffect(() => {
+    scrollDashboardToTop();
+    const t = window.setTimeout(scrollDashboardToTop, 400);
+    return () => window.clearTimeout(t);
+  }, []);
+
+  // When the welcome overlay disappears, the body scroll lock is released —
+  // re-pin to the top so we never land mid-page.
+  useEffect(() => {
+    if (showWelcome) return;
+    scrollDashboardToTop();
+  }, [showWelcome]);
+
+
 
   useEffect(() => {
     if (!loading && !user) {
