@@ -6,44 +6,56 @@ interface PageTransitionProps {
   className?: string;
 }
 
-const pageVariants = {
-  initial: {
-    opacity: 0,
-    y: 8,
-  },
-  animate: {
-    opacity: 1,
-    y: 0,
-  },
-  exit: {
-    opacity: 0,
-    y: -4,
-  },
+// Mobile browsers (iOS Safari / Chrome) keep the composited layer created by a
+// transform-based page transition alive after the animation ends, which shows
+// up as ghosted/duplicated sections while scrolling. On touch/small screens we
+// therefore animate opacity only — no transform, no new stacking layer.
+const isMobileViewport = () =>
+  typeof window !== "undefined" &&
+  (window.matchMedia("(max-width: 768px)").matches ||
+    window.matchMedia("(pointer: coarse)").matches);
+
+const desktopVariants = {
+  initial: { opacity: 0, y: 8 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: -4 },
+};
+
+const mobileVariants = {
+  initial: { opacity: 0 },
+  animate: { opacity: 1 },
+  exit: { opacity: 0 },
 };
 
 const pageTransition = {
   type: "tween" as const,
   ease: [0.22, 1, 0.36, 1] as [number, number, number, number],
-  duration: 0.65,
+  duration: 0.45,
 };
 
 export default function PageTransition({ children, className = "" }: PageTransitionProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const mobile = useRef(isMobileViewport()).current;
 
-  // On mobile Safari/Chrome the composited layer created by the enter
-  // animation (transform + opacity) survives after the animation finishes and
-  // causes ghosted/duplicated sections while scrolling. Once the page has
-  // animated in we strip every compositing hint so the element goes back to
-  // being painted normally in the document flow.
+  // Once the page has animated in, strip every compositing hint and force a
+  // repaint so the browser drops the temporary layer entirely.
   const settle = (definition: string) => {
     if (definition !== "animate") return;
     const el = ref.current;
     if (!el) return;
-    el.style.transform = "none";
+    el.style.transform = "";
     el.style.opacity = "";
     el.style.willChange = "auto";
     el.style.backfaceVisibility = "";
     el.style.perspective = "";
+    el.style.isolation = "";
+    // Force a synchronous repaint to flush the stale composited layer.
+    requestAnimationFrame(() => {
+      el.style.display = "flow-root";
+      void el.offsetHeight;
+      el.style.display = "";
+      el.style.willChange = "auto";
+    });
   };
 
   return (
@@ -52,11 +64,11 @@ export default function PageTransition({ children, className = "" }: PageTransit
       initial="initial"
       animate="animate"
       exit="exit"
-      variants={pageVariants}
+      variants={mobile ? mobileVariants : desktopVariants}
       transition={pageTransition}
       onAnimationComplete={settle}
-      style={{ willChange: "opacity, transform" }}
       className={className}
+
     >
       {children}
     </motion.div>
