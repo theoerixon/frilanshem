@@ -27,7 +27,7 @@ const Logout = () => {
     <>
       <SEO
         title="Loggar ut"
-        description="Du loggas ut från din Frilanshem-dashboard."
+        description="Du loggas nu ut från din personliga dashboard på Frilanshem. Välkommen tillbaka snart för att hantera dina uppdrag och förfrågningar."
         canonical="/logga-ut"
         noindex
       />
