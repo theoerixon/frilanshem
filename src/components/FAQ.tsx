@@ -111,11 +111,13 @@ const faqCategories: FAQCategory[] = [
   },
 ];
 
-const FadeInOnView = memo(({ 
-  children: React.ReactNode; 
-  delay?: number; 
+interface FadeInOnViewProps {
+  children: React.ReactNode;
+  delay?: number;
   className?: string;
-}) => {
+}
+
+const FadeInOnView = memo(({ children, delay = 0, className = "" }: FadeInOnViewProps) => {
   const [isVisible, setIsVisible] = useState(false);
   const internalRef = useRef<HTMLDivElement>(null);
 
