@@ -28,35 +28,38 @@ function generateToken(): string {
   return result;
 }
 
-function buildExpirationEmail(assignment: any): string {
+const FONT_STACK = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
+
+function emailShell(inner: string): string {
   return `
     <!DOCTYPE html>
-    <html>
-    <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
-    <body style="margin: 0; padding: 0; background-color: #000000; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-      <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #000000; padding: 40px 16px;">
+    <html lang="sv">
+    <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="color-scheme" content="light only">
+      <meta name="supported-color-schemes" content="light only">
+    </head>
+    <body style="margin: 0; padding: 0; background-color: #ffffff; font-family: ${FONT_STACK};">
+      <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #f5f5f7; padding: 32px 16px;">
         <tr><td align="center">
-          <table width="560" cellpadding="0" cellspacing="0" style="max-width: 560px; width: 100%;">
-            <tr><td style="background: #000000; border-radius: 16px 16px 0 0; padding: 40px 32px; text-align: center; border-bottom: 1px solid #222;">
-              <img src="${logoUrl}" alt="Frilanshem" style="height: 48px; margin-bottom: 12px;" />
-              <p style="color: #ffffff; font-size: 16px; font-weight: 700; margin: 0 0 4px;">Frilanshem</p>
-              <p style="color: #888888; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin: 0;">Din väg till rätt frilansare</p>
+          <table width="560" cellpadding="0" cellspacing="0" style="max-width: 560px; width: 100%; background: #ffffff; border: 1px solid #e5e5ea; border-radius: 18px; overflow: hidden;">
+
+            <!-- Header -->
+            <tr><td style="background: #0f0f10; padding: 36px 32px 28px; text-align: center;">
+              <img src="${logoUrl}" alt="Frilanshem" width="48" style="height: 48px; margin-bottom: 14px;" />
+              <p style="color: #ffffff; font-size: 17px; font-weight: 700; margin: 0 0 4px;">Frilanshem</p>
+              <p style="color: #9a9a9f; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin: 0;">Din väg till rätt frilansare</p>
             </td></tr>
-            <tr><td style="background: #0a0a0a; padding: 40px 32px;">
-              <h1 style="font-size: 22px; color: #ffffff; margin: 0 0 16px; font-weight: 700;">Ditt uppdrag har avslutats</h1>
-              <p style="color: #a0a0a0; font-size: 15px; line-height: 1.7; margin: 0 0 20px;">
-                Uppdraget <strong style="color: #ffffff;">"${escapeHtml(assignment.title)}"</strong> har tagits bort eftersom ingen bekräftelse mottogs inom tidsfristen.
-              </p>
-              <p style="color: #a0a0a0; font-size: 15px; line-height: 1.7; margin: 0 0 28px;">
-                Om du fortfarande söker hjälp kan du alltid skapa ett nytt uppdrag via vår hemsida.
-              </p>
-              <div style="text-align: center;">
-                <a href="https://frilanshem.lovable.app" style="display: inline-block; background: #ffffff; color: #000000; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px;">Skapa nytt uppdrag →</a>
-              </div>
+
+            ${inner}
+
+            <!-- Footer -->
+            <tr><td style="background: #ffffff; padding: 26px 32px; text-align: center; border-top: 1px solid #ececf0;">
+              <p style="margin: 0 0 4px; color: #0f0f10; font-size: 13px; font-weight: 600;">Frilanshem</p>
+              <p style="margin: 0; color: #9a9a9f; font-size: 11px; letter-spacing: 1px; text-transform: uppercase;">Din väg till rätt frilansare</p>
             </td></tr>
-            <tr><td style="background: #000000; border-radius: 0 0 16px 16px; padding: 24px 32px; text-align: center; border-top: 1px solid #222;">
-              <p style="margin: 0; color: #666666; font-size: 12px;">© Frilanshem</p>
-            </td></tr>
+
           </table>
         </td></tr>
       </table>
@@ -65,64 +68,52 @@ function buildExpirationEmail(assignment: any): string {
   `;
 }
 
+function buildExpirationEmail(assignment: any): string {
+  return emailShell(`
+    <tr><td style="background: #ffffff; padding: 40px 32px;">
+      <h1 style="font-size: 23px; color: #0f0f10; margin: 0 0 16px; font-weight: 700; line-height: 1.3;">Ditt uppdrag har avslutats</h1>
+      <p style="color: #4a4a4f; font-size: 15px; line-height: 1.7; margin: 0 0 18px;">
+        Uppdraget <strong style="color: #0f0f10;">"${escapeHtml(assignment.title)}"</strong> har tagits bort eftersom ingen bekräftelse mottogs inom tidsfristen.
+      </p>
+      <p style="color: #4a4a4f; font-size: 15px; line-height: 1.7; margin: 0 0 28px;">
+        Om du fortfarande söker hjälp kan du alltid skapa ett nytt uppdrag via vår hemsida.
+      </p>
+      <div style="text-align: center;">
+        <a href="https://frilanshem.se" style="display: inline-block; background: #0f0f10; color: #ffffff; padding: 15px 34px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 15px;">Skapa nytt uppdrag →</a>
+      </div>
+    </td></tr>
+  `);
+}
+
 function buildWarningEmail(assignment: any, confirmUrl: string): string {
-  return `
-    <!DOCTYPE html>
-    <html>
-    <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
-    <body style="margin: 0; padding: 0; background-color: #000000; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-      <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #000000; padding: 40px 16px;">
-        <tr><td align="center">
-          <table width="560" cellpadding="0" cellspacing="0" style="max-width: 560px; width: 100%;">
+  return emailShell(`
+    <tr><td style="background: #ffffff; padding: 40px 32px;">
+      <h1 style="font-size: 23px; color: #0f0f10; margin: 0 0 8px; font-weight: 700; line-height: 1.3;">Ditt uppdrag går snart ut</h1>
+      <p style="color: #8a8a8f; font-size: 13px; margin: 0 0 26px; letter-spacing: 0.3px;">Förläng med ett klick — 30 dagar till</p>
 
-            <!-- Header -->
-            <tr><td style="background: linear-gradient(180deg, #0a0a0a 0%, #000000 100%); border-radius: 16px 16px 0 0; padding: 48px 32px 32px; text-align: center; border-bottom: 1px solid #1a1a1a;">
-              <img src="${logoUrl}" alt="Frilanshem" style="height: 52px; margin-bottom: 16px;" />
-              <p style="color: #ffffff; font-size: 18px; font-weight: 700; margin: 0 0 4px;">Frilanshem</p>
-              <p style="color: #888888; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin: 0;">Din väg till rätt frilansare</p>
-            </td></tr>
-
-            <!-- Body -->
-            <tr><td style="background: #0a0a0a; padding: 44px 32px;">
-              <h1 style="font-size: 24px; color: #ffffff; margin: 0 0 8px; font-weight: 700;">Ditt uppdrag går snart ut</h1>
-              <p style="color: #666666; font-size: 13px; margin: 0 0 28px; letter-spacing: 0.5px;">Förläng med ett klick — 30 dagar till</p>
-
-              <!-- Assignment card -->
-              <div style="background: linear-gradient(135deg, #111111, #0d0d0d); border: 1px solid #1e1e1e; border-radius: 14px; padding: 28px; margin-bottom: 28px;">
-                <p style="margin: 0 0 6px; color: #555555; font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600;">Uppdrag</p>
-                <p style="margin: 0 0 16px; color: #ffffff; font-size: 18px; font-weight: 700; line-height: 1.4;">"${escapeHtml(assignment.title)}"</p>
-                <div style="display: inline-block; background: #1a1000; border: 1px solid #332800; border-radius: 8px; padding: 8px 14px;">
-                  <p style="margin: 0; color: #ffaa00; font-size: 13px; font-weight: 600;">⏱ Går ut om 3 dagar</p>
-                </div>
-              </div>
-
-              <p style="color: #a0a0a0; font-size: 15px; line-height: 1.8; margin: 0 0 32px;">
-                Ditt uppdrag har varit aktivt i 30 dagar. Bekräfta att du fortfarande söker en frilansare så förlänger vi annonsen med <strong style="color: #ffffff;">ytterligare 30 dagar</strong> kostnadsfritt.
-              </p>
-
-              <!-- CTA Button -->
-              <div style="text-align: center; margin-bottom: 12px;">
-                <a href="${confirmUrl}" style="display: inline-block; background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%); color: #000000; padding: 16px 40px; border-radius: 12px; text-decoration: none; font-weight: 800; font-size: 15px; letter-spacing: 0.3px; box-shadow: 0 4px 20px rgba(255,255,255,0.1);">Ja, förläng mitt uppdrag →</a>
-              </div>
-
-              <p style="color: #555555; font-size: 12px; text-align: center; margin: 16px 0 0; line-height: 1.6;">
-                Om du redan har hittat en frilansare kan du ignorera detta mejl.<br/>
-                Uppdraget tas bort automatiskt om 3 dagar.
-              </p>
-            </td></tr>
-
-            <!-- Footer -->
-            <tr><td style="background: #000000; border-radius: 0 0 16px 16px; padding: 28px 32px; text-align: center; border-top: 1px solid #1a1a1a;">
-              <p style="margin: 0 0 4px; color: #ffffff; font-size: 13px; font-weight: 600;">Frilanshem</p>
-              <p style="margin: 0; color: #444444; font-size: 11px; letter-spacing: 1px; text-transform: uppercase;">Din väg till rätt frilansare</p>
-            </td></tr>
-
-          </table>
+      <!-- Assignment card -->
+      <table width="100%" cellpadding="0" cellspacing="0" style="background: #f5f5f7; border: 1px solid #e5e5ea; border-radius: 14px; margin-bottom: 26px;">
+        <tr><td style="padding: 24px 24px 22px;">
+          <p style="margin: 0 0 6px; color: #8a8a8f; font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600;">Uppdrag</p>
+          <p style="margin: 0 0 16px; color: #0f0f10; font-size: 18px; font-weight: 700; line-height: 1.4;">"${escapeHtml(assignment.title)}"</p>
+          <span style="display: inline-block; background: #fff6e5; border: 1px solid #f2d9a8; border-radius: 8px; padding: 7px 13px; color: #8a5a00; font-size: 13px; font-weight: 600;">Går ut om 3 dagar</span>
         </td></tr>
       </table>
-    </body>
-    </html>
-  `;
+
+      <p style="color: #4a4a4f; font-size: 15px; line-height: 1.75; margin: 0 0 30px;">
+        Ditt uppdrag har varit aktivt i 30 dagar. Bekräfta att du fortfarande söker en frilansare så förlänger vi annonsen med <strong style="color: #0f0f10;">ytterligare 30 dagar</strong> kostnadsfritt.
+      </p>
+
+      <div style="text-align: center; margin-bottom: 12px;">
+        <a href="${confirmUrl}" style="display: inline-block; background: #0f0f10; color: #ffffff; padding: 16px 38px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 15px;">Ja, förläng mitt uppdrag →</a>
+      </div>
+
+      <p style="color: #8a8a8f; font-size: 12px; text-align: center; margin: 16px 0 0; line-height: 1.6;">
+        Om du redan har hittat en frilansare kan du ignorera detta mejl.<br/>
+        Uppdraget tas bort automatiskt om 3 dagar.
+      </p>
+    </td></tr>
+  `);
 }
 
 serve(async (req) => {
