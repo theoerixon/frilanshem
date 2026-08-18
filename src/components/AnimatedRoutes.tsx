@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect, useLayoutEffect } from "react";
 import { Routes, Route, useLocation, Navigate } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
 import useSmoothScroll from "@/hooks/useSmoothScroll";
 
 // Lazy load pages
@@ -52,30 +51,25 @@ export default function AnimatedRoutes() {
   }, [location.pathname, location.hash]);
 
   return (
-    // Suspense must sit OUTSIDE AnimatePresence: framer-motion attaches a ref to
-    // its direct child, and <Suspense> cannot hold one (dev warning + broken
-    // exit animations). Each page supplies its own PageTransition wrapper.
     <Suspense fallback={<PageLoader />}>
-      <AnimatePresence mode="wait" initial={false}>
-        <Routes location={location} key={location.pathname}>
-          <Route path="/" element={<Index />} />
-          <Route path="/villkor" element={<Terms />} />
-          <Route path="/integritetspolicy" element={<PrivacyPolicy />} />
-          <Route path="/cookiepolicy" element={<CookiePolicy />} />
-          <Route path="/gdpr" element={<GDPR />} />
-          <Route path="/for-frilansare" element={<ForFreelancersPage />} />
-          <Route path="/om-oss" element={<AboutUs />} />
-          <Route path="/foretagsinformation" element={<CompanyInfo />} />
-          <Route path="/frilansare/logga-in" element={<FreelancerAuth />} />
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/prenumeration/tack" element={<SubscriptionSuccess />} />
-          <Route path="/logga-ut" element={<Logout />} />
-          <Route path="/verifierad" element={<VerificationSuccess />} />
-          <Route path="/kontakt" element={<Navigate to="/#kontakt" replace />} />
+      <Routes location={location} key={location.pathname}>
+        <Route path="/" element={<Index />} />
+        <Route path="/villkor" element={<Terms />} />
+        <Route path="/integritetspolicy" element={<PrivacyPolicy />} />
+        <Route path="/cookiepolicy" element={<CookiePolicy />} />
+        <Route path="/gdpr" element={<GDPR />} />
+        <Route path="/for-frilansare" element={<ForFreelancersPage />} />
+        <Route path="/om-oss" element={<AboutUs />} />
+        <Route path="/foretagsinformation" element={<CompanyInfo />} />
+        <Route path="/frilansare/logga-in" element={<FreelancerAuth />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/prenumeration/tack" element={<SubscriptionSuccess />} />
+        <Route path="/logga-ut" element={<Logout />} />
+        <Route path="/verifierad" element={<VerificationSuccess />} />
+        <Route path="/kontakt" element={<Navigate to="/#kontakt" replace />} />
 
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </AnimatePresence>
+        <Route path="*" element={<NotFound />} />
+      </Routes>
     </Suspense>
   );
 }

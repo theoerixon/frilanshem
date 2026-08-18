@@ -82,7 +82,7 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
   }, [smoothProgress]);
 
   return (
-    <section id="hur-det-fungerar" ref={sectionRef} className="section-padding bg-background">
+    <section id="hur-det-fungerar" ref={sectionRef} className="relative section-padding bg-background">
       <div className="container-custom">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="heading-lg text-foreground whitespace-nowrap">
