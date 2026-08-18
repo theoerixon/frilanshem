@@ -37,6 +37,14 @@ export default function PageTransition({ children, className = "" }: PageTransit
   const ref = useRef<HTMLDivElement>(null);
   const mobile = useRef(isMobileViewport()).current;
 
+  // Mobile WebKit can keep a snapshot of an animated route wrapper in the
+  // scrolling compositor after client-side navigation. Rendering a normal
+  // div on touch/small screens avoids creating that layer in the first place
+  // and prevents sections from appearing twice while scrolling.
+  if (mobile) {
+    return <div className={className}>{children}</div>;
+  }
+
   // Once the page has animated in, strip every compositing hint and force a
   // repaint so the browser drops the temporary layer entirely.
   const settle = (definition: string) => {
@@ -64,7 +72,7 @@ export default function PageTransition({ children, className = "" }: PageTransit
       initial="initial"
       animate="animate"
       exit="exit"
-      variants={mobile ? mobileVariants : desktopVariants}
+      variants={desktopVariants}
       transition={pageTransition}
       onAnimationComplete={settle}
       className={className}
