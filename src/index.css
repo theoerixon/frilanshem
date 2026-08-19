@@ -75,6 +75,7 @@
   }
 
   html {
+    position: relative;
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-y: none;
