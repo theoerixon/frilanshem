@@ -21,12 +21,6 @@ const desktopVariants = {
   exit: { opacity: 0, y: -4 },
 };
 
-const mobileVariants = {
-  initial: { opacity: 0 },
-  animate: { opacity: 1 },
-  exit: { opacity: 0 },
-};
-
 const pageTransition = {
   type: "tween" as const,
   ease: [0.22, 1, 0.36, 1] as [number, number, number, number],
