@@ -92,7 +92,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
               initial={revealInitial}
               whileInView={revealAnimate}
               viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ ...revealTransition, delay: 0 }}
             >
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
