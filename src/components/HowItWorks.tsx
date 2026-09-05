@@ -221,7 +221,7 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
             // @ts-ignore webkit-playsinline for iOS Safari
             webkit-playsinline=""
             preload="auto"
-            className="absolute -inset-[12.5%] w-[125%] h-[125%] object-cover"
+            className="absolute inset-0 w-full h-full object-cover object-center"
           >
             <source src={step.videoWebm} type="video/webm" />
             <source src={step.videoFallback} type={step.fallbackType} />
