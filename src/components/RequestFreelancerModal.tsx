@@ -694,15 +694,14 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                 ) : (
                   <div className="w-9" />
                 )}
-                <div className="flex-1 h-1 rounded-full bg-foreground/10 overflow-hidden">
+                <div className="flex-1 h-[3px] rounded-full bg-foreground/10 overflow-hidden relative">
                   <motion.div
-                    className="h-full rounded-full bg-foreground shadow-[0_0_6px_rgba(255,255,255,0.35)]"
+                    className="h-full rounded-full bg-gradient-to-r from-white/60 to-white shadow-[0_0_8px_rgba(255,255,255,0.45)]"
                     initial={false}
                     animate={{ width: `${((currentVisibleIndex + 1) / visibleStepIndices.length) * 100}%` }}
                     transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
                   />
                 </div>
-                <span className="text-[11px] text-muted-foreground tabular-nums w-8 text-right">{currentVisibleIndex + 1}/{visibleStepIndices.length}</span>
 
                 <button type="button" onClick={handleClearAndClose} className="p-2 -mr-2 rounded-full hover:bg-muted transition-colors" aria-label="Stäng">
                   <X className="w-5 h-5 text-muted-foreground" />
