@@ -286,6 +286,35 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
         {!step.bullets && (
           <div className="mb-4" />
         )}
+    </>
+  );
+
+  if (mobile) {
+    return (
+      <div className="relative group">
+        <div
+          ref={cardRef}
+          className={cardClassName}
+          style={{ opacity: revealed ? 1 : 0, transitionDuration: "700ms" }}
+        >
+          {cardContent}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative group">
+      <motion.div 
+        className={cardClassName}
+        onHoverStart={onHoverStart}
+        onHoverEnd={onHoverEnd}
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ delay: index * 0.1, duration: 0.5 }}
+      >
+        {cardContent}
       </motion.div>
     </div>
   );
