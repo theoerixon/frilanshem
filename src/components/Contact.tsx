@@ -226,7 +226,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
               initial={revealInitial}
               whileInView={revealAnimate}
               viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.9, delay: isMobileViewport ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ ...revealTransition, delay: isMobileViewport ? 0 : 0.1 }}
             >
               <div className="p-8 bg-card/80 border border-border rounded-2xl text-center w-full transition-all duration-300 hover:border-border/80 hover:shadow-[0_8px_30px_rgba(0,0,0,0.2)]">
                 <motion.div
