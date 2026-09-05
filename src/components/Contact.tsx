@@ -8,8 +8,11 @@ const isMobileViewport =
   typeof window !== "undefined" &&
   (window.matchMedia("(max-width: 768px)").matches ||
     window.matchMedia("(pointer: coarse)").matches);
-const revealInitial = isMobileViewport ? { opacity: 0 } : { opacity: 0, y: 24 };
+// Match the HowItWorks step-card reveal: a gentle, quick fade-up on desktop,
+// opacity-only on mobile to avoid the mobile double-render compositing issue.
+const revealInitial = isMobileViewport ? { opacity: 0 } : { opacity: 0, y: 20 };
 const revealAnimate = isMobileViewport ? { opacity: 1 } : { opacity: 1, y: 0 };
+const revealTransition = { duration: 0.5 };
 import { useState } from "react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
