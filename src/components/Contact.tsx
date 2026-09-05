@@ -227,7 +227,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
             >
               <div className="p-8 bg-card/80 border border-border rounded-2xl text-center w-full transition-all duration-300 hover:border-border/80 hover:shadow-[0_8px_30px_rgba(0,0,0,0.2)]">
                 <motion.div
-                  animate={{ y: [0, -3, 0] }}
+                  animate={isMobileViewport ? undefined : { y: [0, -3, 0] }}
                   transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
                 >
                   <MessageCircle className="w-8 h-8 mx-auto mb-3 text-muted-foreground" strokeWidth={1.5} />
