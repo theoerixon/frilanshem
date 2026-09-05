@@ -8,11 +8,21 @@ const isMobileViewport =
   typeof window !== "undefined" &&
   (window.matchMedia("(max-width: 768px)").matches ||
     window.matchMedia("(pointer: coarse)").matches);
-// Match the HowItWorks step-card reveal: a gentle, quick fade-up on desktop,
-// opacity-only on mobile to avoid the mobile double-render compositing issue.
+// Match the HowItWorks step-card reveal: a gentle, quick fade-up on desktop.
+// På mobil animerar vi inte alls – rutorna renderas statiskt så att de inte
+// blinkar till när whileInView triggar mitt under scroll.
 const revealInitial = isMobileViewport ? { opacity: 0 } : { opacity: 0, y: 20 };
 const revealAnimate = isMobileViewport ? { opacity: 1 } : { opacity: 1, y: 0 };
 const revealTransition = { duration: 0.5 };
+const makeRevealProps = (delay: number) =>
+  isMobileViewport
+    ? {}
+    : {
+        initial: revealInitial,
+        whileInView: revealAnimate,
+        viewport: { once: true, margin: "-80px" } as const,
+        transition: { ...revealTransition, delay },
+      };
 import { useState } from "react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
