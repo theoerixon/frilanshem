@@ -86,8 +86,8 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
             {/* Contact Form */}
             <motion.div
               className="lg:col-span-3 bg-card/80 border border-border rounded-2xl p-8 transition-all duration-300 hover:border-border/80 hover:shadow-[0_8px_30px_rgba(0,0,0,0.2)]"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={revealInitial}
+              whileInView={revealAnimate}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             >
@@ -220,10 +220,10 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
             {/* Kundservice info */}
             <motion.div
               className="lg:col-span-2 flex items-center justify-center"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={revealInitial}
+              whileInView={revealAnimate}
               viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.9, delay: isMobileViewport ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="p-8 bg-card/80 border border-border rounded-2xl text-center w-full transition-all duration-300 hover:border-border/80 hover:shadow-[0_8px_30px_rgba(0,0,0,0.2)]">
                 <motion.div
