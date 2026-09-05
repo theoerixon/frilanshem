@@ -644,10 +644,20 @@ const FreelancerAuth = () => {
       <div className="min-h-screen bg-background flex flex-col">
         {/* Header */}
         <header className="py-6 px-6 md:px-12">
-          <Link to="/" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors">
-            <ArrowLeft className="w-4 h-4" />
-            <span className="text-sm font-medium">Tillbaka till startsidan</span>
-          </Link>
+          <motion.div
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            transition={{ type: "spring", stiffness: 400, damping: 20 }}
+            className="inline-block"
+          >
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2 h-10 px-5 rounded-full border border-border/60 bg-card/40 text-sm font-medium text-foreground/80 hover:text-foreground hover:border-border hover:bg-secondary/60 hover:shadow-[0_4px_20px_rgba(255,255,255,0.08)] transition-all duration-200"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Tillbaka
+            </Link>
+          </motion.div>
         </header>
 
         {/* Main content */}
