@@ -8,8 +8,11 @@ const isMobileViewport =
   typeof window !== "undefined" &&
   (window.matchMedia("(max-width: 768px)").matches ||
     window.matchMedia("(pointer: coarse)").matches);
-const revealInitial = isMobileViewport ? { opacity: 0 } : { opacity: 0, y: 24 };
+// Match the HowItWorks step-card reveal: a gentle, quick fade-up on desktop,
+// opacity-only on mobile to avoid the mobile double-render compositing issue.
+const revealInitial = isMobileViewport ? { opacity: 0 } : { opacity: 0, y: 20 };
 const revealAnimate = isMobileViewport ? { opacity: 1 } : { opacity: 1, y: 0 };
+const revealTransition = { duration: 0.5 };
 import { useState } from "react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
@@ -89,7 +92,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
               initial={revealInitial}
               whileInView={revealAnimate}
               viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ ...revealTransition, delay: 0 }}
             >
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
@@ -223,7 +226,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
               initial={revealInitial}
               whileInView={revealAnimate}
               viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.9, delay: isMobileViewport ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ ...revealTransition, delay: isMobileViewport ? 0 : 0.1 }}
             >
               <div className="p-8 bg-card/80 border border-border rounded-2xl text-center w-full transition-all duration-300 hover:border-border/80 hover:shadow-[0_8px_30px_rgba(0,0,0,0.2)]">
                 <motion.div
