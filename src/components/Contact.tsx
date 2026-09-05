@@ -230,10 +230,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
             {/* Kundservice info */}
             <motion.div
               className="lg:col-span-2 flex items-center justify-center"
-              initial={revealInitial}
-              whileInView={revealAnimate}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ ...revealTransition, delay: isMobileViewport ? 0 : 0.1 }}
+              {...makeRevealProps(0.1)}
             >
               <div className="p-8 bg-card/80 border border-border rounded-2xl text-center w-full transition-all duration-300 hover:border-border/80 hover:shadow-[0_8px_30px_rgba(0,0,0,0.2)]">
                 <motion.div
