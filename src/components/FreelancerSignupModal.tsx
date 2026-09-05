@@ -711,9 +711,9 @@ const FreelancerSignupModal = ({ open, onOpenChange }: FreelancerSignupModalProp
             </div>
             
             {/* Progress bar */}
-            <div className="bg-muted h-1.5 mx-6 rounded-full">
-              <div 
-                className="h-1.5 bg-primary transition-all duration-300 rounded-full"
+            <div className="h-1 mx-6 rounded-full bg-foreground/10 overflow-hidden">
+              <div
+                className="h-full rounded-full bg-foreground shadow-[0_0_6px_rgba(255,255,255,0.35)] transition-[width] duration-500 ease-out"
                 style={{ width: `${(currentStep / mobileSteps.length) * 100}%` }}
               />
             </div>
