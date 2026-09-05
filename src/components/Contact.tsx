@@ -8,11 +8,21 @@ const isMobileViewport =
   typeof window !== "undefined" &&
   (window.matchMedia("(max-width: 768px)").matches ||
     window.matchMedia("(pointer: coarse)").matches);
-// Match the HowItWorks step-card reveal: a gentle, quick fade-up on desktop,
-// opacity-only on mobile to avoid the mobile double-render compositing issue.
+// Match the HowItWorks step-card reveal: a gentle, quick fade-up on desktop.
+// På mobil animerar vi inte alls – rutorna renderas statiskt så att de inte
+// blinkar till när whileInView triggar mitt under scroll.
 const revealInitial = isMobileViewport ? { opacity: 0 } : { opacity: 0, y: 20 };
 const revealAnimate = isMobileViewport ? { opacity: 1 } : { opacity: 1, y: 0 };
 const revealTransition = { duration: 0.5 };
+const makeRevealProps = (delay: number) =>
+  isMobileViewport
+    ? {}
+    : {
+        initial: revealInitial,
+        whileInView: revealAnimate,
+        viewport: { once: true, margin: "-80px" } as const,
+        transition: { ...revealTransition, delay },
+      };
 import { useState } from "react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
@@ -89,10 +99,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
             {/* Contact Form */}
             <motion.div
               className="lg:col-span-3 bg-card/80 border border-border rounded-2xl p-8 transition-all duration-300 hover:border-border/80 hover:shadow-[0_8px_30px_rgba(0,0,0,0.2)]"
-              initial={revealInitial}
-              whileInView={revealAnimate}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ ...revealTransition, delay: 0 }}
+              {...makeRevealProps(0)}
             >
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
@@ -223,10 +230,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
             {/* Kundservice info */}
             <motion.div
               className="lg:col-span-2 flex items-center justify-center"
-              initial={revealInitial}
-              whileInView={revealAnimate}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ ...revealTransition, delay: isMobileViewport ? 0 : 0.1 }}
+              {...makeRevealProps(0.1)}
             >
               <div className="p-8 bg-card/80 border border-border rounded-2xl text-center w-full transition-all duration-300 hover:border-border/80 hover:shadow-[0_8px_30px_rgba(0,0,0,0.2)]">
                 <motion.div
