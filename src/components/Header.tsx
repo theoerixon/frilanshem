@@ -35,7 +35,7 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 border-b border-border/50">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-background border-b border-border/50">
         <div className="container-custom flex items-center justify-between h-20">
           <Link to="/" className="flex items-center gap-3" onClick={() => window.scrollTo({ top: 0, behavior: 'instant' })}>
             <img src={logo} alt="Frilanshem – hitta kvalitetsgranskade frilansare i Sverige" className="h-10 w-10 object-contain" width={40} height={40} loading="eager" />
