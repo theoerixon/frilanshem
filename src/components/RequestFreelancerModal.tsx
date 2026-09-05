@@ -694,9 +694,9 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                 ) : (
                   <div className="w-9" />
                 )}
-                <div className="flex-1 h-[3px] rounded-full bg-foreground/10 overflow-hidden relative">
+                <div className="flex-1 h-1.5 rounded-full bg-foreground/10 overflow-hidden relative">
                   <motion.div
-                    className="h-full rounded-full bg-gradient-to-r from-white/60 to-white shadow-[0_0_8px_rgba(255,255,255,0.45)]"
+                    className="h-full rounded-full bg-gradient-to-r from-white/70 to-white shadow-[0_0_10px_rgba(255,255,255,0.5)]"
                     initial={false}
                     animate={{ width: `${((currentVisibleIndex + 1) / visibleStepIndices.length) * 100}%` }}
                     transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
