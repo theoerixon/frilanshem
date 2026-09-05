@@ -1,5 +1,15 @@
 import { Mail, MessageCircle, Send, Loader2, Wrench, CreditCard, UserCog, FileText, CalendarOff, Handshake, HelpCircle } from "lucide-react";
 import { motion } from "framer-motion";
+
+// Touch/mobile browsers keep the transform compositing layer alive after
+// whileInView finishes, causing sections to render twice while scrolling.
+// On touch/small screens we animate opacity only — no y-transform.
+const isMobileViewport =
+  typeof window !== "undefined" &&
+  (window.matchMedia("(max-width: 768px)").matches ||
+    window.matchMedia("(pointer: coarse)").matches);
+const revealInitial = isMobileViewport ? { opacity: 0 } : { opacity: 0, y: 24 };
+const revealAnimate = isMobileViewport ? { opacity: 1 } : { opacity: 1, y: 0 };
 import { useState } from "react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
