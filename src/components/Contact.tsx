@@ -99,10 +99,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
             {/* Contact Form */}
             <motion.div
               className="lg:col-span-3 bg-card/80 border border-border rounded-2xl p-8 transition-all duration-300 hover:border-border/80 hover:shadow-[0_8px_30px_rgba(0,0,0,0.2)]"
-              initial={revealInitial}
-              whileInView={revealAnimate}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ ...revealTransition, delay: 0 }}
+              {...makeRevealProps(0)}
             >
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
