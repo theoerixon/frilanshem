@@ -126,8 +126,20 @@ interface StepCardProps {
   onHoverEnd: () => void;
 }
 
+// Mobile WebKit keeps stale composited snapshots of transformed/infinitely
+// animated elements while scrolling, which shows up as cards appearing twice.
+// On touch/small screens we therefore avoid transforms and looping animations
+// entirely and reveal cards with a plain opacity transition instead.
+const isMobileViewport = () =>
+  typeof window !== "undefined" &&
+  (window.matchMedia("(max-width: 1023px)").matches ||
+    window.matchMedia("(pointer: coarse)").matches);
+
 const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, onHoverEnd }: StepCardProps) => {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const mobile = useRef(isMobileViewport()).current;
+  const [revealed, setRevealed] = useState(!mobile);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -145,9 +157,12 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
     tryPlay();
     // Fallback: retry on user interaction (iOS Safari)
     document.addEventListener("touchstart", tryPlay, { once: true });
-    // Fallback: retry when video becomes visible
+    // Play when visible, pause when scrolled away (keeps mobile compositing calm)
     const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) tryPlay(); },
+      ([entry]) => {
+        if (entry.isIntersecting) tryPlay();
+        else if (mobile && !video.paused) video.pause();
+      },
       { threshold: 0.1 }
     );
     observer.observe(video);
@@ -155,34 +170,48 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
       document.removeEventListener("touchstart", tryPlay);
       observer.disconnect();
     };
-  }, []);
+  }, [mobile]);
 
-  return (
-    <div className="relative group">
-      <motion.div 
-        className={`relative bg-card/80 rounded-2xl p-6 md:p-8 border cursor-pointer transition-all duration-500 ${
-          isActive || isCurrent
-            ? "border-border shadow-[0_0_40px_rgba(255,255,255,0.04)]"
-            : isHovered 
-              ? "border-border/80" 
-              : "border-border/50"
-        }`}
-        onHoverStart={onHoverStart}
-        onHoverEnd={onHoverEnd}
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: index * 0.1, duration: 0.5 }}
-      >
+  // Mobile: simple one-time opacity reveal, no transforms.
+  useEffect(() => {
+    if (!mobile) return;
+    const el = cardRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setRevealed(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [mobile]);
+
+  const highlighted = isActive || isCurrent;
+
+  const cardClassName = `relative bg-card/80 rounded-2xl p-6 md:p-8 border cursor-pointer transition-[border-color,box-shadow,opacity] duration-500 ${
+    highlighted
+      ? "border-border shadow-[0_0_40px_rgba(255,255,255,0.04)]"
+      : isHovered
+        ? "border-border/80"
+        : "border-border/50"
+  }`;
+
+  const cardContent = (
+    <>
         <div 
-          className={`w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center mb-4 md:mb-6 relative overflow-hidden transition-all duration-500 ring-1 ${
-            isActive || isCurrent
+          className={`w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center mb-4 md:mb-6 relative overflow-hidden transition-[background-color,box-shadow] duration-500 ring-1 ${
+            highlighted
               ? "bg-foreground/10 ring-foreground/20 shadow-[0_0_20px_rgba(255,255,255,0.06)]"
               : isHovered 
                 ? "bg-foreground/8 ring-foreground/15" 
                 : "bg-secondary/80 ring-border/60"
           }`}
         >
+          {/* Sized instead of transform-scaled to avoid an extra compositing layer */}
           <video
             ref={videoRef}
             autoPlay
@@ -192,23 +221,25 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
             // @ts-ignore webkit-playsinline for iOS Safari
             webkit-playsinline=""
             preload="auto"
-            className="w-full h-full object-cover scale-125"
+            className="absolute -inset-[12.5%] w-[125%] h-[125%] object-cover"
           >
             <source src={step.videoWebm} type="video/webm" />
             <source src={step.videoFallback} type={step.fallbackType} />
           </video>
           
-          <AnimatePresence>
-            {(isActive || isCurrent || isHovered) && (
-              <motion.div
-                className="absolute inset-0 rounded-full border border-foreground/20"
-                initial={{ scale: 0.8, opacity: 0 }}
-                animate={{ scale: 1.5, opacity: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 1, repeat: Infinity }}
-              />
-            )}
-          </AnimatePresence>
+          {!mobile && (
+            <AnimatePresence>
+              {(highlighted || isHovered) && (
+                <motion.div
+                  className="absolute inset-0 rounded-full border border-foreground/20"
+                  initial={{ scale: 0.8, opacity: 0 }}
+                  animate={{ scale: 1.5, opacity: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 1, repeat: Infinity }}
+                />
+              )}
+            </AnimatePresence>
+          )}
         </div>
       
         <span className={`text-xs font-medium uppercase tracking-wider transition-colors duration-300 ${
@@ -255,6 +286,35 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
         {!step.bullets && (
           <div className="mb-4" />
         )}
+    </>
+  );
+
+  if (mobile) {
+    return (
+      <div className="relative group">
+        <div
+          ref={cardRef}
+          className={cardClassName}
+          style={{ opacity: revealed ? 1 : 0, transitionDuration: "700ms" }}
+        >
+          {cardContent}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative group">
+      <motion.div 
+        className={cardClassName}
+        onHoverStart={onHoverStart}
+        onHoverEnd={onHoverEnd}
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ delay: index * 0.1, duration: 0.5 }}
+      >
+        {cardContent}
       </motion.div>
     </div>
   );
