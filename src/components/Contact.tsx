@@ -1,5 +1,15 @@
 import { Mail, MessageCircle, Send, Loader2, Wrench, CreditCard, UserCog, FileText, CalendarOff, Handshake, HelpCircle } from "lucide-react";
 import { motion } from "framer-motion";
+
+// Touch/mobile browsers keep the transform compositing layer alive after
+// whileInView finishes, causing sections to render twice while scrolling.
+// On touch/small screens we animate opacity only — no y-transform.
+const isMobileViewport =
+  typeof window !== "undefined" &&
+  (window.matchMedia("(max-width: 768px)").matches ||
+    window.matchMedia("(pointer: coarse)").matches);
+const revealInitial = isMobileViewport ? { opacity: 0 } : { opacity: 0, y: 24 };
+const revealAnimate = isMobileViewport ? { opacity: 1 } : { opacity: 1, y: 0 };
 import { useState } from "react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
@@ -76,8 +86,8 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
             {/* Contact Form */}
             <motion.div
               className="lg:col-span-3 bg-card/80 border border-border rounded-2xl p-8 transition-all duration-300 hover:border-border/80 hover:shadow-[0_8px_30px_rgba(0,0,0,0.2)]"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={revealInitial}
+              whileInView={revealAnimate}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             >
@@ -210,14 +220,14 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
             {/* Kundservice info */}
             <motion.div
               className="lg:col-span-2 flex items-center justify-center"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={revealInitial}
+              whileInView={revealAnimate}
               viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.9, delay: isMobileViewport ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="p-8 bg-card/80 border border-border rounded-2xl text-center w-full transition-all duration-300 hover:border-border/80 hover:shadow-[0_8px_30px_rgba(0,0,0,0.2)]">
                 <motion.div
-                  animate={{ y: [0, -3, 0] }}
+                  animate={isMobileViewport ? undefined : { y: [0, -3, 0] }}
                   transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
                 >
                   <MessageCircle className="w-8 h-8 mx-auto mb-3 text-muted-foreground" strokeWidth={1.5} />
