@@ -711,18 +711,15 @@ const FreelancerSignupModal = ({ open, onOpenChange }: FreelancerSignupModalProp
             </div>
             
             {/* Progress bar */}
-            <div className="h-1 mx-6 rounded-full bg-foreground/10 overflow-hidden">
+            <div className="h-[3px] mx-6 rounded-full bg-foreground/10 overflow-hidden">
               <div
-                className="h-full rounded-full bg-foreground shadow-[0_0_6px_rgba(255,255,255,0.35)] transition-[width] duration-500 ease-out"
+                className="h-full rounded-full bg-gradient-to-r from-white/60 to-white shadow-[0_0_8px_rgba(255,255,255,0.45)] transition-[width] duration-500 ease-out"
                 style={{ width: `${(currentStep / mobileSteps.length) * 100}%` }}
               />
             </div>
 
             {/* Header - compact */}
-            <div className="px-6 pt-4 pb-2 text-center">
-              <span className="text-xs text-muted-foreground mb-1 block">
-                Steg {currentStep} av {mobileSteps.length}
-              </span>
+            <div className="px-6 pt-5 pb-2 text-center">
               <DialogTitle className="text-xl font-semibold">
                 {mobileSteps[currentStep - 1].title}
               </DialogTitle>
