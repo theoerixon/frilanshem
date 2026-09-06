@@ -541,7 +541,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                 <FormLabel className="text-muted-foreground text-xs uppercase tracking-wider">Län</FormLabel>
                 <Select onValueChange={(value) => { field.onChange(value); form.setValue("municipality", ""); form.setValue("city", ""); }} value={field.value}>
                   <FormControl><SelectTrigger className="h-12 text-base rounded-xl bg-card"><SelectValue placeholder="Välj län" /></SelectTrigger></FormControl>
-                  <SelectContent className="max-h-[300px]">
+                  <SelectContent className="max-h-[300px]" side="bottom" align="start" sideOffset={8}>
                     {getCountiesArray().map((c) => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}
                   </SelectContent>
                 </Select>
@@ -562,7 +562,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                     <FormLabel className="text-muted-foreground text-xs uppercase tracking-wider">Kommun (valfritt)</FormLabel>
                     <Select onValueChange={(value) => { field.onChange(value); form.setValue("city", ""); }} value={field.value}>
                       <FormControl><SelectTrigger className="h-12 text-base rounded-xl bg-card"><SelectValue placeholder="Välj kommun" /></SelectTrigger></FormControl>
-                      <SelectContent className="max-h-[300px]">
+                      <SelectContent className="max-h-[300px]" side="bottom" align="start" sideOffset={8}>
                         {getMunicipalitiesArray(watchedCounty).map((m) => <SelectItem key={m.id} value={m.id}>{m.name}</SelectItem>)}
                       </SelectContent>
                     </Select>
@@ -575,7 +575,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                       <FormLabel className="text-muted-foreground text-xs uppercase tracking-wider">Stad (valfritt)</FormLabel>
                       <Select onValueChange={field.onChange} value={field.value}>
                         <FormControl><SelectTrigger className="h-12 text-base rounded-xl bg-card"><SelectValue placeholder="Välj stad" /></SelectTrigger></FormControl>
-                        <SelectContent className="max-h-[300px]">
+                        <SelectContent className="max-h-[300px]" side="bottom" align="start" sideOffset={8}>
                           {getCitiesArray(watchedCounty, watchedMunicipality).map((city) => <SelectItem key={city} value={city}>{city}</SelectItem>)}
                         </SelectContent>
                       </Select>
@@ -936,7 +936,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                     <FormLabel>Län *</FormLabel>
                     <Select onValueChange={(v) => { field.onChange(v); form.setValue("municipality", ""); form.setValue("city", ""); }} value={field.value}>
                       <FormControl><SelectTrigger className="rounded-xl"><SelectValue placeholder="Välj län" /></SelectTrigger></FormControl>
-                      <SelectContent className="max-h-[300px]">{getCountiesArray().map((c) => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}</SelectContent>
+                      <SelectContent className="max-h-[300px]" side="bottom" align="start" sideOffset={8}>{getCountiesArray().map((c) => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}</SelectContent>
                     </Select>
                     <FormMessage />
                   </FormItem>
@@ -946,7 +946,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                     <FormLabel>Kommun</FormLabel>
                     <Select onValueChange={(v) => { field.onChange(v); form.setValue("city", ""); }} value={field.value} disabled={!watchedCounty}>
                       <FormControl><SelectTrigger className="rounded-xl"><SelectValue placeholder="Välj kommun" /></SelectTrigger></FormControl>
-                      <SelectContent className="max-h-[300px]">{watchedCounty && getMunicipalitiesArray(watchedCounty).map((m) => <SelectItem key={m.id} value={m.id}>{m.name}</SelectItem>)}</SelectContent>
+                      <SelectContent className="max-h-[300px]" side="bottom" align="start" sideOffset={8}>{watchedCounty && getMunicipalitiesArray(watchedCounty).map((m) => <SelectItem key={m.id} value={m.id}>{m.name}</SelectItem>)}</SelectContent>
                     </Select>
                     <FormMessage />
                   </FormItem>
@@ -956,7 +956,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                     <FormLabel>Stad</FormLabel>
                     <Select onValueChange={field.onChange} value={field.value} disabled={!watchedMunicipality}>
                       <FormControl><SelectTrigger className="rounded-xl"><SelectValue placeholder="Välj stad" /></SelectTrigger></FormControl>
-                      <SelectContent className="max-h-[300px]">{watchedCounty && watchedMunicipality && getCitiesArray(watchedCounty, watchedMunicipality).map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
+                      <SelectContent className="max-h-[300px]" side="bottom" align="start" sideOffset={8}>{watchedCounty && watchedMunicipality && getCitiesArray(watchedCounty, watchedMunicipality).map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
                     </Select>
                     <FormMessage />
                   </FormItem>
