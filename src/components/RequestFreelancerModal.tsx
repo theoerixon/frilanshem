@@ -164,17 +164,12 @@ const TappableCard = ({ options, value, onChange }: { options: { value: string; 
           key={opt.value}
           type="button"
           onClick={() => onChange(opt.value)}
-          className={`relative flex items-center justify-center rounded-xl border px-3 text-sm font-medium transition-all duration-200 ${
+          className={`relative flex items-center justify-center rounded-xl border px-3 py-3.5 text-sm font-medium transition-all duration-200 ${
             selected
-              ? "border-white/20 bg-white/10 text-[#F5F5F7] ring-1 ring-white/20 shadow-sm pt-7 pb-3"
-              : "border-[#2A2A2E] bg-[#1C1C1E] text-[#A1A1A6] hover:border-white/20 hover:text-[#F5F5F7] active:scale-[0.97] py-3.5"
+              ? "border-white bg-[#F5F5F7] text-[#0F0F10] shadow-[0_2px_12px_rgba(255,255,255,0.15)]"
+              : "border-[#2A2A2E] bg-[#1C1C1E] text-[#A1A1A6] hover:border-white/20 hover:text-[#F5F5F7] active:scale-[0.97]"
           }`}
         >
-          {selected && (
-            <span className="absolute top-2 right-2 flex h-4 w-4 items-center justify-center rounded-full bg-white/15">
-              <Check className="w-3 h-3 text-[#F5F5F7]" strokeWidth={3} />
-            </span>
-          )}
           {opt.label}
         </button>
       );
@@ -820,17 +815,12 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                             key={opt.value}
                             type="button"
                             onClick={() => field.onChange(opt.value)}
-                            className={`relative flex items-center justify-center rounded-xl border px-3 text-sm font-medium transition-all duration-200 ${
+                            className={`relative flex items-center justify-center rounded-xl border px-3 py-3 text-sm font-medium transition-all duration-200 ${
                               selected
-                                ? "border-primary bg-primary/10 text-foreground ring-1 ring-primary/40 pt-7 pb-3"
-                                : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground py-3"
+                                ? "border-white bg-[#F5F5F7] text-[#0F0F10] shadow-[0_2px_12px_rgba(255,255,255,0.15)]"
+                                : "border-border bg-card text-muted-foreground hover:border-foreground/30 hover:text-foreground"
                             }`}
                           >
-                            {selected && (
-                              <span className="absolute top-2 right-2 flex h-4 w-4 items-center justify-center rounded-full bg-primary/15">
-                                <Check className="w-3 h-3 text-primary" strokeWidth={3} />
-                              </span>
-                            )}
                             {opt.label}
                           </button>
                         );
