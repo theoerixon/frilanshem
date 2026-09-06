@@ -231,7 +231,30 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
   const watchedCounty = form.watch("county");
   const watchedMunicipality = form.watch("municipality");
 
-  // Draft restoration removed – form always starts fresh
+  // Återställ sparat utkast när formuläret öppnas igen
+  const restoredRef = useRef(false);
+  useEffect(() => {
+    if (!open) { restoredRef.current = false; return; }
+    if (restoredRef.current || isSubmitted) return;
+    restoredRef.current = true;
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const draft = JSON.parse(raw) as { data?: Partial<FormData>; step?: number; timestamp?: number };
+      // Utkast äldre än 7 dagar ignoreras
+      if (!draft?.data || (draft.timestamp && Date.now() - draft.timestamp > 7 * 24 * 60 * 60 * 1000)) {
+        localStorage.removeItem(STORAGE_KEY);
+        return;
+      }
+      const hasValues = Object.values(draft.data).some((v) => v);
+      if (!hasValues) return;
+      form.reset({ ...form.getValues(), ...draft.data } as FormData);
+      if (typeof draft.step === "number" && draft.step >= 0 && draft.step < mobileSteps.length) {
+        setCurrentStep(draft.step);
+      }
+      if (draft.data.municipality || draft.data.city) setShowLocationDetails(true);
+    } catch {}
+  }, [open, isSubmitted, form]);
 
   useEffect(() => {
     if (open && !isSubmitted) {
@@ -243,6 +266,15 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
       return () => sub.unsubscribe();
     }
   }, [open, form, currentStep, isSubmitted]);
+
+  // Spara även aktuellt steg direkt vid stegbyte
+  useEffect(() => {
+    if (!open || isSubmitted) return;
+    const values = form.getValues();
+    if (!Object.values(values).some((v) => v)) return;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ data: values, step: currentStep, timestamp: Date.now() })); } catch {}
+  }, [currentStep, open, isSubmitted, form]);
+
 
   useEffect(() => {
     if (prefilledCategory && open) form.setValue("category", prefilledCategory);
@@ -336,7 +368,17 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
   };
 
   const handleClose = () => { form.reset(); clearDraft(); setCurrentStep(0); setShowLocationDetails(false); setIsSubmitted(false); setSubmittedData(null); onOpenChange(false); };
-  const handleClearAndClose = () => { handleClose(); };
+  // Stänger utan att radera utkastet – användaren fortsätter där den slutade
+  const handleClearAndClose = () => {
+    try {
+      const values = form.getValues();
+      if (Object.values(values).some((v) => v)) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ data: values, step: currentStep, timestamp: Date.now() }));
+      }
+    } catch {}
+    onOpenChange(false);
+  };
+
 
   // --- Step navigation ---
   const validateCurrentStep = async () => {
