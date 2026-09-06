@@ -692,7 +692,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                     <ChevronLeft className="w-5 h-5 text-muted-foreground" />
                   </button>
                 ) : (
-                  <div className="w-9" />
+                  <div className="w-9 -ml-2" />
                 )}
                 <div className="flex-1 h-1.5 rounded-full bg-foreground/10 overflow-hidden relative">
                   <motion.div
