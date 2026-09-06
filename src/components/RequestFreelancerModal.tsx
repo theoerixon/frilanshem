@@ -368,7 +368,17 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
   };
 
   const handleClose = () => { form.reset(); clearDraft(); setCurrentStep(0); setShowLocationDetails(false); setIsSubmitted(false); setSubmittedData(null); onOpenChange(false); };
-  const handleClearAndClose = () => { handleClose(); };
+  // Stänger utan att radera utkastet – användaren fortsätter där den slutade
+  const handleClearAndClose = () => {
+    try {
+      const values = form.getValues();
+      if (Object.values(values).some((v) => v)) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ data: values, step: currentStep, timestamp: Date.now() }));
+      }
+    } catch {}
+    onOpenChange(false);
+  };
+
 
   // --- Step navigation ---
   const validateCurrentStep = async () => {
