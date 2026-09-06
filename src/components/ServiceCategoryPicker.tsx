@@ -174,16 +174,15 @@ const ServiceCategoryPicker = ({ value, onValueChange, className }: ServiceCateg
                   className={cn(
                     "w-full flex items-center gap-3 rounded-xl px-3 py-3 text-sm transition-all text-left",
                     isSelected
-                      ? "bg-primary/10 border border-primary/30 font-medium"
+                      ? "bg-[#F5F5F7] border border-[#F5F5F7] text-[#0F0F10] font-medium shadow-[0_2px_12px_rgba(255,255,255,0.15)]"
                       : "bg-card border border-border/40 hover:border-border active:scale-[0.98]"
                   )}
                 >
 {sub.emoji && <span className="text-lg leading-none emoji-mono">{sub.emoji}</span>}
                    <div className="flex-1 min-w-0">
                      <span className="block truncate">{sub.label}</span>
-                     <span className="text-xs text-muted-foreground">{sub.parentLabel}</span>
-                  </div>
-                  {isSelected && <Check className="w-4 h-4 text-primary flex-shrink-0" />}
+                     <span className={cn("text-xs", isSelected ? "text-[#0F0F10]/60" : "text-muted-foreground")}>{sub.parentLabel}</span>
+                   </div>
                 </button>
               );
             })
