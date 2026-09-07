@@ -104,9 +104,14 @@ const handler = async (req: Request): Promise<Response> => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
+    // Endast interna anrop eller den tilldelade frilansaren får trigga dessa mejl.
+    const internal = isInternalRequest(req);
+    const authUser = internal ? null : await getAuthUser(req);
+    if (!internal && !authUser) return unauthorized(corsHeaders);
+
     const { assignmentId }: AcceptPayload = await req.json();
-    if (!assignmentId) {
-      return new Response(JSON.stringify({ error: "Missing assignmentId" }), {
+    if (!assignmentId || !/^[0-9a-fA-F-]{36}$/.test(String(assignmentId))) {
+      return new Response(JSON.stringify({ error: "Invalid request" }), {
         status: 400,
         headers: { "Content-Type": "application/json", ...corsHeaders },
       });
@@ -136,6 +141,19 @@ const handler = async (req: Request): Promise<Response> => {
         headers: { "Content-Type": "application/json", ...corsHeaders },
       });
     }
+
+    if (!internal) {
+      const { data: callerProfile } = await supabase
+        .from("freelancer_profiles")
+        .select("id")
+        .eq("user_id", authUser!.id)
+        .maybeSingle();
+
+      if (!callerProfile || callerProfile.id !== assignment.assigned_freelancer_id) {
+        return forbidden(corsHeaders, "Not allowed");
+      }
+    }
+
 
     const { data: freelancer, error: fErr } = await supabase
       .from("freelancer_profiles")
