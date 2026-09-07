@@ -34,8 +34,8 @@ const Index = () => {
   return (
     <PageTransition>
       <SEO
-        title="Frilanshem – Hitta Kvalitetsgranskade Frilansare i Sverige"
-        description="Vi matchar dig med kvalitetsgranskade frilansare – snabbt, enkelt och tryggt. Helt utan kostnad för uppdragsgivare."
+        title="Frilanshem – Hitta Frilansare i Sverige"
+        description="Frilanshem kopplar ihop företag och privatpersoner med kvalitetsgranskade frilansare. Snabbt, enkelt och tryggt."
         canonical="/"
       />
       <div className="min-h-screen relative z-10">
