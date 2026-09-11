@@ -39,7 +39,7 @@ serve(async (req) => {
   );
 
   try {
-    const { plan, freelancerName } = await req.json();
+    const { plan, freelancerName, embedded } = await req.json();
 
     if (!plan || !PLANS[plan as keyof typeof PLANS]) {
       throw new Error("Invalid plan selected");
@@ -110,8 +110,16 @@ serve(async (req) => {
         },
       ],
       mode: "subscription",
-      success_url: `${origin}/prenumeration/tack?plan=${plan}`,
-      cancel_url: `${origin}/dashboard?subscription_cancelled=true`,
+      // Inbäddad checkout körs direkt på Frilanshem, annars klassisk redirect
+      ...(embedded
+        ? {
+            ui_mode: "embedded",
+            return_url: `${origin}/prenumeration/tack?plan=${plan}&session_id={CHECKOUT_SESSION_ID}`,
+          }
+        : {
+            success_url: `${origin}/prenumeration/tack?plan=${plan}`,
+            cancel_url: `${origin}/dashboard?subscription_cancelled=true`,
+          }),
       metadata: {
         plan,
         freelancer_email: userEmail,
