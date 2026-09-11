@@ -5,6 +5,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { useState } from "react";
 import { toast } from "sonner";
 import SubscriptionPlanCards from "@/components/SubscriptionPlanCards";
+import EmbeddedSubscriptionCheckout from "@/components/subscription/EmbeddedSubscriptionCheckout";
+import { hasEmbeddedCheckout } from "@/lib/stripeClient";
 
 interface SubscriptionGateProps {
   children: React.ReactNode;
@@ -14,12 +16,14 @@ export default function SubscriptionGate({ children }: SubscriptionGateProps) {
   const { subscribed, loading } = useSubscription();
   const { user } = useAuth();
   const [, setIsProcessing] = useState(false);
+  const [checkoutPlan, setCheckoutPlan] = useState<"bas" | "pro" | "premium" | null>(null);
 
   const handleSubscribe = async (plan: "bas" | "pro" | "premium") => {
     if (!user?.email) {
       toast.error("Du måste vara inloggad för att välja abonnemang.");
       return;
     }
+    if (hasEmbeddedCheckout()) { setCheckoutPlan(plan); return; }
     setIsProcessing(true);
     try {
       const { data, error } = await supabase.functions.invoke("create-subscription", {
@@ -44,6 +48,10 @@ export default function SubscriptionGate({ children }: SubscriptionGateProps) {
   }
 
   if (subscribed) return <>{children}</>;
+
+  if (checkoutPlan) {
+    return <EmbeddedSubscriptionCheckout plan={checkoutPlan} onBack={() => setCheckoutPlan(null)} />;
+  }
 
   return (
     <motion.div
