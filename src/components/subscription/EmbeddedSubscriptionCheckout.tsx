@@ -26,6 +26,7 @@ const EmbeddedSubscriptionCheckout = ({ plan, freelancerName, onBack }: Props) =
       setError("Kunde inte starta betalningen. Försök igen.");
       throw new Error(fnError?.message || "Ingen betalsession");
     }
+    setReady(true);
     return data.clientSecret as string;
   }, [plan, freelancerName]);
 
@@ -67,9 +68,9 @@ const EmbeddedSubscriptionCheckout = ({ plan, freelancerName, onBack }: Props) =
             <div className={ready ? "p-2 sm:p-4" : "h-0 overflow-hidden"}>
               <EmbeddedCheckoutProvider
                 stripe={stripePromise}
-                options={{ fetchClientSecret, onComplete: () => setReady(true) }}
+                options={{ fetchClientSecret }}
               >
-                <EmbeddedCheckout onReady={() => setReady(true)} className="w-full" />
+                <EmbeddedCheckout className="w-full" />
               </EmbeddedCheckoutProvider>
             </div>
           )
