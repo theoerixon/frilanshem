@@ -5,6 +5,8 @@ import { SUBSCRIPTION_PLANS, SubscriptionPlanId } from "@/lib/subscriptionPlans"
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import { useTrialStatus } from "@/hooks/useTrialStatus";
+import EmbeddedSubscriptionCheckout from "@/components/subscription/EmbeddedSubscriptionCheckout";
+import { hasEmbeddedCheckout } from "@/lib/stripeClient";
 
 interface PlanSelectionStepProps {
   userEmail: string;
@@ -15,10 +17,12 @@ const PlanSelectionStep = ({ userEmail, userName }: PlanSelectionStepProps) => {
   const [selectedPlan, setSelectedPlan] = useState<SubscriptionPlanId | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [showCheckout, setShowCheckout] = useState(false);
   const { available: trialAvailable, remaining: trialRemaining } = useTrialStatus();
 
   const handleContinueToPayment = async () => {
     if (!selectedPlan) return;
+    if (hasEmbeddedCheckout()) { setShowCheckout(true); return; }
     setIsLoading(true);
     setError(null);
     try {
@@ -37,6 +41,16 @@ const PlanSelectionStep = ({ userEmail, userName }: PlanSelectionStepProps) => {
       setIsLoading(false);
     }
   };
+
+  if (showCheckout && selectedPlan) {
+    return (
+      <EmbeddedSubscriptionCheckout
+        plan={selectedPlan}
+        freelancerName={userName}
+        onBack={() => setShowCheckout(false)}
+      />
+    );
+  }
 
   return (
     <div className="space-y-6">

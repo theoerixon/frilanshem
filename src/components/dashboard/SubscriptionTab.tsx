@@ -10,6 +10,8 @@ import { cn } from "@/lib/utils";
 import SubscriptionPlanCards from "@/components/SubscriptionPlanCards";
 import CancelSubscriptionDialog from "@/components/dashboard/CancelSubscriptionDialog";
 import InvoicesList from "@/components/dashboard/InvoicesList";
+import EmbeddedSubscriptionCheckout from "@/components/subscription/EmbeddedSubscriptionCheckout";
+import { hasEmbeddedCheckout } from "@/lib/stripeClient";
 import { Receipt } from "lucide-react";
 
 const planStyles: Record<SubscriptionPlanId, {
@@ -27,6 +29,7 @@ const SubscriptionTab = () => {
   const [loadingPlan, setLoadingPlan] = useState<string | null>(null);
   const [showCancelDialog, setShowCancelDialog] = useState(false);
   const [isReactivating, setIsReactivating] = useState(false);
+  const [checkoutPlan, setCheckoutPlan] = useState<SubscriptionPlanId | null>(null);
 
   const handleReactivate = async () => {
     setIsReactivating(true);
@@ -47,6 +50,7 @@ const SubscriptionTab = () => {
 
   const handleSelectPlan = async (planId: SubscriptionPlanId) => {
     if (!user?.email) { toast.error("Du måste vara inloggad för att välja abonnemang."); return; }
+    if (hasEmbeddedCheckout()) { setCheckoutPlan(planId); return; }
     setLoadingPlan(planId);
     try {
       const { data, error } = await supabase.functions.invoke("create-subscription", { body: { plan: planId, freelancerEmail: user.email } });
@@ -62,6 +66,12 @@ const SubscriptionTab = () => {
   const currentPlan = plan ? SUBSCRIPTION_PLANS[plan] : null;
   const formattedEndDate = subscriptionEnd ? new Date(subscriptionEnd).toLocaleDateString("sv-SE", { year: "numeric", month: "long", day: "numeric" }) : null;
   const planOrder: SubscriptionPlanId[] = ["bas", "pro", "premium"];
+
+  if (checkoutPlan) {
+    return (
+      <EmbeddedSubscriptionCheckout plan={checkoutPlan} onBack={() => setCheckoutPlan(null)} />
+    );
+  }
 
   if (!subscribed) {
     return (
