@@ -138,7 +138,7 @@ serve(async (req) => {
 
     console.log("Subscription checkout session created:", session.id);
 
-    return new Response(JSON.stringify({ url: session.url }), {
+    return new Response(JSON.stringify({ url: session.url, clientSecret: session.client_secret }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
       status: 200,
     });
