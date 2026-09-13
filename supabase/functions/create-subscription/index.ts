@@ -115,6 +115,14 @@ serve(async (req) => {
       currency: "sek",
       // Alltid SEK – ingen automatisk valutaomräkning
       adaptive_pricing: { enabled: false },
+      // Checkout speglar Frilanshems mörka, monokroma gränssnitt.
+      branding_settings: {
+        background_color: "#1C1C1E",
+        button_color: "#F5F5F7",
+        border_style: "rounded",
+        display_name: "Frilanshem",
+        font_family: "default",
+      },
       // Inbäddad checkout körs direkt på Frilanshem, annars klassisk redirect
       ...(embedded
         ? {
