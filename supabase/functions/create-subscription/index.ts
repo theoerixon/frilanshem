@@ -110,6 +110,11 @@ serve(async (req) => {
         },
       ],
       mode: "subscription",
+      // Svensk kassa och svenska kronor
+      locale: "sv",
+      currency: "sek",
+      // Alltid SEK – ingen automatisk valutaomräkning
+      adaptive_pricing: { enabled: false },
       // Inbäddad checkout körs direkt på Frilanshem, annars klassisk redirect
       ...(embedded
         ? {
