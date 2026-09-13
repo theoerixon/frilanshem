@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useLayoutEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft, Loader2, ShieldCheck } from "lucide-react";
 import { EmbeddedCheckout, EmbeddedCheckoutProvider } from "@stripe/react-stripe-js";
@@ -18,6 +18,16 @@ const EmbeddedSubscriptionCheckout = ({ plan, freelancerName, onBack }: Props) =
   const [error, setError] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const details = SUBSCRIPTION_PLANS[plan];
+
+  useLayoutEffect(() => {
+    const resetScroll = () => {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    };
+    resetScroll();
+    requestAnimationFrame(resetScroll);
+  }, [plan]);
 
   const fetchClientSecret = useCallback(async () => {
     const { data, error: fnError } = await supabase.functions.invoke("create-subscription", {
