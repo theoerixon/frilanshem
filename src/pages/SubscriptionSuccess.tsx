@@ -1,20 +1,57 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { CheckCircle, Loader2, ArrowRight } from "lucide-react";
+import { CheckCircle, Loader2, ArrowRight, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSubscription } from "@/hooks/useSubscription";
 import { SUBSCRIPTION_PLANS } from "@/lib/subscriptionPlans";
+import { supabase } from "@/integrations/supabase/client";
 import PageTransition from "@/components/PageTransition";
 import SEO from "@/components/SEO";
 
 const SubscriptionSuccess = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { refresh, plan, subscribed, loading } = useSubscription();
+  const { refresh, plan, subscribed } = useSubscription();
   const [refreshing, setRefreshing] = useState(true);
+  const [setupStatus, setSetupStatus] = useState<"idle" | "processing" | "success" | "error">("idle");
   const planParam = searchParams.get("plan") as keyof typeof SUBSCRIPTION_PLANS | null;
+  const setupIntentId = searchParams.get("setup_intent");
+  const customerId = searchParams.get("customer");
+  const trialFlag = searchParams.get("trial");
+  const redirectStatus = searchParams.get("redirect_status");
 
+  // Handle 3DS redirect for SetupIntent (trial flow)
+  // When Stripe redirects back after 3DS, we need to complete the subscription creation
   useEffect(() => {
+    if (setupIntentId && trialFlag === "1" && customerId && redirectStatus === "succeeded") {
+      setSetupStatus("processing");
+      const planFromUrl = planParam as string;
+      supabase.functions.invoke("create-subscription", {
+        body: {
+          plan: planFromUrl,
+          embedded: true,
+          step: "confirm",
+          customerId,
+          setupIntentId,
+        },
+      }).then(({ data, error }) => {
+        if (error || data?.error) {
+          console.error("Setup confirm error:", error || data?.error);
+          setSetupStatus("error");
+        } else {
+          setSetupStatus("success");
+        }
+      }).catch(() => {
+        setSetupStatus("error");
+      });
+    } else {
+      setSetupStatus("success");
+    }
+  }, [setupIntentId, trialFlag, customerId, redirectStatus, planParam]);
+
+  // Poll for subscription status
+  useEffect(() => {
+    if (setupStatus !== "success") return;
     let attempts = 0;
     const maxAttempts = 10;
 
@@ -37,9 +74,61 @@ const SubscriptionSuccess = () => {
     }, 3000);
 
     return () => clearInterval(interval);
-  }, [refresh, subscribed]);
+  }, [refresh, subscribed, setupStatus]);
 
   const displayPlan = planParam ? SUBSCRIPTION_PLANS[planParam] : plan ? SUBSCRIPTION_PLANS[plan] : null;
+
+  // 3DS redirect processing
+  if (setupStatus === "processing") {
+    return (
+      <PageTransition>
+        <SEO
+          title="Aktiverar din prenumeration"
+          description="Bekräftelse på din prenumeration på Frilanshem."
+          canonical="/prenumeration/tack"
+          noindex
+        />
+        <div className="min-h-screen flex items-center justify-center bg-background p-4">
+          <div className="max-w-md w-full text-center space-y-6">
+            <Loader2 className="w-16 h-16 animate-spin text-primary mx-auto" />
+            <h1 className="text-2xl font-bold">Aktiverar din prenumeration...</h1>
+            <p className="text-muted-foreground">
+              Vänta medan vi bekräftar din betalning. Detta kan ta några sekunder.
+            </p>
+          </div>
+        </div>
+      </PageTransition>
+    );
+  }
+
+  // 3DS redirect error
+  if (setupStatus === "error") {
+    return (
+      <PageTransition>
+        <SEO
+          title="Något gick fel"
+          description="Ett fel uppstod vid aktivering av prenumeration."
+          canonical="/prenumeration/tack"
+          noindex
+        />
+        <div className="min-h-screen flex items-center justify-center bg-background p-4">
+          <div className="max-w-md w-full text-center space-y-6">
+            <div className="w-20 h-20 rounded-full bg-destructive/10 flex items-center justify-center mx-auto">
+              <AlertCircle className="w-12 h-12 text-destructive" />
+            </div>
+            <h1 className="text-2xl font-bold">Något gick fel</h1>
+            <p className="text-muted-foreground">
+              Vi kunde inte aktivera din prenumeration. Försök igen eller kontakta support om problemet kvarstår.
+            </p>
+            <Button onClick={() => navigate("/dashboard")} className="gap-2">
+              Tillbaka till Dashboard
+              <ArrowRight className="w-4 h-4" />
+            </Button>
+          </div>
+        </div>
+      </PageTransition>
+    );
+  }
 
   return (
     <PageTransition>
