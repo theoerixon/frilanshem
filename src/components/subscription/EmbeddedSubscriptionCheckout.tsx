@@ -170,7 +170,7 @@ function CheckoutForm({
         ) : isTrial ? (
           "Starta provperiod"
         ) : (
-          `Betala ${details.price} kr`
+          "Starta prenumeration"
         )}
       </button>
     </form>
