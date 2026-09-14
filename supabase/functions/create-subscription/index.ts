@@ -73,7 +73,7 @@ serve(async (req) => {
     // Initialize Stripe
     const stripeKey = Deno.env.get("STRIPE_SECRET_KEY");
     if (!stripeKey) throw new Error("STRIPE_SECRET_KEY is not set");
-    const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
+    const stripe = new Stripe(stripeKey, { apiVersion: "2026-03-25.dahlia" });
 
     // Check if customer already exists in Stripe
     const customers = await stripe.customers.list({ email: userEmail, limit: 1 });
