@@ -47,7 +47,7 @@ function CheckoutForm({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const details = SUBSCRIPTION_PLANS[plan];
-  const isTrial = type === "setup";
+  const isTrial = plan === "bas" || plan === "pro";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
