@@ -47,7 +47,7 @@ function CheckoutForm({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const details = SUBSCRIPTION_PLANS[plan];
-  const isTrial = type === "setup";
+  const isTrial = plan === "bas" || plan === "pro";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -83,8 +83,8 @@ function CheckoutForm({
         window.location.href = `/prenumeration/tack?plan=${plan}`;
       }
     } else if (type === "setup") {
-      // Trial: confirm setup (save card), then create subscription
-      const returnUrl = `${window.location.origin}/prenumeration/tack?plan=${plan}&customer=${customerId}&trial=1`;
+      // Confirm setup (save card), then create subscription in Phase 2
+      const returnUrl = `${window.location.origin}/prenumeration/tack?plan=${plan}&customer=${customerId}${isTrial ? "&trial=1" : ""}`;
       const { error: confirmError, setupIntent } = await stripe.confirmSetup({
         elements,
         clientSecret,
@@ -170,7 +170,7 @@ function CheckoutForm({
         ) : isTrial ? (
           "Starta provperiod"
         ) : (
-          `Betala ${details.price} kr`
+          "Starta prenumeration"
         )}
       </button>
     </form>
@@ -245,7 +245,7 @@ const EmbeddedSubscriptionCheckout = ({ plan, freelancerName, onBack }: Props) =
         <div className="text-right">
           <p className="text-sm font-medium text-foreground">{details.name}</p>
           <p className="text-xs text-muted-foreground">
-            {details.price} kr/månad{type === "setup" ? " · 30 dagar gratis" : ""}
+            {details.price} kr/månad{(plan === "bas" || plan === "pro") ? " · 30 dagar gratis" : ""}
           </p>
         </div>
       </div>
