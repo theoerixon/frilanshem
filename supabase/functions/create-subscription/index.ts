@@ -126,7 +126,7 @@ serve(async (req) => {
       // Inbäddad checkout körs direkt på Frilanshem, annars klassisk redirect
       ...(embedded
         ? {
-            ui_mode: "embedded",
+            ui_mode: "embedded_page",
             return_url: `${origin}/prenumeration/tack?plan=${plan}&session_id={CHECKOUT_SESSION_ID}`,
           }
         : {
