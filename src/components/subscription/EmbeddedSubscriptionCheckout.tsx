@@ -143,6 +143,11 @@ function CheckoutForm({
               email: "never" as const,
             },
           },
+          defaultValues: {
+            billingDetails: {
+              address: { country: "SE" },
+            },
+          },
         }}
       />
 
