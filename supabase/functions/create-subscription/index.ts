@@ -136,95 +136,24 @@ serve(async (req) => {
         });
       }
 
-      // Phase 1: Create SetupIntent (trial-eligible) or Subscription+PaymentIntent (non-trial)
-      // For bas/pro: use SetupIntent (collect payment method, create subscription in Phase 2)
-      // For premium: use Subscription+PaymentIntent (direct payment)
-      const useSetupFlow = plan === "bas" || plan === "pro";
+      // Phase 1: Create SetupIntent for ALL plans.
+      // For bas/pro: trial eligible → SetupIntent collects card, subscription created in Phase 2 with trial.
+      // For premium: no trial → SetupIntent collects card, subscription created in Phase 2 without trial (charged immediately).
+      const setupIntent = await stripe.setupIntents.create({
+        customer: customerId,
+        payment_method_types: ["card"],
+        metadata: { plan, freelancer_email: userEmail },
+      });
 
-      if (useSetupFlow) {
-        // SetupIntent flow — collect card now, create subscription after confirmation
-        const setupIntent = await stripe.setupIntents.create({
-          customer: customerId,
-          payment_method_types: ["card"],
-          metadata: { plan, freelancer_email: userEmail },
-        });
-
-        return new Response(JSON.stringify({
-          clientSecret: setupIntent.client_secret,
-          type: "setup",
-          customerId,
-          plan,
-        }), {
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-          status: 200,
-        });
-      } else {
-        // PaymentIntent flow — create subscription and confirm payment immediately
-        // Check if customer already has an active subscription
-        const existingSubs = await stripe.subscriptions.list({
-          customer: customerId,
-          status: "active",
-          limit: 1,
-        });
-        if (existingSubs.data.length > 0) {
-          return new Response(JSON.stringify({
-            error: "Du har redan en aktiv prenumeration.",
-          }), {
-            headers: { ...corsHeaders, "Content-Type": "application/json" },
-            status: 400,
-          });
-        }
-
-        const subscription = await stripe.subscriptions.create({
-          customer: customerId,
-          items: [{ price: selectedPlan.price_id, quantity: 1 }],
-          payment_behavior: "allow_incomplete",
-          metadata: { plan, freelancer_email: userEmail },
-        });
-
-        // Retrieve the latest invoice with payment_intent expanded
-        const invoiceId = typeof subscription.latest_invoice === "string"
-          ? subscription.latest_invoice
-          : subscription.latest_invoice?.id;
-
-        let paymentIntentClientSecret: string | null = null;
-
-        if (invoiceId) {
-          const invoice = await stripe.invoices.retrieve(invoiceId, {
-            expand: ["payment_intent"],
-          });
-          const pi = invoice.payment_intent;
-          if (pi && typeof pi === "object" && pi.client_secret) {
-            paymentIntentClientSecret = pi.client_secret;
-          }
-        }
-
-        if (!paymentIntentClientSecret) {
-          // Fallback: create a PaymentIntent directly for the invoice
-          if (invoiceId) {
-            const invoice = await stripe.invoices.retrieve(invoiceId);
-            const pi = await stripe.paymentIntents.create({
-              amount: invoice.amount_due,
-              currency: invoice.currency,
-              customer: customerId,
-              metadata: { plan, freelancer_email: userEmail, invoice_id: invoiceId },
-            });
-            paymentIntentClientSecret = pi.client_secret;
-          }
-        }
-
-        if (!paymentIntentClientSecret) throw new Error("No payment intent created");
-
-        return new Response(JSON.stringify({
-          clientSecret: paymentIntentClientSecret,
-          type: "payment",
-          subscriptionId: subscription.id,
-          plan,
-        }), {
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-          status: 200,
-        });
-      }
+      return new Response(JSON.stringify({
+        clientSecret: setupIntent.client_secret,
+        type: "setup",
+        customerId,
+        plan,
+      }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        status: 200,
+      });
     }
 
     // ===== REDIRECT CHECKOUT FLOW (non-embedded, backward compatible) =====
