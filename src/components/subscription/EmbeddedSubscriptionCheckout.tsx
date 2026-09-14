@@ -245,7 +245,7 @@ const EmbeddedSubscriptionCheckout = ({ plan, freelancerName, onBack }: Props) =
         <div className="text-right">
           <p className="text-sm font-medium text-foreground">{details.name}</p>
           <p className="text-xs text-muted-foreground">
-            {details.price} kr/månad{isTrial ? " · 30 dagar gratis" : ""}
+            {details.price} kr/månad{(plan === "bas" || plan === "pro") ? " · 30 dagar gratis" : ""}
           </p>
         </div>
       </div>
