@@ -65,6 +65,12 @@ const SubscriptionTab = () => {
 
   const currentPlan = plan ? SUBSCRIPTION_PLANS[plan] : null;
   const formattedEndDate = subscriptionEnd ? new Date(subscriptionEnd).toLocaleDateString("sv-SE", { year: "numeric", month: "long", day: "numeric" }) : null;
+  const daysLeft = subscriptionEnd
+    ? Math.max(0, Math.ceil((new Date(subscriptionEnd).getTime() - Date.now()) / (1000 * 60 * 60 * 24)))
+    : null;
+  const remainingText = monthlyLimit === -1
+    ? "Obegränsat"
+    : `${Math.max(0, monthlyLimit - monthlyUsage)} av ${monthlyLimit} kvar`;
   const planOrder: SubscriptionPlanId[] = ["bas", "pro", "premium"];
 
   if (checkoutPlan) {
@@ -124,7 +130,15 @@ const SubscriptionTab = () => {
             </div>
             <div className="premium-subcard p-4">
               <p className="text-sm text-[#A1A1A6] mb-1">Uppdrag denna månad</p>
-              <p className="font-medium text-[#F5F5F7]">{monthlyUsage} {monthlyLimit > 0 ? `/ ${monthlyLimit}` : "(obegränsat)"}</p>
+              <p className="font-medium text-[#F5F5F7]">{remainingText}</p>
+              {monthlyLimit > 0 && (
+                <div className="mt-2 h-1.5 rounded-full bg-white/10 overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-[#F5F5F7] transition-all duration-500"
+                    style={{ width: `${Math.min(100, (monthlyUsage / monthlyLimit) * 100)}%` }}
+                  />
+                </div>
+              )}
             </div>
           </div>
 
