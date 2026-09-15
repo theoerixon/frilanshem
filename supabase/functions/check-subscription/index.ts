@@ -7,10 +7,21 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
+// Current live products/prices (must match src/lib/subscriptionPlans.ts)
 const PRODUCTS: Record<string, string> = {
+  "prod_TySOrdOtI6mpGN": "bas",
+  "prod_TySPW7625PPM2Q": "pro",
+  "prod_TySRYatqXgVa4E": "premium",
+  // Legacy products (kept so older subscriptions keep working)
   "prod_TsTrtu0z6HcHjg": "bas",
   "prod_TxL1jTOt0YOLo6": "pro",
   "prod_TsTrfo3exPZuxi": "premium",
+};
+
+const PRICES: Record<string, string> = {
+  "price_1T0VTlGzrFFVywTFpMsWKPKk": "bas",
+  "price_1T0VUuGzrFFVywTFqJkYvJZ1": "pro",
+  "price_1T0VWhGzrFFVywTFggg2DC5M": "premium",
 };
 
 const logStep = (step: string, details?: unknown) => {
@@ -127,8 +138,17 @@ serve(async (req) => {
     // For trialing subs, also check trial_end
     const trialEnd = isTrialing ? toISO(activeSub.trial_end) : null;
 
-    const productId = activeSub.items.data[0].price.product as string;
-    const plan = PRODUCTS[productId] || null;
+    const item = activeSub.items.data[0];
+    const productId = typeof item.price.product === "string" ? item.price.product : item.price.product?.id;
+    const metaPlan = (activeSub.metadata?.plan as string) || null;
+    const plan =
+      (productId ? PRODUCTS[productId] : null) ||
+      PRICES[item.price.id] ||
+      (metaPlan && ["bas", "pro", "premium"].includes(metaPlan) ? metaPlan : null);
+
+    // Period end can sit on the subscription item on newer API versions
+    const periodEnd = subscriptionEnd
+      || toISO((item as unknown as { current_period_end?: number }).current_period_end);
 
     logStep("Subscription found", {
       subscriptionId: activeSub.id,
@@ -173,16 +193,19 @@ serve(async (req) => {
         .maybeSingle();
 
       const monthlyUsage = usage?.accepted_count || 0;
-      const monthlyLimit = plan === "bas" ? 3 : plan === "pro" ? 5 : -1;
-      const canAcceptAssignments = plan === "premium" || (plan === "pro" ? monthlyUsage < 5 : monthlyUsage < 3);
+      const monthlyLimit = plan === "premium" ? -1 : plan === "pro" ? 5 : plan === "bas" ? 3 : 0;
+      const canAcceptAssignments = monthlyLimit === -1 || (monthlyLimit > 0 && monthlyUsage < monthlyLimit);
 
       return new Response(JSON.stringify({
         subscribed: true,
         plan,
-        subscription_end: trialEnd || subscriptionEnd,
+        subscription_end: trialEnd || periodEnd,
+        renews_at: periodEnd,
+        trial_end: trialEnd,
         can_accept_assignments: canAcceptAssignments,
         monthly_usage: monthlyUsage,
         monthly_limit: monthlyLimit,
+        monthly_remaining: monthlyLimit === -1 ? -1 : Math.max(0, monthlyLimit - monthlyUsage),
         is_trialing: isTrialing,
         cancel_at_period_end: activeSub.cancel_at_period_end || false,
       }), {
@@ -194,10 +217,13 @@ serve(async (req) => {
     return new Response(JSON.stringify({
       subscribed: true,
       plan,
-      subscription_end: trialEnd || subscriptionEnd,
+      subscription_end: trialEnd || periodEnd,
+      renews_at: periodEnd,
+      trial_end: trialEnd,
       can_accept_assignments: false,
       monthly_usage: 0,
       monthly_limit: 0,
+      monthly_remaining: 0,
       is_trialing: isTrialing,
       cancel_at_period_end: activeSub.cancel_at_period_end || false,
     }), {

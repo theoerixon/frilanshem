@@ -9,6 +9,9 @@ interface SubscriptionStatus {
   canAcceptAssignments: boolean;
   monthlyUsage: number;
   monthlyLimit: number;
+  monthlyRemaining: number;
+  renewsAt: string | null;
+  trialEnd: string | null;
   isTrialing: boolean;
   cancelAtPeriodEnd: boolean;
   loading: boolean;
@@ -24,6 +27,9 @@ export function useSubscription() {
     canAcceptAssignments: false,
     monthlyUsage: 0,
     monthlyLimit: 0,
+    monthlyRemaining: 0,
+    renewsAt: null,
+    trialEnd: null,
     isTrialing: false,
     cancelAtPeriodEnd: false,
     loading: true,
@@ -50,6 +56,9 @@ export function useSubscription() {
         canAcceptAssignments: data.can_accept_assignments,
         monthlyUsage: data.monthly_usage,
         monthlyLimit: data.monthly_limit,
+        monthlyRemaining: data.monthly_remaining ?? (data.monthly_limit === -1 ? -1 : Math.max(0, (data.monthly_limit || 0) - (data.monthly_usage || 0))),
+        renewsAt: data.renews_at ?? data.subscription_end ?? null,
+        trialEnd: data.trial_end ?? null,
         isTrialing: data.is_trialing || false,
         cancelAtPeriodEnd: data.cancel_at_period_end || false,
         loading: false,
