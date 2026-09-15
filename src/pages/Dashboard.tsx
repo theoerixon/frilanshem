@@ -142,11 +142,17 @@ const Dashboard = () => {
     scrollTimersRef.current = [];
 
     const jump = () => {
-      // `auto` inherits the global smooth-scroll rule and could leave mobile
-      // browsers between positions while a tab transition was running.
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
-      document.documentElement.scrollTop = 0;
+      // The global `scroll-behavior: smooth` rule can turn a tab-switch jump
+      // into an animated scroll that gets cancelled midway by the tab
+      // transition, leaving the user stranded halfway down. Temporarily
+      // disable smooth scrolling so the jump is truly instant on every
+      // browser (older Safari ignores behavior:"instant").
+      const root = document.documentElement;
+      root.classList.add("scroll-instant");
+      window.scrollTo(0, 0);
+      root.scrollTop = 0;
       document.body.scrollTop = 0;
+      root.classList.remove("scroll-instant");
     };
     jump();
     requestAnimationFrame(jump);
