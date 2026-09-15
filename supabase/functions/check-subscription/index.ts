@@ -217,10 +217,13 @@ serve(async (req) => {
     return new Response(JSON.stringify({
       subscribed: true,
       plan,
-      subscription_end: trialEnd || subscriptionEnd,
+      subscription_end: trialEnd || periodEnd,
+      renews_at: periodEnd,
+      trial_end: trialEnd,
       can_accept_assignments: false,
       monthly_usage: 0,
       monthly_limit: 0,
+      monthly_remaining: 0,
       is_trialing: isTrialing,
       cancel_at_period_end: activeSub.cancel_at_period_end || false,
     }), {
