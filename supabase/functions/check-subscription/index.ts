@@ -138,8 +138,17 @@ serve(async (req) => {
     // For trialing subs, also check trial_end
     const trialEnd = isTrialing ? toISO(activeSub.trial_end) : null;
 
-    const productId = activeSub.items.data[0].price.product as string;
-    const plan = PRODUCTS[productId] || null;
+    const item = activeSub.items.data[0];
+    const productId = typeof item.price.product === "string" ? item.price.product : item.price.product?.id;
+    const metaPlan = (activeSub.metadata?.plan as string) || null;
+    const plan =
+      (productId ? PRODUCTS[productId] : null) ||
+      PRICES[item.price.id] ||
+      (metaPlan && ["bas", "pro", "premium"].includes(metaPlan) ? metaPlan : null);
+
+    // Period end can sit on the subscription item on newer API versions
+    const periodEnd = subscriptionEnd
+      || toISO((item as unknown as { current_period_end?: number }).current_period_end);
 
     logStep("Subscription found", {
       subscriptionId: activeSub.id,
