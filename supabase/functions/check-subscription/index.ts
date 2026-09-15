@@ -7,10 +7,21 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
+// Current live products/prices (must match src/lib/subscriptionPlans.ts)
 const PRODUCTS: Record<string, string> = {
+  "prod_TySOrdOtI6mpGN": "bas",
+  "prod_TySPW7625PPM2Q": "pro",
+  "prod_TySRYatqXgVa4E": "premium",
+  // Legacy products (kept so older subscriptions keep working)
   "prod_TsTrtu0z6HcHjg": "bas",
   "prod_TxL1jTOt0YOLo6": "pro",
   "prod_TsTrfo3exPZuxi": "premium",
+};
+
+const PRICES: Record<string, string> = {
+  "price_1T0VTlGzrFFVywTFpMsWKPKk": "bas",
+  "price_1T0VUuGzrFFVywTFqJkYvJZ1": "pro",
+  "price_1T0VWhGzrFFVywTFggg2DC5M": "premium",
 };
 
 const logStep = (step: string, details?: unknown) => {
