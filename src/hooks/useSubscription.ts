@@ -9,6 +9,9 @@ interface SubscriptionStatus {
   canAcceptAssignments: boolean;
   monthlyUsage: number;
   monthlyLimit: number;
+  monthlyRemaining: number;
+  renewsAt: string | null;
+  trialEnd: string | null;
   isTrialing: boolean;
   cancelAtPeriodEnd: boolean;
   loading: boolean;
