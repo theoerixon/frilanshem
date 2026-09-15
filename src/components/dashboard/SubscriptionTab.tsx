@@ -111,10 +111,9 @@ const SubscriptionTab = () => {
               )}>
                 {cancelAtPeriodEnd ? "Avslutas" : isTrialing ? "Provperiod" : "Aktiv"}
               </span>
-              {isTrialing && subscriptionEnd && (() => {
-                const daysLeft = Math.max(0, Math.ceil((new Date(subscriptionEnd).getTime() - Date.now()) / (1000 * 60 * 60 * 24)));
-                return <span className="text-xs text-[#A1A1A6] font-medium">{daysLeft} {daysLeft === 1 ? "dag" : "dagar"} kvar</span>;
-              })()}
+              {daysLeft !== null && (
+                <span className="text-xs text-[#A1A1A6] font-medium">{daysLeft} {daysLeft === 1 ? "dag" : "dagar"} kvar</span>
+              )}
             </div>
           </div>
 
