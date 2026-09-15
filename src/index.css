@@ -273,9 +273,18 @@ select:focus-visible {
 .safe-area-right {
   padding-right: env(safe-area-inset-right, 0px);
 }
-/* Spacer that reserves room for the fixed bottom nav + device inset */
+/* Spacer that reserves room for the fixed bottom nav + device inset.
+   Extra room covers browser chrome (Chrome/Safari bottom toolbars) that can
+   overlap the last bit of content on mobile. */
 .pb-mobile-nav {
-  padding-bottom: calc(3.75rem + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* Keep anchored/scrolled-to content clear of the fixed bottom nav */
+@media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 /* Hide scrollbar */
