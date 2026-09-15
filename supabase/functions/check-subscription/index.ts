@@ -193,16 +193,19 @@ serve(async (req) => {
         .maybeSingle();
 
       const monthlyUsage = usage?.accepted_count || 0;
-      const monthlyLimit = plan === "bas" ? 3 : plan === "pro" ? 5 : -1;
-      const canAcceptAssignments = plan === "premium" || (plan === "pro" ? monthlyUsage < 5 : monthlyUsage < 3);
+      const monthlyLimit = plan === "premium" ? -1 : plan === "pro" ? 5 : plan === "bas" ? 3 : 0;
+      const canAcceptAssignments = monthlyLimit === -1 || (monthlyLimit > 0 && monthlyUsage < monthlyLimit);
 
       return new Response(JSON.stringify({
         subscribed: true,
         plan,
-        subscription_end: trialEnd || subscriptionEnd,
+        subscription_end: trialEnd || periodEnd,
+        renews_at: periodEnd,
+        trial_end: trialEnd,
         can_accept_assignments: canAcceptAssignments,
         monthly_usage: monthlyUsage,
         monthly_limit: monthlyLimit,
+        monthly_remaining: monthlyLimit === -1 ? -1 : Math.max(0, monthlyLimit - monthlyUsage),
         is_trialing: isTrialing,
         cancel_at_period_end: activeSub.cancel_at_period_end || false,
       }), {
