@@ -192,7 +192,7 @@ const FreelancerAuth = () => {
           });
         }
       } else if (viewMode === "signup") {
-        const result = signupSchema.safeParse(formData);
+        const result = signupSchema.safeParse({ ...formData, acceptedTerms });
         if (!result.success) {
           const fieldErrors: Record<string, string> = {};
           result.error.errors.forEach((err) => {
