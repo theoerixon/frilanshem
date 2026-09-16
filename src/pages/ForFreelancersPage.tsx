@@ -240,9 +240,9 @@ const ForFreelancersPage = () => {
                       transition={{ duration: 0.4, delay: index * 0.08, ease: "easeOut" }}
                     >
                       <div className="w-7 h-7 md:w-8 md:h-8 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
-                        <CheckCircle className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#F5F5F7]" />
+                        <CheckCircle className="w-3.5 h-3.5 md:w-4 md:h-4 text-white" />
                       </div>
-                      <span className="text-sm md:text-lg font-medium text-[#A1A1A6]">{benefit}</span>
+                      <span className="text-sm md:text-lg font-medium text-white/85">{benefit}</span>
                     </motion.li>
                   ))}
                 </ul>
