@@ -85,6 +85,7 @@ const FreelancerAuth = () => {
     password: "",
     confirmPassword: "",
   });
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
 
   const { user, signIn, signUp, loading } = useAuth();
   const navigate = useNavigate();
