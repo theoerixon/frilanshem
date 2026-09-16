@@ -23,6 +23,9 @@ const signupSchema = z.object({
   email: z.string().trim().email("Ogiltig e-postadress"),
   password: z.string().min(6, "Lösenordet måste vara minst 6 tecken"),
   confirmPassword: z.string(),
+  acceptedTerms: z.boolean().refine((v) => v === true, {
+    message: "Du måste godkänna användarvillkoren och integritetspolicyn",
+  }),
 }).refine((data) => data.password === data.confirmPassword, {
   message: "Lösenorden matchar inte",
   path: ["confirmPassword"],
