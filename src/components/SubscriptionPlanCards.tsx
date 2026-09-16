@@ -50,15 +50,15 @@ const SubscriptionPlanCards = ({
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-3">
                 <div className="w-11 h-11 rounded-full bg-black/[0.08] border border-black/[0.06] flex items-center justify-center shadow-[0_2px_8px_rgba(0,0,0,0.1)]">
-                  <Rocket className="w-5 h-5 text-[#333]" />
+                  <Rocket className="w-5 h-5 text-black" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-semibold text-[#1A1A1A] tracking-tight">Standard</h3>
-                  <p className="text-xs text-[#555] mt-0.5">Kom igång</p>
+                  <h3 className="text-xl font-semibold text-black tracking-tight">Standard</h3>
+                  <p className="text-xs text-black/60 mt-0.5">Kom igång</p>
                 </div>
               </div>
               {currentPlan === "bas" && (
-                <span className="text-[10px] font-semibold uppercase tracking-wider bg-black/[0.06] text-[#444] px-3 py-1 rounded-full border border-black/[0.08]">Din plan</span>
+                <span className="text-[10px] font-semibold uppercase tracking-wider bg-black/[0.06] text-black/70 px-3 py-1 rounded-full border border-black/[0.08]">Din plan</span>
               )}
             </div>
 
