@@ -10,7 +10,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Footer from "@/components/Footer";
 import RequestFreelancerModal from "@/components/RequestFreelancerModal";
-import TrialBanner from "@/components/TrialBanner";
+
 import freelancerHeroVideo from "@/assets/freelancer-hero-video-new.mp4";
 import freelancerHeroVideoWebm from "@/assets/freelancer-hero-video.webm";
 
@@ -168,12 +168,6 @@ const ForFreelancersPage = () => {
             </div>
           </section>
 
-          {/* Trial Banner */}
-          <section className="py-4 md:py-6 bg-[#0F0F10]">
-            <div className="container-custom px-5 md:px-8">
-              <TrialBanner />
-            </div>
-          </section>
 
           {/* Subscription Plans */}
           <section className="py-6 md:py-10 bg-[#0F0F10]">
