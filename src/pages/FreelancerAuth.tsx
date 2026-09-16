@@ -1086,10 +1086,59 @@ const FreelancerAuth = () => {
                     </div>
                   )}
 
+                  {viewMode === "signup" && (
+                    <div>
+                      <button
+                        type="button"
+                        onClick={() => setAcceptedTerms(!acceptedTerms)}
+                        aria-pressed={acceptedTerms}
+                        className={`w-full flex items-start gap-3 text-left rounded-2xl border p-4 transition-all duration-200 ${
+                          acceptedTerms
+                            ? "border-white/25 bg-white/[0.06] shadow-[0_8px_30px_rgba(0,0,0,0.35)]"
+                            : "border-white/10 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.04]"
+                        }`}
+                      >
+                        <span
+                          className={`mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-md border transition-all duration-200 ${
+                            acceptedTerms
+                              ? "border-white bg-white"
+                              : "border-white/30 bg-transparent"
+                          }`}
+                        >
+                          {acceptedTerms && <Check className="h-3.5 w-3.5 text-black" strokeWidth={3} />}
+                        </span>
+                        <span className="text-sm leading-relaxed text-white/80">
+                          Jag godkänner Frilanshems{" "}
+                          <Link
+                            to="/villkor"
+                            target="_blank"
+                            onClick={(e) => e.stopPropagation()}
+                            className="text-white underline underline-offset-4 hover:text-white/80"
+                          >
+                            användarvillkor
+                          </Link>{" "}
+                          och{" "}
+                          <Link
+                            to="/integritetspolicy"
+                            target="_blank"
+                            onClick={(e) => e.stopPropagation()}
+                            className="text-white underline underline-offset-4 hover:text-white/80"
+                          >
+                            integritetspolicy
+                          </Link>
+                          .
+                        </span>
+                      </button>
+                      {errors.acceptedTerms && (
+                        <p className="text-sm text-destructive mt-2">{errors.acceptedTerms}</p>
+                      )}
+                    </div>
+                  )}
+
                   <button
                     type="submit"
-                    disabled={isSubmitting}
-                    className="w-full h-12 bg-white text-black rounded-full font-medium hover:bg-white/95 transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(255,255,255,0.15)]"
+                    disabled={isSubmitting || (viewMode === "signup" && !acceptedTerms)}
+                    className="w-full h-12 bg-white text-black rounded-full font-medium hover:bg-white/95 transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(255,255,255,0.15)]"
                   >
                     {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
                     {viewMode === "login" && "Logga in"}
