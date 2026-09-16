@@ -133,7 +133,7 @@ const ForFreelancersPage = () => {
                   För frilansare
                 </motion.span>
                 <motion.h1
-                  className="text-[2rem] leading-[1.1] md:text-5xl lg:text-[3.5rem] font-semibold tracking-[-0.03em] text-white mb-5 md:mb-7"
+                  className="heading-hero text-[2rem] md:text-5xl lg:text-[3.5rem] mb-5 md:mb-7 bg-gradient-to-b from-white via-white to-white/75 bg-clip-text text-transparent"
                   initial={{ opacity: 0, y: 24 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
@@ -189,7 +189,7 @@ const ForFreelancersPage = () => {
               <div className="max-w-2xl mx-auto">
                 <div className="text-center mb-8 md:mb-10">
                   <motion.h2
-                    className="text-2xl md:text-4xl lg:text-5xl font-semibold tracking-tight text-[#F5F5F7]"
+                    className="heading-lg text-[#F5F5F7] bg-gradient-to-b from-[#F5F5F7] to-[#BCBCC4] bg-clip-text text-transparent"
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -224,7 +224,7 @@ const ForFreelancersPage = () => {
 
                 <div className="text-center mb-8 md:mb-10">
                   <motion.h2
-                    className="text-2xl md:text-4xl font-semibold tracking-tight text-[#F5F5F7]"
+                    className="heading-lg text-[#F5F5F7] bg-gradient-to-b from-[#F5F5F7] to-[#BCBCC4] bg-clip-text text-transparent"
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -258,7 +258,7 @@ const ForFreelancersPage = () => {
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.3 }}
                 >
-                  <h3 className="text-2xl md:text-4xl lg:text-5xl font-semibold text-[#F5F5F7] mb-6 md:mb-8 tracking-tight">
+                  <h3 className="heading-lg text-[#F5F5F7] mb-6 md:mb-8 bg-gradient-to-b from-[#F5F5F7] to-[#BCBCC4] bg-clip-text text-transparent">
                     Börja din frilansresa idag!
                   </h3>
                   <Button 
