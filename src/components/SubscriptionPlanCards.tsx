@@ -62,18 +62,14 @@ const SubscriptionPlanCards = ({
               )}
             </div>
 
-            <div className="mb-6 space-y-3">
-              <div>
-                <div className="flex items-baseline gap-1">
-                  <span className="text-5xl font-bold text-[#1A1A1A] tracking-tight">99</span>
-                  <span className="text-sm text-[#555] font-medium">kr/månad</span>
-                </div>
-                <p className="text-[11px] text-[#666] mt-1.5 tracking-wide uppercase">Inkl. 25% moms</p>
+            <div className="mb-6 text-center">
+              <div className="flex items-baseline justify-center gap-1.5 flex-wrap">
+                <span className="text-5xl font-bold text-[#1A1A1A] tracking-tight">3</span>
+                <span className="text-sm text-[#555] font-medium">uppdrag för</span>
+                <span className="text-5xl font-bold text-[#1A1A1A] tracking-tight">99</span>
+                <span className="text-sm text-[#555] font-medium">kr/mån</span>
               </div>
-              <div className="inline-flex items-center gap-2 bg-black/[0.06] border border-black/[0.08] rounded-full px-4 py-1.5">
-                <span className="text-base font-bold text-[#1A1A1A]">3</span>
-                <span className="text-[11px] text-[#555] tracking-wide uppercase font-medium">uppdrag/månad</span>
-              </div>
+              <p className="text-[11px] text-[#666] mt-2 tracking-wide uppercase">Inkl. 25% moms</p>
             </div>
 
             <div className="w-full h-px bg-gradient-to-r from-transparent via-black/[0.08] to-transparent mb-5" />
@@ -161,18 +157,14 @@ const SubscriptionPlanCards = ({
               )}
             </div>
 
-            <div className="mb-6 space-y-3">
-              <div>
-                <div className="flex items-baseline gap-1">
-                  <span className="text-5xl font-bold text-white tracking-tight">149</span>
-                  <span className="text-sm text-white/30 font-medium">kr/månad</span>
-                </div>
-                <p className="text-[11px] text-white/20 mt-1.5 tracking-wide uppercase">Inkl. 25% moms</p>
+            <div className="mb-6 text-center">
+              <div className="flex items-baseline justify-center gap-1.5 flex-wrap">
+                <span className="text-5xl font-bold text-white tracking-tight">5</span>
+                <span className="text-sm text-white/40 font-medium">uppdrag för</span>
+                <span className="text-5xl font-bold text-white tracking-tight">149</span>
+                <span className="text-sm text-white/40 font-medium">kr/mån</span>
               </div>
-              <div className="inline-flex items-center gap-2 bg-white/[0.08] border border-white/[0.1] rounded-full px-4 py-1.5">
-                <span className="text-base font-bold text-white">5</span>
-                <span className="text-[11px] text-white/40 tracking-wide uppercase font-medium">uppdrag/månad</span>
-              </div>
+              <p className="text-[11px] text-white/20 mt-2 tracking-wide uppercase">Inkl. 25% moms</p>
             </div>
 
             <div className="w-full h-px bg-gradient-to-r from-transparent via-white/[0.08] to-transparent mb-5" />
@@ -259,18 +251,14 @@ const SubscriptionPlanCards = ({
               )}
             </div>
 
-            <div className="mb-6 space-y-3">
-              <div>
-                <div className="flex items-baseline gap-1">
-                  <span className="text-5xl font-bold text-[#1A1A1A] tracking-tight">249</span>
-                  <span className="text-sm text-[#4A3B12] font-medium">kr/månad</span>
-                </div>
-                <p className="text-[11px] text-[#5A4A1A] mt-1.5 tracking-wide uppercase">Inkl. 25% moms</p>
+            <div className="mb-6 text-center">
+              <div className="flex items-baseline justify-center gap-1.5 flex-wrap">
+                <span className="text-5xl font-bold text-[#1A1A1A] tracking-tight">∞</span>
+                <span className="text-sm text-[#4A3B12] font-medium">uppdrag för</span>
+                <span className="text-5xl font-bold text-[#1A1A1A] tracking-tight">249</span>
+                <span className="text-sm text-[#4A3B12] font-medium">kr/mån</span>
               </div>
-              <div className="inline-flex items-center gap-2 bg-black/[0.06] border border-black/[0.08] rounded-full px-4 py-1.5">
-                <span className="text-base font-bold text-[#1A1A1A]">∞</span>
-                <span className="text-[11px] text-[#4A3B12] tracking-wide uppercase font-medium">uppdrag/månad</span>
-              </div>
+              <p className="text-[11px] text-[#5A4A1A] mt-2 tracking-wide uppercase">Inkl. 25% moms</p>
             </div>
 
             <div className="w-full h-px bg-gradient-to-r from-transparent via-black/[0.1] to-transparent mb-5" />
