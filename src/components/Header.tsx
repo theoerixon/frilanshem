@@ -119,31 +119,33 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
         </div>
       </header>
 
-      {/* Mobile menu overlay */}
+      {/* Mobile menu dropdown */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <>
+            {/* Click-catcher — solid dim, no blur */}
             <motion.div 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="md:hidden fixed inset-0 bg-background/70 backdrop-blur-md z-[55]"
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="md:hidden fixed inset-0 bg-background/60 z-[55]"
               onClick={closeMobileMenu}
             />
             
+            {/* Dropdown panel — drops from the header */}
             <motion.div 
-              initial={{ opacity: 0, y: -8 }}
+              initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="md:hidden fixed inset-x-4 top-24 z-[60] max-w-sm mx-auto"
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="md:hidden fixed inset-x-4 top-[84px] z-[60] max-w-sm mx-auto"
             >
-              <nav className="bg-card/95 backdrop-blur-2xl rounded-2xl border border-border/50 shadow-2xl p-6 overflow-hidden">
+              <nav className="bg-card rounded-2xl border border-border/60 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)] p-5 overflow-hidden">
                 {user && profile ? (
                   <div className="space-y-4">
                     <div className="flex items-center gap-3 pb-4 border-b border-border/30">
-                      <Avatar className="h-12 w-12 border-2 border-border">
+                      <Avatar className="h-11 w-11 border-2 border-border">
                         <AvatarImage src={profile.avatar_url || undefined} alt={profile.full_name} />
                         <AvatarFallback className="bg-secondary text-foreground text-sm">
                           {getInitials(profile.full_name)}
@@ -156,9 +158,9 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
                     </div>
                     
                     <motion.button
-                      initial={{ opacity: 0, y: 12 }}
+                      initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.08, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ delay: 0.06, duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                       onClick={() => {
                         handleDashboardClick();
                         closeMobileMenu();
@@ -169,11 +171,11 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
                     </motion.button>
                   </div>
                 ) : (
-                <div className="space-y-3">
+                <div className="space-y-2.5">
                     <motion.div
-                      initial={{ opacity: 0, y: 16 }}
+                      initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.1, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ delay: 0.08, duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                     >
                       <Link
                         to="/frilansare/logga-in"
@@ -184,9 +186,9 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
                       </Link>
                     </motion.div>
                     <motion.div
-                      initial={{ opacity: 0, y: 16 }}
+                      initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.18, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ delay: 0.14, duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                     >
                       <Link
                         to="/frilansare/logga-in?mode=signup"
