@@ -210,11 +210,11 @@ const ForFreelancersPage = () => {
                     <AlertTriangle className="w-4 h-4 md:w-5 md:h-5 text-[#A1A1A6]" />
                   </div>
                   <h3 className="font-semibold text-[#F5F5F7] mb-2 md:mb-3 text-base md:text-lg">Viktig information om fakturering</h3>
-                  <p className="text-xs md:text-sm text-[#A1A1A6] mb-3 md:mb-4 leading-relaxed max-w-md mx-auto">
+                  <p className="text-xs md:text-sm text-white/80 mb-3 md:mb-4 leading-relaxed max-w-md mx-auto">
                     Som frilansare på Frilanshem ansvarar du själv för att fakturera dina uppdrag via ditt eget företag med F-skattsedel.
                   </p>
-                  <p className="text-xs md:text-sm text-[#A1A1A6] leading-relaxed max-w-md mx-auto">
-                    <strong className="text-[#F5F5F7]">Saknar du företag eller F-skatt?</strong> Vi rekommenderar att du använder en faktureringspartner.
+                  <p className="text-xs md:text-sm text-white/80 leading-relaxed max-w-md mx-auto">
+                    <strong className="text-white">Saknar du företag eller F-skatt?</strong> Vi rekommenderar att du använder en faktureringspartner.
                   </p>
                 </motion.div>
 
@@ -240,9 +240,9 @@ const ForFreelancersPage = () => {
                       transition={{ duration: 0.4, delay: index * 0.08, ease: "easeOut" }}
                     >
                       <div className="w-7 h-7 md:w-8 md:h-8 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
-                        <CheckCircle className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#F5F5F7]" />
+                        <CheckCircle className="w-3.5 h-3.5 md:w-4 md:h-4 text-white" />
                       </div>
-                      <span className="text-sm md:text-lg font-medium text-[#A1A1A6]">{benefit}</span>
+                      <span className="text-sm md:text-lg font-medium text-white/85">{benefit}</span>
                     </motion.li>
                   ))}
                 </ul>
