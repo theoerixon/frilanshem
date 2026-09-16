@@ -200,26 +200,22 @@ const ForFreelancersPage = () => {
                 </div>
 
                 <motion.div 
-                  className="bg-[#1C1C1E] border border-[#2A2A2E] rounded-2xl p-5 md:p-8 mb-8 md:mb-12 backdrop-blur-sm"
+                  className="bg-gradient-to-b from-[#1C1C1E] to-[#161618] border border-[#2A2A2E] rounded-2xl p-6 md:p-10 mb-8 md:mb-12 text-center shadow-[0_10px_40px_-15px_rgba(0,0,0,0.5)]"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5 }}
                 >
-                  <div className="flex items-start gap-4 md:gap-5">
-                    <div className="w-9 h-9 md:w-10 md:h-10 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
-                      <AlertTriangle className="w-4 h-4 md:w-5 md:h-5 text-[#A1A1A6]" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-[#F5F5F7] mb-2 md:mb-3 text-base md:text-lg">Viktig information om fakturering</h3>
-                      <p className="text-xs md:text-sm text-[#A1A1A6] mb-3 md:mb-4 leading-relaxed">
-                        Som frilansare på Frilanshem ansvarar du själv för att fakturera dina uppdrag via ditt eget företag med F-skattsedel.
-                      </p>
-                      <p className="text-xs md:text-sm text-[#A1A1A6] leading-relaxed">
-                        <strong className="text-[#F5F5F7]">Saknar du företag eller F-skatt?</strong> Vi rekommenderar att du använder en faktureringspartner.
-                      </p>
-                    </div>
+                  <div className="w-11 h-11 md:w-12 md:h-12 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-4 md:mb-5">
+                    <AlertTriangle className="w-4 h-4 md:w-5 md:h-5 text-[#A1A1A6]" />
                   </div>
+                  <h3 className="font-semibold text-[#F5F5F7] mb-2 md:mb-3 text-base md:text-lg">Viktig information om fakturering</h3>
+                  <p className="text-xs md:text-sm text-[#A1A1A6] mb-3 md:mb-4 leading-relaxed max-w-md mx-auto">
+                    Som frilansare på Frilanshem ansvarar du själv för att fakturera dina uppdrag via ditt eget företag med F-skattsedel.
+                  </p>
+                  <p className="text-xs md:text-sm text-[#A1A1A6] leading-relaxed max-w-md mx-auto">
+                    <strong className="text-[#F5F5F7]">Saknar du företag eller F-skatt?</strong> Vi rekommenderar att du använder en faktureringspartner.
+                  </p>
                 </motion.div>
 
                 <div className="text-center mb-8 md:mb-10">
