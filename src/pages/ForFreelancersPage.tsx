@@ -210,11 +210,11 @@ const ForFreelancersPage = () => {
                     <AlertTriangle className="w-4 h-4 md:w-5 md:h-5 text-[#A1A1A6]" />
                   </div>
                   <h3 className="font-semibold text-[#F5F5F7] mb-2 md:mb-3 text-base md:text-lg">Viktig information om fakturering</h3>
-                  <p className="text-xs md:text-sm text-[#A1A1A6] mb-3 md:mb-4 leading-relaxed max-w-md mx-auto">
+                  <p className="text-xs md:text-sm text-white/80 mb-3 md:mb-4 leading-relaxed max-w-md mx-auto">
                     Som frilansare på Frilanshem ansvarar du själv för att fakturera dina uppdrag via ditt eget företag med F-skattsedel.
                   </p>
-                  <p className="text-xs md:text-sm text-[#A1A1A6] leading-relaxed max-w-md mx-auto">
-                    <strong className="text-[#F5F5F7]">Saknar du företag eller F-skatt?</strong> Vi rekommenderar att du använder en faktureringspartner.
+                  <p className="text-xs md:text-sm text-white/80 leading-relaxed max-w-md mx-auto">
+                    <strong className="text-white">Saknar du företag eller F-skatt?</strong> Vi rekommenderar att du använder en faktureringspartner.
                   </p>
                 </motion.div>
 
