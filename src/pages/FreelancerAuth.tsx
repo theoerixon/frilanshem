@@ -599,6 +599,7 @@ const FreelancerAuth = () => {
     setErrors({});
     setOtpCode("");
     setFormData({ fullName: "", email: "", password: "", confirmPassword: "" });
+    setAcceptedTerms(false);
   };
 
   if (loading) {
