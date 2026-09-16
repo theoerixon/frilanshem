@@ -63,11 +63,19 @@ const SubscriptionPlanCards = ({
             </div>
 
             <div className="mb-6">
-              <div className="flex items-baseline gap-1">
-                <span className="text-5xl font-bold text-[#1A1A1A] tracking-tight">99</span>
-                <span className="text-sm text-[#555] font-medium">kr/månad</span>
+              <div className="flex items-end justify-between gap-4">
+                <div>
+                  <div className="flex items-baseline gap-1">
+                    <span className="text-5xl font-bold text-[#1A1A1A] tracking-tight">99</span>
+                    <span className="text-sm text-[#555] font-medium">kr/månad</span>
+                  </div>
+                  <p className="text-[11px] text-[#666] mt-1.5 tracking-wide uppercase">Inkl. 25% moms</p>
+                </div>
+                <div className="text-right">
+                  <span className="text-5xl font-bold text-[#1A1A1A] tracking-tight">3</span>
+                  <p className="text-[11px] text-[#666] mt-1.5 tracking-wide uppercase">uppdrag/månad</p>
+                </div>
               </div>
-              <p className="text-[11px] text-[#666] mt-1.5 tracking-wide uppercase">Inkl. 25% moms</p>
             </div>
 
             <div className="w-full h-px bg-gradient-to-r from-transparent via-black/[0.08] to-transparent mb-5" />
@@ -156,11 +164,19 @@ const SubscriptionPlanCards = ({
             </div>
 
             <div className="mb-6">
-              <div className="flex items-baseline gap-1">
-                <span className="text-5xl font-bold text-white tracking-tight">149</span>
-                <span className="text-sm text-white/30 font-medium">kr/månad</span>
+              <div className="flex items-end justify-between gap-4">
+                <div>
+                  <div className="flex items-baseline gap-1">
+                    <span className="text-5xl font-bold text-white tracking-tight">149</span>
+                    <span className="text-sm text-white/30 font-medium">kr/månad</span>
+                  </div>
+                  <p className="text-[11px] text-white/20 mt-1.5 tracking-wide uppercase">Inkl. 25% moms</p>
+                </div>
+                <div className="text-right">
+                  <span className="text-5xl font-bold text-white tracking-tight">5</span>
+                  <p className="text-[11px] text-white/20 mt-1.5 tracking-wide uppercase">uppdrag/månad</p>
+                </div>
               </div>
-              <p className="text-[11px] text-white/20 mt-1.5 tracking-wide uppercase">Inkl. 25% moms</p>
             </div>
 
             <div className="w-full h-px bg-gradient-to-r from-transparent via-white/[0.08] to-transparent mb-5" />
@@ -248,11 +264,19 @@ const SubscriptionPlanCards = ({
             </div>
 
             <div className="mb-6">
-              <div className="flex items-baseline gap-1">
-                <span className="text-5xl font-bold text-[#1A1A1A] tracking-tight">249</span>
-                <span className="text-sm text-[#4A3B12] font-medium">kr/månad</span>
+              <div className="flex items-end justify-between gap-4">
+                <div>
+                  <div className="flex items-baseline gap-1">
+                    <span className="text-5xl font-bold text-[#1A1A1A] tracking-tight">249</span>
+                    <span className="text-sm text-[#4A3B12] font-medium">kr/månad</span>
+                  </div>
+                  <p className="text-[11px] text-[#5A4A1A] mt-1.5 tracking-wide uppercase">Inkl. 25% moms</p>
+                </div>
+                <div className="text-right">
+                  <span className="text-5xl font-bold text-[#1A1A1A] tracking-tight">∞</span>
+                  <p className="text-[11px] text-[#5A4A1A] mt-1.5 tracking-wide uppercase">uppdrag/månad</p>
+                </div>
               </div>
-              <p className="text-[11px] text-[#5A4A1A] mt-1.5 tracking-wide uppercase">Inkl. 25% moms</p>
             </div>
 
             <div className="w-full h-px bg-gradient-to-r from-transparent via-black/[0.1] to-transparent mb-5" />
