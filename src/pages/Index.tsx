@@ -15,7 +15,7 @@ const HowItWorks = lazy(() => import("@/components/HowItWorks"));
 const FAQ = lazy(() => import("@/components/FAQ"));
 const Contact = lazy(() => import("@/components/Contact"));
 const StickyCTA = lazy(() => import("@/components/StickyCTA"));
-const ChatWidget = lazy(() => import("@/components/ChatWidget"));
+
 
 
 const Index = () => {
@@ -66,8 +66,6 @@ const Index = () => {
         
         <Suspense fallback={null}>
           <StickyCTA onRequestFreelancer={handleOpenRequestModal} />
-          
-          <ChatWidget onOpenRequestForm={handleOpenRequestModal} />
         </Suspense>
         
         <CustomerPortal
