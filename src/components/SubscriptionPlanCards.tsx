@@ -64,10 +64,10 @@ const SubscriptionPlanCards = ({
 
             <div className="mb-6">
               <div className="flex items-baseline gap-1">
-                <span className="text-5xl font-bold text-[#1A1A1A] tracking-tight">99</span>
-                <span className="text-sm text-[#555] font-medium">kr/månad</span>
+                <span className="text-5xl font-bold text-black tracking-tight">99</span>
+                <span className="text-sm text-black/60 font-medium">kr/månad</span>
               </div>
-              <p className="text-[11px] text-[#666] mt-1.5 tracking-wide uppercase">Inkl. 25% moms</p>
+              <p className="text-[11px] text-black/45 mt-1.5 tracking-wide uppercase">Inkl. 25% moms</p>
             </div>
 
             <div className="w-full h-px bg-gradient-to-r from-transparent via-black/[0.08] to-transparent mb-5" />
@@ -76,9 +76,9 @@ const SubscriptionPlanCards = ({
               {SUBSCRIPTION_PLANS.bas.features.map((feature, index) => (
                 <li key={index} className="flex items-start gap-2.5">
                   <div className="w-5 h-5 rounded-full bg-black/[0.08] flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <Check className="w-3 h-3 text-[#444]" />
+                    <Check className="w-3 h-3 text-black/70" />
                   </div>
-                  <span className="text-[#333] text-sm font-medium leading-relaxed">{feature}</span>
+                  <span className="text-black text-sm font-medium leading-relaxed">{feature}</span>
                 </li>
               ))}
             </ul>
