@@ -127,19 +127,19 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="md:hidden fixed inset-0 bg-background/60 backdrop-blur-sm z-[55]"
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="md:hidden fixed inset-0 bg-background/70 backdrop-blur-md z-[55]"
               onClick={closeMobileMenu}
             />
             
             <motion.div 
-              initial={{ opacity: 0, y: -20, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -20, scale: 0.95 }}
-              transition={{ type: "spring", stiffness: 400, damping: 30 }}
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="md:hidden fixed inset-x-4 top-24 z-[60] max-w-sm mx-auto"
             >
-              <nav className="bg-card/95 backdrop-blur-2xl rounded-2xl border border-border/50 shadow-2xl p-6">
+              <nav className="bg-card/95 backdrop-blur-2xl rounded-2xl border border-border/50 shadow-2xl p-6 overflow-hidden">
                 {user && profile ? (
                   <div className="space-y-4">
                     <div className="flex items-center gap-3 pb-4 border-b border-border/30">
@@ -156,9 +156,9 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
                     </div>
                     
                     <motion.button
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.1 }}
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.08, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                       onClick={() => {
                         handleDashboardClick();
                         closeMobileMenu();
@@ -171,9 +171,9 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
                 ) : (
                 <div className="space-y-3">
                     <motion.div
-                      initial={{ opacity: 0, y: 8 }}
+                      initial={{ opacity: 0, y: 16 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.1 }}
+                      transition={{ delay: 0.1, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                     >
                       <Link
                         to="/frilansare/logga-in"
@@ -184,9 +184,9 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
                       </Link>
                     </motion.div>
                     <motion.div
-                      initial={{ opacity: 0, y: 8 }}
+                      initial={{ opacity: 0, y: 16 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.15 }}
+                      transition={{ delay: 0.18, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                     >
                       <Link
                         to="/frilansare/logga-in?mode=signup"
