@@ -229,20 +229,20 @@ const ForFreelancersPage = () => {
                     Det här får du som frilansare
                   </motion.h2>
                 </div>
-                <ul className="space-y-2.5 md:space-y-3">
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
                   {benefits.map((benefit, index) => (
                     <motion.li
                       key={index}
-                      className="flex items-center gap-3 md:gap-4 bg-[#1C1C1E] border border-[#2A2A2E] p-4 md:p-5 rounded-xl hover:border-white/10 transition-colors"
-                      initial={{ opacity: 0, x: -20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
+                      className="flex flex-col items-center text-center gap-3 md:gap-4 bg-gradient-to-b from-[#1C1C1E] to-[#161618] border border-[#2A2A2E] p-5 md:p-7 rounded-2xl hover:border-white/15 transition-colors shadow-[0_10px_30px_-15px_rgba(0,0,0,0.5)]"
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.4, delay: index * 0.08, ease: "easeOut" }}
+                      transition={{ duration: 0.5, delay: index * 0.1, ease: "easeOut" }}
                     >
-                      <div className="w-7 h-7 md:w-8 md:h-8 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
-                        <CheckCircle className="w-3.5 h-3.5 md:w-4 md:h-4 text-white" />
+                      <div className="w-10 h-10 md:w-11 md:h-11 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0 ring-1 ring-white/10">
+                        <CheckCircle className="w-4 h-4 md:w-5 md:h-5 text-white" />
                       </div>
-                      <span className="text-sm md:text-lg font-medium text-white/85">{benefit}</span>
+                      <span className="text-sm md:text-base font-medium text-white/85 leading-relaxed">{benefit}</span>
                     </motion.li>
                   ))}
                 </ul>
