@@ -178,9 +178,8 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
                       <Link
                         to="/frilansare/logga-in"
                         onClick={closeMobileMenu}
-                        className="w-full flex items-center justify-center gap-2 h-12 text-sm font-medium bg-foreground text-background rounded-xl hover:bg-foreground/90 transition-all duration-200"
+                        className="w-full flex items-center justify-center h-12 text-sm font-medium bg-foreground text-background rounded-xl hover:bg-foreground/90 transition-all duration-200"
                       >
-                        <LogIn className="w-4 h-4" />
                         Logga in
                       </Link>
                     </motion.div>
