@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
-import { Eye, EyeOff, ArrowLeft, Loader2, CheckCircle, Mail, RefreshCw, ExternalLink, ChevronDown, ChevronUp, AlertCircle } from "lucide-react";
+import { Eye, EyeOff, ArrowLeft, Loader2, Check, CheckCircle, Mail, RefreshCw, ExternalLink, ChevronDown, ChevronUp, AlertCircle } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import { z } from "zod";
@@ -23,6 +23,9 @@ const signupSchema = z.object({
   email: z.string().trim().email("Ogiltig e-postadress"),
   password: z.string().min(6, "Lösenordet måste vara minst 6 tecken"),
   confirmPassword: z.string(),
+  acceptedTerms: z.boolean().refine((v) => v === true, {
+    message: "Du måste godkänna användarvillkoren och integritetspolicyn",
+  }),
 }).refine((data) => data.password === data.confirmPassword, {
   message: "Lösenorden matchar inte",
   path: ["confirmPassword"],
@@ -85,6 +88,7 @@ const FreelancerAuth = () => {
     password: "",
     confirmPassword: "",
   });
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
 
   const { user, signIn, signUp, loading } = useAuth();
   const navigate = useNavigate();
@@ -191,7 +195,7 @@ const FreelancerAuth = () => {
           });
         }
       } else if (viewMode === "signup") {
-        const result = signupSchema.safeParse(formData);
+        const result = signupSchema.safeParse({ ...formData, acceptedTerms });
         if (!result.success) {
           const fieldErrors: Record<string, string> = {};
           result.error.errors.forEach((err) => {
@@ -598,6 +602,7 @@ const FreelancerAuth = () => {
     setErrors({});
     setOtpCode("");
     setFormData({ fullName: "", email: "", password: "", confirmPassword: "" });
+    setAcceptedTerms(false);
   };
 
   if (loading) {
@@ -1086,10 +1091,59 @@ const FreelancerAuth = () => {
                     </div>
                   )}
 
+                  {viewMode === "signup" && (
+                    <div>
+                      <button
+                        type="button"
+                        onClick={() => setAcceptedTerms(!acceptedTerms)}
+                        aria-pressed={acceptedTerms}
+                        className={`w-full flex items-start gap-3 text-left rounded-2xl border p-4 transition-all duration-200 ${
+                          acceptedTerms
+                            ? "border-white/25 bg-white/[0.06] shadow-[0_8px_30px_rgba(0,0,0,0.35)]"
+                            : "border-white/10 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.04]"
+                        }`}
+                      >
+                        <span
+                          className={`mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-md border transition-all duration-200 ${
+                            acceptedTerms
+                              ? "border-white bg-white"
+                              : "border-white/30 bg-transparent"
+                          }`}
+                        >
+                          {acceptedTerms && <Check className="h-3.5 w-3.5 text-black" strokeWidth={3} />}
+                        </span>
+                        <span className="text-sm leading-relaxed text-white/80">
+                          Jag godkänner Frilanshems{" "}
+                          <Link
+                            to="/villkor"
+                            target="_blank"
+                            onClick={(e) => e.stopPropagation()}
+                            className="text-white underline underline-offset-4 hover:text-white/80"
+                          >
+                            användarvillkor
+                          </Link>{" "}
+                          och{" "}
+                          <Link
+                            to="/integritetspolicy"
+                            target="_blank"
+                            onClick={(e) => e.stopPropagation()}
+                            className="text-white underline underline-offset-4 hover:text-white/80"
+                          >
+                            integritetspolicy
+                          </Link>
+                          .
+                        </span>
+                      </button>
+                      {errors.acceptedTerms && (
+                        <p className="text-sm text-destructive mt-2">{errors.acceptedTerms}</p>
+                      )}
+                    </div>
+                  )}
+
                   <button
                     type="submit"
-                    disabled={isSubmitting}
-                    className="w-full h-12 bg-white text-black rounded-full font-medium hover:bg-white/95 transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(255,255,255,0.15)]"
+                    disabled={isSubmitting || (viewMode === "signup" && !acceptedTerms)}
+                    className="w-full h-12 bg-white text-black rounded-full font-medium hover:bg-white/95 transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(255,255,255,0.15)]"
                   >
                     {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
                     {viewMode === "login" && "Logga in"}
