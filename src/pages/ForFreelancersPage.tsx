@@ -133,7 +133,7 @@ const ForFreelancersPage = () => {
                   För frilansare
                 </motion.span>
                 <motion.h1
-                  className="text-[2rem] leading-[1.1] md:text-5xl lg:text-[3.5rem] font-semibold tracking-[-0.03em] text-white mb-5 md:mb-7"
+                  className="heading-hero text-[2rem] md:text-5xl lg:text-[3.5rem] mb-5 md:mb-7 bg-gradient-to-b from-white via-white to-white/75 bg-clip-text text-transparent"
                   initial={{ opacity: 0, y: 24 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
