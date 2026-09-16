@@ -147,20 +147,20 @@ const SubscriptionPlanCards = ({
                 </div>
                 <div>
                   <h3 className="text-xl font-semibold text-white tracking-tight">Pro</h3>
-                  <p className="text-xs text-white/30 mt-0.5">Mer kapacitet</p>
+                  <p className="text-xs text-white/70 mt-0.5">Mer kapacitet</p>
                 </div>
               </div>
               {currentPlan === "pro" && (
-                <span className="text-[10px] font-semibold uppercase tracking-wider bg-white/[0.08] text-white/70 px-3 py-1 rounded-full border border-white/[0.1]">Din plan</span>
+                <span className="text-[10px] font-semibold uppercase tracking-wider bg-white/[0.08] text-white px-3 py-1 rounded-full border border-white/[0.1]">Din plan</span>
               )}
             </div>
 
             <div className="mb-6">
               <div className="flex items-baseline gap-1">
                 <span className="text-5xl font-bold text-white tracking-tight">149</span>
-                <span className="text-sm text-white/30 font-medium">kr/månad</span>
+                <span className="text-sm text-white/70 font-medium">kr/månad</span>
               </div>
-              <p className="text-[11px] text-white/20 mt-1.5 tracking-wide uppercase">Inkl. 25% moms</p>
+              <p className="text-[11px] text-white/55 mt-1.5 tracking-wide uppercase">Inkl. 25% moms</p>
             </div>
 
             <div className="w-full h-px bg-gradient-to-r from-transparent via-white/[0.08] to-transparent mb-5" />
@@ -169,9 +169,9 @@ const SubscriptionPlanCards = ({
               {SUBSCRIPTION_PLANS.pro.features.map((feature, index) => (
                 <li key={index} className="flex items-start gap-2.5">
                   <div className="w-4 h-4 rounded-full bg-white/[0.08] flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <Check className="w-2.5 h-2.5 text-white/80" />
+                    <Check className="w-2.5 h-2.5 text-white" />
                   </div>
-                  <span className="text-white/45 text-sm leading-relaxed">{feature}</span>
+                  <span className="text-white/80 text-sm leading-relaxed">{feature}</span>
                 </li>
               ))}
             </ul>
