@@ -129,7 +129,7 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="md:hidden fixed inset-0 bg-background/50 z-[55]"
+              className="md:hidden fixed inset-0 bg-black/40 z-[55]"
               onClick={closeMobileMenu}
             />
 
@@ -138,13 +138,13 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="md:hidden fixed top-20 left-0 right-0 z-[60] bg-background border-b border-border/50 overflow-hidden"
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              className="md:hidden fixed top-20 left-0 right-0 z-[60] bg-background overflow-hidden shadow-[0_20px_50px_-20px_rgba(0,0,0,0.7)]"
             >
-              <nav className="container-custom py-4">
+              <nav className="container-custom py-5">
                 {user && profile ? (
                   <div className="space-y-3">
-                    <div className="flex items-center gap-3 pb-3 border-b border-border/30">
+                    <div className="flex items-center gap-3 pb-4 border-b border-border/30">
                       <Avatar className="h-11 w-11 border-2 border-border">
                         <AvatarImage src={profile.avatar_url || undefined} alt={profile.full_name} />
                         <AvatarFallback className="bg-secondary text-foreground text-sm">
@@ -158,44 +158,44 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
                     </div>
 
                     <motion.button
-                      initial={{ opacity: 0, y: 6 }}
+                      initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.06, duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ delay: 0.08, duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                       onClick={() => {
                         handleDashboardClick();
                         closeMobileMenu();
                       }}
-                      className="w-full flex items-center justify-center gap-2 h-12 px-5 text-sm font-medium bg-foreground text-background rounded-xl hover:bg-foreground/90 transition-colors duration-200"
+                      className="w-full flex items-center justify-center gap-2 h-12 px-5 text-sm font-medium bg-foreground text-background rounded-xl hover:bg-foreground/90 transition-colors duration-200 shadow-[0_4px_20px_rgba(255,255,255,0.1)]"
                     >
                       Gå till dashboard
                     </motion.button>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="space-y-2.5">
                     <motion.div
-                      initial={{ opacity: 0, y: 6 }}
+                      initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.06, duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                    >
-                      <Link
-                        to="/frilansare/logga-in"
-                        onClick={closeMobileMenu}
-                        className="w-full flex items-center justify-center h-12 text-sm font-medium border border-border text-foreground/80 rounded-xl hover:bg-secondary/50 hover:text-foreground transition-all duration-200"
-                      >
-                        Logga in
-                      </Link>
-                    </motion.div>
-                    <motion.div
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.12, duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ delay: 0.08, duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                     >
                       <Link
                         to="/frilansare/logga-in?mode=signup"
                         onClick={closeMobileMenu}
-                        className="w-full flex items-center justify-center gap-2 h-12 text-sm font-medium bg-foreground text-background rounded-xl hover:bg-foreground/90 transition-all duration-200"
+                        className="w-full flex items-center justify-center h-12 text-sm font-medium bg-foreground text-background rounded-xl hover:bg-foreground/90 transition-all duration-200 shadow-[0_4px_20px_rgba(255,255,255,0.1)]"
                       >
                         Skapa konto
+                      </Link>
+                    </motion.div>
+                    <motion.div
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.14, duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <Link
+                        to="/frilansare/logga-in"
+                        onClick={closeMobileMenu}
+                        className="w-full flex items-center justify-center h-12 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors duration-200"
+                      >
+                        Logga in
                       </Link>
                     </motion.div>
                   </div>
