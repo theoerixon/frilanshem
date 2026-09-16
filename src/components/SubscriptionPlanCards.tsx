@@ -235,24 +235,24 @@ const SubscriptionPlanCards = ({
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-3">
                 <div className="w-11 h-11 rounded-full bg-black/[0.08] border border-black/[0.06] flex items-center justify-center shadow-[0_2px_8px_rgba(0,0,0,0.1)]">
-                  <Crown className="w-5 h-5 text-[#3D2E0A]" />
+                  <Crown className="w-5 h-5 text-black" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-semibold text-[#1A1A1A] tracking-tight">Premium</h3>
-                  <p className="text-xs text-[#4A3B12] mt-0.5">Obegränsat</p>
+                  <h3 className="text-xl font-semibold text-black tracking-tight">Premium</h3>
+                  <p className="text-xs text-black/60 mt-0.5">Obegränsat</p>
                 </div>
               </div>
               {currentPlan === "premium" && (
-                <span className="text-[10px] font-semibold uppercase tracking-wider bg-black/[0.06] text-[#4A3B12] px-3 py-1 rounded-full border border-black/[0.08]">Din plan</span>
+                <span className="text-[10px] font-semibold uppercase tracking-wider bg-black/[0.06] text-black/70 px-3 py-1 rounded-full border border-black/[0.08]">Din plan</span>
               )}
             </div>
 
             <div className="mb-6">
               <div className="flex items-baseline gap-1">
-                <span className="text-5xl font-bold text-[#1A1A1A] tracking-tight">249</span>
-                <span className="text-sm text-[#4A3B12] font-medium">kr/månad</span>
+                <span className="text-5xl font-bold text-black tracking-tight">249</span>
+                <span className="text-sm text-black/60 font-medium">kr/månad</span>
               </div>
-              <p className="text-[11px] text-[#5A4A1A] mt-1.5 tracking-wide uppercase">Inkl. 25% moms</p>
+              <p className="text-[11px] text-black/45 mt-1.5 tracking-wide uppercase">Inkl. 25% moms</p>
             </div>
 
             <div className="w-full h-px bg-gradient-to-r from-transparent via-black/[0.1] to-transparent mb-5" />
@@ -261,9 +261,9 @@ const SubscriptionPlanCards = ({
               {SUBSCRIPTION_PLANS.premium.features.map((feature, index) => (
                 <li key={index} className="flex items-start gap-2.5">
                   <div className="w-5 h-5 rounded-full bg-black/[0.08] flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <Check className="w-3 h-3 text-[#3D2E0A]" />
+                    <Check className="w-3 h-3 text-black/70" />
                   </div>
-                  <span className="text-[#2A2010] text-sm font-medium leading-relaxed">{feature}</span>
+                  <span className="text-black text-sm font-medium leading-relaxed">{feature}</span>
                 </li>
               ))}
             </ul>
