@@ -119,32 +119,32 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
         </div>
       </header>
 
-      {/* Mobile menu dropdown */}
+      {/* Mobile menu dropdown — extends from the header */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <>
             {/* Click-catcher — solid dim, no blur */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="md:hidden fixed inset-0 bg-background/60 z-[55]"
+              className="md:hidden fixed inset-0 bg-background/50 z-[55]"
               onClick={closeMobileMenu}
             />
-            
-            {/* Dropdown panel — drops from the header */}
-            <motion.div 
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="md:hidden fixed inset-x-4 top-[84px] z-[60] max-w-sm mx-auto"
+
+            {/* Dropdown — flush under header, same surface */}
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              className="md:hidden fixed top-20 left-0 right-0 z-[60] bg-background border-b border-border/50 overflow-hidden"
             >
-              <nav className="bg-card rounded-2xl border border-border/60 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)] p-5 overflow-hidden">
+              <nav className="container-custom py-4">
                 {user && profile ? (
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-3 pb-4 border-b border-border/30">
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-3 pb-3 border-b border-border/30">
                       <Avatar className="h-11 w-11 border-2 border-border">
                         <AvatarImage src={profile.avatar_url || undefined} alt={profile.full_name} />
                         <AvatarFallback className="bg-secondary text-foreground text-sm">
@@ -156,11 +156,11 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
                         <p className="text-xs text-muted-foreground">Inloggad som frilansare</p>
                       </div>
                     </div>
-                    
+
                     <motion.button
-                      initial={{ opacity: 0, y: 8 }}
+                      initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.06, duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ delay: 0.06, duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                       onClick={() => {
                         handleDashboardClick();
                         closeMobileMenu();
@@ -171,29 +171,29 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
                     </motion.button>
                   </div>
                 ) : (
-                <div className="space-y-2.5">
+                  <div className="grid grid-cols-2 gap-3">
                     <motion.div
-                      initial={{ opacity: 0, y: 8 }}
+                      initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.08, duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ delay: 0.06, duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                     >
                       <Link
                         to="/frilansare/logga-in"
                         onClick={closeMobileMenu}
-                        className="w-full flex items-center justify-center h-12 text-sm font-medium bg-foreground text-background rounded-xl hover:bg-foreground/90 transition-all duration-200"
+                        className="w-full flex items-center justify-center h-12 text-sm font-medium border border-border text-foreground/80 rounded-xl hover:bg-secondary/50 hover:text-foreground transition-all duration-200"
                       >
                         Logga in
                       </Link>
                     </motion.div>
                     <motion.div
-                      initial={{ opacity: 0, y: 8 }}
+                      initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.14, duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ delay: 0.12, duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                     >
                       <Link
                         to="/frilansare/logga-in?mode=signup"
                         onClick={closeMobileMenu}
-                        className="w-full flex items-center justify-center gap-2 h-12 text-sm font-medium border border-border text-foreground/80 rounded-xl hover:bg-secondary/50 hover:border-border transition-all duration-200"
+                        className="w-full flex items-center justify-center gap-2 h-12 text-sm font-medium bg-foreground text-background rounded-xl hover:bg-foreground/90 transition-all duration-200"
                       >
                         Skapa konto
                       </Link>
