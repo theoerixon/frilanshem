@@ -648,7 +648,7 @@ const FreelancerAuth = () => {
       />
       <div className="min-h-screen bg-background flex flex-col">
         {/* Header */}
-        <header className="py-6 px-6 md:px-12">
+        <header className="px-5 pt-4 pb-2 md:px-12 md:py-6">
           <motion.div
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
@@ -657,7 +657,7 @@ const FreelancerAuth = () => {
           >
             <Link
               to="/"
-              className="inline-flex items-center gap-2 h-10 px-5 rounded-full border border-border/60 bg-card/40 text-sm font-medium text-foreground/80 hover:text-foreground hover:border-border hover:bg-secondary/60 hover:shadow-[0_4px_20px_rgba(255,255,255,0.08)] transition-all duration-200"
+              className="inline-flex items-center gap-2 h-10 px-4 md:px-5 rounded-full border border-border/60 bg-card/40 text-sm font-medium text-foreground/80 hover:text-foreground hover:border-border hover:bg-secondary/60 hover:shadow-[0_4px_20px_rgba(255,255,255,0.08)] transition-all duration-200"
             >
               <ArrowLeft className="w-4 h-4" />
               Tillbaka
@@ -666,15 +666,15 @@ const FreelancerAuth = () => {
         </header>
 
         {/* Main content */}
-        <div className="flex-1 flex items-center justify-center px-6 pb-12">
+        <div className="flex-1 flex items-start justify-center px-5 pt-2 pb-6 md:items-center md:px-6 md:pt-0 md:pb-12">
           <div className="w-full max-w-md">
             {/* Logo */}
-            <div className="flex justify-center mb-8">
-              <img src={logo} alt="Frilanshem – hitta kvalitetsgranskade frilansare i Sverige" className="h-12 w-auto" />
+            <div className="flex justify-center mb-3 md:mb-8">
+              <img src={logo} alt="Frilanshem – hitta kvalitetsgranskade frilansare i Sverige" className="h-9 w-auto md:h-12" />
             </div>
 
             {/* Title */}
-            <div className="text-center mb-8 min-h-[72px]">
+            <div className="text-center mb-5 md:mb-8 md:min-h-[72px]">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={viewMode + "-title"}
@@ -683,8 +683,8 @@ const FreelancerAuth = () => {
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <h1 className="heading-md mb-2">{getTitle()}</h1>
-                  <p className="text-muted-foreground">{getDescription()}</p>
+                  <h1 className="text-[1.65rem] font-semibold leading-tight md:heading-md mb-1.5 md:mb-2">{getTitle()}</h1>
+                  <p className="text-sm leading-snug text-muted-foreground md:text-base md:leading-relaxed">{getDescription()}</p>
                 </motion.div>
               </AnimatePresence>
             </div>
@@ -1006,10 +1006,10 @@ const FreelancerAuth = () => {
                   transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                 >
                 {/* Form */}
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form onSubmit={handleSubmit} className="space-y-3 md:space-y-4">
                   {viewMode === "signup" && (
                     <div>
-                      <label htmlFor="fullName" className="block text-sm font-medium mb-2">
+                      <label htmlFor="fullName" className="block text-sm font-medium mb-1.5 md:mb-2">
                         Fullständigt namn
                       </label>
                       <input
@@ -1017,7 +1017,7 @@ const FreelancerAuth = () => {
                         type="text"
                         value={formData.fullName}
                         onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                        className="w-full h-12 px-4 rounded-lg border border-input bg-background text-white focus:outline-none focus:ring-2 focus:ring-ring"
+                        className="w-full h-11 md:h-12 px-4 rounded-lg border border-input bg-background text-white focus:outline-none focus:ring-2 focus:ring-ring"
                         placeholder="Ditt namn"
                       />
                       {errors.fullName && (
@@ -1027,7 +1027,7 @@ const FreelancerAuth = () => {
                   )}
 
                   <div>
-                    <label htmlFor="email" className="block text-sm font-medium mb-2">
+                    <label htmlFor="email" className="block text-sm font-medium mb-1.5 md:mb-2">
                       E-postadress
                     </label>
                     <input
@@ -1035,7 +1035,7 @@ const FreelancerAuth = () => {
                       type="email"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full h-12 px-4 rounded-lg border border-input bg-background text-white focus:outline-none focus:ring-2 focus:ring-ring"
+                      className="w-full h-11 md:h-12 px-4 rounded-lg border border-input bg-background text-white focus:outline-none focus:ring-2 focus:ring-ring"
                       placeholder="din@email.se"
                     />
                     {errors.email && (
@@ -1045,7 +1045,7 @@ const FreelancerAuth = () => {
 
                   {(viewMode === "login" || viewMode === "signup") && (
                     <div>
-                      <label htmlFor="password" className="block text-sm font-medium mb-2">
+                      <label htmlFor="password" className="block text-sm font-medium mb-1.5 md:mb-2">
                         Lösenord
                       </label>
                       <div className="relative">
@@ -1054,7 +1054,7 @@ const FreelancerAuth = () => {
                            type={showPassword ? "text" : "password"}
                            value={formData.password}
                            onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                           className="w-full h-12 px-4 pr-12 rounded-lg border border-input bg-background text-white focus:outline-none focus:ring-2 focus:ring-ring"
+                           className="w-full h-11 md:h-12 px-4 pr-12 rounded-lg border border-input bg-background text-white focus:outline-none focus:ring-2 focus:ring-ring"
                            placeholder="••••••••"
                          />
                         <button
@@ -1074,7 +1074,7 @@ const FreelancerAuth = () => {
 
                   {viewMode === "signup" && (
                     <div>
-                      <label htmlFor="confirmPassword" className="block text-sm font-medium mb-2">
+                      <label htmlFor="confirmPassword" className="block text-sm font-medium mb-1.5 md:mb-2">
                         Bekräfta lösenord
                       </label>
                       <input
@@ -1082,7 +1082,7 @@ const FreelancerAuth = () => {
                         type="password"
                         value={formData.confirmPassword}
                         onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
-                        className="w-full h-12 px-4 rounded-lg border border-input bg-background text-white focus:outline-none focus:ring-2 focus:ring-ring"
+                        className="w-full h-11 md:h-12 px-4 rounded-lg border border-input bg-background text-white focus:outline-none focus:ring-2 focus:ring-ring"
                         placeholder="••••••••"
                       />
                       {errors.confirmPassword && (
@@ -1097,7 +1097,7 @@ const FreelancerAuth = () => {
                         type="button"
                         onClick={() => setAcceptedTerms(!acceptedTerms)}
                         aria-pressed={acceptedTerms}
-                        className={`w-full flex items-start gap-3 text-left rounded-2xl border p-4 transition-all duration-200 ${
+                        className={`w-full flex items-start gap-2.5 text-left rounded-xl md:rounded-2xl border px-3 py-2.5 md:p-4 transition-all duration-200 ${
                           acceptedTerms
                             ? "border-white/25 bg-white/[0.06] shadow-[0_8px_30px_rgba(0,0,0,0.35)]"
                             : "border-white/10 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.04]"
@@ -1112,7 +1112,7 @@ const FreelancerAuth = () => {
                         >
                           {acceptedTerms && <Check className="h-3.5 w-3.5 text-black" strokeWidth={3} />}
                         </span>
-                        <span className="text-sm leading-relaxed text-white/80">
+                        <span className="text-xs leading-relaxed text-white/80 md:text-sm">
                           Jag godkänner Frilanshems{" "}
                           <Link
                             to="/villkor"
@@ -1143,7 +1143,7 @@ const FreelancerAuth = () => {
                   <button
                     type="submit"
                     disabled={isSubmitting || (viewMode === "signup" && !acceptedTerms)}
-                    className="w-full h-12 bg-white text-black rounded-full font-medium hover:bg-white/95 transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(255,255,255,0.15)]"
+                    className="w-full h-11 md:h-12 bg-white text-black rounded-full font-medium hover:bg-white/95 transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(255,255,255,0.15)]"
                   >
                     {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
                     {viewMode === "login" && "Logga in"}
@@ -1153,7 +1153,7 @@ const FreelancerAuth = () => {
                 </form>
 
                 {/* Toggle and forgot password */}
-                <div className="mt-6 text-center space-y-3">
+                <div className="mt-4 md:mt-6 text-center space-y-2 md:space-y-3">
                   {viewMode === "login" && (
                     <>
                       <button
