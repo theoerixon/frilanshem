@@ -123,8 +123,8 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
         <div className="absolute inset-0 bg-gradient-to-r from-[#0F0F10]/70 via-[#0F0F10]/30 to-transparent" />
       </div>
 
-      {/* Content — shifted right on desktop, left-aligned within block */}
-      <div className="relative z-10 w-full px-6 md:px-16 lg:pl-[30%] lg:pr-16 pt-[var(--header-height)]">
+      {/* Content — left-aligned, bottom-anchored */}
+      <div className="relative z-10 w-full px-6 md:px-16 lg:px-24 pt-[var(--header-height)]">
         <div className="max-w-2xl">
           <motion.p
             initial={{ opacity: 0, y: 16 }}
