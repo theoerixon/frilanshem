@@ -158,7 +158,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut", delay: 0.15 }}
-            className="mt-5 text-[#A1A1A6] text-base md:text-lg leading-relaxed max-w-lg"
+            className="mt-5 text-[#A1A1A6] text-base md:text-lg font-medium leading-relaxed max-w-lg"
           >
             Vi matchar dig med kvalificerade frilansare — helt utan kostnad.
           </motion.p>
@@ -171,7 +171,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
           >
             <motion.button 
               onClick={onRequestFreelancer}
-              className="group relative overflow-hidden inline-flex items-center justify-center h-14 px-8 text-base font-medium bg-white text-black rounded-full transition-all duration-200 shadow-[0_0_30px_rgba(255,255,255,0.1)]"
+              className="group relative overflow-hidden inline-flex items-center justify-center h-14 px-8 text-base font-semibold tracking-tight bg-white text-black rounded-full transition-all duration-200 shadow-[0_0_30px_rgba(255,255,255,0.1)]"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.97 }}
               transition={{ type: "spring", stiffness: 400, damping: 20 }}
