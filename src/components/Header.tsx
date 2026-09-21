@@ -63,7 +63,7 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
               <Link
                 to="/#kontakt"
                 onClick={closeMobileMenu}
-                className="inline-flex items-center justify-center h-9 md:h-10 px-3 md:px-5 text-sm font-medium border border-border/50 text-foreground/80 rounded-full transition-all duration-200 hover:bg-secondary/60 hover:border-border hover:text-foreground"
+                className="inline-flex items-center justify-center h-9 md:h-10 px-3 md:px-5 text-sm font-semibold tracking-tight border border-border/50 text-foreground/80 rounded-full transition-all duration-200 hover:bg-secondary/60 hover:border-border hover:text-foreground"
               >
                 Kontakta oss
               </Link>
@@ -87,7 +87,7 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
                 <>
                   <Link
                     to="/frilansare/logga-in"
-                    className="inline-flex items-center justify-center h-10 px-5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors duration-200"
+                    className="inline-flex items-center justify-center h-10 px-5 text-sm font-semibold tracking-tight text-muted-foreground hover:text-foreground transition-colors duration-200"
                   >
                     Logga in
                   </Link>
@@ -98,7 +98,7 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
                   >
                     <Link
                       to="/frilansare/logga-in?mode=signup"
-                      className="inline-flex items-center justify-center h-10 px-5 text-sm font-medium bg-foreground text-background rounded-full transition-all duration-200 hover:bg-foreground/90 hover:shadow-[0_4px_20px_rgba(255,255,255,0.12)]"
+                      className="inline-flex items-center justify-center h-10 px-5 text-sm font-semibold tracking-tight bg-foreground text-background rounded-full transition-all duration-200 hover:bg-foreground/90 hover:shadow-[0_4px_20px_rgba(255,255,255,0.12)]"
                     >
                       Skapa konto
                     </Link>
