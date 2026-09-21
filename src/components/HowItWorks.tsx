@@ -92,7 +92,7 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
               characterDelay={0.04}
             />
           </h2>
-          <p className="mt-6 max-w-2xl mx-auto text-lg md:text-xl text-muted-foreground leading-relaxed font-normal tracking-tight">
+          <p className="mt-6 max-w-2xl mx-auto text-lg md:text-xl text-muted-foreground leading-relaxed font-medium tracking-tight">
             En enkel och trygg process där du alltid har kontroll. Avtal sker direkt mellan dig och frilansaren.
           </p>
         </div>
@@ -242,19 +242,19 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
           )}
         </div>
       
-        <span className={`text-xs font-medium uppercase tracking-wider transition-colors duration-300 ${
+        <span className={`text-xs font-semibold uppercase tracking-wider transition-colors duration-300 ${
           isActive || isCurrent ? "text-foreground/70" : "text-muted-foreground"
         }`}>
           Steg {index + 1}
         </span>
         
-        <h3 className={`text-lg md:text-xl font-semibold mt-2 mb-3 transition-colors duration-300 ${
+        <h3 className={`text-lg md:text-xl font-bold mt-2 mb-3 transition-colors duration-300 ${
           isActive || isCurrent ? "text-foreground" : "text-foreground/80"
         }`}>
           {step.title}
         </h3>
         
-        <p className={`text-sm leading-relaxed mb-2 transition-colors duration-300 ${
+        <p className={`text-sm leading-relaxed mb-2 font-medium transition-colors duration-300 ${
           isActive || isCurrent ? "text-muted-foreground" : "text-muted-foreground/80"
         }`}>
           {step.description}
@@ -263,7 +263,7 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
         {step.bullets && step.bullets.length > 0 && (
           <ul className="space-y-2 mb-3">
             {step.bullets.map((bullet, i) => (
-              <li key={i} className={`flex items-center gap-2.5 text-sm transition-colors duration-300 ${
+              <li key={i} className={`flex items-center gap-2.5 text-sm font-medium transition-colors duration-300 ${
                 isActive || isCurrent ? "text-muted-foreground" : "text-muted-foreground/80"
               }`}>
                 <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
@@ -276,7 +276,7 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
         )}
 
         {step.descriptionAfter && (
-          <p className={`text-sm leading-relaxed mb-4 transition-colors duration-300 ${
+          <p className={`text-sm leading-relaxed mb-4 font-medium transition-colors duration-300 ${
             isActive || isCurrent ? "text-muted-foreground" : "text-muted-foreground/80"
           }`}>
             {step.descriptionAfter}

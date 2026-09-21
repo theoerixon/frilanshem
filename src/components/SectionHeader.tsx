@@ -17,7 +17,7 @@ const SectionHeader = ({ title, subtitle, className = "" }: SectionHeaderProps) 
           characterDelay={0.04}
         />
       </h2>
-      <p className="mt-6 max-w-2xl mx-auto text-lg md:text-xl text-muted-foreground leading-relaxed font-normal tracking-tight">
+      <p className="mt-6 max-w-2xl mx-auto text-lg md:text-xl text-muted-foreground leading-relaxed font-medium tracking-tight">
         {subtitle}
       </p>
     </div>

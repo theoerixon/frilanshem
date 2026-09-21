@@ -109,7 +109,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
                       name="name"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-foreground/80">Namn</FormLabel>
+                          <FormLabel className="text-foreground/80 font-medium">Namn</FormLabel>
                           <FormControl>
                             <Input
                               placeholder="Ditt namn"
@@ -126,7 +126,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
                       name="email"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-foreground/80">E-post</FormLabel>
+                          <FormLabel className="text-foreground/80 font-medium">E-post</FormLabel>
                           <FormControl>
                             <Input
                               type="email"
@@ -146,7 +146,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
                     name="phone"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-foreground/80">Telefonnummer (valfritt)</FormLabel>
+                        <FormLabel className="text-foreground/80 font-medium">Telefonnummer (valfritt)</FormLabel>
                         <FormControl>
                           <Input
                             type="tel"
@@ -165,7 +165,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
                     name="subject"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-foreground/80">Ämne</FormLabel>
+                        <FormLabel className="text-foreground/80 font-medium">Ämne</FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                           <FormControl>
                             <SelectTrigger className="bg-secondary/50 border-border focus:border-foreground/30 text-foreground">
@@ -192,7 +192,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
                     name="message"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-foreground/80">Meddelande</FormLabel>
+                        <FormLabel className="text-foreground/80 font-medium">Meddelande</FormLabel>
                         <FormControl>
                           <Textarea
                             placeholder="Beskriv ditt ärende..."
@@ -239,8 +239,8 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
                 >
                   <MessageCircle className="w-8 h-8 mx-auto mb-3 text-muted-foreground" strokeWidth={1.5} />
                 </motion.div>
-                <p className="font-semibold text-lg text-foreground mb-1">Kundservice</p>
-                <p className="text-sm text-muted-foreground">
+                <p className="font-bold text-lg text-foreground mb-1">Kundservice</p>
+                <p className="text-sm text-muted-foreground font-medium">
                   Måndag–fredag, 07:00–16:00
                 </p>
               </div>

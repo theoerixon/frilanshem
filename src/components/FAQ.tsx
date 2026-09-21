@@ -200,7 +200,7 @@ const FAQ = memo(() => {
                 <button
                   key={index}
                   onClick={() => setActiveCategory(index)}
-                  className={`px-4 py-2.5 rounded-full text-sm font-medium transition-all duration-200 text-center active:scale-[0.95] ${
+                  className={`px-4 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 text-center active:scale-[0.95] ${
                     activeCategory === index
                       ? "bg-foreground text-background shadow-[0_2px_12px_rgba(255,255,255,0.1)]"
                       : "bg-secondary text-muted-foreground hover:bg-secondary/80 hover:text-foreground hover:scale-[1.03]"
@@ -214,7 +214,7 @@ const FAQ = memo(() => {
 
           {/* Category description */}
           <FadeInOnView delay={300}>
-            <p className="text-center text-muted-foreground mb-6">
+            <p className="text-center text-muted-foreground font-medium mb-6">
               {faqCategories[activeCategory].description}
             </p>
           </FadeInOnView>
@@ -227,10 +227,10 @@ const FAQ = memo(() => {
                   value={`item-${activeCategory}-${index}`}
                   className="bg-card/80 backdrop-blur-xl rounded-2xl px-6 border border-border hover:border-border/80 hover:shadow-[0_4px_20px_rgba(0,0,0,0.15)] data-[state=open]:border-border data-[state=open]:shadow-[0_4px_20px_rgba(0,0,0,0.2)] transition-all duration-300"
                 >
-                  <AccordionTrigger className="text-left font-medium text-foreground hover:no-underline py-5">
+                  <AccordionTrigger className="text-left font-semibold text-foreground hover:no-underline py-5">
                     {faq.question}
                   </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground pb-5 leading-relaxed">
+                  <AccordionContent className="text-muted-foreground pb-5 leading-relaxed font-medium">
                     {faq.answer}
                   </AccordionContent>
                 </AccordionItem>

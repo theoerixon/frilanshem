@@ -30,14 +30,14 @@ const Footer = () => {
               <img src={logo} alt="Frilanshem – hitta kvalitetsgranskade frilansare i Sverige" className="h-10 w-10 object-contain" width={40} height={40} loading="lazy" />
               <span className="text-xl font-semibold text-foreground">Frilanshem</span>
             </Link>
-            <p className="text-sm text-muted-foreground mt-4 max-w-xs leading-relaxed">
+            <p className="text-sm text-muted-foreground font-medium mt-4 max-w-xs leading-relaxed">
               Vi kopplar ihop talang med möjligheter. Enklare frilansning för alla.
             </p>
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4 text-foreground">Utforska</h4>
-            <ul className="space-y-3 text-sm text-muted-foreground">
+            <h4 className="font-bold mb-4 text-foreground">Utforska</h4>
+            <ul className="space-y-3 text-sm text-muted-foreground font-medium">
               <li><Link to="/#hur-det-fungerar" className="hover:text-foreground transition-colors duration-200">Hur det fungerar</Link></li>
               <li><Link to="/#faq" className="hover:text-foreground transition-colors duration-200">Vanliga frågor</Link></li>
               <li><Link to="/for-frilansare" className="hover:text-foreground transition-colors duration-200">För frilansare</Link></li>
@@ -46,8 +46,8 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4 text-foreground">Juridiskt</h4>
-            <ul className="space-y-3 text-sm text-muted-foreground">
+            <h4 className="font-bold mb-4 text-foreground">Juridiskt</h4>
+            <ul className="space-y-3 text-sm text-muted-foreground font-medium">
               <li><Link to="/foretagsinformation" className="hover:text-foreground transition-colors duration-200">Företagsinformation</Link></li>
               <li><Link to="/villkor" className="hover:text-foreground transition-colors duration-200">Användarvillkor</Link></li>
               <li><Link to="/integritetspolicy" className="hover:text-foreground transition-colors duration-200">Integritetspolicy</Link></li>
@@ -57,8 +57,8 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4 text-foreground">Kontakt</h4>
-            <ul className="space-y-3 text-sm text-muted-foreground">
+            <h4 className="font-bold mb-4 text-foreground">Kontakt</h4>
+            <ul className="space-y-3 text-sm text-muted-foreground font-medium">
               <li><a href="mailto:support@frilanshem.se" className="hover:text-foreground transition-colors duration-200">support@frilanshem.se</a></li>
             </ul>
           </div>
@@ -71,7 +71,7 @@ const Footer = () => {
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.5, delay: 0.2 }}
         >
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground font-medium">
             © {new Date().getFullYear()} Frilanshem. Alla rättigheter förbehållna.
           </p>
           <div className="flex gap-4">
