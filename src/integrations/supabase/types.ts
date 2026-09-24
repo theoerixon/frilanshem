@@ -36,8 +36,11 @@ export type Database = {
           description: string
           expires_at: string | null
           id: string
+          invoice_reference: string | null
+          ip_transfer: boolean
           is_custom_category: boolean
           municipality: string | null
+          org_number: string | null
           requester_type: string | null
           required_category: string
           status: Database["public"]["Enums"]["assignment_status"]
@@ -66,8 +69,11 @@ export type Database = {
           description: string
           expires_at?: string | null
           id?: string
+          invoice_reference?: string | null
+          ip_transfer?: boolean
           is_custom_category?: boolean
           municipality?: string | null
+          org_number?: string | null
           requester_type?: string | null
           required_category: string
           status?: Database["public"]["Enums"]["assignment_status"]
@@ -96,8 +102,11 @@ export type Database = {
           description?: string
           expires_at?: string | null
           id?: string
+          invoice_reference?: string | null
+          ip_transfer?: boolean
           is_custom_category?: boolean
           municipality?: string | null
+          org_number?: string | null
           requester_type?: string | null
           required_category?: string
           status?: Database["public"]["Enums"]["assignment_status"]
@@ -644,8 +653,11 @@ export type Database = {
           description: string
           email: string
           id: string
+          invoice_reference: string | null
+          ip_transfer: boolean
           municipality: string | null
           name: string
+          org_number: string | null
           personnummer: string
           phone: string
           requester_type: string | null
@@ -665,8 +677,11 @@ export type Database = {
           description: string
           email: string
           id?: string
+          invoice_reference?: string | null
+          ip_transfer?: boolean
           municipality?: string | null
           name: string
+          org_number?: string | null
           personnummer: string
           phone: string
           requester_type?: string | null
@@ -686,8 +701,11 @@ export type Database = {
           description?: string
           email?: string
           id?: string
+          invoice_reference?: string | null
+          ip_transfer?: boolean
           municipality?: string | null
           name?: string
+          org_number?: string | null
           personnummer?: string
           phone?: string
           requester_type?: string | null
@@ -1533,6 +1551,30 @@ export type Database = {
           status: string
         }[]
       }
+      get_public_freelancer_portfolio: {
+        Args: { p_freelancer_id: string }
+        Returns: {
+          category: string
+          description: string
+          id: string
+          image_url: string
+          project_url: string
+          title: string
+        }[]
+      }
+      get_public_freelancers: {
+        Args: never
+        Returns: {
+          avatar_url: string
+          bio: string
+          categories: string[]
+          full_name: string
+          id: string
+          portfolio_count: number
+          rating: number
+          review_count: number
+        }[]
+      }
       get_request_by_code: {
         Args: { p_code: string }
         Returns: {
@@ -1629,8 +1671,11 @@ export type Database = {
           p_county?: string
           p_description: string
           p_email: string
+          p_invoice_reference?: string
+          p_ip_transfer?: boolean
           p_municipality?: string
           p_name: string
+          p_org_number?: string
           p_phone: string
           p_requester_type?: string
           p_timeline: string
