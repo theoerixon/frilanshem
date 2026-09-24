@@ -182,7 +182,6 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
         </div>
       </div>
 
-      <ScrollIndicator />
     </section>
   );
 };
