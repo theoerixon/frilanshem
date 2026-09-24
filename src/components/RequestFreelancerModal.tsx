@@ -45,6 +45,9 @@ import {
 const formSchema = z.object({
   requester_type: z.enum(["privat", "foretag"], { required_error: "Välj typ av uppdragsgivare" }),
   company_name: z.string().trim().max(100, "Max 100 tecken").optional().or(z.literal("")),
+  org_number: z.string().trim().max(20).optional().or(z.literal("")),
+  invoice_reference: z.string().trim().max(100, "Max 100 tecken").optional().or(z.literal("")),
+  ip_transfer: z.boolean().optional(),
   name: z.string().trim().min(2, "Ange ditt namn").max(100, "Max 100 tecken"),
   email: z.string().trim().email("Ange en giltig e-postadress").max(255, "Max 255 tecken"),
   phone: z.string().trim().min(6, "Ange ditt telefonnummer").max(20, "Max 20 tecken"),
@@ -59,6 +62,9 @@ const formSchema = z.object({
 }).superRefine((data, ctx) => {
   if (data.requester_type === "foretag" && (!data.company_name || data.company_name.trim().length < 2)) {
     ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["company_name"], message: "Ange företagets namn" });
+  }
+  if (data.requester_type === "foretag" && data.org_number && data.org_number.replace(/\D/g, "").length !== 10) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["org_number"], message: "Organisationsnummer har 10 siffror" });
   }
 });
 
@@ -103,6 +109,7 @@ type MobileStep = {
 const mobileSteps: MobileStep[] = [
   { fields: ["requester_type"], title: "Är du privatperson eller företag?", subtitle: "Frilansaren ser detta på uppdraget" },
   { fields: ["company_name"], title: "Vad heter företaget?", subtitle: "Namnet visas för frilansaren", onlyIf: (v) => v.requester_type === "foretag" },
+  { fields: ["org_number", "invoice_reference", "ip_transfer"], title: "Företagsuppgifter", subtitle: "För fakturering och avtal", onlyIf: (v) => v.requester_type === "foretag" },
   { fields: ["name"], title: "Vem är kontaktperson?", subtitle: "För- och efternamn på ansvarig", onlyIf: (v) => v.requester_type === "foretag" },
   { fields: ["name"], title: "Vad heter du?", subtitle: "Ditt för- och efternamn", onlyIf: (v) => v.requester_type !== "foretag" },
   { fields: ["email"], title: "Din e-post", subtitle: "Vi skickar bekräftelse hit" },
@@ -196,7 +203,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
     resolver: zodResolver(formSchema),
     defaultValues: {
       requester_type: undefined as unknown as "privat",
-      company_name: "",
+      company_name: "", org_number: "", invoice_reference: "", ip_transfer: false,
       name: "", email: "", phone: "", category: "", title: "",
       description: "", budget: "", timeline: "", county: "", municipality: "", city: "",
     },
@@ -318,6 +325,9 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
         p_city: submission.city || null,
         p_requester_type: submission.requester_type,
         p_contact_person: contactPerson,
+        p_org_number: isCompany ? submission.org_number?.trim() || null : null,
+        p_invoice_reference: isCompany ? submission.invoice_reference?.trim() || null : null,
+        p_ip_transfer: isCompany ? !!submission.ip_transfer : false,
       });
 
       if (error) {
@@ -460,6 +470,51 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
     </div>
   );
 
+  // --- B2B fields (shared mobile/desktop) ---
+  const renderB2BField = (fieldName: "org_number" | "invoice_reference" | "ip_transfer", mobile: boolean) => {
+    const labelCls = mobile ? "text-muted-foreground text-xs uppercase tracking-wider" : undefined;
+    const inputCls = mobile ? "h-12 text-base rounded-xl bg-card" : "rounded-xl";
+    if (fieldName === "ip_transfer") {
+      return (
+        <FormField control={form.control} name="ip_transfer" render={({ field }) => (
+          <FormItem>
+            <button
+              type="button"
+              onClick={() => field.onChange(!field.value)}
+              className="w-full flex items-start gap-3 text-left rounded-xl border border-border/50 bg-card p-4 transition-colors hover:border-foreground/40"
+            >
+              <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${field.value ? "bg-foreground border-foreground text-background" : "border-border"}`}>
+                {field.value && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
+              </span>
+              <span>
+                <span className="block text-sm font-semibold text-foreground">Rättigheter överlåts till företaget</span>
+                <span className="block text-xs text-muted-foreground mt-0.5">Upphovs- och nyttjanderätt till levererat material tillfaller er vid slutbetalning.</span>
+              </span>
+            </button>
+          </FormItem>
+        )} />
+      );
+    }
+    const isOrg = fieldName === "org_number";
+    return (
+      <FormField control={form.control} name={fieldName} render={({ field }) => (
+        <FormItem>
+          <FormLabel className={labelCls}>{isOrg ? "Organisationsnummer" : "Fakturareferens"}</FormLabel>
+          <FormControl>
+            <Input
+              placeholder={isOrg ? "556677-8899" : "T.ex. PO-1234 eller namn"}
+              inputMode={isOrg ? "numeric" : undefined}
+              className={inputCls}
+              {...field}
+              value={(field.value as string) ?? ""}
+            />
+          </FormControl>
+          <FormMessage />
+        </FormItem>
+      )} />
+    );
+  };
+
   // --- Mobile field renderers ---
   const renderMobileField = (fieldName: string) => {
     switch (fieldName) {
@@ -472,6 +527,10 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
             </FormItem>
           )} />
         );
+      case "org_number":
+      case "invoice_reference":
+      case "ip_transfer":
+        return renderB2BField(fieldName, true);
       case "company_name":
         return (
           <FormField control={form.control} name="company_name" render={({ field }) => (
@@ -673,7 +732,12 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
           <div className="divide-y divide-border/20">
             <SummaryRow label="Typ" value={getRequesterTypeLabel(formValues.requester_type)} stepIndex={findStepByField("requester_type")} />
             {isCompany && (
-              <SummaryRow label="Företag" value={formValues.company_name || ""} stepIndex={findStepByField("company_name")} />
+              <>
+                <SummaryRow label="Företag" value={formValues.company_name || ""} stepIndex={findStepByField("company_name")} />
+                <SummaryRow label="Org.nr" value={formValues.org_number || "–"} stepIndex={findStepByField("org_number")} />
+                <SummaryRow label="Fakturaref." value={formValues.invoice_reference || "–"} stepIndex={findStepByField("org_number")} />
+                <SummaryRow label="Rättigheter" value={formValues.ip_transfer ? "Överlåts till företaget" : "Enligt standard"} stepIndex={findStepByField("org_number")} />
+              </>
             )}
             <SummaryRow label={isCompany ? "Kontaktperson" : "Namn"} value={formValues.name} stepIndex={findStepByField("name")} />
             <SummaryRow label="E-post" value={formValues.email} stepIndex={findStepByField("email")} />
@@ -873,6 +937,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                 </FormItem>
               )} />
               {form.watch("requester_type") === "foretag" && (
+                <>
                 <FormField control={form.control} name="company_name" render={({ field }) => (
                   <FormItem>
                     <FormLabel>Företagets namn *</FormLabel>
@@ -880,6 +945,12 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                     <FormMessage />
                   </FormItem>
                 )} />
+                <div className="grid sm:grid-cols-2 gap-4">
+                  {renderB2BField("org_number", false)}
+                  {renderB2BField("invoice_reference", false)}
+                </div>
+                {renderB2BField("ip_transfer", false)}
+                </>
               )}
               <div className="grid sm:grid-cols-2 gap-4">
                 <FormField control={form.control} name="name" render={({ field }) => (
