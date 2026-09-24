@@ -342,7 +342,7 @@ const AboutUs = () => {
                 <div className="flex justify-center">
                   <motion.button 
                     onClick={() => setIsRequestModalOpen(true)}
-                    className="inline-flex items-center justify-center h-12 px-6 text-sm font-medium bg-white text-black rounded-full hover:bg-white/90 transition-all shadow-[0_4px_16px_rgba(255,255,255,0.15)]"
+                    className="inline-flex items-center justify-center h-12 px-6 text-sm font-bold bg-white text-black rounded-full hover:bg-white/90 transition-all shadow-[0_4px_16px_rgba(255,255,255,0.15)]"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                   >
