@@ -4,7 +4,6 @@ import heroVideoMobile from "@/assets/hero-video-mobile-new.mp4";
 import heroVideoMobileWebm from "@/assets/hero-video-mobile-new.webm";
 import heroVideoDesktop from "@/assets/hero-video-desktop.mp4";
 import heroVideoDesktopWebm from "@/assets/hero-video-desktop.webm";
-import ScrollIndicator from "@/components/ScrollIndicator";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 interface HeroProps {
@@ -182,7 +181,6 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
         </div>
       </div>
 
-      <ScrollIndicator />
     </section>
   );
 };
