@@ -16,7 +16,7 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
   const { user, profile } = useAuth();
   const navigate = useNavigate();
 
-  const navLinks: { href: string; label: string }[] = [];
+  const navLinks: { href: string; label: string }[] = [{ href: "/hitta-frilansare", label: "Hitta frilansare" }];
 
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
@@ -44,13 +44,13 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
           
           <nav className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.href}
-                href={link.href}
+                to={link.href}
                 className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors duration-200"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
 
@@ -170,6 +170,7 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
                   </div>
                 ) : (
                 <div className="space-y-3">
+                    <Link to="/hitta-frilansare" onClick={closeMobileMenu} className="w-full flex items-center justify-center h-12 text-sm font-semibold border border-border text-foreground rounded-xl">Hitta frilansare</Link>
                     <motion.div
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
