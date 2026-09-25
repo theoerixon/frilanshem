@@ -14,7 +14,6 @@ const ForFreelancersPage = lazy(() => import("@/pages/ForFreelancersPage"));
 const AboutUs = lazy(() => import("@/pages/AboutUs"));
 const SubscriptionSuccess = lazy(() => import("@/pages/SubscriptionSuccess"));
 const CompanyInfo = lazy(() => import("@/pages/CompanyInfo"));
-const FreelancerCatalog = lazy(() => import("@/pages/FreelancerCatalog"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 const Logout = lazy(() => import("@/pages/Logout"));
 const VerificationSuccess = lazy(() => import("@/pages/VerificationSuccess"));
@@ -60,7 +59,6 @@ export default function AnimatedRoutes() {
         <Route path="/cookiepolicy" element={<CookiePolicy />} />
         <Route path="/gdpr" element={<GDPR />} />
         <Route path="/for-frilansare" element={<ForFreelancersPage />} />
-        <Route path="/hitta-frilansare" element={<FreelancerCatalog />} />
         <Route path="/om-oss" element={<AboutUs />} />
         <Route path="/foretagsinformation" element={<CompanyInfo />} />
         <Route path="/frilansare/logga-in" element={<FreelancerAuth />} />
