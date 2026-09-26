@@ -1,4 +1,4 @@
-import { Check, Crown, Rocket, Gem, Sparkles, Minus } from "lucide-react";
+import { Check, Crown, Rocket, Gem, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 import { SUBSCRIPTION_PLANS, SubscriptionPlanId } from "@/lib/subscriptionPlans";
 import { cn } from "@/lib/utils";
@@ -8,30 +8,6 @@ interface SubscriptionPlanCardsProps {
   onSelectPlan?: (planId: SubscriptionPlanId) => void;
   currentPlan?: SubscriptionPlanId | null;
   showSelectButton?: boolean;
-}
-
-// ── Unified comparison rows (identical across all three cards) ──
-type RowValue = boolean | string | null;
-
-const COMPARISON_ROWS: { label: string; bas: RowValue; pro: RowValue; premium: RowValue }[] = [
-  { label: "Gratis provperiod", bas: "30 dagar", pro: "30 dagar", premium: null },
-  { label: "Uppdrag-dashboard", bas: true, pro: true, premium: true },
-  { label: "Faktureringshjälp", bas: true, pro: true, premium: true },
-  { label: "Prioriterad support", bas: false, pro: true, premium: true },
-  { label: "Dedikerad kontaktperson", bas: false, pro: false, premium: true },
-];
-
-/** Render a comparison value cell — checkmark, dash, or text */
-function ValueCell({ value, isDark }: { value: RowValue; isDark: boolean }) {
-  if (value === true)
-    return <Check className={cn("w-4 h-4 flex-shrink-0", isDark ? "text-white" : "text-black/70")} />;
-  if (value === false || value === null)
-    return <Minus className={cn("w-4 h-4 flex-shrink-0", isDark ? "text-white/20" : "text-black/20")} />;
-  return (
-    <span className={cn("text-sm font-medium", isDark ? "text-white/80" : "text-black/70")}>
-      {value}
-    </span>
-  );
 }
 
 /** The prominent assignment-count highlight at the top of each card */
@@ -63,27 +39,27 @@ function AssignmentHighlight({ count, isDark }: { count: string; isDark: boolean
   );
 }
 
-/** Comparison rows — identical across all cards for easy row-by-row comparison */
-function ComparisonRows({ planId, isDark }: { planId: SubscriptionPlanId; isDark: boolean }) {
+/** Simple feature list with checkmarks — as in the original card design */
+function FeatureList({ planId, isDark }: { planId: SubscriptionPlanId; isDark: boolean }) {
+  const features = SUBSCRIPTION_PLANS[planId].features;
   return (
-    <ul className="space-y-0 mb-7">
-      {COMPARISON_ROWS.map((row, index) => (
-        <li
-          key={index}
-          className={cn(
-            "flex items-center justify-between gap-3 py-3 min-h-[40px]",
-            index > 0 && (isDark ? "border-t border-white/[0.06]" : "border-t border-black/[0.06]")
-          )}
-        >
+    <ul className="space-y-3 mb-7">
+      {features.map((feature, index) => (
+        <li key={index} className="flex items-start gap-2.5">
+          <Check
+            className={cn(
+              "w-4 h-4 flex-shrink-0 mt-0.5",
+              isDark ? "text-white/80" : "text-black/70"
+            )}
+          />
           <span
             className={cn(
               "text-sm leading-relaxed",
-              isDark ? "text-white/70" : "text-black/70"
+              isDark ? "text-white/80" : "text-black/75"
             )}
           >
-            {row.label}
+            {feature}
           </span>
-          <ValueCell value={row[planId]} isDark={isDark} />
         </li>
       ))}
     </ul>
@@ -152,7 +128,7 @@ const SubscriptionPlanCards = ({
 
             <AssignmentHighlight count="3" isDark={false} />
 
-            <ComparisonRows planId="bas" isDark={false} />
+            <FeatureList planId="bas" isDark={false} />
 
             {showSelectButton && (
               <motion.button
@@ -237,7 +213,7 @@ const SubscriptionPlanCards = ({
 
             <AssignmentHighlight count="5" isDark={true} />
 
-            <ComparisonRows planId="pro" isDark={true} />
+            <FeatureList planId="pro" isDark={true} />
 
             {showSelectButton && (
               <motion.button
@@ -321,7 +297,7 @@ const SubscriptionPlanCards = ({
 
             <AssignmentHighlight count="∞" isDark={false} />
 
-            <ComparisonRows planId="premium" isDark={false} />
+            <FeatureList planId="premium" isDark={false} />
 
             {showSelectButton && (
               <motion.button
