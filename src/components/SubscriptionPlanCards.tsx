@@ -1,4 +1,4 @@
-import { Check, Crown, Rocket, Gem, Sparkles } from "lucide-react";
+import { Check, Crown, Rocket, Gem, Sparkles, Minus } from "lucide-react";
 import { motion } from "framer-motion";
 import { SUBSCRIPTION_PLANS, SubscriptionPlanId } from "@/lib/subscriptionPlans";
 import { cn } from "@/lib/utils";
@@ -8,6 +8,86 @@ interface SubscriptionPlanCardsProps {
   onSelectPlan?: (planId: SubscriptionPlanId) => void;
   currentPlan?: SubscriptionPlanId | null;
   showSelectButton?: boolean;
+}
+
+// ── Unified comparison rows (identical across all three cards) ──
+type RowValue = boolean | string | null;
+
+const COMPARISON_ROWS: { label: string; bas: RowValue; pro: RowValue; premium: RowValue }[] = [
+  { label: "Gratis provperiod", bas: "30 dagar", pro: "30 dagar", premium: null },
+  { label: "Uppdrag-dashboard", bas: true, pro: true, premium: true },
+  { label: "Faktureringshjälp", bas: true, pro: true, premium: true },
+  { label: "Prioriterad support", bas: false, pro: true, premium: true },
+  { label: "Dedikerad kontaktperson", bas: false, pro: false, premium: true },
+];
+
+/** Render a comparison value cell — checkmark, dash, or text */
+function ValueCell({ value, isDark }: { value: RowValue; isDark: boolean }) {
+  if (value === true)
+    return <Check className={cn("w-4 h-4 flex-shrink-0", isDark ? "text-white" : "text-black/70")} />;
+  if (value === false || value === null)
+    return <Minus className={cn("w-4 h-4 flex-shrink-0", isDark ? "text-white/20" : "text-black/20")} />;
+  return (
+    <span className={cn("text-sm font-medium", isDark ? "text-white/80" : "text-black/70")}>
+      {value}
+    </span>
+  );
+}
+
+/** The prominent assignment-count highlight at the top of each card */
+function AssignmentHighlight({ count, isDark }: { count: string; isDark: boolean }) {
+  return (
+    <div
+      className={cn(
+        "mb-5 p-4 rounded-xl border text-center",
+        isDark ? "bg-white/[0.06] border-white/[0.1]" : "bg-black/[0.06] border-black/[0.1]"
+      )}
+    >
+      <p
+        className={cn(
+          "text-[10px] uppercase tracking-[0.15em] font-semibold mb-1.5",
+          isDark ? "text-white/50" : "text-black/50"
+        )}
+      >
+        Uppdrag per månad
+      </p>
+      <p
+        className={cn(
+          "text-3xl font-bold tracking-tight leading-none",
+          isDark ? "text-white" : "text-black"
+        )}
+      >
+        {count}
+      </p>
+    </div>
+  );
+}
+
+/** Comparison rows — identical across all cards for easy row-by-row comparison */
+function ComparisonRows({ planId, isDark }: { planId: SubscriptionPlanId; isDark: boolean }) {
+  return (
+    <ul className="space-y-0 mb-7">
+      {COMPARISON_ROWS.map((row, index) => (
+        <li
+          key={index}
+          className={cn(
+            "flex items-center justify-between gap-3 py-3 min-h-[40px]",
+            index > 0 && (isDark ? "border-t border-white/[0.06]" : "border-t border-black/[0.06]")
+          )}
+        >
+          <span
+            className={cn(
+              "text-sm leading-relaxed",
+              isDark ? "text-white/70" : "text-black/70"
+            )}
+          >
+            {row.label}
+          </span>
+          <ValueCell value={row[planId]} isDark={isDark} />
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 const SubscriptionPlanCards = ({
@@ -62,7 +142,7 @@ const SubscriptionPlanCards = ({
               )}
             </div>
 
-            <div className="mb-6">
+            <div className="mb-5">
               <div className="flex items-baseline gap-1">
                 <span className="text-5xl font-bold text-black tracking-tight">99</span>
                 <span className="text-sm text-black/60 font-medium">kr/månad</span>
@@ -70,18 +150,10 @@ const SubscriptionPlanCards = ({
               <p className="text-[11px] text-black/45 mt-1.5 tracking-wide uppercase">Inkl. 25% moms</p>
             </div>
 
-            <div className="w-full h-px bg-gradient-to-r from-transparent via-black/[0.08] to-transparent mb-5" />
+            <AssignmentHighlight count="3" isDark={false} />
 
-            <ul className="space-y-3 mb-7">
-              {SUBSCRIPTION_PLANS.bas.features.map((feature, index) => (
-                <li key={index} className="flex items-start gap-2.5">
-                  <div className="w-5 h-5 rounded-full bg-black/[0.08] flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <Check className="w-3 h-3 text-black/70" />
-                  </div>
-                  <span className="text-black text-sm font-medium leading-relaxed">{feature}</span>
-                </li>
-              ))}
-            </ul>
+            <ComparisonRows planId="bas" isDark={false} />
+
             {showSelectButton && (
               <motion.button
                 whileHover={{ scale: 1.02 }}
@@ -155,7 +227,7 @@ const SubscriptionPlanCards = ({
               )}
             </div>
 
-            <div className="mb-6">
+            <div className="mb-5">
               <div className="flex items-baseline gap-1">
                 <span className="text-5xl font-bold text-white tracking-tight">149</span>
                 <span className="text-sm text-white/70 font-medium">kr/månad</span>
@@ -163,18 +235,10 @@ const SubscriptionPlanCards = ({
               <p className="text-[11px] text-white/55 mt-1.5 tracking-wide uppercase">Inkl. 25% moms</p>
             </div>
 
-            <div className="w-full h-px bg-gradient-to-r from-transparent via-white/[0.08] to-transparent mb-5" />
+            <AssignmentHighlight count="5" isDark={true} />
 
-            <ul className="space-y-3 mb-7">
-              {SUBSCRIPTION_PLANS.pro.features.map((feature, index) => (
-                <li key={index} className="flex items-start gap-2.5">
-                  <div className="w-4 h-4 rounded-full bg-white/[0.08] flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <Check className="w-2.5 h-2.5 text-white" />
-                  </div>
-                  <span className="text-white/80 text-sm leading-relaxed">{feature}</span>
-                </li>
-              ))}
-            </ul>
+            <ComparisonRows planId="pro" isDark={true} />
+
             {showSelectButton && (
               <motion.button
                 whileHover={{ scale: 1.02 }}
@@ -247,7 +311,7 @@ const SubscriptionPlanCards = ({
               )}
             </div>
 
-            <div className="mb-6">
+            <div className="mb-5">
               <div className="flex items-baseline gap-1">
                 <span className="text-5xl font-bold text-black tracking-tight">249</span>
                 <span className="text-sm text-black/60 font-medium">kr/månad</span>
@@ -255,18 +319,10 @@ const SubscriptionPlanCards = ({
               <p className="text-[11px] text-black/45 mt-1.5 tracking-wide uppercase">Inkl. 25% moms</p>
             </div>
 
-            <div className="w-full h-px bg-gradient-to-r from-transparent via-black/[0.1] to-transparent mb-5" />
+            <AssignmentHighlight count="∞" isDark={false} />
 
-            <ul className="space-y-3 mb-7">
-              {SUBSCRIPTION_PLANS.premium.features.map((feature, index) => (
-                <li key={index} className="flex items-start gap-2.5">
-                  <div className="w-5 h-5 rounded-full bg-black/[0.08] flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <Check className="w-3 h-3 text-black/70" />
-                  </div>
-                  <span className="text-black text-sm font-medium leading-relaxed">{feature}</span>
-                </li>
-              ))}
-            </ul>
+            <ComparisonRows planId="premium" isDark={false} />
+
             {showSelectButton && (
               <motion.button
                 whileHover={{ scale: 1.02 }}
