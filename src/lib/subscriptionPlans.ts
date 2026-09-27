@@ -11,7 +11,6 @@ export const SUBSCRIPTION_PLANS = {
     features: [
       "30 dagars gratis provperiod",
       "Tillgång till uppdrag-dashboard",
-      "Max 3 godkända uppdrag per månad",
       "Faktureringshjälp",
     ],
   },
@@ -26,7 +25,6 @@ export const SUBSCRIPTION_PLANS = {
     features: [
       "30 dagars gratis provperiod",
       "Tillgång till uppdrag-dashboard",
-      "Max 5 godkända uppdrag per månad",
       "Faktureringshjälp",
       "Prioriterad support",
     ],
@@ -40,7 +38,6 @@ export const SUBSCRIPTION_PLANS = {
     monthlyLimit: -1, // Unlimited
     trialDays: 0,
     features: [
-      "Obegränsat antal uppdrag per månad",
       "Prioriterad support",
       "Faktureringshjälp",
       "Dedikerad kontaktperson",
