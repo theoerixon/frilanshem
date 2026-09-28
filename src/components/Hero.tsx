@@ -157,9 +157,9 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut", delay: 0.15 }}
-            className="mt-5 text-[#A1A1A6] text-base md:text-lg font-medium leading-relaxed max-w-lg"
+            className="mt-5 text-[#D5D5DA] text-base md:text-lg font-semibold leading-relaxed tracking-tight max-w-lg"
           >
-            Vi matchar dig med kvalificerade frilansare — helt utan kostnad.
+            Vi matchar dig med frilansare i hela Sverige — helt utan kostnad.
           </motion.p>
           
           <motion.div 
