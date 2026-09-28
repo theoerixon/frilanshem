@@ -1,22 +1,23 @@
+import { lazyWithRetry } from "@/lib/lazyWithRetry";
 import { lazy, Suspense, useEffect, useLayoutEffect } from "react";
 import { Routes, Route, useLocation, Navigate } from "react-router-dom";
 import useSmoothScroll from "@/hooks/useSmoothScroll";
 
 // Lazy load pages
-const Index = lazy(() => import("@/pages/Index"));
-const Terms = lazy(() => import("@/pages/Terms"));
-const PrivacyPolicy = lazy(() => import("@/pages/PrivacyPolicy"));
-const CookiePolicy = lazy(() => import("@/pages/CookiePolicy"));
-const GDPR = lazy(() => import("@/pages/GDPR"));
-const FreelancerAuth = lazy(() => import("@/pages/FreelancerAuth"));
-const Dashboard = lazy(() => import("@/pages/Dashboard"));
-const ForFreelancersPage = lazy(() => import("@/pages/ForFreelancersPage"));
-const AboutUs = lazy(() => import("@/pages/AboutUs"));
-const SubscriptionSuccess = lazy(() => import("@/pages/SubscriptionSuccess"));
-const CompanyInfo = lazy(() => import("@/pages/CompanyInfo"));
-const NotFound = lazy(() => import("@/pages/NotFound"));
-const Logout = lazy(() => import("@/pages/Logout"));
-const VerificationSuccess = lazy(() => import("@/pages/VerificationSuccess"));
+const Index = lazyWithRetry(() => import("@/pages/Index"));
+const Terms = lazyWithRetry(() => import("@/pages/Terms"));
+const PrivacyPolicy = lazyWithRetry(() => import("@/pages/PrivacyPolicy"));
+const CookiePolicy = lazyWithRetry(() => import("@/pages/CookiePolicy"));
+const GDPR = lazyWithRetry(() => import("@/pages/GDPR"));
+const FreelancerAuth = lazyWithRetry(() => import("@/pages/FreelancerAuth"));
+const Dashboard = lazyWithRetry(() => import("@/pages/Dashboard"));
+const ForFreelancersPage = lazyWithRetry(() => import("@/pages/ForFreelancersPage"));
+const AboutUs = lazyWithRetry(() => import("@/pages/AboutUs"));
+const SubscriptionSuccess = lazyWithRetry(() => import("@/pages/SubscriptionSuccess"));
+const CompanyInfo = lazyWithRetry(() => import("@/pages/CompanyInfo"));
+const NotFound = lazyWithRetry(() => import("@/pages/NotFound"));
+const Logout = lazyWithRetry(() => import("@/pages/Logout"));
+const VerificationSuccess = lazyWithRetry(() => import("@/pages/VerificationSuccess"));
 
 // Minimal loading fallback
 const PageLoader = () => (

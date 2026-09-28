@@ -1,3 +1,4 @@
+import { lazyWithRetry } from "@/lib/lazyWithRetry";
 import { useState, lazy, Suspense } from "react";
 import PageTransition from "@/components/PageTransition";
 import Header from "@/components/Header";
@@ -10,11 +11,11 @@ import FreelancerSignupModal from "@/components/FreelancerSignupModal";
 import CustomerPortal from "@/components/CustomerPortal";
 
 // Lazy load below-the-fold components
-const WhyFrilanshem = lazy(() => import("@/components/WhyFrilanshem"));
-const HowItWorks = lazy(() => import("@/components/HowItWorks"));
-const FAQ = lazy(() => import("@/components/FAQ"));
-const Contact = lazy(() => import("@/components/Contact"));
-const StickyCTA = lazy(() => import("@/components/StickyCTA"));
+const WhyFrilanshem = lazyWithRetry(() => import("@/components/WhyFrilanshem"));
+const HowItWorks = lazyWithRetry(() => import("@/components/HowItWorks"));
+const FAQ = lazyWithRetry(() => import("@/components/FAQ"));
+const Contact = lazyWithRetry(() => import("@/components/Contact"));
+const StickyCTA = lazyWithRetry(() => import("@/components/StickyCTA"));
 
 
 

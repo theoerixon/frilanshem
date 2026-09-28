@@ -1,3 +1,4 @@
+import { lazyWithRetry } from "@/lib/lazyWithRetry";
 // Force HMR cache refresh
 import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
@@ -11,7 +12,7 @@ import { HelmetProvider } from "react-helmet-async";
 import AnimatedRoutes from "@/components/AnimatedRoutes";
 import ChunkErrorBoundary from "@/components/ChunkErrorBoundary";
 
-const CookieBanner = lazy(() => import("./components/CookieBanner"));
+const CookieBanner = lazyWithRetry(() => import("./components/CookieBanner"));
 
 const queryClient = new QueryClient();
 
