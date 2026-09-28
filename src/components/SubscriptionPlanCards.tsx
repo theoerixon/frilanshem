@@ -3,6 +3,11 @@ import { motion } from "framer-motion";
 import { SUBSCRIPTION_PLANS, SubscriptionPlanId } from "@/lib/subscriptionPlans";
 import { cn } from "@/lib/utils";
 
+const isTouchViewport =
+  typeof window !== "undefined" &&
+  (window.matchMedia("(max-width: 767px)").matches ||
+    window.matchMedia("(pointer: coarse)").matches);
+
 interface SubscriptionPlanCardsProps {
   selectedPlan?: SubscriptionPlanId;
   onSelectPlan?: (planId: SubscriptionPlanId) => void;
@@ -77,11 +82,11 @@ const SubscriptionPlanCards = ({
 
       {/* ── Standard Plan ── Silver/Platinum tone ── */}
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
+        initial={isTouchViewport ? false : { opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
         className={cn(
-          "relative rounded-2xl p-[1px]",
+          "subscription-plan-card relative rounded-2xl p-[1px]",
           selectedPlan === "bas" ? "ring-2 ring-white/60" : ""
         )}
       >
@@ -95,8 +100,8 @@ const SubscriptionPlanCards = ({
         />
         <div className="relative h-full metal-silver rounded-2xl p-7 overflow-hidden">
           {/* Ambient glow */}
-          <div className="absolute -top-24 -left-24 w-48 h-48 bg-white/[0.06] rounded-full blur-3xl" />
-          <div className="absolute -bottom-16 -right-16 w-32 h-32 bg-white/[0.04] rounded-full blur-3xl" />
+          <div className="subscription-card-ambient absolute -top-24 -left-24 w-48 h-48 bg-white/[0.06] rounded-full blur-3xl" />
+          <div className="subscription-card-ambient absolute -bottom-16 -right-16 w-32 h-32 bg-white/[0.04] rounded-full blur-3xl" />
           {/* Top light line */}
           <div className="absolute top-0 left-[5%] right-[5%] h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
           {/* Bottom reflection */}
@@ -154,11 +159,11 @@ const SubscriptionPlanCards = ({
 
       {/* ── Pro Plan ── Deep Black Premium ── */}
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
+        initial={isTouchViewport ? false : { opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.1 }}
         className={cn(
-          "relative rounded-2xl p-[1px]",
+          "subscription-plan-card relative rounded-2xl p-[1px]",
           selectedPlan === "pro" ? "ring-2 ring-white" : ""
         )}
       >
@@ -172,8 +177,8 @@ const SubscriptionPlanCards = ({
         />
         <div className="relative h-full metal-dark rounded-2xl p-7 overflow-hidden">
           {/* Ambient glows */}
-          <div className="absolute -top-24 -right-24 w-52 h-52 bg-white/[0.03] rounded-full blur-3xl" />
-          <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-white/[0.02] rounded-full blur-3xl" />
+          <div className="subscription-card-ambient absolute -top-24 -right-24 w-52 h-52 bg-white/[0.03] rounded-full blur-3xl" />
+          <div className="subscription-card-ambient absolute -bottom-20 -left-20 w-40 h-40 bg-white/[0.02] rounded-full blur-3xl" />
           {/* Top light line */}
           <div className="absolute top-0 left-[5%] right-[5%] h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
           {/* Bottom reflection */}
@@ -237,11 +242,11 @@ const SubscriptionPlanCards = ({
 
       {/* ── Premium Plan ── Golden Exclusive ── */}
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
+        initial={isTouchViewport ? false : { opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.2 }}
         className={cn(
-          "relative rounded-2xl p-[1px]",
+          "subscription-plan-card relative rounded-2xl p-[1px]",
           selectedPlan === "premium" ? "ring-2 ring-[#C9A84C]/60" : ""
         )}
       >
@@ -255,9 +260,9 @@ const SubscriptionPlanCards = ({
         />
         <div className="relative h-full metal-gold rounded-2xl p-7 overflow-hidden">
           {/* Golden ambient glows */}
-          <div className="absolute -top-24 -right-24 w-52 h-52 bg-[#C9A84C]/[0.06] rounded-full blur-3xl" />
-          <div className="absolute -bottom-20 -left-20 w-44 h-44 bg-[#C9A84C]/[0.04] rounded-full blur-3xl" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-[#C9A84C]/[0.025] rounded-full blur-3xl" />
+          <div className="subscription-card-ambient absolute -top-24 -right-24 w-52 h-52 bg-[#C9A84C]/[0.06] rounded-full blur-3xl" />
+          <div className="subscription-card-ambient absolute -bottom-20 -left-20 w-44 h-44 bg-[#C9A84C]/[0.04] rounded-full blur-3xl" />
+          <div className="subscription-card-ambient absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-[#C9A84C]/[0.025] rounded-full blur-3xl" />
           {/* Top light line */}
           <div className="absolute top-0 left-[5%] right-[5%] h-px bg-gradient-to-r from-transparent via-[#C9A84C]/50 to-transparent" />
           {/* Bottom reflection */}

@@ -507,3 +507,25 @@ select:focus-visible {
   60% { opacity: 0; }
   100% { transform: translateX(250%) rotate(25deg); opacity: 0; }
 }
+
+/* Mobile Chrome can drop large, continuously composited card layers during
+   momentum scrolling. Keep the metallic surfaces, but render them statically. */
+@media (max-width: 767px), (pointer: coarse) {
+  .subscription-plan-card {
+    transform: none !important;
+    will-change: auto !important;
+  }
+
+  .subscription-plan-card .animate-shimmer-white,
+  .subscription-plan-card .animate-shimmer-gold,
+  .subscription-plan-card .metal-silver::before,
+  .subscription-plan-card .metal-dark::before,
+  .subscription-plan-card .metal-gold::before {
+    animation: none !important;
+    will-change: auto !important;
+  }
+
+  .subscription-plan-card .subscription-card-ambient {
+    display: none;
+  }
+}
