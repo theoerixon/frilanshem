@@ -190,7 +190,6 @@ const FAQ = memo(() => {
         <div className="max-w-4xl mx-auto">
           <SectionHeader
             title="Vanliga frågor"
-            subtitle={<>Hittar du inte svaret du söker? Prata med <span className="font-semibold text-foreground">Frilanshjälparen</span> nere i hörnet!</>}
           />
 
           {/* Category tabs */}
