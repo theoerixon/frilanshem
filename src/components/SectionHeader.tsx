@@ -3,7 +3,7 @@ import TypewriterText from "./TypewriterText";
 
 interface SectionHeaderProps {
   title: string;
-  subtitle: ReactNode;
+  subtitle?: ReactNode;
   className?: string;
 }
 
@@ -17,9 +17,11 @@ const SectionHeader = ({ title, subtitle, className = "" }: SectionHeaderProps) 
           characterDelay={0.04}
         />
       </h2>
-      <p className="mt-6 max-w-2xl mx-auto text-lg md:text-xl text-muted-foreground leading-relaxed font-medium tracking-tight">
-        {subtitle}
-      </p>
+      {subtitle && (
+        <p className="mt-6 max-w-2xl mx-auto text-lg md:text-xl text-muted-foreground leading-relaxed font-medium tracking-tight">
+          {subtitle}
+        </p>
+      )}
     </div>
   );
 };
