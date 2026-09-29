@@ -121,7 +121,7 @@ const ForFreelancersPage = () => {
           </section>
 
           {/* Text Content */}
-          <section className="relative z-10 -mt-36 md:-mt-44 pb-20 md:pb-28">
+          <section className="relative z-10 -mt-36 md:-mt-44 pb-28 md:pb-40">
             <div className="container-custom px-5 md:px-8">
               <div className="max-w-3xl mx-auto text-center">
                 <motion.span
@@ -170,7 +170,7 @@ const ForFreelancersPage = () => {
 
 
           {/* Subscription Plans */}
-          <section className="py-6 md:py-10 bg-[#0F0F10]">
+          <section className="pb-28 md:pb-40 bg-[#0F0F10]">
             <div className="container-custom px-5 md:px-8">
               <motion.div
                 initial={{ opacity: 0, y: 40 }}
@@ -184,10 +184,10 @@ const ForFreelancersPage = () => {
           </section>
 
           {/* Billing Info */}
-          <section className="py-10 md:py-16 bg-[#0F0F10] border-t border-[#2A2A2E]">
+          <section className="py-24 md:py-36 bg-[#0F0F10] border-t border-[#2A2A2E]">
             <div className="container-custom px-5 md:px-8">
               <div className="max-w-2xl mx-auto">
-                <div className="text-center mb-8 md:mb-10">
+                <div className="text-center mb-10 md:mb-14">
                   <motion.h2
                     className="heading-lg text-[#F5F5F7] bg-gradient-to-b from-[#F5F5F7] to-[#BCBCC4] bg-clip-text text-transparent"
                     initial={{ opacity: 0, y: 20 }}
@@ -200,7 +200,7 @@ const ForFreelancersPage = () => {
                 </div>
 
                 <motion.div 
-                  className="bg-gradient-to-b from-[#1C1C1E] to-[#161618] border border-[#2A2A2E] rounded-2xl p-6 md:p-10 mb-8 md:mb-12 text-center shadow-[0_10px_40px_-15px_rgba(0,0,0,0.5)]"
+                  className="bg-gradient-to-b from-[#1C1C1E] to-[#161618] border border-[#2A2A2E] rounded-2xl p-7 md:p-10 text-center shadow-[0_10px_40px_-15px_rgba(0,0,0,0.5)]"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -218,7 +218,7 @@ const ForFreelancersPage = () => {
                   </p>
                 </motion.div>
 
-                <div className="text-center mb-8 md:mb-10">
+                <div className="text-center mt-28 md:mt-40 mb-10 md:mb-14">
                   <motion.h2
                     className="heading-lg text-[#F5F5F7] bg-gradient-to-b from-[#F5F5F7] to-[#BCBCC4] bg-clip-text text-transparent"
                     initial={{ opacity: 0, y: 20 }}
@@ -248,7 +248,7 @@ const ForFreelancersPage = () => {
                 </ul>
 
                 <motion.div
-                  className="mt-12 md:mt-16 text-center"
+                  className="mt-28 md:mt-40 text-center"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
