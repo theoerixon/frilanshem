@@ -1,5 +1,6 @@
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { getAuthUser } from '../_shared/auth.ts'
+import { premiumCodeEmail } from '../_shared/premium-email.ts'
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -198,28 +199,7 @@ Deno.serve(async (req) => {
     }
 
     // Send email via queue
-    const html = `<!DOCTYPE html>
-<html lang="sv">
-<head><meta charset="UTF-8"><title>Verifiera din e-postadress</title></head>
-<body style="background-color:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;margin:0;padding:0;">
-  <div style="max-width:480px;margin:0 auto;padding:40px 32px;">
-    <img src="https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/logo.png" alt="Frilanshem" style="height:40px;margin-bottom:24px;">
-    <h1 style="font-size:22px;font-weight:bold;color:hsl(240,6%,10%);margin:0 0 16px;letter-spacing:-0.02em;">Verifiera din e-postadress</h1>
-    <p style="font-size:15px;color:hsl(240,4%,46%);line-height:1.6;margin:0 0 28px;">
-      Tack för att du registrerade dig hos Frilanshem! Ange koden nedan i appen för att verifiera din e-postadress för <strong>${normalizedEmail}</strong> och komma igång.
-    </p>
-    <div style="font-family:Courier,monospace;font-size:32px;font-weight:bold;color:hsl(240,6%,10%);margin:0 0 24px;letter-spacing:0.2em;text-align:center;padding:16px 0;background-color:#f5f5f5;border-radius:10px;">
-      ${code}
-    </div>
-    <p style="font-size:13px;color:hsl(240,4%,46%);line-height:1.5;margin:0 0 24px;">
-      Koden är giltig i 60 minuter. Om du inte ser något mejl i inkorgen, kontrollera skräpposten eller begär en ny kod direkt i registreringsflödet.
-    </p>
-    <p style="font-size:12px;color:#999999;margin:32px 0 0;">
-      Om du inte skapade ett konto kan du ignorera detta mejl.
-    </p>
-  </div>
-</body>
-</html>`
+    const html = premiumCodeEmail("Verifiera din e-postadress", `Tack för att du registrerade dig hos Frilanshem. Ange koden för att verifiera <strong style="color:#ffffff;">${normalizedEmail}</strong>.`, code, "Koden är giltig i 60 minuter. Om du inte skapade kontot kan du ignorera mejlet.")
 
     const text = `Tack för att du registrerade dig hos Frilanshem!\n\nDin verifieringskod: ${code}\n\nAnge koden i appen för att verifiera din e-postadress för ${normalizedEmail}.\nKoden är giltig i 60 minuter.\n\nOm du inte skapade ett konto kan du ignorera detta mejl.`
 
