@@ -17,12 +17,12 @@ const corsHeaders = {
 }
 
 const EMAIL_SUBJECTS: Record<string, string> = {
-  signup: 'Confirm your email',
-  invite: "You've been invited",
-  magiclink: 'Your login link',
-  recovery: 'Reset your password',
-  email_change: 'Confirm your new email',
-  reauthentication: 'Your verification code',
+  signup: 'Verifiera din e-postadress – Frilanshem',
+  invite: 'Du har blivit inbjuden – Frilanshem',
+  magiclink: 'Din inloggningslänk – Frilanshem',
+  recovery: 'Återställ ditt lösenord – Frilanshem',
+  email_change: 'Bekräfta din nya e-postadress – Frilanshem',
+  reauthentication: 'Din säkerhetskod – Frilanshem',
 }
 
 // Template mapping
@@ -36,7 +36,7 @@ const EMAIL_TEMPLATES: Record<string, React.ComponentType<any>> = {
 }
 
 // Configuration
-const SITE_NAME = "frilanshem"
+const SITE_NAME = "Frilanshem"
 const SENDER_DOMAIN = "notify.frilanshem.se"
 const ROOT_DOMAIN = "frilanshem.se"
 const FROM_DOMAIN = "frilanshem.se" // Domain shown in From address (may be root or sender subdomain)
