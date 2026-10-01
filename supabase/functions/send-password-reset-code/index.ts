@@ -1,4 +1,5 @@
 import { createClient } from 'npm:@supabase/supabase-js@2'
+import { premiumCodeEmail } from '../_shared/premium-email.ts'
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -129,25 +130,7 @@ Deno.serve(async (req) => {
       }
     }
 
-    const html = `<!DOCTYPE html>
-<html lang="sv">
-<head><meta charset="UTF-8"><title>Återställ ditt lösenord</title></head>
-<body style="background-color:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;margin:0;padding:0;">
-  <div style="max-width:480px;margin:0 auto;padding:40px 32px;">
-    <img src="https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/logo.png" alt="Frilanshem" style="height:40px;margin-bottom:24px;">
-    <h1 style="font-size:22px;font-weight:bold;color:hsl(240,6%,10%);margin:0 0 16px;letter-spacing:-0.02em;">Återställ ditt lösenord</h1>
-    <p style="font-size:15px;color:hsl(240,4%,46%);line-height:1.6;margin:0 0 28px;">
-      Vi tog emot en begäran om att återställa lösenordet för <strong>${normalizedEmail}</strong>. Ange koden nedan i appen för att välja ett nytt lösenord.
-    </p>
-    <div style="font-family:Courier,monospace;font-size:32px;font-weight:bold;color:hsl(240,6%,10%);margin:0 0 24px;letter-spacing:0.2em;text-align:center;padding:16px 0;background-color:#f5f5f5;border-radius:10px;">
-      ${code}
-    </div>
-    <p style="font-size:13px;color:hsl(240,4%,46%);line-height:1.5;margin:0 0 24px;">
-      Koden är giltig i 30 minuter. Om du inte begärde en återställning kan du ignorera detta mejl – ditt lösenord ändras inte.
-    </p>
-  </div>
-</body>
-</html>`
+    const html = premiumCodeEmail("Återställ ditt lösenord", `Vi tog emot en begäran om att återställa lösenordet för <strong style="color:#ffffff;">${normalizedEmail}</strong>. Ange koden i appen för att välja ett nytt lösenord.`, code, "Koden är giltig i 30 minuter. Om du inte begärde en återställning kan du ignorera mejlet — ditt lösenord ändras inte.")
 
     const text = `Återställ ditt lösenord\n\nDin verifieringskod: ${code}\n\nAnge koden i appen för att välja ett nytt lösenord för ${normalizedEmail}.\nKoden är giltig i 30 minuter.\n\nOm du inte begärde en återställning kan du ignorera detta mejl.`
 

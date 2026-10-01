@@ -169,7 +169,7 @@ const handler = async (req: Request): Promise<Response> => {
               <tr><td style="background: #0a0a0a; padding: 40px 32px;">
                 <h1 style="font-size: 24px; color: #ffffff; margin: 0 0 8px; font-weight: 700;">Tack för din förfrågan!</h1>
                 <p style="color: #a0a0a0; font-size: 15px; line-height: 1.7; margin: 0 0 28px;">
-                  Hej <strong style="color: #ffffff;">${safeName}</strong>, vi har mottagit din förfrågan och den är nu synlig för våra kvalitetsgranskade frilansare. Så snart en frilansare accepterar uppdraget får du ett mail med deras kontaktuppgifter direkt.
+                  Hej <strong style="color: #ffffff;">${safeName}</strong>, vi har mottagit din förfrågan och den är nu synlig för frilansare som matchar din förfrågan. Så snart en frilansare accepterar uppdraget får du ett mail med deras kontaktuppgifter direkt.
                 </p>
 
                 <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
