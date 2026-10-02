@@ -27,7 +27,7 @@ const Footer = () => {
         >
           <div className="md:col-span-1">
             <Link to="/" className="flex items-center gap-3" onClick={() => window.scrollTo({ top: 0, behavior: 'instant' })}>
-              <img src={logo} alt="Frilanshem – hitta kvalitetsgranskade frilansare i Sverige" className="h-10 w-10 object-contain" width={40} height={40} loading="lazy" />
+              <img src={logo} alt="Frilanshem – hitta frilansare i Sverige" className="h-10 w-10 object-contain" width={40} height={40} loading="lazy" />
               <span className="text-xl font-semibold text-foreground">Frilanshem</span>
             </Link>
             <p className="text-sm text-muted-foreground font-medium mt-4 max-w-xs leading-relaxed">

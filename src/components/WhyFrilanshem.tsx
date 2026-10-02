@@ -26,7 +26,7 @@ const WhyFrilanshem = () => {
               Att hitta rätt frilansare tar tid – oavsett om du driver företag eller är privatperson. Ändlösa sökningar, osäkra avtal och onödig väntan stjäl fokus från det som faktiskt betyder något.
             </p>
             <p>
-              <span className="text-foreground font-semibold">Frilanshem</span> samlar allt på ett ställe. Du beskriver ditt behov, vi matchar dig med kvalitetsgranskade frilansare som har rätt kompetens för just ditt uppdrag. Snabbt, tryggt och professionellt.
+              <span className="text-foreground font-semibold">Frilanshem</span> samlar allt på ett ställe. Du beskriver ditt behov, vi matchar dig med frilansare som har rätt kompetens för just ditt uppdrag. Snabbt, tryggt och professionellt.
             </p>
             <p>
               Med tydliga avtal, säker betalning och stöd i varje steg ser vi till att samarbetet fungerar – för båda parter.
