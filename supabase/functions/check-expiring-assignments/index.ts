@@ -3,7 +3,6 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { premiumEmail } from "../_shared/premium-email.ts";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
-const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/logo.png";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -29,14 +28,12 @@ function generateToken(): string {
   return result;
 }
 
-function emailShell(inner: string): string {
-  return premiumEmail("Uppdatering om ditt uppdrag", "", inner);
+function emailShell(title: string, subtitle: string, inner: string): string {
+  return premiumEmail(title, subtitle, inner);
 }
 
 function buildExpirationEmail(assignment: any): string {
-  return emailShell(`
-    <tr><td style="background: #0f0f10; padding: 40px 32px;">
-      <h1 style="font-size: 23px; color: #f5f5f7; margin: 0 0 16px; font-weight: 700; line-height: 1.3;">Ditt uppdrag har avslutats</h1>
+  return emailShell("Ditt uppdrag har avslutats", "Uppdraget är inte längre aktivt på Frilanshem.", `
       <p style="color: #c7c7cc; font-size: 15px; line-height: 1.7; margin: 0 0 18px;">
         Uppdraget <strong style="color: #f5f5f7;">"${escapeHtml(assignment.title)}"</strong> har tagits bort eftersom ingen bekräftelse mottogs inom tidsfristen.
       </p>
@@ -46,16 +43,11 @@ function buildExpirationEmail(assignment: any): string {
       <div style="text-align: center;">
         <a href="https://frilanshem.se" style="display: inline-block; background: #ffffff; color: #000000; padding: 15px 34px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 15px;">Skapa nytt uppdrag →</a>
       </div>
-    </td></tr>
   `);
 }
 
 function buildWarningEmail(assignment: any, confirmUrl: string): string {
-  return emailShell(`
-    <tr><td style="background: #0f0f10; padding: 40px 32px;">
-      <h1 style="font-size: 23px; color: #f5f5f7; margin: 0 0 8px; font-weight: 700; line-height: 1.3;">Ditt uppdrag går snart ut</h1>
-      <p style="color: #9a9a9f; font-size: 13px; margin: 0 0 26px; letter-spacing: 0.3px;">Förläng med ett klick — 30 dagar till</p>
-
+  return emailShell("Ditt uppdrag går snart ut", "Förläng med ett klick — 30 dagar till.", `
       <!-- Assignment card -->
       <table width="100%" cellpadding="0" cellspacing="0" style="background: #1c1c1e; border: 1px solid #38383a; border-radius: 14px; margin-bottom: 26px;">
         <tr><td style="padding: 24px 24px 22px;">
@@ -77,7 +69,6 @@ function buildWarningEmail(assignment: any, confirmUrl: string): string {
         Om du redan har hittat en frilansare kan du ignorera detta mejl.<br/>
         Uppdraget tas bort automatiskt om 3 dagar.
       </p>
-    </td></tr>
   `);
 }
 

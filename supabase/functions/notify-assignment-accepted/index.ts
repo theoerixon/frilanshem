@@ -23,8 +23,6 @@ function escapeHtml(text: string): string {
     .replace(/'/g, "&#039;");
 }
 
-const LOGO_URL = "https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/logo.png";
-
 const wrap = (title: string, body: string) => premiumEmail(title, "", body);
 
 const contactCard = (label: string, name: string, email: string, phone: string | null) => `
