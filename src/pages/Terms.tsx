@@ -23,7 +23,7 @@ const Terms = () => {
           </Link>
 
           <h1 className="heading-1 mb-4">Allmänna villkor för Frilanshem</h1>
-          <p className="text-muted-foreground mb-12">Senast uppdaterad: 2026-05-31</p>
+          <p className="text-muted-foreground mb-12">Senast uppdaterad: 2026-10-02</p>
 
           <div className="prose prose-lg max-w-none space-y-10">
             <section>
@@ -94,6 +94,20 @@ const Terms = () => {
                 Frilansare som tar uppdrag via Frilanshem ansvarar själva för att inneha F-skatt eller motsvarande, samt för fakturering, skatt, sociala avgifter och försäkringar gentemot uppdragsgivare i enlighet med svensk lag.
               </p>
             </section>
+
+            <section>
+              <h2 className="heading-3 mb-4">6a. Ångerrätt och uppsägning av prenumeration</h2>
+              <p className="body-text text-muted-foreground mb-4">
+                Om du tecknar prenumeration som konsument har du enligt lagen (2005:59) om distansavtal och avtal utanför affärslokaler 14 dagars ångerrätt från den dag avtalet ingicks. Genom att påbörja prenumerationen samtycker du till att tjänsten levereras omedelbart. Utnyttjar du ångerrätten inom 14 dagar har Frilanshem rätt att behålla ett belopp som motsvarar den del av tjänsten som redan har tillhandahållits.
+              </p>
+              <p className="body-text text-muted-foreground mb-4">
+                Ångerrätten utövas genom att kontakta <a href="mailto:support@frilanshem.se" className="text-primary hover:underline">support@frilanshem.se</a> med ett tydligt meddelande om att du vill frånträda avtalet. Vid provperiod debiteras ingen avgift om prenumerationen sägs upp innan provperioden löper ut.
+              </p>
+              <p className="body-text text-muted-foreground">
+                Prenumerationen kan när som helst sägas upp i kontot och upphör då vid slutet av innevarande betalperiod. Ångerrätten gäller inte för frilansare som tecknar prenumeration i egenskap av näringsidkare.
+              </p>
+            </section>
+
 
             <section>
               <h2 className="heading-3 mb-4">7. Immateriella rättigheter</h2>

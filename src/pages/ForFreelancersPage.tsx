@@ -15,7 +15,7 @@ import freelancerHeroVideo from "@/assets/freelancer-hero-video-new.mp4";
 import freelancerHeroVideoWebm from "@/assets/freelancer-hero-video.webm";
 
 const benefits = [
-  "Bli en del av ett nätverk med kvalitetsgranskade frilansare",
+  "Bli en del av ett nätverk med frilansare",
   "Få uppdrag som matchar din kompetens och erfarenhet",
   "Fokusera på det du är bäst på – vi sköter resten",
   "Bygg långsiktiga relationer med återkommande kunder",
