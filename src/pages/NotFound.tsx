@@ -7,7 +7,7 @@ const NotFound = () => {
     <PageTransition>
       <SEO
         title="Sidan hittades inte"
-        description="Sidan du letar efter finns inte. Gå tillbaka till Frilanshems startsida för att hitta kvalitetsgranskade frilansare."
+        description="Sidan du letar efter finns inte. Gå tillbaka till Frilanshems startsida för att hitta frilansare."
         noindex
       />
       <div className="flex min-h-screen items-center justify-center bg-[#0F0F10]">

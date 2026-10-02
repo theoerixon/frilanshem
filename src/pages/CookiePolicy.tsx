@@ -23,7 +23,7 @@ const CookiePolicy = () => {
           </Link>
 
           <h1 className="heading-1 mb-4">Cookiepolicy</h1>
-          <p className="text-muted-foreground mb-12">Senast uppdaterad: 2026-05-31</p>
+          <p className="text-muted-foreground mb-12">Senast uppdaterad: 2026-10-02</p>
 
           <div className="prose prose-lg max-w-none space-y-10">
             <section>
@@ -76,12 +76,15 @@ const CookiePolicy = () => {
             <section>
               <h2 className="heading-3 mb-4">4. Cookies från tredje part</h2>
               <p className="body-text text-muted-foreground mb-4">
-                Vi kan använda tjänster från tredje part som också sätter cookies. Dessa inkluderar:
+                Frilanshem använder i dagsläget inga analys- eller marknadsföringscookies från tredje part. Vissa nödvändiga tjänster kan lagra data i din webbläsare för att fungera:
               </p>
               <ul className="list-disc list-inside space-y-2 text-muted-foreground body-text">
-                <li><strong>Google Analytics:</strong> För att analysera webbplatstrafik och användarbeteende</li>
-                <li><strong>Sociala medier:</strong> För delningsfunktioner och inbäddad innehåll</li>
+                <li><strong>Inloggning:</strong> För att hålla dig inloggad på ditt konto</li>
+                <li><strong>Stripe:</strong> För säker betalning och bedrägeriskydd vid prenumeration</li>
               </ul>
+              <p className="body-text text-muted-foreground mt-4">
+                Om vi i framtiden inför analys- eller marknadsföringsverktyg aktiveras de endast efter ditt samtycke, och denna policy uppdateras.
+              </p>
             </section>
 
             <section>

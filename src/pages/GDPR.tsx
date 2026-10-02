@@ -23,7 +23,7 @@ const GDPR = () => {
           </Link>
 
           <h1 className="heading-1 mb-4">GDPR – Dataskyddsförordningen</h1>
-          <p className="text-muted-foreground mb-12">Senast uppdaterad: 2026-05-31</p>
+          <p className="text-muted-foreground mb-12">Senast uppdaterad: 2026-10-02</p>
 
           <div className="prose prose-lg max-w-none space-y-10">
             <section>

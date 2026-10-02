@@ -104,7 +104,7 @@ const AboutUs = () => {
       <div className="min-h-screen bg-[#0F0F10]">
         <SEO
           title="Om oss – Frilanshem"
-          description="Frilanshem kopplar ihop företag och privatpersoner med kvalitetsgranskade frilansare i Sverige. Läs om vår vision och kärnvärden."
+          description="Frilanshem kopplar ihop företag och privatpersoner med frilansare i Sverige. Läs om vår vision och kärnvärden."
           canonical="/om-oss"
         />
         <Header
