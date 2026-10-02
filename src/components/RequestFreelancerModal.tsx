@@ -459,7 +459,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
           <Clock className="w-5 h-5 text-[#F5F5F7] mt-0.5 flex-shrink-0" />
           <div className="min-w-0">
             <p className="font-medium text-sm text-[#F5F5F7]">Vad händer nu?</p>
-            <p className="text-sm text-[#A1A1A6]">Du får ett mejl när en frilansare godkänner ditt uppdrag. Vi återkommer inom 24 timmar med förslag på matchande frilansare.</p>
+            <p className="text-sm text-[#A1A1A6]">Du får ett mejl så snart en frilansare godkänner ditt uppdrag.</p>
           </div>
         </div>
       </motion.div>
