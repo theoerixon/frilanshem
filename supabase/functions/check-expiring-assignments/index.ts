@@ -173,7 +173,7 @@ serve(async (req) => {
         }
 
         if (RESEND_API_KEY && assignment.contact_email) {
-          const confirmUrl = `${Deno.env.get("SUPABASE_URL")}/functions/v1/confirm-assignment?token=${token}`;
+          const confirmUrl = `https://frilanshem.se/uppdrag/forlang?token=${token}`;
 
           try {
             await fetch("https://api.resend.com/emails", {
