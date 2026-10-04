@@ -9,6 +9,7 @@ const Terms = lazyWithRetry(() => import("@/pages/Terms"));
 const PrivacyPolicy = lazyWithRetry(() => import("@/pages/PrivacyPolicy"));
 const CookiePolicy = lazyWithRetry(() => import("@/pages/CookiePolicy"));
 const GDPR = lazyWithRetry(() => import("@/pages/GDPR"));
+const ExtendAssignment = lazyWithRetry(() => import("@/pages/ExtendAssignment"));
 const FreelancerAuth = lazyWithRetry(() => import("@/pages/FreelancerAuth"));
 const Dashboard = lazyWithRetry(() => import("@/pages/Dashboard"));
 const ForFreelancersPage = lazyWithRetry(() => import("@/pages/ForFreelancersPage"));
@@ -69,6 +70,7 @@ export default function AnimatedRoutes() {
         <Route path="/verifierad" element={<VerificationSuccess />} />
         <Route path="/kontakt" element={<Navigate to="/#kontakt" replace />} />
 
+        <Route path="/uppdrag/forlang" element={<ExtendAssignment />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Suspense>
