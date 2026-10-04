@@ -8,6 +8,13 @@
       "when": 1790256561661,
       "tag": "0000_catalog_and_b2b",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1791104756567,
+      "tag": "0001_migration",
+      "breakpoints": true
     }
   ]
 }

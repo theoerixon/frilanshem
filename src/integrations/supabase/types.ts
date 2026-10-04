@@ -1483,6 +1483,7 @@ export type Database = {
         Args: { payload: Json; queue_name: string }
         Returns: number
       }
+      extend_assignment_by_token: { Args: { _token: string }; Returns: Json }
       generate_conversation_code: { Args: never; Returns: string }
       get_conversation_by_code: {
         Args: { p_code: string }
