@@ -1,7 +1,7 @@
 {
   "name": "Frilanshem",
   "short_name": "Frilanshem",
-  "description": "Frilanshem kopplar ihop företag och privatpersoner med kvalitetsgranskade frilansare i Sverige.",
+  "description": "Frilanshem kopplar ihop företag och privatpersoner med frilansare i Sverige.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
