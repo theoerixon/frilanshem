@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import { premiumEmail } from "../_shared/premium-email.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.2";
 import { signUnsubscribe } from "../_shared/auth.ts";
 
@@ -52,29 +53,17 @@ function buildEmailHtml(firstName: string, bodyText: string, userId: string, uns
   const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/logo.png";
 
   return `
-    <!DOCTYPE html>
-    <html>
-    <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
-    <body style="margin: 0; padding: 0; background-color: #000000; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-      <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #000000; padding: 40px 16px;">
-        <tr><td align="center">
-          <table width="560" cellpadding="0" cellspacing="0" style="max-width: 560px; width: 100%;">
-            <tr><td style="background: #000000; border-radius: 16px 16px 0 0; padding: 40px 32px; text-align: center; border-bottom: 1px solid #222;">
-              <img src="${logoUrl}" alt="Frilanshem" style="height: 48px; margin-bottom: 12px;" />
-              <p style="color: #ffffff; font-size: 16px; font-weight: 700; margin: 0 0 8px;">Frilanshem</p>
-              <p style="color: #999999; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; margin: 0; font-weight: 500;">Din väg till rätt frilansare</p>
-            </td></tr>
-            <tr><td style="background: #0a0a0a; padding: 40px 32px;">
+    ${premiumEmail("", "", `
               <h1 style="font-size: 24px; color: #ffffff; margin: 0 0 8px; font-weight: 700;">Hej ${firstName}! 👋</h1>
-              <p style="color: #a0a0a0; font-size: 15px; line-height: 1.7; margin: 0 0 28px;">
+              <p style="color: #b8b8bd; font-size: 15px; line-height: 1.7; margin: 0 0 28px;">
                 ${bodyText}
               </p>
-              <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
-                <p style="margin: 0 0 4px; color: #888888; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Våra abonnemang</p>
+              <div style="background: #1c1c1e; border: 1px solid #38383a; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
+                <p style="margin: 0 0 4px; color: #8e8e93; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Våra abonnemang</p>
                 <table cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 12px;">
-                  <tr><td style="padding: 8px 0; color: #a0a0a0; font-size: 14px;"><strong style="color:#fff;">Standard</strong> – Perfekt för att komma igång, upp till 3 uppdrag/månad</td></tr>
-                  <tr><td style="padding: 8px 0; color: #a0a0a0; font-size: 14px;"><strong style="color:#fff;">Pro</strong> – Fler uppdrag och utökade funktioner</td></tr>
-                  <tr><td style="padding: 8px 0; color: #a0a0a0; font-size: 14px;"><strong style="color:#fff;">Premium</strong> – Obegränsat antal uppdrag och prioriterad support</td></tr>
+                  <tr><td style="padding: 8px 0; color: #b8b8bd; font-size: 14px;"><strong style="color:#fff;">Standard</strong> – Perfekt för att komma igång, upp till 3 uppdrag/månad</td></tr>
+                  <tr><td style="padding: 8px 0; color: #b8b8bd; font-size: 14px;"><strong style="color:#fff;">Pro</strong> – Fler uppdrag och utökade funktioner</td></tr>
+                  <tr><td style="padding: 8px 0; color: #b8b8bd; font-size: 14px;"><strong style="color:#fff;">Premium</strong> – Obegränsat antal uppdrag och prioriterad support</td></tr>
                 </table>
               </div>
               <div style="text-align: center; margin-bottom: 24px;">
@@ -83,17 +72,7 @@ function buildEmailHtml(firstName: string, bodyText: string, userId: string, uns
               <p style="color: #666666; font-size: 13px; line-height: 1.6; margin: 0; text-align: center;">
                 Missa inte chansen att börja ta emot uppdrag!
               </p>
-            </td></tr>
-            <tr><td style="background: #000000; border-radius: 0 0 16px 16px; padding: 24px 32px; text-align: center; border-top: 1px solid #222;">
-              <p style="margin: 0 0 4px; color: #ffffff; font-size: 14px; font-weight: 600;">Frilanshem</p>
-              <p style="margin: 0 0 12px; color: #666666; font-size: 12px; letter-spacing: 1px; text-transform: uppercase;">Din väg till rätt frilansare</p>
-              <a href="${unsubscribeUrl}" style="color: #555555; font-size: 11px; text-decoration: underline;">Avregistrera dig från påminnelsemail</a>
-            </td></tr>
-          </table>
-        </td></tr>
-      </table>
-    </body>
-    </html>
+            <p style="margin:24px 0 0;text-align:center;"><a href="${unsubscribeUrl}" style="color:#6e6e73;font-size:11px;text-decoration:underline;">Avregistrera dig från påminnelsemejl</a></p>`)}
   `;
 }
 
