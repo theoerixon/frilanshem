@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import { premiumEmail } from "../_shared/premium-email.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
@@ -154,62 +155,41 @@ const handler = async (req: Request): Promise<Response> => {
     const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/logo.png";
 
     const emailHtml = `
-      <!DOCTYPE html>
-      <html>
-      <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
-      <body style="margin: 0; padding: 0; background-color: #000000; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-        <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #000000; padding: 40px 16px;">
-          <tr><td align="center">
-            <table width="560" cellpadding="0" cellspacing="0" style="max-width: 560px; width: 100%;">
-              <tr><td style="background: #000000; border-radius: 16px 16px 0 0; padding: 40px 32px; text-align: center; border-bottom: 1px solid #222;">
-                <img src="${logoUrl}" alt="Frilanshem" style="height: 48px; margin-bottom: 12px;" />
-                <p style="color: #ffffff; font-size: 16px; font-weight: 700; margin: 0 0 8px;">Frilanshem</p>
-                <p style="color: #999999; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; margin: 0; font-weight: 500;">Din väg till rätt frilansare</p>
-              </td></tr>
-              <tr><td style="background: #0a0a0a; padding: 40px 32px;">
+      ${premiumEmail("", "", `
                 <h1 style="font-size: 24px; color: #ffffff; margin: 0 0 8px; font-weight: 700;">Tack för din förfrågan!</h1>
-                <p style="color: #a0a0a0; font-size: 15px; line-height: 1.7; margin: 0 0 28px;">
+                <p style="color: #b8b8bd; font-size: 15px; line-height: 1.7; margin: 0 0 28px;">
                   Hej <strong style="color: #ffffff;">${safeName}</strong>, vi har mottagit din förfrågan och den är nu synlig för frilansare som matchar din förfrågan. Så snart en frilansare accepterar uppdraget får du ett mail med deras kontaktuppgifter direkt.
                 </p>
 
-                <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
-                  <p style="margin: 0 0 16px; color: #888888; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600;">Din förfrågan</p>
+                <div style="background: #1c1c1e; border: 1px solid #38383a; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
+                  <p style="margin: 0 0 16px; color: #8e8e93; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600;">Din förfrågan</p>
                   <table cellpadding="0" cellspacing="0" style="width: 100%;">
-                    <tr><td style="padding: 8px 0; color: #888888; font-size: 14px; width: 110px; vertical-align: top;">Uppdrag</td><td style="padding: 8px 0; color: #ffffff; font-size: 14px; font-weight: 600;">${safeTitle}</td></tr>
-                    <tr><td style="padding: 8px 0; color: #888888; font-size: 14px; vertical-align: top;">Kategori</td><td style="padding: 8px 0; color: #e5e5e5; font-size: 14px;">${escapeHtml(categoryLabel)}</td></tr>
-                    <tr><td style="padding: 8px 0; color: #888888; font-size: 14px; vertical-align: top;">Budget</td><td style="padding: 8px 0; color: #e5e5e5; font-size: 14px;">${escapeHtml(budgetLabel)}</td></tr>
-                    <tr><td style="padding: 8px 0; color: #888888; font-size: 14px; vertical-align: top;">Tidsram</td><td style="padding: 8px 0; color: #e5e5e5; font-size: 14px;">${escapeHtml(timelineLabel)}</td></tr>
-                    <tr><td style="padding: 12px 0 4px; color: #888888; font-size: 14px; vertical-align: top;" colspan="2">
-                      <div style="border-top: 1px solid #2a2a2a; padding-top: 14px;">
-                        <p style="margin: 0 0 8px; color: #888888; font-size: 12px; text-transform: uppercase; letter-spacing: 1px;">Beskrivning</p>
+                    <tr><td style="padding: 8px 0; color: #8e8e93; font-size: 14px; width: 110px; vertical-align: top;">Uppdrag</td><td style="padding: 8px 0; color: #ffffff; font-size: 14px; font-weight: 600;">${safeTitle}</td></tr>
+                    <tr><td style="padding: 8px 0; color: #8e8e93; font-size: 14px; vertical-align: top;">Kategori</td><td style="padding: 8px 0; color: #e5e5e5; font-size: 14px;">${escapeHtml(categoryLabel)}</td></tr>
+                    <tr><td style="padding: 8px 0; color: #8e8e93; font-size: 14px; vertical-align: top;">Budget</td><td style="padding: 8px 0; color: #e5e5e5; font-size: 14px;">${escapeHtml(budgetLabel)}</td></tr>
+                    <tr><td style="padding: 8px 0; color: #8e8e93; font-size: 14px; vertical-align: top;">Tidsram</td><td style="padding: 8px 0; color: #e5e5e5; font-size: 14px;">${escapeHtml(timelineLabel)}</td></tr>
+                    <tr><td style="padding: 12px 0 4px; color: #8e8e93; font-size: 14px; vertical-align: top;" colspan="2">
+                      <div style="border-top: 1px solid #38383a; padding-top: 14px;">
+                        <p style="margin: 0 0 8px; color: #8e8e93; font-size: 12px; text-transform: uppercase; letter-spacing: 1px;">Beskrivning</p>
                         <p style="margin: 0; color: #e5e5e5; font-size: 14px; line-height: 1.6; white-space: pre-wrap;">${safeDescription}</p>
                       </div>
                     </td></tr>
                   </table>
                 </div>
 
-                <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 22px; margin-bottom: 28px;">
+                <div style="background: #1c1c1e; border: 1px solid #38383a; border-radius: 12px; padding: 22px; margin-bottom: 28px;">
                   <p style="margin: 0 0 14px; color: #ffffff; font-size: 15px; font-weight: 600;">Vad händer nu?</p>
                   <table cellpadding="0" cellspacing="0" style="width: 100%;">
-                    <tr><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px; line-height: 1.6;">1. Din förfrågan visas för matchande frilansare i vårt nätverk.</td></tr>
-                    <tr><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px; line-height: 1.6;">2. När en frilansare accepterar får du ett mail med deras kontaktuppgifter.</td></tr>
-                    <tr><td style="padding: 6px 0; color: #a0a0a0; font-size: 14px; line-height: 1.6;">3. Ni kontaktar varandra direkt och kommer överens om upplägget.</td></tr>
+                    <tr><td style="padding: 6px 0; color: #b8b8bd; font-size: 14px; line-height: 1.6;">1. Din förfrågan visas för matchande frilansare i vårt nätverk.</td></tr>
+                    <tr><td style="padding: 6px 0; color: #b8b8bd; font-size: 14px; line-height: 1.6;">2. När en frilansare accepterar får du ett mail med deras kontaktuppgifter.</td></tr>
+                    <tr><td style="padding: 6px 0; color: #b8b8bd; font-size: 14px; line-height: 1.6;">3. Ni kontaktar varandra direkt och kommer överens om upplägget.</td></tr>
                   </table>
                 </div>
 
                 <div style="text-align: center;">
                   <a href="https://frilanshem.se" style="display: inline-block; background: #ffffff; color: #000000; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px;">Besök Frilanshem →</a>
                 </div>
-              </td></tr>
-              <tr><td style="background: #000000; border-radius: 0 0 16px 16px; padding: 24px 32px; text-align: center; border-top: 1px solid #222;">
-                <p style="margin: 0 0 4px; color: #ffffff; font-size: 14px; font-weight: 600;">Frilanshem</p>
-                <p style="margin: 0; color: #666666; font-size: 12px; letter-spacing: 1px; text-transform: uppercase;">Din väg till rätt frilansare</p>
-              </td></tr>
-            </table>
-          </td></tr>
-        </table>
-      </body>
-      </html>
+              `)}
     `;
 
     if (!RESEND_API_KEY) {

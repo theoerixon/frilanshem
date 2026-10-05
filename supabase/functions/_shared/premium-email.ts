@@ -12,7 +12,7 @@ export function premiumEmail(title: string, subtitle: string, content: string): 
 <p style="margin:0 0 5px;color:#f5f5f7;font-size:17px;font-weight:750;line-height:1.3;">Frilanshem</p>
 <p style="margin:0;color:#8e8e93;font-size:11px;line-height:1.4;letter-spacing:1.4px;text-transform:uppercase;">Din väg till rätt frilansare</p></td></tr>
 <tr><td style="padding:36px 28px 32px;background:#0f0f10;">
-<h1 style="margin:0 0 10px;color:#f5f5f7;font-size:25px;line-height:1.25;font-weight:750;letter-spacing:0;">${title}</h1>
+${title ? `<h1 style="margin:0 0 10px;color:#f5f5f7;font-size:25px;line-height:1.25;font-weight:750;letter-spacing:0;">${title}</h1>` : ''}
 ${subtitle ? `<p style="margin:0 0 28px;color:#b8b8bd;font-size:15px;line-height:1.7;">${subtitle}</p>` : ''}
 ${content}</td></tr>
 <tr><td style="padding:23px 28px;text-align:center;border-top:1px solid #2c2c2e;background:#090909;">

@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import { premiumEmail } from "../_shared/premium-email.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { Resend } from "npm:resend@2.0.0";
 
@@ -96,40 +97,19 @@ serve(async (req) => {
             to: [adminEmail],
             subject: `Nytt kontaktformulär: ${subject}`,
             html: `
-              <!DOCTYPE html>
-              <html>
-              <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
-              <body style="margin: 0; padding: 0; background-color: #000000; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #000000; padding: 40px 16px;">
-                  <tr><td align="center">
-                    <table width="560" cellpadding="0" cellspacing="0" style="max-width: 560px; width: 100%;">
-                      <tr><td style="background: #000000; border-radius: 16px 16px 0 0; padding: 40px 32px; text-align: center; border-bottom: 1px solid #222;">
-                        <img src="${logoUrl}" alt="Frilanshem" style="height: 48px; margin-bottom: 12px;" />
-                        <p style="color: #ffffff; font-size: 16px; font-weight: 700; margin: 0 0 8px;">Frilanshem</p>
-                        <p style="color: #999999; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; margin: 0; font-weight: 500;">Admin-notifiering</p>
-                      </td></tr>
-                      <tr><td style="background: #0a0a0a; padding: 40px 32px;">
+              ${premiumEmail("", "", `
                         <h2 style="font-size: 20px; color: #ffffff; margin: 0 0 24px; font-weight: 700;">Nytt meddelande från kontaktformuläret</h2>
-                        <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 24px; margin-bottom: 16px;">
-                          <p style="margin: 0 0 8px; color: #a0a0a0; font-size: 13px;"><strong style="color: #ffffff;">Namn:</strong> ${safeName}</p>
-                          <p style="margin: 0 0 8px; color: #a0a0a0; font-size: 13px;"><strong style="color: #ffffff;">E-post:</strong> ${safeEmail}</p>
-                          ${safePhone ? `<p style="margin: 0 0 8px; color: #a0a0a0; font-size: 13px;"><strong style="color: #ffffff;">Telefon:</strong> ${safePhone}</p>` : ''}
-                          <p style="margin: 0 0 8px; color: #a0a0a0; font-size: 13px;"><strong style="color: #ffffff;">Ämne:</strong> ${safeSubject}</p>
-                          <div style="border-top: 1px solid #2a2a2a; margin-top: 12px; padding-top: 12px;">
+                        <div style="background: #1c1c1e; border: 1px solid #38383a; border-radius: 12px; padding: 24px; margin-bottom: 16px;">
+                          <p style="margin: 0 0 8px; color: #b8b8bd; font-size: 13px;"><strong style="color: #ffffff;">Namn:</strong> ${safeName}</p>
+                          <p style="margin: 0 0 8px; color: #b8b8bd; font-size: 13px;"><strong style="color: #ffffff;">E-post:</strong> ${safeEmail}</p>
+                          ${safePhone ? `<p style="margin: 0 0 8px; color: #b8b8bd; font-size: 13px;"><strong style="color: #ffffff;">Telefon:</strong> ${safePhone}</p>` : ''}
+                          <p style="margin: 0 0 8px; color: #b8b8bd; font-size: 13px;"><strong style="color: #ffffff;">Ämne:</strong> ${safeSubject}</p>
+                          <div style="border-top: 1px solid #38383a; margin-top: 12px; padding-top: 12px;">
                             <p style="margin: 0 0 4px; color: #ffffff; font-size: 13px; font-weight: 600;">Meddelande:</p>
                             <p style="margin: 0; color: #cccccc; font-size: 14px; line-height: 1.6;">${safeMessage}</p>
                           </div>
                         </div>
-                      </td></tr>
-                      <tr><td style="background: #000000; border-radius: 0 0 16px 16px; padding: 24px 32px; text-align: center; border-top: 1px solid #222;">
-                        <p style="margin: 0 0 4px; color: #ffffff; font-size: 14px; font-weight: 600;">Frilanshem</p>
-                        <p style="margin: 0; color: #666666; font-size: 12px; letter-spacing: 1px; text-transform: uppercase;">Din väg till rätt frilansare</p>
-                      </td></tr>
-                    </table>
-                  </td></tr>
-                </table>
-              </body>
-              </html>
+                      `)}
             `,
           }),
           resend.emails.send({
@@ -137,55 +117,27 @@ serve(async (req) => {
             to: [email],
             subject: "Vi har tagit emot ditt ärende – Frilanshem",
             html: `
-              <!DOCTYPE html>
-              <html>
-              <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
-               <body style="margin: 0; padding: 0; background-color: #000000; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #000000; padding: 40px 16px;">
-                  <tr><td align="center">
-                    <table width="560" cellpadding="0" cellspacing="0" style="max-width: 560px; width: 100%;">
-                      
-                      <!-- Header -->
-                      <tr><td style="background: #000000; border-radius: 16px 16px 0 0; padding: 40px 32px; text-align: center; border-bottom: 1px solid #222;">
-                        <img src="${logoUrl}" alt="Frilanshem" style="height: 48px; margin-bottom: 12px;" />
-                        <p style="color: #ffffff; font-size: 16px; font-weight: 700; margin: 0 0 8px;">Frilanshem</p>
-                        <p style="color: #999999; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; margin: 0; font-weight: 500;">Din väg till rätt frilansare</p>
-                      </td></tr>
-                      
-                      <!-- Body -->
-                      <tr><td style="background: #0a0a0a; padding: 40px 32px;">
+              ${premiumEmail("", "", `
                         <h1 style="font-size: 24px; color: #ffffff; margin: 0 0 8px; font-weight: 700;">Tack, ${safeName}!</h1>
-                        <p style="color: #a0a0a0; font-size: 15px; line-height: 1.7; margin: 0 0 28px;">
+                        <p style="color: #b8b8bd; font-size: 15px; line-height: 1.7; margin: 0 0 28px;">
                           Vi har mottagit ditt meddelande och vårt team arbetar med att hantera ditt ärende. Du kan förvänta dig ett svar inom <strong style="color: #ffffff;">24 timmar</strong> under vardagar.
                         </p>
                         
                         <!-- Ärende-kort -->
-                        <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 24px; margin-bottom: 28px;">
-                          <p style="margin: 0 0 4px; color: #888888; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Ditt ärende</p>
+                        <div style="background: #1c1c1e; border: 1px solid #38383a; border-radius: 12px; padding: 24px; margin-bottom: 28px;">
+                          <p style="margin: 0 0 4px; color: #8e8e93; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Ditt ärende</p>
                           <p style="margin: 0 0 12px; color: #ffffff; font-size: 17px; font-weight: 600;">${safeSubject}</p>
-                          <div style="border-top: 1px solid #2a2a2a; padding-top: 12px;">
+                          <div style="border-top: 1px solid #38383a; padding-top: 12px;">
                             <p style="margin: 0; color: #cccccc; font-size: 14px; line-height: 1.6;">${safeMessage}</p>
                           </div>
                         </div>
                         
                         <!-- CTA -->
-                        <p style="color: #a0a0a0; font-size: 14px; line-height: 1.6; margin: 0;">
+                        <p style="color: #b8b8bd; font-size: 14px; line-height: 1.6; margin: 0;">
                           Har du kompletterande information? Svara gärna direkt på detta mail eller kontakta oss på
                           <a href="mailto:support@frilanshem.se" style="color: #ffffff; font-weight: 600; text-decoration: none;">support@frilanshem.se</a>.
                         </p>
-                      </td></tr>
-                      
-                      <!-- Footer -->
-                      <tr><td style="background: #000000; border-radius: 0 0 16px 16px; padding: 24px 32px; text-align: center; border-top: 1px solid #222;">
-                        <p style="margin: 0 0 4px; color: #ffffff; font-size: 14px; font-weight: 600;">Frilanshem</p>
-                        <p style="margin: 0; color: #666666; font-size: 12px; letter-spacing: 1px; text-transform: uppercase;">Din väg till rätt frilansare</p>
-                      </td></tr>
-                      
-                    </table>
-                  </td></tr>
-                </table>
-              </body>
-              </html>
+                      `)}
             `,
           }),
         ]);
