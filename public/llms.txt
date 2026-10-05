@@ -1,12 +1,12 @@
 # Frilanshem
 
-> Frilanshem är en svensk plattform som kopplar ihop företag och privatpersoner med kvalitetsgranskade frilansare. Snabbt, enkelt och tryggt – helt utan kostnad för uppdragsgivare.
+> Frilanshem är en svensk plattform som kopplar ihop företag och privatpersoner med frilansare. Snabbt, enkelt och tryggt – helt utan kostnad för uppdragsgivare.
 
-Frilanshem fungerar som en förmedlingsplattform mellan uppdragsgivare och frilansare i Sverige. Uppdragsgivare beskriver sitt behov gratis och matchas med relevanta, granskade frilansare. Frilansare betalar en prenumeration (Standard, Pro eller Premium) för att ta emot uppdrag via plattformen.
+Frilanshem fungerar som en förmedlingsplattform mellan uppdragsgivare och frilansare i Sverige. Uppdragsgivare beskriver sitt behov gratis och matchas med relevanta frilansare. Frilansare betalar en prenumeration (Standard, Pro eller Premium) för att ta emot uppdrag via plattformen.
 
 ## Pages
 
-- [Startsida](/): Hitta kvalitetsgranskade frilansare i Sverige.
+- [Startsida](/): Hitta frilansare i Sverige.
 - [För frilansare](/for-frilansare): Information för frilansare som vill ta emot uppdrag via Frilanshem.
 - [Om oss](/om-oss): Om Frilanshem, vår vision och hur plattformen fungerar.
 - [Kontakt](/kontakt): Kontakta Frilanshems support.

@@ -29,7 +29,7 @@ const coreValues = [
   {
     icon: Star,
     title: "Kvalitet utan kompromiss",
-    description: "Bara verifierade proffs som levererar resultat i toppklass"
+    description: "Engagerade frilansare med fokus på att leverera ett bra resultat"
   }
 ];
 
@@ -160,7 +160,7 @@ const AboutUs = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.4 }}
               >
-                Vi skapade Frilanshem med ett enda mål: att du aldrig ska behöva lägga tid på att leta efter rätt frilansare igen. Vi matchar dig med verifierade proffs – snabbt, tryggt och med fokus på att alla parter går ut som vinnare.
+                Vi skapade Frilanshem med ett enda mål: att du aldrig ska behöva lägga tid på att leta efter rätt frilansare igen. Vi matchar dig med rätt kompetens – snabbt, tryggt och med fokus på att alla parter går ut som vinnare.
               </motion.p>
             </div>
           </div>
@@ -204,7 +204,7 @@ const AboutUs = () => {
                     För uppdragsgivare
                   </motion.h2>
                    <p className="text-[#A1A1A6] leading-relaxed">
-                    Slipp timmar av sökande och jämförande. Berätta vad du behöver – vi matchar dig direkt med handplockade, verifierade frilansare som passar just ditt projekt.
+                    Slipp timmar av sökande och jämförande. Berätta vad du behöver – vi matchar dig direkt med frilansare som passar just ditt projekt.
                   </p>
                   <div className="bg-[#1C1C1E] border border-[#2A2A2E] rounded-2xl p-6 space-y-3 max-w-lg mx-auto">
                     <p className="font-medium text-[#F5F5F7]">Så enkelt fungerar det:</p>

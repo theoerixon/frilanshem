@@ -167,7 +167,7 @@ const handler = async (req: Request): Promise<Response> => {
                       <td style="width: 64px; vertical-align: top;">${avatarSection}</td>
                       <td style="padding-left: 16px; vertical-align: top;">
                         <p style="margin: 0 0 4px; color: #ffffff; font-size: 18px; font-weight: 700;">${safeFreelancerName}</p>
-                        <p style="margin: 0; color: #22c55e; font-size: 12px; font-weight: 600;">✓ Verifierad frilansare</p>
+                        <p style="margin: 0; color: #22c55e; font-size: 12px; font-weight: 600;">Registrerad frilansare</p>
                         ${contactParts.length > 0 ? `<p style="margin: 8px 0 0; color: #8e8e93; font-size: 13px;">${contactParts.join(' · ')}</p>` : ''}
                       </td>
                     </tr>
