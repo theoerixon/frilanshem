@@ -23,13 +23,13 @@ const CookiePolicy = () => {
           </Link>
 
           <h1 className="heading-1 mb-4">Cookiepolicy</h1>
-          <p className="text-muted-foreground mb-12">Senast uppdaterad: 2026-10-02</p>
+          <p className="text-muted-foreground mb-12">Senast uppdaterad: 2026-10-06</p>
 
           <div className="prose prose-lg max-w-none space-y-10">
             <section>
               <h2 className="heading-3 mb-4">1. Vad är cookies?</h2>
               <p className="body-text text-muted-foreground">
-                Cookies är små textfiler som lagras på din enhet (dator, surfplatta eller mobiltelefon) när du besöker en webbplats. Cookies används för att webbplatsen ska fungera korrekt, för att förbättra användarupplevelsen och för att samla in statistik om hur webbplatsen används.
+                Cookies är små textfiler som lagras på din enhet (dator, surfplatta eller mobiltelefon) när du besöker en webbplats. Cookies används för att webbplatsen ska fungera korrekt, för att förbättra användarupplevelsen.
               </p>
             </section>
 
@@ -41,8 +41,7 @@ const CookiePolicy = () => {
               <ul className="list-disc list-inside space-y-2 text-muted-foreground body-text">
                 <li><strong>Nödvändiga cookies:</strong> Dessa är nödvändiga för att webbplatsen ska fungera och kan inte stängas av. De sätts vanligtvis som svar på åtgärder du utför, som att logga in eller fylla i formulär.</li>
                 <li><strong>Funktionella cookies:</strong> Dessa gör det möjligt för oss att komma ihåg dina val och inställningar för att ge dig en bättre och mer personlig upplevelse.</li>
-                <li><strong>Analyscookies:</strong> Dessa hjälper oss att förstå hur besökare använder vår webbplats genom att samla in anonym statistik.</li>
-                <li><strong>Marknadsföringscookies:</strong> Dessa kan användas för att visa relevanta annonser och mäta effektiviteten av marknadsföringskampanjer.</li>
+                <li><strong>Statistik och marknadsföring:</strong> Används inte i dagsläget. Skulle sådana cookies införas aktiveras de först efter ditt samtycke.</li>
               </ul>
             </section>
 
@@ -67,7 +66,7 @@ const CookiePolicy = () => {
                 <div>
                   <h3 className="font-semibold text-foreground mb-2">Tredjepartscookies</h3>
                   <p className="body-text text-muted-foreground">
-                    Cookies som sätts av andra tjänster som vi använder, till exempel analysverktyg eller sociala medier-plugins.
+                    Cookies som sätts av andra tjänster som vi använder, i dagsläget endast Stripe vid betalning.
                   </p>
                 </div>
               </div>
