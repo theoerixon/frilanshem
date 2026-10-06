@@ -82,13 +82,13 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="heading-lg text-foreground whitespace-nowrap">
             <TypewriterText 
-              text="Från ansökan till leverans" 
+              text="Från förfrågan till leverans" 
               delay={0.3}
               characterDelay={0.04}
             />
           </h2>
           <p className="mt-6 max-w-2xl mx-auto text-lg md:text-xl text-muted-foreground leading-relaxed font-medium tracking-tight">
-            En enkel och trygg process där du alltid har kontroll. Avtal sker direkt mellan dig och frilansaren.
+            Enkel matchning och full trygghet i fyra steg. Ni har direktkontakt och du godkänner alltid innan betalning.
           </p>
         </div>
 
