@@ -27,7 +27,7 @@ const faqCategories: FAQCategory[] = [
     faqs: [
       {
         question: "Vad är Frilanshem?",
-        answer: "Frilanshem är en SaaS-plattform (Software as a Service) som fungerar som en teknisk förmedlingstjänst. Vi kopplar samman kunder som behöver kompetens med kvalificerade frilansare. Frilanshem är inte en arbetsgivare, bemanningsföretag eller part i avtalet mellan kund och frilansare.",
+        answer: "Frilanshem är en SaaS-plattform (Software as a Service) som fungerar som en teknisk förmedlingstjänst. Vi kopplar samman kunder som behöver kompetens med frilansare. Frilanshem är inte en arbetsgivare, bemanningsföretag eller part i avtalet mellan kund och frilansare.",
       },
       {
         question: "Är Frilanshem en arbetsgivare eller bemanningsföretag?",
@@ -45,7 +45,7 @@ const faqCategories: FAQCategory[] = [
     faqs: [
       {
         question: "Hur skickar jag in ett uppdrag?",
-        answer: "Du beskriver ditt projekt via vårt enkla formulär där du anger vad uppdraget gäller, när det ska utföras och din ungefärliga budget. Uppdraget blir sedan synligt för kvalificerade frilansare, och du får en notifikation när en frilansare accepterar.",
+        answer: "Du beskriver ditt projekt via vårt enkla formulär där du anger vad uppdraget gäller, när det ska utföras och din ungefärliga budget. Uppdraget blir sedan synligt för frilansare inom kategorin, och du får en notifikation när en frilansare accepterar.",
       },
       {
         question: "Hur sker avtal och betalning?",
@@ -89,7 +89,7 @@ const faqCategories: FAQCategory[] = [
     faqs: [
       {
         question: "Behöver jag ha eget företag eller F-skatt för att arbeta som frilansare?",
-        answer: "Nej, du behöver inte ha eget företag eller F-skatt. Du kan använda ett så kallat egenanställningsföretag som hanterar all administration åt dig.",
+        answer: "Du behöver inte ha eget företag, men du måste ha en korrekt faktureringslösning innan du tar uppdrag – antingen F-skatt eller ett separat egenanställningsföretag. Frilanshem fakturerar inte åt dig och är aldrig din arbetsgivare.",
       },
       {
         question: "Vad är ett egenanställningsföretag?",
@@ -105,7 +105,7 @@ const faqCategories: FAQCategory[] = [
       },
       {
         question: "Vilka egenanställningsföretag rekommenderar ni?",
-        answer: "Vi rekommenderar etablerade tjänster som Frilans Finans och Cool Company. Båda erbjuder trygg hantering av fakturering, skatter och försäkringar så att du kan fokusera på ditt arbete.",
+        answer: "Exempel på etablerade tjänster är Frilans Finans och Cool Company. Frilanshem har inget samarbete med dem – du väljer och avtalar själv med valfri leverantör och ansvarar för att lösningen är korrekt.",
       },
     ],
   },
