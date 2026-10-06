@@ -237,13 +237,13 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
           )}
         </div>
       
-        <span className={`text-xs font-semibold uppercase tracking-wider transition-colors duration-300 ${
-          isActive || isCurrent ? "text-foreground/70" : "text-muted-foreground"
+        <span className={`absolute top-6 right-6 md:top-8 md:right-8 h-14 md:h-16 flex items-center text-base md:text-lg font-extrabold uppercase tracking-[0.14em] transition-colors duration-300 ${
+          isActive || isCurrent ? "text-foreground" : "text-foreground/60"
         }`}>
           Steg {index + 1}
         </span>
         
-        <h3 className={`text-lg md:text-xl font-bold mt-2 mb-3 transition-colors duration-300 ${
+        <h3 className={`text-xl md:text-2xl font-bold tracking-tight mb-3 transition-colors duration-300 ${
           isActive || isCurrent ? "text-foreground" : "text-foreground/80"
         }`}>
           {step.title}
