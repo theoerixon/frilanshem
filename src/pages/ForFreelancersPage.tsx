@@ -17,7 +17,7 @@ import freelancerHeroVideoWebm from "@/assets/freelancer-hero-video.webm";
 const benefits = [
   "Bli en del av ett nätverk med frilansare",
   "Få uppdrag som matchar din kompetens och erfarenhet",
-  "Fokusera på det du är bäst på – vi sköter resten",
+  "Fokusera på det du är bäst på – hitta relevanta uppdrag direkt via plattformen",
   "Bygg långsiktiga relationer med återkommande kunder",
 ];
 
@@ -91,7 +91,7 @@ const ForFreelancersPage = () => {
       <div className="min-h-screen bg-[#0F0F10]">
         <SEO
           title="För frilansare – Bli en del av Frilanshem"
-          description="Bygg din karriär som frilansare med Frilanshem. Få tillgång till kvalitetsuppdrag, rättvis ersättning och trygg matchning. 30 dagars gratis provperiod."
+          description="Bygg din karriär som frilansare med Frilanshem. Hitta uppdrag som matchar din kompetens via en strukturerad matchningsplattform. 30 dagars gratis provperiod."
           canonical="/for-frilansare"
         />
         <Header onRequestFreelancer={() => setIsRequestModalOpen(true)} />

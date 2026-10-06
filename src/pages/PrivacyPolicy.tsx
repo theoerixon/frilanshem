@@ -23,7 +23,7 @@ const PrivacyPolicy = () => {
           </Link>
 
           <h1 className="heading-1 mb-4">Integritetspolicy</h1>
-          <p className="text-muted-foreground mb-12">Senast uppdaterad: 2026-10-02</p>
+          <p className="text-muted-foreground mb-12">Senast uppdaterad: 2026-10-06</p>
 
           <div className="prose prose-lg max-w-none space-y-10">
             <section>
@@ -65,8 +65,8 @@ const PrivacyPolicy = () => {
               </p>
               <ul className="list-disc list-inside space-y-2 text-muted-foreground body-text">
                 <li>Direkt från dig när du registrerar dig eller fyller i formulär</li>
-                <li>Automatiskt via cookies och liknande tekniker</li>
-                <li>Från tredje part (t.ex. sociala medier vid inloggning)</li>
+                <li>Automatiskt via nödvändiga cookies och lokal lagring för inloggning</li>
+                <li>Från vår betalleverantör Stripe i samband med prenumeration</li>
               </ul>
             </section>
 
@@ -101,7 +101,7 @@ const PrivacyPolicy = () => {
             <section>
               <h2 className="heading-3 mb-4">7. Lagring och säkerhet</h2>
               <p className="body-text text-muted-foreground">
-                Vi lagrar dina personuppgifter så länge det är nödvändigt för att uppfylla de ändamål för vilka de samlades in, eller så länge lagen kräver. Vi använder tekniska och organisatoriska säkerhetsåtgärder för att skydda dina uppgifter mot obehörig åtkomst, förlust eller missbruk.
+                Vi lagrar dina personuppgifter så länge det är nödvändigt för ändamålet: kontouppgifter så länge kontot är aktivt plus 12 månader, kommunikation 24 månader efter senaste aktivitet, bokföringsunderlag 7 år enligt bokföringslagen och tekniska loggar 90 dagar. Vi använder tekniska och organisatoriska säkerhetsåtgärder för att skydda dina uppgifter mot obehörig åtkomst, förlust eller missbruk.
               </p>
             </section>
 
@@ -112,7 +112,7 @@ const PrivacyPolicy = () => {
               </p>
               <ul className="list-disc list-inside space-y-2 text-muted-foreground body-text">
                 <li>Andra användare på plattformen (i enlighet med tjänstens funktion)</li>
-                <li>Tjänsteleverantörer som hjälper oss att driva verksamheten</li>
+                <li>Personuppgiftsbiträden: Lovable Cloud (hosting och databas), Stripe (betalning av prenumerationer) och Lovable Emails/Resend (utskick av e-post)</li>
                 <li>Myndigheter om det krävs enligt lag</li>
               </ul>
               <p className="body-text text-muted-foreground mt-4">
@@ -139,7 +139,7 @@ const PrivacyPolicy = () => {
             <section>
               <h2 className="heading-3 mb-4">10. Cookies</h2>
               <p className="body-text text-muted-foreground">
-                Vi använder cookies för att förbättra din upplevelse på vår webbplats. Du kan hantera dina cookie-inställningar via din webbläsare. Mer information finns i vår Cookiepolicy.
+                Vi använder endast nödvändiga cookies för inloggning och betalning. Du kan hantera dina cookie-inställningar via din webbläsare. Mer information finns i vår Cookiepolicy.
               </p>
             </section>
 

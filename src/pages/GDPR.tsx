@@ -23,7 +23,7 @@ const GDPR = () => {
           </Link>
 
           <h1 className="heading-1 mb-4">GDPR – Dataskyddsförordningen</h1>
-          <p className="text-muted-foreground mb-12">Senast uppdaterad: 2026-10-02</p>
+          <p className="text-muted-foreground mb-12">Senast uppdaterad: 2026-10-06</p>
 
           <div className="prose prose-lg max-w-none space-y-10">
             <section>
@@ -112,7 +112,7 @@ const GDPR = () => {
               <ul className="list-disc list-inside space-y-2 text-muted-foreground body-text">
                 <li><strong>Kontouppgifter:</strong> Så länge kontot är aktivt plus 12 månader</li>
                 <li><strong>Kommunikation:</strong> 24 månader efter senaste aktivitet</li>
-                <li><strong>Avtalsuppgifter:</strong> 10 år enligt bokföringslagen</li>
+                <li><strong>Bokföringsunderlag:</strong> 7 år enligt bokföringslagen</li>
                 <li><strong>Loggar och tekniska data:</strong> 90 dagar</li>
               </ul>
             </section>
@@ -124,7 +124,7 @@ const GDPR = () => {
               </p>
               <ul className="list-disc list-inside space-y-2 text-muted-foreground body-text">
                 <li><strong>Uppdragsgivare/frilansare:</strong> För att möjliggöra matchning och kommunikation</li>
-                <li><strong>Tjänsteleverantörer:</strong> Hosting, e-post och betalningshantering (med personuppgiftsbiträdesavtal)</li>
+                <li><strong>Tjänsteleverantörer:</strong> Lovable Cloud (hosting och databas), Stripe (prenumerationsbetalningar) och Lovable Emails/Resend (e-post), med personuppgiftsbiträdesavtal</li>
                 <li><strong>Myndigheter:</strong> Om lag kräver det</li>
               </ul>
               <p className="body-text text-muted-foreground mt-4">
@@ -156,7 +156,7 @@ const GDPR = () => {
             <section>
               <h2 className="heading-3 mb-4">10. Cookies och spårning</h2>
               <p className="body-text text-muted-foreground">
-                Vi använder cookies för att förbättra användarupplevelsen. För detaljerad information om vilka cookies vi använder och hur du hanterar dem, se vår{" "}
+                Vi använder endast nödvändiga cookies och inga analys- eller marknadsföringscookies. För detaljerad information om vilka cookies vi använder och hur du hanterar dem, se vår{" "}
                 <Link to="/cookiepolicy" className="text-primary hover:underline">
                   Cookiepolicy
                 </Link>

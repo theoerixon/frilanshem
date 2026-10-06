@@ -59,17 +59,43 @@ const Terms = () => {
             </section>
 
             <section>
-              <h2 className="heading-3 mb-4">4. Uppdrag och ansvar</h2>
+              <h2 className="heading-3 mb-4">4. Frilanshems roll</h2>
               <p className="body-text text-muted-foreground mb-4">
-                Uppdragsgivaren ansvarar för att uppdragsbeskrivningen är korrekt och tydlig.
-                Frilansaren ansvarar för att uppdraget utförs fackmannamässigt och enligt överenskommelse.
+                Frilanshem är en digital plattform för matchning mellan uppdragsgivare och frilansare. Frilanshem är inte arbetsgivare åt frilansare, inte bemanningsföretag och normalt inte part i uppdragsavtalet mellan uppdragsgivare och frilansare.
               </p>
-              <p className="body-text text-muted-foreground mb-2">Frilanshem ansvarar inte för:</p>
+              <p className="body-text text-muted-foreground">
+                Frilansaren är en självständig uppdragstagare. Frilanshem bestämmer inte arbetstider, leder inte det dagliga arbetet, kontrollerar inte hur arbetet utförs och garanterar ingen arbetsmängd eller inkomst.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="heading-3 mb-4">4a. Så uppstår ett uppdragsavtal</h2>
               <ul className="list-disc list-inside space-y-2 text-muted-foreground body-text">
-                <li>Utförandet av uppdrag</li>
-                <li>Kvaliteten på levererat arbete</li>
-                <li>Eventuella tvister mellan parterna</li>
+                <li>Uppdragsgivaren skickar en förfrågan via plattformen.</li>
+                <li>En frilansare accepterar uppdraget.</li>
+                <li>Uppdragsgivaren godkänner frilansaren.</li>
+                <li>Först när båda parter har accepterat uppstår ett bindande uppdragsavtal – direkt mellan uppdragsgivaren och frilansaren.</li>
               </ul>
+              <p className="body-text text-muted-foreground mt-4">
+                Om uppdragsgivaren avvisar frilansaren, eller frilansaren tackar nej, uppstår inget avtal och förfrågan kan bli tillgänglig för andra frilansare. Ändringar av uppdraget efter godkännande, avbokning, avbrott eller uppdrag som inte slutförs regleras mellan parterna enligt deras överenskommelse och tillämplig lag. Parterna ansvarar själva för villkoren för det konkreta uppdraget, såsom pris, omfattning, tidplan och leverans.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="heading-3 mb-4">4b. Ansvar för uppdraget</h2>
+              <p className="body-text text-muted-foreground mb-4">
+                Uppdragsgivaren ansvarar för att uppdragsbeskrivningen är korrekt och tydlig. Frilansaren ansvarar för att uppdraget utförs fackmässigt och enligt överenskommelse.
+              </p>
+              <p className="body-text text-muted-foreground">
+                Frilanshem tillhandahåller plattformen och matchningsfunktionen. Frilanshem ansvarar inte för frilansarens utförande, kvalitet, förseningar eller resultat, eller för tvister mellan parterna, annat än i den utsträckning Frilanshem enligt lag eller uttryckligt avtal själv ansvarar för.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="heading-3 mb-4">4c. Uppdragsgivare som är konsument</h2>
+              <p className="body-text text-muted-foreground">
+                Är uppdragsgivaren privatperson gäller tvingande konsumentskyddande lagstiftning, till exempel konsumenttjänstlagen, i förhållandet mellan konsumenten och frilansaren. Reklamation av fel i utfört arbete, avbokning och liknande riktas till frilansaren. Ingenting i dessa villkor inskränker konsumentens rättigheter enligt tvingande lag. För företagskunder gäller det som parterna avtalat.
+              </p>
             </section>
 
             <section>
@@ -88,10 +114,10 @@ const Terms = () => {
                 Prenumerationsbetalningar hanteras via vår betalleverantör Stripe. Genom att teckna en prenumeration godkänner du Stripes villkor för betalningshantering.
               </p>
               <p className="body-text text-muted-foreground mb-4">
-                Ersättning för utfört uppdrag avtalas och betalas direkt mellan uppdragsgivare och frilansare. Frilanshem är inte part i denna betalning och hanterar inte klientmedel.
+                Ersättning för utfört uppdrag avtalas och betalas direkt mellan uppdragsgivare och frilansare. Frilansaren (eller dennes faktureringslösning) fakturerar uppdragsgivaren, normalt efter att uppdraget är slutfört och godkänt. Uppdragsgivaren ansvarar för att betala fakturan. Frilanshem är inte part i denna betalning, hanterar inte klientmedel och är inte betalningsgarant. Vid utebliven betalning hanteras detta mellan parterna.
               </p>
               <p className="body-text text-muted-foreground">
-                Frilansare som tar uppdrag via Frilanshem ansvarar själva för att inneha F-skatt eller motsvarande, samt för fakturering, skatt, sociala avgifter och försäkringar gentemot uppdragsgivare i enlighet med svensk lag.
+                Frilansaren ansvarar för att ha en korrekt skatte- och faktureringslösning innan uppdrag tas – antingen F-skatt eller ett separat egenanställningsföretag. Vid egenanställning sker fakturering, skatt och arbetsgivaravgifter genom det företaget. Frilanshem betalar inte lön, skatt, arbetsgivaravgifter eller socialförsäkring för frilansare.
               </p>
             </section>
 
@@ -114,13 +140,15 @@ const Terms = () => {
               <p className="body-text text-muted-foreground">
                 Allt innehåll på webbplatsen, inklusive texter, logotyper, grafik och design, tillhör Frilanshem eller dess licensgivare och får inte användas utan skriftligt tillstånd.
               </p>
+              <p className="body-text text-muted-foreground mt-4">
+                Frilanshem gör inget anspråk på resultatet av ett uppdrag. Uppdragsgivare och frilansare reglerar själva rättigheter till uppdragsresultatet, till exempel upphovsrätt, nyttjanderätt, källkod, bilder, text, design, varumärken och annat material.
+              </p>
             </section>
 
             <section>
               <h2 className="heading-3 mb-4">8. Ansvarsbegränsning</h2>
               <p className="body-text text-muted-foreground">
-                Frilanshem ansvarar inte för indirekta skador, följdskador eller utebliven vinst.
-                Tjänsten tillhandahålls i befintligt skick utan garantier av något slag.
+                Frilanshem strävar efter att plattformen ska vara tillgänglig och fungera väl men kan inte garantera avbrottsfri drift. Frilanshem ansvarar inte för indirekta skador, följdskador eller utebliven vinst, utom vid uppsåt eller grov vårdslöshet. Begränsningarna gäller inte i den utsträckning de strider mot tvingande lag.
               </p>
             </section>
 

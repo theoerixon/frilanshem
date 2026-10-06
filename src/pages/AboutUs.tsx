@@ -19,12 +19,12 @@ const coreValues = [
   {
     icon: Search,
     title: "Slipp leta",
-    description: "Vi matchar dig med rätt kompetens direkt – du väljer, vi sköter resten"
+    description: "Vi matchar dig med rätt kompetens direkt – ni har direktkontakt och styr uppdraget själva"
   },
   {
     icon: Shield,
     title: "Trygghet i varje steg",
-    description: "Tydliga avtal, säkra betalningar och full transparens genom hela processen"
+    description: "Tydliga överenskommelser, direkt fakturering mellan parterna och full transparens genom hela processen"
   },
   {
     icon: Star,
