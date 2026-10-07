@@ -53,7 +53,7 @@ function buildWarningEmail(assignment: any, confirmUrl: string): string {
         <tr><td style="padding: 24px 24px 22px;">
           <p style="margin: 0 0 6px; color: #9a9a9f; font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600;">Uppdrag</p>
           <p style="margin: 0 0 16px; color: #f5f5f7; font-size: 18px; font-weight: 700; line-height: 1.4;">"${escapeHtml(assignment.title)}"</p>
-          <span style="display: inline-block; background: #fff6e5; border: 1px solid #f2d9a8; border-radius: 8px; padding: 7px 13px; color: #8a5a00; font-size: 13px; font-weight: 600;">Går ut om 3 dagar</span>
+          <span style="display: inline-block; background: #1c1c1e; border: 1px solid #48484a; border-radius: 8px; padding: 7px 13px; color: #f5f5f7; font-size: 13px; font-weight: 600;">Går ut om 3 dagar</span>
         </td></tr>
       </table>
 

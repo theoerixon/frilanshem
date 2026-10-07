@@ -1,6 +1,7 @@
 /// <reference types="npm:@types/react@18.3.1" />
 import * as React from 'npm:react@18.3.1'
 import { Body, Container, Head, Heading, Html, Img, Preview, Section, Text } from 'npm:@react-email/components@0.0.22'
+import { EMAIL_DARK_CSS } from '../email-colors.ts'
 
 const logoUrl = 'https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/logo.png'
 
@@ -14,9 +15,14 @@ interface BrandedEmailProps {
 
 export const BrandedEmail = ({ preview, title, intro, children, footer }: BrandedEmailProps) => (
   <Html lang="sv" dir="ltr">
-    <Head />
+    <Head>
+      <meta name="color-scheme" content="light dark" />
+      <meta name="supported-color-schemes" content="light dark" />
+      <style>{EMAIL_DARK_CSS}</style>
+    </Head>
     <Preview>{preview}</Preview>
     <Body style={main}>
+      <Section className="email-dark" style={outer}>
       <Container style={shell}>
         <Section style={header}>
           <Img src={logoUrl} width="48" height="48" alt="Frilanshem" style={logo} />
@@ -33,6 +39,7 @@ export const BrandedEmail = ({ preview, title, intro, children, footer }: Brande
           <Text style={footerText}>{footer || 'Behöver du hjälp? support@frilanshem.se'}</Text>
         </Section>
       </Container>
+      </Section>
     </Body>
   </Html>
 )
@@ -44,7 +51,9 @@ export const styles = {
   link: { color: '#f5f5f7', textDecoration: 'underline' },
 }
 
-const main = { backgroundColor: '#ffffff', fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif", margin: '0', padding: '28px 10px' }
+// Keep the auth Body's compatibility fallback white; its full-width shell is always black.
+const main = { backgroundColor: '#ffffff', fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif", margin: '0', padding: '0' }
+const outer = { backgroundColor: '#000000', backgroundImage: 'linear-gradient(#000000, #000000)', margin: '0', padding: '28px 10px' }
 const shell = { backgroundColor: '#0f0f10', border: '1px solid #2c2c2e', borderRadius: '18px', maxWidth: '560px', overflow: 'hidden' as const }
 const header = { backgroundColor: '#090909', borderBottom: '1px solid #2c2c2e', padding: '34px 28px 26px', textAlign: 'center' as const }
 const logo = { display: 'block', margin: '0 auto 12px' }
