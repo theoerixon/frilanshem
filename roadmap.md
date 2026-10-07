@@ -3,4 +3,4 @@
 - [x] Fixa att abonnemangskorten under Plan inte blir blanka vid mobilscroll.
 - [x] Ge sektionerna på För frilansaren mer genomarbetad luft och rytm.
 - [x] Ta bort ”Kvalitetsgranskade” från alla mejl och samordna samtliga utskick till premiumstil.
-- [ ] Säkerställ svart mejltema för alla mottagare, skydda mot automatisk färginvertering och driftsätt berörda utskick.
+- [x] Säkerställ svart mejltema för alla mottagare, skydda mot automatisk färginvertering och driftsätt berörda utskick (16 funktioner; kundmejl kontrollerade i ljust/mörkt visningsläge, faktisk inkorg ej tillgänglig).
