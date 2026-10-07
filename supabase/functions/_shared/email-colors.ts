@@ -76,9 +76,6 @@ function protectGmailText(html: string): string {
 
 /** Freeze dark surfaces, force readable white text and retain white action-button accents. */
 export function preserveEmailColors(html: string): string {
-  html = html.replace(/<body(?![^>]*class="[^"]*\bbody\b)([^>]*?)(\sclass="([^"]*)")?([^>]*)>/i,
-    (_m, before: string, _c, cls: string | undefined, after: string) =>
-      `<body${before} class="${cls ? `${cls} ` : ""}body"${after}>`);
   html = html.replace(/style="([^"]*)"/gi, (_attribute, styles: string) => {
     let protectedStyles = styles;
     const background = styles.match(BG_RE)?.[1];

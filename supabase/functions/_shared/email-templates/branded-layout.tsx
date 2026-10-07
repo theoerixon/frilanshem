@@ -22,7 +22,7 @@ export const BrandedEmail = ({ preview, title, intro, children, footer }: Brande
       <style>{EMAIL_DARK_CSS}</style>
     </Head>
     <Preview>{preview}</Preview>
-    <Body style={main}>
+    <Body className="body" style={main}>
       <Section className="email-dark" style={outer}>
       <Container style={shell}>
         <Section style={header}>
