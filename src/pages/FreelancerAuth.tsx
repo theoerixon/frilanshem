@@ -63,6 +63,7 @@ const FreelancerAuth = () => {
 
   // A Cloud Auth recovery session is required before updating passwords.
   const [recoveryReady, setRecoveryReady] = useState(false);
+  const [emailLinkType, setEmailLinkType] = useState<"signup" | "recovery">("signup");
   const [viewMode, setViewMode] = useState<ViewMode>(getInitialViewMode);
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -243,6 +244,7 @@ const FreelancerAuth = () => {
             variant: "destructive",
           });
         } else {
+          setEmailLinkType("signup");
           setViewMode("email-verification");
           setResendCooldown(60);
           toast({ title: "Kontrollera din inkorg", description: "Klicka på den säkra länken i mejlet för att verifiera kontot." });
@@ -267,6 +269,7 @@ const FreelancerAuth = () => {
         });
         if (error) toast({ title: "Kunde inte skicka länken", description: "Försök igen om en stund.", variant: "destructive" });
         else {
+          setEmailLinkType("recovery");
           setViewMode("email-verification");
           toast({ title: "Kontrollera din inkorg", description: "Om adressen finns registrerad skickas en säker återställningslänk." });
         }
@@ -281,7 +284,10 @@ const FreelancerAuth = () => {
     if (isResending || resendCooldown > 0) return;
     setIsResending(true);
     try {
-      const { error } = await supabase.auth.resend({ type: "signup", email: formData.email.trim().toLowerCase(), options: { emailRedirectTo: `${window.location.origin}/frilansare/logga-in` } });
+      const email = formData.email.trim().toLowerCase();
+      const { error } = emailLinkType === "recovery"
+        ? await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/frilansare/logga-in?mode=recovery` })
+        : await supabase.auth.resend({ type: "signup", email, options: { emailRedirectTo: `${window.location.origin}/frilansare/logga-in` } });
       if (error) toast({ title: "Kunde inte skicka länken", variant: "destructive" });
       else { setResendCooldown(60); toast({ title: "Ny verifieringslänk skickad" }); }
     } finally { setIsResending(false); }
@@ -352,7 +358,7 @@ const FreelancerAuth = () => {
       case "forgot-password": return "Återställ lösenord";
       case "reset-code": return "Välj nytt lösenord";
       case "reset-success": return "Lösenordet är återställt";
-      case "email-verification": return "Verifiera din e-post";
+      case "email-verification": return emailLinkType === "recovery" ? "Kontrollera din inkorg" : "Verifiera din e-post";
       case "plan-selection": return "Välj din plan";
       case "subscription-success": return "Välkommen till Frilanshem!";
     }
@@ -542,9 +548,9 @@ const FreelancerAuth = () => {
             {viewMode === "email-verification" && (
               <div className="space-y-5 text-center">
                 <Mail className="w-12 h-12 mx-auto text-foreground" />
-                <p className="text-muted-foreground">Verifieringen görs med en säker länk i din inkorg.</p>
+                <p className="text-muted-foreground">{emailLinkType === "recovery" ? "Återställ lösenordet med den säkra länken i mejlet." : "Verifieringen görs med en säker länk i din inkorg."}</p>
                 <button type="button" onClick={handleResendCode} disabled={isResending || resendCooldown > 0} className="w-full h-12 rounded-full bg-primary text-primary-foreground font-semibold disabled:opacity-50">
-                  {resendCooldown > 0 ? `Ny länk om ${resendCooldown}s` : "Skicka ny verifieringslänk"}
+                  {resendCooldown > 0 ? `Ny länk om ${resendCooldown}s` : emailLinkType === "recovery" ? "Skicka ny återställningslänk" : "Skicka ny verifieringslänk"}
                 </button>
                 <button type="button" onClick={() => setViewMode("login")} className="text-sm text-muted-foreground">Tillbaka till inloggning</button>
               </div>
