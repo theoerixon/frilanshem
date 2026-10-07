@@ -50,6 +50,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .maybeSingle();
 
     if (profileData) {
+      // Sign private profile images for the owning user.
       let avatar = profileData.avatar_url;
       if (avatar) {
         const path = avatar.includes("/avatars/") ? decodeURIComponent(avatar.split("/avatars/")[1].split("?")[0]) : avatar;

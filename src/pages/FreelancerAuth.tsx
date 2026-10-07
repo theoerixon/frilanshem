@@ -61,6 +61,7 @@ const FreelancerAuth = () => {
     return "login";
   };
 
+  // A Cloud Auth recovery session is required before updating passwords.
   const [recoveryReady, setRecoveryReady] = useState(false);
   const [viewMode, setViewMode] = useState<ViewMode>(getInitialViewMode);
   const [showPassword, setShowPassword] = useState(false);

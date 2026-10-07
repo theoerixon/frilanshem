@@ -1,3 +1,4 @@
+// File scopes are derived from stored conversations.
 export async function resolveConversation(db: any, code: string) {
   let { data } = await db.from("conversations").select("id, freelancer_id").eq("unique_code", code).maybeSingle();
   if (data) return data;

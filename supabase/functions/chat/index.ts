@@ -1,4 +1,5 @@
 import { getAuthUser, unauthorized } from "../_shared/auth.ts";
+// Paid chat requires a verified caller.
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 
 const corsHeaders = {

@@ -19,6 +19,7 @@ function escapeHtml(text: string): string {
     .replace(/'/g, "&#039;");
 }
 
+// Cryptographically unpredictable extension tokens.
 function generateToken(): string {
   return Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2, "0")).join("");
 }

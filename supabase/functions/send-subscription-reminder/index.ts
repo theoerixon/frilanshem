@@ -81,6 +81,7 @@ const handler = async (req: Request): Promise<Response> => {
     return new Response(null, { headers: corsHeaders });
   }
 
+  // Preserve trusted cron requests; deny public invocation.
   if (!isInternalRequest(req)) return unauthorized(corsHeaders);
 
   try {

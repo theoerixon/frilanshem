@@ -111,6 +111,7 @@ const EditableProfileCard = ({
       if (uploadError) throw uploadError;
       const { error: updateError } = await supabase
         .from("freelancer_profiles")
+        // Store the private object path, never a public URL.
         .update({ avatar_url: filePath })
         .eq("id", profile.id);
       if (updateError) throw updateError;

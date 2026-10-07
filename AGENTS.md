@@ -3,7 +3,7 @@
 - All server-generated email shells must use `supabase/functions/_shared/premium-email.ts`; this keeps Frilanshem branding and email-client compatibility consistent.
 - Authentication email templates must compose `supabase/functions/_shared/email-templates/branded-layout.tsx`; this keeps account emails localized and visually aligned.
 - All outgoing email HTML must pass through the shared color-preservation helper, including rendered auth HTML; explicit surface and text fills reduce email-client color inversion.
-- Customer approvals and signatures require a server-validated, email-verified session; portal codes alone remain sufficient only for reading and messaging.
+- Customer approvals and signatures require a server-validated, email-verified session; portal codes alone remain sufficient only for reading and messaging, never signing.
 - Account confirmation and recovery use Cloud Auth single-use links; legacy short-code endpoints are retired to prevent privileged account takeover.
 - Private avatars and conversation-scoped attachments use expiring Storage signed URLs; only the fixed public-logo endpoint serves a public branding image.
 - Request confirmation requires a cryptographic submission receipt; privileged conversation and acceptance RPCs are callable only by server functions.

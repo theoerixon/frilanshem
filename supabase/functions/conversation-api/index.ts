@@ -1,4 +1,5 @@
 import { signMessages, attachmentPath, signAvatar } from "../_shared/private-files.ts";
+// Privileged actions require independently verified identities.
 import { getAuthUser, forbidden } from "../_shared/auth.ts";
 import { verifiedCustomer, verificationRequired } from "../_shared/customer-verification.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";

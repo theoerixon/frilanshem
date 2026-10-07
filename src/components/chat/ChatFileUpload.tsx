@@ -61,6 +61,7 @@ export default function ChatFileUpload({ onFileUploaded, disabled, code, senderT
 
     setIsUploading(true);
     try {
+      // Use a conversation-scoped Storage upload ticket.
       const { data: ticket, error: ticketError } = await supabase.functions.invoke("chat-files", { body: { code: code.trim().toUpperCase(), senderType, contentType: previewFile.type } });
       if (ticketError || !ticket?.token || !ticket?.path) throw new Error("Upload unavailable");
       const { error: uploadError } = await supabase.storage.from("chat-attachments").uploadToSignedUrl(ticket.path, ticket.token, previewFile, { contentType: previewFile.type });

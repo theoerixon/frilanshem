@@ -106,6 +106,7 @@ const handler = async (req: Request): Promise<Response> => {
       );
     }
 
+    // Never accept a caller-selected recipient.
     const customerEmail = assignmentData.contact_email;
     const customerName = assignmentData.company_name;
     const assignmentTitle = assignmentData.title;

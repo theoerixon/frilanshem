@@ -1,4 +1,5 @@
 import { signMessages, attachmentPath, signAvatar } from "../_shared/private-files.ts";
+// A portal code alone cannot authorize approval.
 import { verifiedCustomer, verificationRequired } from "../_shared/customer-verification.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";

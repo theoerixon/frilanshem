@@ -166,6 +166,7 @@ const ProfileCard = ({
       // Update profile with new avatar URL (add timestamp to bust cache)
       const { error: updateError } = await supabase
         .from("freelancer_profiles")
+        // Store the private object path, never a public URL.
         .update({ avatar_url: filePath })
         .eq("id", profile.id);
 

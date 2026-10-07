@@ -1,3 +1,4 @@
+// Deprecated: use Cloud Auth recovery links.
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 Deno.serve((req) => req.method === "OPTIONS"
   ? new Response("ok", { headers: corsHeaders })

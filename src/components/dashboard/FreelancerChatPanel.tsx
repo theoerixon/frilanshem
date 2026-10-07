@@ -442,7 +442,7 @@ export default function FreelancerChatPanel({
         {/* Input */}
         <div className="p-4 border-t mt-auto">
           <div className="flex gap-2">
-            <ChatFileUpload code={conversation.unique_code} senderType="freelancer" 
+            <ChatFileUpload code={conversation.unique_code} senderType="freelancer"
               onFileUploaded={handleFileUploaded}
               disabled={isSending}
             />

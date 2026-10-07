@@ -1,4 +1,5 @@
 import { useCustomerVerification } from "@/hooks/useCustomerVerification";
+// Customer approvals require the independently verified email session.
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { X, Send, Loader2, MessageCircle, DollarSign, Check, AlertTriangle, Clock, User, Copy, CheckCircle2, Download, Bell, Star, CreditCard } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
