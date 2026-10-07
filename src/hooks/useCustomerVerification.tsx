@@ -1,5 +1,5 @@
 // Customer verification stays within this mounted portal.
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -12,8 +12,12 @@ export function useCustomerVerification(code: string) {
   const [otp, setOtp] = useState("");
   const [busy, setBusy] = useState(false);
   const [visible, setVisible] = useState(false);
+  const [expiresAt, setExpiresAt] = useState(0);
+  useEffect(() => {
+    setToken(null); setChallenge(null); setOtp(""); setVisible(false); setExpiresAt(0);
+  }, [code]);
   const ensureVerified = async () => {
-    if (token) return token;
+    if (token && Date.now() < expiresAt) return token;
     setBusy(true);
     try {
       const { data, error } = await supabase.functions.invoke("customer-email-verification", { body: { action: "send", code: code.trim().toUpperCase() } });
@@ -27,7 +31,7 @@ export function useCustomerVerification(code: string) {
     try {
       const { data, error } = await supabase.functions.invoke("customer-email-verification", { body: { action: "verify", code: code.trim().toUpperCase(), challengeId: challenge, otp } });
       if (error || !data?.verificationToken) { toast.error("Koden är felaktig, använd eller har gått ut."); return; }
-      setToken(data.verificationToken); setVisible(false);
+      setToken(data.verificationToken); setExpiresAt(Date.now() + 55 * 60000); setVisible(false);
       toast.success("E-postadressen är verifierad. Du kan nu bekräfta ditt godkännande.");
     } finally { setBusy(false); }
   };
