@@ -7,7 +7,7 @@ export const EMAIL_FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto
 export function premiumEmail(title: string, subtitle: string, content: string): string {
   return preserveEmailColors(`<!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><style>${EMAIL_DARK_CSS}</style></head>
-<body class="email-dark" bgcolor="#000000" style="margin:0;padding:0;background:#000000;color:#f5f5f7;font-family:${EMAIL_FONT};">
+<body class="email-dark body" bgcolor="#000000" style="margin:0;padding:0;background:#000000;color:#f5f5f7;font-family:${EMAIL_FONT};">
 <table class="email-dark" bgcolor="#000000" role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#000000;"><tr><td align="center" bgcolor="#000000" style="padding:32px 12px;background:#000000;">
 <table bgcolor="#0f0f10" role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#0f0f10;border:1px solid #2c2c2e;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);">
 <tr><td bgcolor="#090909" style="padding:34px 28px 26px;text-align:center;border-bottom:1px solid #2c2c2e;background:#090909;">
