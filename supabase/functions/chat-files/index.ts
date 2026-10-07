@@ -1,4 +1,5 @@
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+// Storage issues upload tickets only after conversation authorization.
 import { getAuthUser } from "../_shared/auth.ts";
 import { adminClient } from "../_shared/customer-verification.ts";
 import { resolveConversation } from "../_shared/private-files.ts";

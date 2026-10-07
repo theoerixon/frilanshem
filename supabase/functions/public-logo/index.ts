@@ -1,4 +1,5 @@
 import { adminClient } from "../_shared/customer-verification.ts";
+// Only this fixed branding object is public; no user-controlled storage path.
 Deno.serve(async req => {
   if (req.method !== "GET" && req.method !== "HEAD") return new Response(null, { status: 405 });
   const { data, error } = await adminClient().storage.from("avatars").download("logo.png");

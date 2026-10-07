@@ -1,4 +1,5 @@
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+// Customer identity is derived from the stored request, never a submitted email.
 import { adminClient, customerEmailForCode, hashSecret, randomSecret } from "../_shared/customer-verification.ts";
 import { premiumCodeEmail } from "../_shared/premium-email.ts";
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
