@@ -1,3 +1,5 @@
+import { getAuthUser, unauthorized } from "../_shared/auth.ts";
+// Paid chat requires a verified caller.
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 
 const corsHeaders = {
@@ -137,8 +139,15 @@ serve(async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
+  if (!await getAuthUser(req)) return unauthorized(corsHeaders);
   try {
     const { messages } = await req.json();
+    if (!Array.isArray(messages) || messages.length < 1 || messages.length > 30 ||
+      messages.some(m => !m || !["user", "assistant"].includes(m.role) || typeof m.content !== "string" || m.content.length > 4000) ||
+      messages.reduce((sum, m) => sum + m.content.length, 0) > 24000) {
+      return new Response(JSON.stringify({ error: "Invalid messages" }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    }
+    const safeMessages = messages.map(m => ({ role: m.role, content: m.content }));
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     
     if (!LOVABLE_API_KEY) {
@@ -158,7 +167,7 @@ serve(async (req) => {
         model: "google/gemini-3-flash-preview",
         messages: [
           { role: "system", content: systemPrompt },
-          ...messages,
+          ...safeMessages,
         ],
         stream: true,
       }),

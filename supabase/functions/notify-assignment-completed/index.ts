@@ -124,7 +124,8 @@ const handler = async (req: Request): Promise<Response> => {
     const safeTitle = escapeHtml(data.assignmentTitle.slice(0, 200));
     const reviewUrl = `https://frilanshem.lovable.app/?chat=${data.conversationCode}`;
 
-    const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/logo.png";
+    // Public branding only, not a public profile bucket.
+    const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/functions/v1/public-logo";
     
     // Email to customer
     const customerEmailHtml = `

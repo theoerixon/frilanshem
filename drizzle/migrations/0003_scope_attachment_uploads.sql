@@ -1,0 +1,3 @@
+DROP POLICY IF EXISTS "Conversation freelancers can upload chat attachments" ON storage.objects;
+CREATE POLICY "Conversation freelancers upload scoped attachments" ON storage.objects FOR INSERT TO authenticated WITH CHECK(bucket_id='chat-attachments' AND EXISTS(SELECT 1 FROM public.conversations c JOIN public.freelancer_profiles fp ON fp.id=c.freelancer_id WHERE fp.user_id=auth.uid() AND c.id::text=(storage.foldername(name))[1]));
+COMMENT ON TABLE public.custom_email_verifications IS 'DEPRECATED: Cloud Auth confirmation and recovery links replace short account codes';

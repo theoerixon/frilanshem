@@ -109,12 +109,10 @@ const EditableProfileCard = ({
         .from("avatars")
         .upload(filePath, file, { upsert: true });
       if (uploadError) throw uploadError;
-      const { data: urlData } = supabase.storage
-        .from("avatars")
-        .getPublicUrl(filePath);
       const { error: updateError } = await supabase
         .from("freelancer_profiles")
-        .update({ avatar_url: `${urlData.publicUrl}?t=${Date.now()}` })
+        // Store the private object path, never a public URL.
+        .update({ avatar_url: filePath })
         .eq("id", profile.id);
       if (updateError) throw updateError;
       toast.success("Profilbild uppdaterad!");

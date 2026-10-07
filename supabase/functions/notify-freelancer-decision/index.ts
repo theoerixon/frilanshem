@@ -81,7 +81,8 @@ const handler = async (req: Request): Promise<Response> => {
 
     const isApproved = decision === "approved";
     
-    const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/logo.png";
+    // Public branding only, not a public profile bucket.
+    const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/functions/v1/public-logo";
     
     const darkEmailWrapper = (title: string, bodyContent: string) => premiumEmail(title, "", bodyContent);
     

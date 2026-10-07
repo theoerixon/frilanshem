@@ -311,7 +311,11 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
       const displayName = isCompany && submission.company_name ? submission.company_name : submission.name;
       const contactPerson = isCompany ? submission.name : null;
 
-      const { data: rpcData, error } = await supabase.rpc('submit_freelancer_request', {
+      // Authorize confirmation only for this submission.
+      const receipt = Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2, "0")).join("");
+      const receiptHash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(receipt))), b => b.toString(16).padStart(2, "0")).join("");
+      const { data: rpcData, error } = await supabase.rpc('submit_secure_freelancer_request', {
+        p_confirmation_receipt_hash: receiptHash,
         p_name: displayName,
         p_email: submission.email,
         p_phone: submission.phone,
@@ -354,6 +358,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
           timeline: submission.timeline,
           description: submission.description,
           requestId: insertedRequestId,
+          confirmationReceipt: receipt,
         },
       });
 

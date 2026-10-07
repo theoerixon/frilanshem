@@ -19,13 +19,9 @@ function escapeHtml(text: string): string {
     .replace(/'/g, "&#039;");
 }
 
+// Cryptographically unpredictable extension tokens.
 function generateToken(): string {
-  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789";
-  let result = "";
-  for (let i = 0; i < 32; i++) {
-    result += chars.charAt(Math.floor(Math.random() * chars.length));
-  }
-  return result;
+  return Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2, "0")).join("");
 }
 
 function emailShell(title: string, subtitle: string, inner: string): string {

@@ -1,3 +1,6 @@
+import { signMessages, attachmentPath, signAvatar } from "../_shared/private-files.ts";
+// A portal code alone cannot authorize approval.
+import { verifiedCustomer, verificationRequired } from "../_shared/customer-verification.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
@@ -8,6 +11,7 @@ const corsHeaders = {
 
 interface PortalRequest {
   action: string;
+  verificationToken?: string;
   code?: string;
   message?: string;
   senderName?: string;
@@ -58,6 +62,7 @@ const handler = async (req: Request): Promise<Response> => {
 
     const sanitizedCode = escapeHtml(code.trim().toUpperCase());
 
+    if (["approve_freelancer", "decline_freelancer", "accept_proposal"].includes(action) && !await verifiedCustomer(supabase, sanitizedCode, body.verificationToken)) return verificationRequired(corsHeaders);
     switch (action) {
       case "get_status": {
         // Get request status using the code
@@ -115,7 +120,7 @@ const handler = async (req: Request): Promise<Response> => {
               assignedFreelancerId: requestData.assigned_freelancer_id,
               assignmentId: requestData.assignment_id,
               freelancerName: requestData.freelancer_name,
-              freelancerAvatar: requestData.freelancer_avatar,
+              freelancerAvatar: await signAvatar(supabase, requestData.freelancer_avatar),
               conversationCode: requestData.conversation_code,
               customerApproved,
               assignmentStatus,
@@ -153,7 +158,7 @@ const handler = async (req: Request): Promise<Response> => {
         }
 
         return new Response(
-          JSON.stringify({ messages: messages || [] }),
+          JSON.stringify({ messages: await signMessages(supabase, messages || [], sanitizedCode) }),
           { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
         );
       }
@@ -196,6 +201,7 @@ const handler = async (req: Request): Promise<Response> => {
           );
         }
 
+        if (attachmentUrl && (!attachmentPath(attachmentUrl) || !attachmentUrl.startsWith(`${convData[0].id}/`))) return new Response(JSON.stringify({ error: "Invalid attachment" }), { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } });
         // Insert message with attachment support
         const { data, error } = await supabase
           .from("conversation_messages")

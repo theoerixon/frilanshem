@@ -1,6 +1,7 @@
 import { EMAIL_DARK_CSS, preserveEmailColors } from "./email-colors.ts";
 
-export const EMAIL_LOGO_URL = "https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/logo.png";
+// Public branding is served independently from private profile images.
+export const EMAIL_LOGO_URL = "https://erepyjwzrwhyvrnttale.supabase.co/functions/v1/public-logo";
 export const EMAIL_FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
 
 export function premiumEmail(title: string, subtitle: string, content: string): string {

@@ -15,6 +15,20 @@
       "when": 1791104756567,
       "tag": "0001_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1791360375342,
+      "tag": "0002_selected_security_access_controls",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1791360532991,
+      "tag": "0003_scope_attachment_uploads",
+      "breakpoints": true
     }
   ]
 }
