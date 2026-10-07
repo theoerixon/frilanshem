@@ -313,7 +313,6 @@ const FreelancerAuth = () => {
 
   const resetForm = () => {
     setErrors({});
-    setOtpCode("");
     setFormData({ fullName: "", email: "", password: "", confirmPassword: "" });
     setAcceptedTerms(false);
   };
@@ -506,7 +505,6 @@ const FreelancerAuth = () => {
                     type="button"
                     onClick={() => {
                       setViewMode("login");
-                      setResetOtp("");
                       setResetNewPassword("");
                       setResetConfirmPassword("");
                       setResetOtpError(null);
