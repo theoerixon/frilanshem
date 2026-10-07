@@ -143,7 +143,7 @@ serve(async (req) => {
   try {
     const { messages } = await req.json();
     if (!Array.isArray(messages) || messages.length < 1 || messages.length > 30 ||
-      messages.some(m => !m || !["user", "assistant"].includes(m.role) || typeof m.content !== "string" || m.content.length > 4000) ||
+      messages.some(m => !m || m.role !== "user" || typeof m.content !== "string" || m.content.length > 4000) ||
       messages.reduce((sum, m) => sum + m.content.length, 0) > 24000) {
       return new Response(JSON.stringify({ error: "Invalid messages" }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }

@@ -264,8 +264,9 @@ const CustomerChatModal = React.forwardRef<HTMLDivElement, CustomerChatModalProp
   };
 
   return (
+    <>
+      {verificationDialog}
     <Dialog open={open} onOpenChange={onOpenChange}>
-        {verificationDialog}
       <DialogContent className="max-w-lg max-h-[85vh] p-0 overflow-hidden">
         {!isConnected ? (
           <div className="p-6">
@@ -484,6 +485,7 @@ const CustomerChatModal = React.forwardRef<HTMLDivElement, CustomerChatModalProp
         )}
       </DialogContent>
     </Dialog>
+    </>
   );
 });
 
