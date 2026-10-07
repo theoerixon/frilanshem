@@ -670,8 +670,9 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
     };
 
     return (
-      <Dialog open={open} onOpenChange={onOpenChange}>
+      <>
         {verificationDialog}
+      <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogContent className="max-w-lg max-h-[90vh] p-0 overflow-hidden bg-background border-white/20">
           {!isConnected ? (
             <div className="p-6">
@@ -1085,6 +1086,7 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
           )}
         </DialogContent>
       </Dialog>
+      </>
     );
   }
 );

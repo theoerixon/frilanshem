@@ -132,9 +132,12 @@ const EditableProfileCard = ({
     if (!profile.avatar_url) return;
     setIsUploading(true);
     try {
-      const pathMatch = profile.avatar_url.match(/avatars\/(.+?)(\?|$)/);
-      if (pathMatch) {
-        await supabase.storage.from("avatars").remove([pathMatch[1]]);
+      const path = profile.avatar_url.includes("/avatars/")
+        ? decodeURIComponent(profile.avatar_url.split("/avatars/")[1].split("?")[0])
+        : profile.avatar_url;
+      if (path.startsWith(`${profile.user_id}/`)) {
+        const { error } = await supabase.storage.from("avatars").remove([path]);
+        if (error) throw error;
       }
       const { error } = await supabase
         .from("freelancer_profiles")

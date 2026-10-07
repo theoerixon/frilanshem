@@ -1,8 +1,7 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { Eye, EyeOff, ArrowLeft, Loader2, Check, CheckCircle, Mail, RefreshCw, ExternalLink, ChevronDown, ChevronUp, AlertCircle } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import { z } from "zod";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
@@ -46,8 +45,6 @@ const resetPasswordSchema = z.object({
 type ViewMode = "login" | "signup" | "forgot-password" | "reset-code" | "reset-success" | "email-verification" | "plan-selection" | "subscription-success";
 
 const FreelancerAuth = () => {
-  // Kept in memory only – never persisted to localStorage (plaintext credential).
-  const pendingPasswordRef = useRef<string>("");
   const [searchParams] = useSearchParams();
   const subscriptionSuccess = searchParams.get("subscription_success") === "true";
   const subscriptionPlan = searchParams.get("plan");
@@ -63,20 +60,14 @@ const FreelancerAuth = () => {
 
   // A Cloud Auth recovery session is required before updating passwords.
   const [recoveryReady, setRecoveryReady] = useState(false);
+  const [emailLinkType, setEmailLinkType] = useState<"signup" | "recovery">("signup");
   const [viewMode, setViewMode] = useState<ViewMode>(getInitialViewMode);
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [otpCode, setOtpCode] = useState("");
-  const [otpError, setOtpError] = useState<{ reason: string; message: string } | null>(null);
-  const [isVerifyingOtp, setIsVerifyingOtp] = useState(false);
   const [isResending, setIsResending] = useState(false);
   const [resendCooldown, setResendCooldown] = useState(0);
-  const [resendBlockedUntil, setResendBlockedUntil] = useState(0);
-  const [blockedRemaining, setBlockedRemaining] = useState(0);
-
-  // Password reset OTP flow
-  const [resetOtp, setResetOtp] = useState("");
+  // Password reset through a native authenticated recovery session.
   const [resetOtpError, setResetOtpError] = useState<{ reason: string; message: string } | null>(null);
   const [isResettingPassword, setIsResettingPassword] = useState(false);
   const [resetNewPassword, setResetNewPassword] = useState("");
@@ -127,21 +118,6 @@ const FreelancerAuth = () => {
     }
   }, [resendCooldown]);
 
-  // Blocked timer (ticks every second while blocked)
-  useEffect(() => {
-    if (resendBlockedUntil <= 0) {
-      setBlockedRemaining(0);
-      return;
-    }
-    const tick = () => {
-      const remaining = Math.max(0, Math.ceil((resendBlockedUntil - Date.now()) / 1000));
-      setBlockedRemaining(remaining);
-      if (remaining === 0) setResendBlockedUntil(0);
-    };
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
-  }, [resendBlockedUntil]);
 
 
 
@@ -243,6 +219,7 @@ const FreelancerAuth = () => {
             variant: "destructive",
           });
         } else {
+          setEmailLinkType("signup");
           setViewMode("email-verification");
           setResendCooldown(60);
           toast({ title: "Kontrollera din inkorg", description: "Klicka på den säkra länken i mejlet för att verifiera kontot." });
@@ -267,6 +244,7 @@ const FreelancerAuth = () => {
         });
         if (error) toast({ title: "Kunde inte skicka länken", description: "Försök igen om en stund.", variant: "destructive" });
         else {
+          setEmailLinkType("recovery");
           setViewMode("email-verification");
           toast({ title: "Kontrollera din inkorg", description: "Om adressen finns registrerad skickas en säker återställningslänk." });
         }
@@ -281,9 +259,12 @@ const FreelancerAuth = () => {
     if (isResending || resendCooldown > 0) return;
     setIsResending(true);
     try {
-      const { error } = await supabase.auth.resend({ type: "signup", email: formData.email.trim().toLowerCase(), options: { emailRedirectTo: `${window.location.origin}/frilansare/logga-in` } });
+      const email = formData.email.trim().toLowerCase();
+      const { error } = emailLinkType === "recovery"
+        ? await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/frilansare/logga-in?mode=recovery` })
+        : await supabase.auth.resend({ type: "signup", email, options: { emailRedirectTo: `${window.location.origin}/frilansare/logga-in` } });
       if (error) toast({ title: "Kunde inte skicka länken", variant: "destructive" });
-      else { setResendCooldown(60); toast({ title: "Ny verifieringslänk skickad" }); }
+      else { setResendCooldown(60); toast({ title: emailLinkType === "recovery" ? "Ny återställningslänk skickad" : "Ny verifieringslänk skickad" }); }
     } finally { setIsResending(false); }
   };
 
@@ -332,7 +313,6 @@ const FreelancerAuth = () => {
 
   const resetForm = () => {
     setErrors({});
-    setOtpCode("");
     setFormData({ fullName: "", email: "", password: "", confirmPassword: "" });
     setAcceptedTerms(false);
   };
@@ -352,7 +332,7 @@ const FreelancerAuth = () => {
       case "forgot-password": return "Återställ lösenord";
       case "reset-code": return "Välj nytt lösenord";
       case "reset-success": return "Lösenordet är återställt";
-      case "email-verification": return "Verifiera din e-post";
+      case "email-verification": return emailLinkType === "recovery" ? "Kontrollera din inkorg" : "Verifiera din e-post";
       case "plan-selection": return "Välj din plan";
       case "subscription-success": return "Välkommen till Frilanshem!";
     }
@@ -525,7 +505,6 @@ const FreelancerAuth = () => {
                     type="button"
                     onClick={() => {
                       setViewMode("login");
-                      setResetOtp("");
                       setResetNewPassword("");
                       setResetConfirmPassword("");
                       setResetOtpError(null);
@@ -542,9 +521,9 @@ const FreelancerAuth = () => {
             {viewMode === "email-verification" && (
               <div className="space-y-5 text-center">
                 <Mail className="w-12 h-12 mx-auto text-foreground" />
-                <p className="text-muted-foreground">Verifieringen görs med en säker länk i din inkorg.</p>
+                <p className="text-muted-foreground">{emailLinkType === "recovery" ? "Återställ lösenordet med den säkra länken i mejlet." : "Verifieringen görs med en säker länk i din inkorg."}</p>
                 <button type="button" onClick={handleResendCode} disabled={isResending || resendCooldown > 0} className="w-full h-12 rounded-full bg-primary text-primary-foreground font-semibold disabled:opacity-50">
-                  {resendCooldown > 0 ? `Ny länk om ${resendCooldown}s` : "Skicka ny verifieringslänk"}
+                  {resendCooldown > 0 ? `Ny länk om ${resendCooldown}s` : emailLinkType === "recovery" ? "Skicka ny återställningslänk" : "Skicka ny verifieringslänk"}
                 </button>
                 <button type="button" onClick={() => setViewMode("login")} className="text-sm text-muted-foreground">Tillbaka till inloggning</button>
               </div>
