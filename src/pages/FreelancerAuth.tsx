@@ -1,8 +1,7 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { Eye, EyeOff, ArrowLeft, Loader2, Check, CheckCircle, Mail, RefreshCw, ExternalLink, ChevronDown, ChevronUp, AlertCircle } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import { z } from "zod";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
@@ -46,8 +45,6 @@ const resetPasswordSchema = z.object({
 type ViewMode = "login" | "signup" | "forgot-password" | "reset-code" | "reset-success" | "email-verification" | "plan-selection" | "subscription-success";
 
 const FreelancerAuth = () => {
-  // Kept in memory only – never persisted to localStorage (plaintext credential).
-  const pendingPasswordRef = useRef<string>("");
   const [searchParams] = useSearchParams();
   const subscriptionSuccess = searchParams.get("subscription_success") === "true";
   const subscriptionPlan = searchParams.get("plan");
@@ -68,16 +65,9 @@ const FreelancerAuth = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [otpCode, setOtpCode] = useState("");
-  const [otpError, setOtpError] = useState<{ reason: string; message: string } | null>(null);
-  const [isVerifyingOtp, setIsVerifyingOtp] = useState(false);
   const [isResending, setIsResending] = useState(false);
   const [resendCooldown, setResendCooldown] = useState(0);
-  const [resendBlockedUntil, setResendBlockedUntil] = useState(0);
-  const [blockedRemaining, setBlockedRemaining] = useState(0);
-
-  // Password reset OTP flow
-  const [resetOtp, setResetOtp] = useState("");
+  // Password reset through a native authenticated recovery session.
   const [resetOtpError, setResetOtpError] = useState<{ reason: string; message: string } | null>(null);
   const [isResettingPassword, setIsResettingPassword] = useState(false);
   const [resetNewPassword, setResetNewPassword] = useState("");
@@ -128,21 +118,6 @@ const FreelancerAuth = () => {
     }
   }, [resendCooldown]);
 
-  // Blocked timer (ticks every second while blocked)
-  useEffect(() => {
-    if (resendBlockedUntil <= 0) {
-      setBlockedRemaining(0);
-      return;
-    }
-    const tick = () => {
-      const remaining = Math.max(0, Math.ceil((resendBlockedUntil - Date.now()) / 1000));
-      setBlockedRemaining(remaining);
-      if (remaining === 0) setResendBlockedUntil(0);
-    };
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
-  }, [resendBlockedUntil]);
 
 
 
@@ -289,7 +264,7 @@ const FreelancerAuth = () => {
         ? await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/frilansare/logga-in?mode=recovery` })
         : await supabase.auth.resend({ type: "signup", email, options: { emailRedirectTo: `${window.location.origin}/frilansare/logga-in` } });
       if (error) toast({ title: "Kunde inte skicka länken", variant: "destructive" });
-      else { setResendCooldown(60); toast({ title: "Ny verifieringslänk skickad" }); }
+      else { setResendCooldown(60); toast({ title: emailLinkType === "recovery" ? "Ny återställningslänk skickad" : "Ny verifieringslänk skickad" }); }
     } finally { setIsResending(false); }
   };
 
