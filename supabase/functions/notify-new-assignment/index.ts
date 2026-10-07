@@ -5,6 +5,7 @@ import { isInternalRequest, forbidden } from "../_shared/auth.ts";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
 
+// Public branding only, not a public profile bucket.
 const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/functions/v1/public-logo";
 
 const corsHeaders = {

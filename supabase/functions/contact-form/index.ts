@@ -79,6 +79,7 @@ serve(async (req) => {
 
     if (resendKey && adminEmail) {
       const resend = new Resend(resendKey);
+      // Branding stays public while profile images stay private.
       const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/functions/v1/public-logo";
       
       // HTML-escape user inputs for email safety

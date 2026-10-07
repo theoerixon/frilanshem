@@ -1,5 +1,6 @@
 import { EMAIL_DARK_CSS, preserveEmailColors } from "./email-colors.ts";
 
+// Public branding is served independently from private profile images.
 export const EMAIL_LOGO_URL = "https://erepyjwzrwhyvrnttale.supabase.co/functions/v1/public-logo";
 export const EMAIL_FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
 

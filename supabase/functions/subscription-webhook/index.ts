@@ -15,6 +15,7 @@ const PRODUCTS = {
   "prod_TySRYatqXgVa4E": "premium",
 };
 
+// Public branding only, not a public profile bucket.
 const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/functions/v1/public-logo";
 
 const logStep = (step: string, details?: unknown) => {
