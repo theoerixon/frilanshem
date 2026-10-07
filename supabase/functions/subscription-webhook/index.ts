@@ -15,7 +15,7 @@ const PRODUCTS = {
   "prod_TySRYatqXgVa4E": "premium",
 };
 
-const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/logo.png";
+const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/functions/v1/public-logo";
 
 const logStep = (step: string, details?: unknown) => {
   const detailsStr = details ? ` - ${JSON.stringify(details)}` : '';

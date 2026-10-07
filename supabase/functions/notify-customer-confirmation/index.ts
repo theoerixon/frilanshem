@@ -1,3 +1,4 @@
+import { hashSecret } from "../_shared/customer-verification.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { premiumEmail } from "../_shared/premium-email.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -85,16 +86,20 @@ const handler = async (req: Request): Promise<Response> => {
       { auth: { persistSession: false } },
     );
 
+    const receipt = typeof body.confirmationReceipt === "string" ? body.confirmationReceipt : "";
+    if (!/^[a-f0-9]{64}$/.test(receipt)) return new Response(JSON.stringify({ error: "Forbidden" }), { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    const receiptHash = await hashSecret(receipt);
+
     // Never trust the client payload: everything (including the recipient
     // address) is read from the stored request so this cannot be used as a
     // relay to arbitrary addresses.
     const { data: request, error: requestError } = await adminClient
       .from("freelancer_requests")
-      .select("id, name, email, title, category, budget, timeline, description, created_at")
+      .select("id, name, email, title, category, budget, timeline, description, created_at, confirmation_receipt_hash")
       .eq("id", requestId)
       .maybeSingle();
 
-    if (requestError || !request) {
+    if (requestError || !request || request.confirmation_receipt_hash !== receiptHash) {
       return new Response(
         JSON.stringify({ error: "Request not found" }),
         { status: 404, headers: { "Content-Type": "application/json", ...corsHeaders } },
@@ -152,7 +157,7 @@ const handler = async (req: Request): Promise<Response> => {
     const budgetLabel = BUDGET_LABELS[data.budget] || data.budget;
     const timelineLabel = TIMELINE_LABELS[data.timeline] || data.timeline;
 
-    const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/logo.png";
+    const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/functions/v1/public-logo";
 
     const emailHtml = `
       ${premiumEmail("", "", `

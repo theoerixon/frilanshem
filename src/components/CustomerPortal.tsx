@@ -1,3 +1,4 @@
+import { useCustomerVerification } from "@/hooks/useCustomerVerification";
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { X, Send, Loader2, MessageCircle, DollarSign, Check, AlertTriangle, Clock, User, Copy, CheckCircle2, Download, Bell, Star, CreditCard } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -107,6 +108,7 @@ const TIMELINE_LABELS: Record<string, string> = {
 const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
   ({ open, onOpenChange, initialCode = "" }, ref) => {
     const [code, setCode] = useState(initialCode);
+    const { ensureVerified, verificationDialog } = useCustomerVerification(code);
     const [isConnected, setIsConnected] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
     const [requestStatus, setRequestStatus] = useState<RequestStatus | null>(null);
@@ -387,10 +389,13 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
 
     const handleApproveFreelancer = async () => {
       try {
+        const verificationToken = await ensureVerified();
+        if (!verificationToken) return;
         const endpoint = portalMode === "request" ? "customer-portal-api" : "conversation-api";
         const { data, error } = await supabase.functions.invoke(endpoint, {
           body: {
             action: "approve_freelancer",
+            verificationToken,
             code: code.trim(),
           },
         });
@@ -410,10 +415,13 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
 
     const handleDeclineFreelancer = async (reason?: string) => {
       try {
+        const verificationToken = await ensureVerified();
+        if (!verificationToken) return;
         const endpoint = portalMode === "request" ? "customer-portal-api" : "conversation-api";
         const { data, error } = await supabase.functions.invoke(endpoint, {
           body: {
             action: "decline_freelancer",
+            verificationToken,
             code: code.trim(),
             reason,
           },
@@ -515,10 +523,13 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
 
       setIsSending(true);
       try {
+        const verificationToken = await ensureVerified();
+        if (!verificationToken) return;
         const endpoint = portalMode === "request" ? "customer-portal-api" : "conversation-api";
         const { data, error } = await supabase.functions.invoke(endpoint, {
           body: {
             action: "accept_proposal",
+            verificationToken,
             code: code.trim(),
             signature: signatureData,
             senderType: "customer",
@@ -659,6 +670,7 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
 
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
+        {verificationDialog}
         <DialogContent className="max-w-lg max-h-[90vh] p-0 overflow-hidden bg-background border-white/20">
           {!isConnected ? (
             <div className="p-6">
@@ -1036,7 +1048,7 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
                   {/* Input */}
                   <div className="p-4 border-t border-white/10">
                     <div className="flex gap-2">
-                      <ChatFileUpload 
+                      <ChatFileUpload code={code} senderType="customer" 
                         onFileUploaded={handleFileUploaded}
                         disabled={isSending}
                       />

@@ -1,3 +1,4 @@
+import { trustedOrigin } from "../_shared/trusted-origin.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
@@ -51,7 +52,7 @@ serve(async (req) => {
     const customerId = customers.data[0].id;
     logStep("Found Stripe customer", { customerId });
 
-    const origin = req.headers.get("origin") || "https://frilanshem.lovable.app";
+    const origin = trustedOrigin(req);
     
     const portalSession = await stripe.billingPortal.sessions.create({
       customer: customerId,

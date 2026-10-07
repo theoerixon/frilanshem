@@ -57,9 +57,11 @@ const FreelancerAuth = () => {
     if (subscriptionSuccess) return "subscription-success";
     if (modeParam === "plan-selection") return "plan-selection";
     if (modeParam === "signup") return "signup";
+    if (modeParam === "recovery" || window.location.hash.includes("type=recovery")) return "reset-code";
     return "login";
   };
 
+  const [recoveryReady, setRecoveryReady] = useState(false);
   const [viewMode, setViewMode] = useState<ViewMode>(getInitialViewMode);
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -107,6 +109,15 @@ const FreelancerAuth = () => {
     return null;
   };
 
+  useEffect(() => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "PASSWORD_RECOVERY" && session) { setRecoveryReady(true); setViewMode("reset-code"); }
+    });
+    // Recovery links create a session before this page mounts.
+    if (modeParam === "recovery") supabase.auth.getSession().then(({ data }) => setRecoveryReady(!!data.session));
+    return () => subscription.unsubscribe();
+  }, [modeParam]);
+
   // Resend cooldown timer
   useEffect(() => {
     if (resendCooldown > 0) {
@@ -143,7 +154,7 @@ const FreelancerAuth = () => {
     }
     
     // If user is logged in (not during subscription/verification flow), redirect to dashboard
-    if (!loading && user && viewMode !== "plan-selection" && viewMode !== "subscription-success" && viewMode !== "email-verification") {
+    if (!loading && user && viewMode !== "plan-selection" && viewMode !== "subscription-success" && viewMode !== "email-verification" && viewMode !== "reset-code") {
       navigate("/dashboard");
     }
   }, [user, loading, navigate, viewMode, subscriptionSuccess]);
@@ -231,56 +242,9 @@ const FreelancerAuth = () => {
             variant: "destructive",
           });
         } else {
-          // Send custom 4-digit verification code
-          const userId = signUpData?.user?.id;
-          if (userId) {
-            const { data, error: verificationError } = await supabase.functions.invoke("send-verification-code", {
-              body: { email: formData.email, user_id: userId, full_name: formData.fullName },
-            });
-
-            const payload = await readFunctionPayload(data, verificationError);
-
-            if (verificationError || payload?.error) {
-              const message =
-                payload?.message ||
-                (payload?.error === "already_verified"
-                  ? "Din e-postadress är redan verifierad. Logga in direkt."
-                  : "Kunde inte skicka verifieringskoden. Försök igen.");
-
-              localStorage.removeItem("pending_verification_user_id");
-              localStorage.removeItem("pending_verification_email");
-              pendingPasswordRef.current = "";
-
-              toast({
-                title: payload?.error === "already_verified" || payload?.error === "account_not_available" ? "Kontot finns redan" : "Kunde inte skicka kod",
-                description: message,
-                variant: payload?.error === "already_verified" ? "default" : "destructive",
-              });
-
-              if (payload?.error === "already_verified" || payload?.error === "account_not_available") {
-                setViewMode("login");
-              }
-              return;
-            }
-
-            localStorage.setItem("pending_verification_user_id", userId);
-            localStorage.setItem("pending_verification_email", formData.email.trim().toLowerCase());
-            pendingPasswordRef.current = formData.password;
-          } else {
-            toast({
-              title: "Kontot finns redan",
-              description: "Logga in istället eller använd återställ lösenord.",
-              variant: "destructive",
-            });
-            setViewMode("login");
-            return;
-          }
           setViewMode("email-verification");
           setResendCooldown(60);
-          toast({
-            title: "Verifieringskod skickad!",
-            description: `Vi har skickat en 4-siffrig verifieringskod till ${formData.email}.`,
-          });
+          toast({ title: "Kontrollera din inkorg", description: "Klicka på den säkra länken i mejlet för att verifiera kontot." });
 
         }
       } else if (viewMode === "forgot-password") {
@@ -297,247 +261,33 @@ const FreelancerAuth = () => {
           return;
         }
 
-        const { data, error } = await supabase.functions.invoke("send-password-reset-code", {
-          body: { email: formData.email.trim().toLowerCase() },
+        const { error } = await supabase.auth.resetPasswordForEmail(formData.email.trim().toLowerCase(), {
+          redirectTo: `${window.location.origin}/frilansare/logga-in?mode=recovery`,
         });
-
-        const payload = await readFunctionPayload(data, error);
-
-        if (payload?.error === "rate_limited") {
-          const retryAfter = Number(payload.retry_after) || 30;
-          toast({
-            title: "Vänta lite",
-            description: payload.message || `Försök igen om ${retryAfter}s.`,
-            variant: "destructive",
-          });
-          return;
+        if (error) toast({ title: "Kunde inte skicka länken", description: "Försök igen om en stund.", variant: "destructive" });
+        else {
+          setViewMode("email-verification");
+          toast({ title: "Kontrollera din inkorg", description: "Om adressen finns registrerad skickas en säker återställningslänk." });
         }
 
-        if (error && !payload?.success) {
-          toast({
-            title: "Fel vid återställning",
-            description: payload?.message || "Kunde inte skicka verifieringskoden. Försök igen.",
-            variant: "destructive",
-          });
-        } else {
-          setResetOtp("");
-          setResetOtpError(null);
-          setResetNewPassword("");
-          setResetConfirmPassword("");
-          localStorage.setItem("pending_reset_email", formData.email.trim().toLowerCase());
-          setViewMode("reset-code");
-          toast({
-            title: "Verifieringskod skickad",
-            description: `Om ${formData.email} finns registrerad har vi skickat en 4-siffrig kod dit.`,
-          });
-        }
       }
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const handleVerifyOtp = async () => {
-    if (otpCode.length !== 4) return;
-    setIsVerifyingOtp(true);
-    setOtpError(null);
-    try {
-      const verificationEmail = (formData.email || localStorage.getItem("pending_verification_email") || "").trim().toLowerCase();
-      const verificationUserId = localStorage.getItem("pending_verification_user_id");
-
-      if (!verificationEmail || !verificationUserId) {
-        setOtpError({
-          reason: "verification_session_missing",
-          message: "Verifieringssessionen saknas. Registrera dig på nytt för att få en ny kod.",
-        });
-        toast({
-          title: "Session saknas",
-          description: "Registrera dig på nytt för att få en ny kod.",
-          variant: "destructive",
-        });
-        return;
-      }
-
-      const { data, error } = await supabase.functions.invoke("verify-custom-code", {
-        body: { email: verificationEmail, code: otpCode, user_id: verificationUserId },
-      });
-
-      // Parse structured error body from FunctionsHttpError
-      const payload: any = await readFunctionPayload(data, error);
-
-      if (payload?.error) {
-        const reason: string = payload.error;
-        const message: string =
-          payload.message ||
-          (reason === "invalid_code"
-            ? "Koden stämmer inte. Kontrollera siffrorna och försök igen."
-            : reason === "code_expired"
-            ? "Koden har gått ut. Begär en ny kod för att fortsätta."
-            : reason === "code_used"
-            ? "Den här koden har redan använts. Begär en ny kod."
-            : reason === "already_verified"
-            ? "Din e-postadress är redan verifierad. Logga in direkt."
-            : reason === "verification_session_missing"
-            ? "Verifieringssessionen saknas. Registrera dig på nytt för att få en ny kod."
-            : reason === "account_not_available"
-            ? "Kontot kunde inte verifieras. Logga in eller återställ lösenordet."
-            : "Kunde inte verifiera koden. Försök igen.");
-
-        setOtpError({ reason, message });
-        setOtpCode("");
-
-        if (reason === "already_verified") {
-          toast({ title: "Redan verifierad", description: message });
-          setViewMode("login");
-          return;
-        }
-
-        toast({
-          title:
-            reason === "invalid_code"
-              ? "Felaktig kod"
-              : reason === "code_expired"
-              ? "Koden har gått ut"
-              : reason === "code_used"
-              ? "Koden är redan använd"
-              : reason === "verification_session_missing"
-              ? "Session saknas"
-              : reason === "account_not_available"
-              ? "Kontot kunde inte verifieras"
-              : "Verifiering misslyckades",
-          description: message,
-          variant: "destructive",
-        });
-        return;
-      }
-
-      if (error || !data?.success) {
-        setOtpError({
-          reason: "unknown",
-          message: "Kunde inte verifiera koden. Försök igen om en stund.",
-        });
-        toast({
-          title: "Ett fel uppstod",
-          description: "Försök igen om en stund.",
-          variant: "destructive",
-        });
-        return;
-      }
-
-      // Sign in user with stored password
-      const password = pendingPasswordRef.current || formData.password;
-      if (password) {
-        await supabase.auth.signInWithPassword({ email: verificationEmail, password });
-      }
-      pendingPasswordRef.current = "";
-
-      localStorage.removeItem("pending_verification_user_id");
-      localStorage.removeItem("pending_verification_email");
-
-
-      // Send welcome email (fire and forget)
-      supabase.functions.invoke("send-welcome-email", {
-        body: { name: formData.fullName, email: verificationEmail },
-      }).catch((err) => console.error("Welcome email error:", err));
-
-      navigate(`/verifierad?name=${encodeURIComponent(formData.fullName)}`);
-    } catch (err) {
-      setOtpError({ reason: "unknown", message: "Ett oväntat fel uppstod. Försök igen." });
-      toast({
-        title: "Ett fel uppstod",
-        description: "Försök igen.",
-        variant: "destructive",
-      });
-    } finally {
-      setIsVerifyingOtp(false);
-    }
-  };
-
-
   const handleResendCode = async () => {
-    if (!formData.email || isResending) return;
-    if (resendCooldown > 0) {
-      toast({
-        title: "Vänta lite",
-        description: `Du kan begära en ny kod om ${resendCooldown}s.`,
-      });
-      return;
-    }
-    if (blockedRemaining > 0) {
-      const mins = Math.ceil(blockedRemaining / 60);
-      toast({
-        title: "Tillfälligt spärrad",
-        description: `För många försök. Försök igen om ca ${mins} min.`,
-        variant: "destructive",
-      });
-      return;
-    }
+    if (isResending || resendCooldown > 0) return;
     setIsResending(true);
     try {
-      const userId = localStorage.getItem("pending_verification_user_id");
-      if (!userId) {
-        toast({
-          title: "Kunde inte skicka kod",
-          description: "Sessionsdata saknas. Vänligen registrera dig på nytt.",
-          variant: "destructive",
-        });
-        return;
-      }
-      const verificationEmail = (formData.email || localStorage.getItem("pending_verification_email") || "").trim().toLowerCase();
-      const { data, error } = await supabase.functions.invoke("send-verification-code", {
-        body: { email: verificationEmail, user_id: userId, full_name: formData.fullName },
-      });
-
-      // supabase-js wraps non-2xx as FunctionsHttpError; parse the body when available
-      const payload: any = await readFunctionPayload(data, error);
-
-
-      if (payload?.error === "rate_limited") {
-        const retryAfter = Number(payload.retry_after) || 30;
-        if (payload.reason === "blocked") {
-          setResendBlockedUntil(Date.now() + retryAfter * 1000);
-          toast({
-            title: "Tillfälligt spärrad",
-            description: `Du har begärt för många koder. Försök igen om ca ${Math.ceil(retryAfter / 60)} min.`,
-            variant: "destructive",
-          });
-        } else {
-          setResendCooldown(retryAfter);
-          toast({
-            title: "Vänta lite",
-            description: `Du kan begära en ny kod om ${retryAfter}s.`,
-          });
-        }
-        return;
-      }
-
-      if (error) {
-        toast({
-          title: "Kunde inte skicka kod",
-          description: payload?.message || "Försök igen om en stund.",
-          variant: "destructive",
-        });
-      } else {
-        setResendCooldown(60);
-        setOtpCode("");
-        toast({
-          title: "Ny kod skickad!",
-          description: `Vi har skickat en ny verifieringskod till ${formData.email}. Kontrollera gärna även skräpposten.`,
-        });
-      }
-    } finally {
-      setIsResending(false);
-    }
+      const { error } = await supabase.auth.resend({ type: "signup", email: formData.email.trim().toLowerCase(), options: { emailRedirectTo: `${window.location.origin}/frilansare/logga-in` } });
+      if (error) toast({ title: "Kunde inte skicka länken", variant: "destructive" });
+      else { setResendCooldown(60); toast({ title: "Ny verifieringslänk skickad" }); }
+    } finally { setIsResending(false); }
   };
-
 
   const handleResetPassword = async () => {
     setResetOtpError(null);
-
-    if (resetOtp.length !== 4) {
-      setResetOtpError({ reason: "invalid_code", message: "Ange den 4-siffriga koden." });
-      return;
-    }
 
     const passwordCheck = resetPasswordSchema.safeParse({
       password: resetNewPassword,
@@ -551,16 +301,12 @@ const FreelancerAuth = () => {
 
     setIsResettingPassword(true);
     try {
-      const email = (formData.email || localStorage.getItem("pending_reset_email") || "").trim().toLowerCase();
-      if (!email) {
-        setResetOtpError({ reason: "verification_session_missing", message: "Session saknas. Begär en ny kod." });
+      const { data: sessionData } = await supabase.auth.getSession();
+      if (!sessionData.session || !recoveryReady) {
+        setResetOtpError({ reason: "link_required", message: "Öppna den giltiga återställningslänken i mejlet först." });
         return;
       }
-
-      const { data, error } = await supabase.functions.invoke("verify-password-reset-code", {
-        body: { email, code: resetOtp, new_password: resetNewPassword },
-      });
-
+      const { data, error } = await supabase.auth.updateUser({ password: resetNewPassword });
       const payload: any = await readFunctionPayload(data, error);
 
       if (payload?.error) {
@@ -568,31 +314,16 @@ const FreelancerAuth = () => {
         return;
       }
 
-      if (error || !data?.success) {
+      if (error || !data?.user) {
         setResetOtpError({ reason: "unknown", message: "Kunde inte återställa lösenordet. Försök igen." });
         return;
       }
 
-      // Sign in with the new password
-      const { error: signInErr } = await supabase.auth.signInWithPassword({
-        email,
-        password: resetNewPassword,
-      });
+      await supabase.auth.signOut();
+      setRecoveryReady(false);
+      toast({ title: "Lösenordet är återställt", description: "Logga in med ditt nya lösenord." });
+      setViewMode("login");
 
-      localStorage.removeItem("pending_reset_email");
-
-      if (signInErr) {
-        toast({
-          title: "Lösenordet är återställt",
-          description: "Logga in med ditt nya lösenord.",
-        });
-        setViewMode("login");
-        setFormData((prev) => ({ ...prev, email, password: "" }));
-        return;
-      }
-
-      toast({ title: "Lösenordet är återställt", description: "Du är nu inloggad." });
-      navigate("/dashboard");
     } finally {
       setIsResettingPassword(false);
     }
@@ -618,7 +349,7 @@ const FreelancerAuth = () => {
       case "login": return "Logga in som frilansare";
       case "signup": return "Skapa frilansarkonto";
       case "forgot-password": return "Återställ lösenord";
-      case "reset-code": return "Ange verifieringskod";
+      case "reset-code": return "Välj nytt lösenord";
       case "reset-success": return "Lösenordet är återställt";
       case "email-verification": return "Verifiera din e-post";
       case "plan-selection": return "Välj din plan";
@@ -630,10 +361,10 @@ const FreelancerAuth = () => {
     switch (viewMode) {
       case "login": return "Välkommen tillbaka! Logga in för att se dina uppdrag.";
       case "signup": return "Registrera dig för att börja ta emot uppdrag.";
-      case "forgot-password": return "Ange din e-postadress så skickar vi en 4-siffrig verifieringskod.";
-      case "reset-code": return `Vi har skickat en 4-siffrig kod till ${formData.email}. Ange koden och välj ett nytt lösenord.`;
+      case "forgot-password": return "Ange din e-postadress så skickar vi en säker återställningslänk.";
+      case "reset-code": return "Öppna länken i mejlet och välj ett nytt lösenord.";
       case "reset-success": return "Du kan nu logga in med ditt nya lösenord.";
-      case "email-verification": return `Vi har skickat en 4-siffrig verifieringskod till ${formData.email}. Ange koden nedan.`;
+      case "email-verification": return "Klicka på länken i mejlet. Kontrollera även skräpposten.";
       case "plan-selection": return "Välj den plan som passar dig bäst för att slutföra din registrering.";
       case "subscription-success": return `Din ${subscriptionPlan === "premium" ? "Premium" : "Standard"}-prenumeration är nu aktiv. Du omdirigeras till din dashboard...`;
     }
@@ -721,23 +452,6 @@ const FreelancerAuth = () => {
                   </div>
                 </div>
 
-                <div className="flex justify-center">
-                  <InputOTP
-                    maxLength={4}
-                    value={resetOtp}
-                    onChange={(v) => {
-                      setResetOtp(v);
-                      if (resetOtpError) setResetOtpError(null);
-                    }}
-                  >
-                    <InputOTPGroup>
-                      <InputOTPSlot index={0} className={resetOtpError ? "border-destructive" : undefined} />
-                      <InputOTPSlot index={1} className={resetOtpError ? "border-destructive" : undefined} />
-                      <InputOTPSlot index={2} className={resetOtpError ? "border-destructive" : undefined} />
-                      <InputOTPSlot index={3} className={resetOtpError ? "border-destructive" : undefined} />
-                    </InputOTPGroup>
-                  </InputOTP>
-                </div>
 
                 <div>
                   <label htmlFor="resetNewPassword" className="block text-sm font-medium mb-2">Nytt lösenord</label>
@@ -794,7 +508,7 @@ const FreelancerAuth = () => {
                 <button
                   onClick={handleResetPassword}
                   disabled={
-                    resetOtp.length !== 4 ||
+                    !recoveryReady ||
                     resetNewPassword.length < 6 ||
                     resetConfirmPassword.length < 6 ||
                     isResettingPassword
@@ -825,172 +539,13 @@ const FreelancerAuth = () => {
 
             {/* Email Verification View */}
             {viewMode === "email-verification" && (
-              <div className="space-y-6">
-                <div className="flex justify-center">
-                  <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
-                    <Mail className="w-8 h-8 text-primary" />
-                  </div>
-                </div>
-
-                <div className="flex justify-center">
-                  <InputOTP
-                    maxLength={4}
-                    value={otpCode}
-                    onChange={(v) => {
-                      setOtpCode(v);
-                      if (otpError) setOtpError(null);
-                    }}
-                  >
-                    <InputOTPGroup>
-                      <InputOTPSlot index={0} className={otpError ? "border-destructive" : undefined} />
-                      <InputOTPSlot index={1} className={otpError ? "border-destructive" : undefined} />
-                      <InputOTPSlot index={2} className={otpError ? "border-destructive" : undefined} />
-                      <InputOTPSlot index={3} className={otpError ? "border-destructive" : undefined} />
-                    </InputOTPGroup>
-                  </InputOTP>
-                </div>
-
-                {otpError && (
-                  <div
-                    role="alert"
-                    aria-live="assertive"
-                    className="rounded-xl border border-destructive/40 bg-destructive/10 p-3 space-y-2 animate-fade-in"
-                  >
-                    <p className="flex items-start gap-2 text-sm text-destructive">
-                      <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
-                      <span>{otpError.message}</span>
-                    </p>
-                    {(otpError.reason === "code_expired" ||
-                      otpError.reason === "code_used" ||
-                      otpError.reason === "invalid_code") && (
-                      <button
-                        type="button"
-                        onClick={handleResendCode}
-                        disabled={isResending || resendCooldown > 0 || blockedRemaining > 0}
-                        className="inline-flex items-center gap-2 text-xs font-medium text-foreground hover:underline disabled:opacity-50 disabled:no-underline disabled:cursor-not-allowed"
-                      >
-                        {isResending ? (
-                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                        ) : (
-                          <RefreshCw className="w-3.5 h-3.5" />
-                        )}
-                        {isResending
-                          ? "Skickar ny kod..."
-                          : blockedRemaining > 0
-                          ? `Spärrad – ${Math.ceil(blockedRemaining / 60)} min`
-                          : resendCooldown > 0
-                          ? `Ny kod om ${resendCooldown}s`
-                          : "Skicka ny kod nu"}
-                      </button>
-                    )}
-                  </div>
-                )}
-
-                <button
-                  onClick={handleVerifyOtp}
-                  disabled={otpCode.length !== 4 || isVerifyingOtp}
-                  className="w-full h-12 bg-white text-black rounded-full font-medium hover:bg-white/95 transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(255,255,255,0.15)]"
-                >
-                  {isVerifyingOtp && <Loader2 className="w-4 h-4 animate-spin" />}
-                  Verifiera e-post
+              <div className="space-y-5 text-center">
+                <Mail className="w-12 h-12 mx-auto text-foreground" />
+                <p className="text-muted-foreground">Verifieringen görs med en säker länk i din inkorg.</p>
+                <button type="button" onClick={handleResendCode} disabled={isResending || resendCooldown > 0} className="w-full h-12 rounded-full bg-primary text-primary-foreground font-semibold disabled:opacity-50">
+                  {resendCooldown > 0 ? `Ny länk om ${resendCooldown}s` : "Skicka ny verifieringslänk"}
                 </button>
-
-
-                <div className="text-center space-y-2">
-                  {/* Open mail app button */}
-                  <a
-                    href={`mailto:${formData.email}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      const domain = formData.email.split("@")[1]?.toLowerCase();
-                      const mailUrls: Record<string, string> = {
-                        "gmail.com": "https://mail.google.com",
-                        "googlemail.com": "https://mail.google.com",
-                        "outlook.com": "https://outlook.live.com",
-                        "hotmail.com": "https://outlook.live.com",
-                        "live.com": "https://outlook.live.com",
-                        "yahoo.com": "https://mail.yahoo.com",
-                        "icloud.com": "https://www.icloud.com/mail",
-                      };
-                      const url = mailUrls[domain] || `https://mail.${domain}`;
-                      window.open(url, "_blank");
-                    }}
-                    className="inline-flex items-center justify-center gap-2 w-full h-11 rounded-full border border-border text-sm font-medium text-foreground hover:bg-accent/50 transition-colors"
-                  >
-                    <ExternalLink className="w-4 h-4" />
-                    Öppna mailappen
-                  </a>
-
-                  <button
-                    type="button"
-                    onClick={handleResendCode}
-                    disabled={isResending || resendCooldown > 0 || blockedRemaining > 0}
-                    aria-live="polite"
-                    className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:underline disabled:opacity-50 disabled:no-underline disabled:cursor-not-allowed"
-                  >
-                    {isResending ? (
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                    ) : (
-                      <RefreshCw className="w-4 h-4" />
-                    )}
-                    {isResending
-                      ? "Skickar ny kod..."
-                      : blockedRemaining > 0
-                      ? `Spärrad – försök igen om ${Math.ceil(blockedRemaining / 60)} min`
-                      : resendCooldown > 0
-                      ? `Skicka ny kod om ${resendCooldown}s`
-                      : "Skicka ny kod nu"}
-                  </button>
-                  {blockedRemaining > 0 ? (
-                    <p className="text-xs text-destructive flex items-center justify-center gap-1.5" role="status">
-                      <AlertCircle className="w-3.5 h-3.5" />
-                      För många försök – nya koder är tillfälligt spärrade.
-                    </p>
-                  ) : resendCooldown > 0 ? (
-                    <p className="text-xs text-muted-foreground" role="status">
-                      Ny kod skickad. Du kan begära igen om {resendCooldown}s.
-                    </p>
-                  ) : null}
-                </div>
-
-
-                {/* Troubleshooting accordion */}
-                <div className="border border-border rounded-xl overflow-hidden">
-                  <button
-                    type="button"
-                    onClick={() => setShowTroubleshooting(!showTroubleshooting)}
-                    className="w-full flex items-center justify-between px-4 py-3 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    <span className="flex items-center gap-2">
-                      <AlertCircle className="w-4 h-4" />
-                      Fick du inget mejl?
-                    </span>
-                    {showTroubleshooting ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                  </button>
-                  {showTroubleshooting && (
-                    <div className="px-4 pb-4 space-y-3 text-xs text-muted-foreground">
-                      <div className="flex items-start gap-2">
-                        <span className="text-foreground font-bold mt-0.5">1.</span>
-                        <p>Kolla <strong className="text-foreground">skräppost/spam</strong>-mappen – ibland hamnar koden där.</p>
-                      </div>
-                      <div className="flex items-start gap-2">
-                        <span className="text-foreground font-bold mt-0.5">2.</span>
-                        <p>Dubbelkolla att <strong className="text-foreground">{formData.email}</strong> är rätt stavat.</p>
-                      </div>
-                      <div className="flex items-start gap-2">
-                        <span className="text-foreground font-bold mt-0.5">3.</span>
-                        <p>Vänta några minuter – ibland kan mejlet dröja lite.</p>
-                      </div>
-                      <div className="flex items-start gap-2">
-                        <span className="text-foreground font-bold mt-0.5">4.</span>
-                        <p>Tryck <strong className="text-foreground">"Skicka ny kod nu"</strong> ovan för att få en helt ny kod.</p>
-                      </div>
-                      <div className="pt-2 border-t border-border">
-                        <p>Fungerar det fortfarande inte? Kontakta oss på <a href="mailto:support@frilanshem.se" className="text-foreground underline">support@frilanshem.se</a></p>
-                      </div>
-                    </div>
-                  )}
-                </div>
+                <button type="button" onClick={() => setViewMode("login")} className="text-sm text-muted-foreground">Tillbaka till inloggning</button>
               </div>
             )}
 
@@ -1148,7 +703,7 @@ const FreelancerAuth = () => {
                     {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
                     {viewMode === "login" && "Logga in"}
                     {viewMode === "signup" && "Skapa konto"}
-                    {viewMode === "forgot-password" && "Skicka verifieringskod"}
+                    {viewMode === "forgot-password" && "Skicka återställningslänk"}
                   </button>
                 </form>
 

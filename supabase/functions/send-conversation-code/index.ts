@@ -3,7 +3,7 @@ import { premiumEmail } from "../_shared/premium-email.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { Resend } from "https://esm.sh/resend@2.0.0";
 
-const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/logo.png";
+const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/functions/v1/public-logo";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -68,9 +68,10 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     const body: SendCodeRequest = await req.json();
-    const { assignmentId, freelancerId, customerEmail, customerName, assignmentTitle, freelancerName, freelancerAvatar, freelancerBio, freelancerEmail, freelancerPhone } = body;
+    const { assignmentId, freelancerId } = body;
+    if (![assignmentId, freelancerId].every(v => typeof v === "string" && /^[0-9a-f-]{36}$/i.test(v))) return new Response(JSON.stringify({ error: "Invalid identifiers" }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
 
-    if (!assignmentId || !freelancerId || !customerEmail || !customerName) {
+    if (!assignmentId || !freelancerId) {
       return new Response(
         JSON.stringify({ error: "Missing required fields" }),
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
@@ -79,7 +80,7 @@ const handler = async (req: Request): Promise<Response> => {
 
     const { data: profileData, error: profileError } = await supabase
       .from("freelancer_profiles")
-      .select("id")
+      .select("id, full_name, avatar_url, bio, email, phone")
       .eq("user_id", claimsData.user.id)
       .single();
 
@@ -92,7 +93,7 @@ const handler = async (req: Request): Promise<Response> => {
 
     const { data: assignmentData, error: assignmentError } = await supabase
       .from("assignments")
-      .select("assigned_freelancer_id, status")
+      .select("assigned_freelancer_id, status, contact_email, company_name, title")
       .eq("id", assignmentId)
       .single();
 
@@ -104,6 +105,16 @@ const handler = async (req: Request): Promise<Response> => {
         { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
+
+    const customerEmail = assignmentData.contact_email;
+    const customerName = assignmentData.company_name;
+    const assignmentTitle = assignmentData.title;
+    const freelancerName = profileData.full_name;
+    const freelancerBio = profileData.bio;
+    const freelancerEmail = profileData.email;
+    const freelancerPhone = profileData.phone;
+    // Profile images are private. Email does not expose a perpetual image URL.
+    const freelancerAvatar = null;
 
     if (!isValidEmail(customerEmail)) {
       return new Response(
@@ -147,7 +158,7 @@ const handler = async (req: Request): Promise<Response> => {
     const safeFreelancerPhone = freelancerPhone ? escapeHtml(freelancerPhone.slice(0, 20)) : null;
 
     const avatarSection = freelancerAvatar 
-      ? `<img src="${freelancerAvatar}" alt="${safeFreelancerName}" style="width: 64px; height: 64px; border-radius: 12px; object-fit: cover; border: 2px solid #333;" />`
+      ? `<img src="${escapeHtml(freelancerAvatar || "")}" alt="${safeFreelancerName}" style="width: 64px; height: 64px; border-radius: 12px; object-fit: cover; border: 2px solid #333;" />`
       : `<div style="width: 64px; height: 64px; border-radius: 12px; background: #222; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; color: #ffffff; text-align: center; line-height: 64px;">${safeFreelancerName.charAt(0).toUpperCase()}</div>`;
 
     const contactParts = [];

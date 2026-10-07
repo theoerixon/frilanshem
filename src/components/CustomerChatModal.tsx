@@ -1,3 +1,4 @@
+import { useCustomerVerification } from "@/hooks/useCustomerVerification";
 import React, { useState, useEffect, useRef } from "react";
 import { X, Send, Loader2, MessageCircle, DollarSign, Check, AlertTriangle } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -45,6 +46,7 @@ interface CustomerChatModalProps {
 const CustomerChatModal = React.forwardRef<HTMLDivElement, CustomerChatModalProps>(
   ({ open, onOpenChange, initialCode = "" }, ref) => {
   const [code, setCode] = useState(initialCode);
+    const { ensureVerified, verificationDialog } = useCustomerVerification(code);
   const [isConnected, setIsConnected] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [conversation, setConversation] = useState<Conversation | null>(null);
@@ -214,9 +216,12 @@ const CustomerChatModal = React.forwardRef<HTMLDivElement, CustomerChatModalProp
 
     setIsSending(true);
     try {
+        const verificationToken = await ensureVerified();
+        if (!verificationToken) return;
       const { data, error } = await supabase.functions.invoke("conversation-api", {
         body: {
           action: "accept_proposal",
+            verificationToken,
           code: code.trim(),
           senderType: "customer",
           signature: signatureData,
@@ -259,6 +264,7 @@ const CustomerChatModal = React.forwardRef<HTMLDivElement, CustomerChatModalProp
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
+        {verificationDialog}
       <DialogContent className="max-w-lg max-h-[85vh] p-0 overflow-hidden">
         {!isConnected ? (
           <div className="p-6">

@@ -1,7 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { premiumEmail } from "../_shared/premium-email.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.2";
-import { signUnsubscribe } from "../_shared/auth.ts";
+import { isInternalRequest, unauthorized, signUnsubscribe } from "../_shared/auth.ts";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
 
@@ -50,7 +50,7 @@ const REMINDERS: ReminderConfig[] = [
 ];
 
 function buildEmailHtml(firstName: string, bodyText: string, userId: string, unsubscribeUrl: string): string {
-  const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/logo.png";
+  const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/functions/v1/public-logo";
 
   return `
     ${premiumEmail("", "", `
@@ -80,6 +80,8 @@ const handler = async (req: Request): Promise<Response> => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
+
+  if (!isInternalRequest(req)) return unauthorized(corsHeaders);
 
   try {
     const supabase = createClient(

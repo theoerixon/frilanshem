@@ -7,6 +7,8 @@ import { toast } from "sonner";
 interface ChatFileUploadProps {
   onFileUploaded: (fileUrl: string, fileType: string, fileName: string) => void;
   disabled?: boolean;
+  code: string;
+  senderType: "customer" | "freelancer";
 }
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
@@ -20,7 +22,7 @@ const ALLOWED_TYPES = [
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
 ];
 
-export default function ChatFileUpload({ onFileUploaded, disabled }: ChatFileUploadProps) {
+export default function ChatFileUpload({ onFileUploaded, disabled, code, senderType }: ChatFileUploadProps) {
   const [isUploading, setIsUploading] = useState(false);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [previewFile, setPreviewFile] = useState<File | null>(null);
@@ -59,28 +61,11 @@ export default function ChatFileUpload({ onFileUploaded, disabled }: ChatFileUpl
 
     setIsUploading(true);
     try {
-      const fileExt = previewFile.name.split(".").pop();
-      const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
-      const filePath = `${fileName}`;
-
-      const { error: uploadError, data } = await supabase.storage
-        .from("chat-attachments")
-        .upload(filePath, previewFile, {
-          cacheControl: "3600",
-          upsert: false,
-        });
-
-      if (uploadError) {
-        console.error("Upload error:", uploadError);
-        toast.error("Kunde inte ladda upp filen");
-        return;
-      }
-
-      const { data: publicUrl } = supabase.storage
-        .from("chat-attachments")
-        .getPublicUrl(filePath);
-
-      onFileUploaded(publicUrl.publicUrl, previewFile.type, previewFile.name);
+      const { data: ticket, error: ticketError } = await supabase.functions.invoke("chat-files", { body: { code: code.trim().toUpperCase(), senderType, contentType: previewFile.type } });
+      if (ticketError || !ticket?.token || !ticket?.path) throw new Error("Upload unavailable");
+      const { error: uploadError } = await supabase.storage.from("chat-attachments").uploadToSignedUrl(ticket.path, ticket.token, previewFile, { contentType: previewFile.type });
+      if (uploadError) throw uploadError;
+      onFileUploaded(ticket.path, previewFile.type, previewFile.name);
       clearPreview();
       toast.success("Fil uppladdad!");
     } catch (err) {

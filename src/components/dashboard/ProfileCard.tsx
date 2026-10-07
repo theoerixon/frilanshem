@@ -162,14 +162,11 @@ const ProfileCard = ({
       if (uploadError) throw uploadError;
 
       // Get public URL
-      const { data: urlData } = supabase.storage
-        .from("avatars")
-        .getPublicUrl(filePath);
 
       // Update profile with new avatar URL (add timestamp to bust cache)
       const { error: updateError } = await supabase
         .from("freelancer_profiles")
-        .update({ avatar_url: `${urlData.publicUrl}?t=${Date.now()}` })
+        .update({ avatar_url: filePath })
         .eq("id", profile.id);
 
       if (updateError) throw updateError;

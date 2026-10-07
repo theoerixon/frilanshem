@@ -50,7 +50,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .maybeSingle();
 
     if (profileData) {
-      setProfile(profileData);
+      let avatar = profileData.avatar_url;
+      if (avatar) {
+        const path = avatar.includes("/avatars/") ? decodeURIComponent(avatar.split("/avatars/")[1].split("?")[0]) : avatar;
+        const { data: signed } = await supabase.storage.from("avatars").createSignedUrl(path, 3600);
+        avatar = signed?.signedUrl || null;
+      }
+      setProfile({ ...profileData, avatar_url: avatar });
 
       const { data: categoriesData } = await supabase
         .from("freelancer_categories")
@@ -111,7 +117,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const signUp = async (email: string, password: string, fullName: string) => {
-    const redirectUrl = `${window.location.origin}/`;
+    const redirectUrl = `${window.location.origin}/frilansare/logga-in`;
     
     const { data, error } = await supabase.auth.signUp({
       email,
@@ -123,7 +129,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         },
       },
     });
-    // Sign out immediately so user must verify with custom 4-digit code
+    // Confirmation is performed by the single-use Cloud Auth email link.
     if (data?.user && !error) {
       await supabase.auth.signOut();
     }

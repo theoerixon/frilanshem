@@ -3,7 +3,7 @@ import * as React from 'npm:react@18.3.1'
 import { Body, Container, Head, Heading, Html, Img, Preview, Section, Text } from 'npm:@react-email/components@0.0.22'
 import { EMAIL_DARK_CSS } from '../email-colors.ts'
 
-const logoUrl = 'https://erepyjwzrwhyvrnttale.supabase.co/storage/v1/object/public/avatars/logo.png'
+const logoUrl = 'https://erepyjwzrwhyvrnttale.supabase.co/functions/v1/public-logo'
 
 interface BrandedEmailProps {
   preview: string

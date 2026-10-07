@@ -362,6 +362,36 @@ export type Database = {
         }
         Relationships: []
       }
+      customer_email_verifications: {
+        Row: {
+          email: string
+          expires_at: string
+          id: string
+          otp_hash: string
+          session_expires_at: string | null
+          session_hash: string | null
+          verified_at: string | null
+        }
+        Insert: {
+          email: string
+          expires_at: string
+          id?: string
+          otp_hash: string
+          session_expires_at?: string | null
+          session_hash?: string | null
+          verified_at?: string | null
+        }
+        Update: {
+          email?: string
+          expires_at?: string
+          id?: string
+          otp_hash?: string
+          session_expires_at?: string | null
+          session_hash?: string | null
+          verified_at?: string | null
+        }
+        Relationships: []
+      }
       customer_request_conversations: {
         Row: {
           created_at: string
@@ -647,6 +677,7 @@ export type Database = {
           category: string
           city: string | null
           company: string | null
+          confirmation_receipt_hash: string | null
           contact_person: string | null
           county: string | null
           created_at: string
@@ -671,6 +702,7 @@ export type Database = {
           category: string
           city?: string | null
           company?: string | null
+          confirmation_receipt_hash?: string | null
           contact_person?: string | null
           county?: string | null
           created_at?: string
@@ -695,6 +727,7 @@ export type Database = {
           category?: string
           city?: string | null
           company?: string | null
+          confirmation_receipt_hash?: string | null
           contact_person?: string | null
           county?: string | null
           created_at?: string
@@ -1438,6 +1471,15 @@ export type Database = {
         Args: { _user_id: string }
         Returns: boolean
       }
+      consume_customer_email_verification: {
+        Args: {
+          p_email: string
+          p_id: string
+          p_otp_hash: string
+          p_session_hash: string
+        }
+        Returns: boolean
+      }
       create_conversation_for_assignment: {
         Args: {
           p_assignment_id: string
@@ -1690,6 +1732,31 @@ export type Database = {
       submit_review: {
         Args: { p_code: string; p_rating: number; p_review_text?: string }
         Returns: string
+      }
+      submit_secure_freelancer_request: {
+        Args: {
+          p_budget: string
+          p_category: string
+          p_city?: string
+          p_confirmation_receipt_hash: string
+          p_contact_person?: string
+          p_county?: string
+          p_description: string
+          p_email: string
+          p_invoice_reference?: string
+          p_ip_transfer?: boolean
+          p_municipality?: string
+          p_name: string
+          p_org_number?: string
+          p_phone: string
+          p_requester_type?: string
+          p_timeline: string
+          p_title: string
+        }
+        Returns: {
+          assignment_id: string
+          request_id: string
+        }[]
       }
     }
     Enums: {

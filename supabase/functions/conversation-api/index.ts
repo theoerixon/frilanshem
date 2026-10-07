@@ -1,3 +1,6 @@
+import { signMessages, attachmentPath, signAvatar } from "../_shared/private-files.ts";
+import { getAuthUser, forbidden } from "../_shared/auth.ts";
+import { verifiedCustomer, verificationRequired } from "../_shared/customer-verification.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 
@@ -8,6 +11,7 @@ const corsHeaders = {
 
 interface ConversationRequest {
   action: string;
+  verificationToken?: string;
   code?: string;
   message?: string;
   senderName?: string;
@@ -90,6 +94,15 @@ const handler = async (req: Request): Promise<Response> => {
 
     const sanitizedCode = code.toUpperCase().replace(/[^A-Z0-9]/g, "");
 
+    const sensitiveCustomerAction = ["approve_freelancer", "decline_freelancer", "accept_proposal"].includes(action);
+    if (body.senderType === "freelancer") {
+      const user = await getAuthUser(req);
+      if (!user) return forbidden(corsHeaders);
+      const { data: conversation } = await supabase.from("conversations").select("freelancer_id").eq("unique_code", sanitizedCode).maybeSingle();
+      const { data: profile } = await supabase.from("freelancer_profiles").select("id").eq("user_id", user.id).maybeSingle();
+      if (!conversation || !profile || conversation.freelancer_id !== profile.id) return forbidden(corsHeaders);
+    }
+    if (sensitiveCustomerAction && (action !== "accept_proposal" || body.senderType !== "freelancer") && !await verifiedCustomer(supabase, sanitizedCode, body.verificationToken)) return verificationRequired(corsHeaders);
     switch (action) {
       case "get_conversation": {
         const { data, error } = await supabase.rpc("get_conversation_by_code", {
@@ -104,7 +117,7 @@ const handler = async (req: Request): Promise<Response> => {
         }
 
         return new Response(
-          JSON.stringify({ conversation: data[0] }),
+          JSON.stringify({ conversation: { ...data[0], freelancer_avatar: await signAvatar(supabase, data[0].freelancer_avatar) } }),
           { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
         );
       }
@@ -123,7 +136,7 @@ const handler = async (req: Request): Promise<Response> => {
         }
 
         return new Response(
-          JSON.stringify({ messages: data || [] }),
+          JSON.stringify({ messages: await signMessages(supabase, data || [], sanitizedCode) }),
           { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
         );
       }
@@ -160,6 +173,7 @@ const handler = async (req: Request): Promise<Response> => {
           );
         }
 
+        if (attachmentUrl && (!attachmentPath(attachmentUrl) || !attachmentUrl.startsWith(`${convData[0].id}/`))) return new Response(JSON.stringify({ error: "Invalid attachment" }), { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } });
         // Insert message with attachment support
         const { data, error } = await supabase
           .from("conversation_messages")
