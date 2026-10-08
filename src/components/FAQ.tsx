@@ -107,6 +107,10 @@ const faqCategories: FAQCategory[] = [
         question: "Vilka egenanställningsföretag rekommenderar ni?",
         answer: "Exempel på etablerade tjänster är Frilans Finans och Cool Company. Frilanshem har inget samarbete med dem – du väljer och avtalar själv med valfri leverantör och ansvarar för att lösningen är korrekt.",
       },
+      {
+        question: "Kan jag byta plan när som helst?",
+        answer: "Ja. Du kan när som helst byta abonnemang direkt i ditt konto – uppgradera när du behöver fler uppdrag, eller säga upp när du vill sluta. Du binder dig aldrig längre än den pågående månaden.",
+      },
     ],
   },
 ];
