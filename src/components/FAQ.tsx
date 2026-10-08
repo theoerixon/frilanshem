@@ -30,12 +30,12 @@ const faqCategories: FAQCategory[] = [
         answer: "Frilanshem är en SaaS-plattform (Software as a Service) som fungerar som en teknisk förmedlingstjänst. Vi kopplar samman kunder som behöver kompetens med frilansare. Frilanshem är inte en arbetsgivare, bemanningsföretag eller part i avtalet mellan kund och frilansare.",
       },
       {
-        question: "Är Frilanshem en arbetsgivare eller bemanningsföretag?",
-        answer: "Nej, Frilanshem är varken arbetsgivare eller bemanningsföretag. Vi är en teknisk plattform som underlättar matchning mellan kunder och frilansare. Alla avtal uppstår direkt mellan kund och frilansare, och Frilanshem är inte part i dessa avtal.",
+        question: "Kostar det något att lägga upp ett uppdrag?",
+        answer: "Nej, det är helt kostnadsfritt för dig som uppdragsgivare att lägga upp uppdrag och matchas med frilansare. Du betalar endast det överenskomna arvodet direkt till frilansaren efter att uppdraget är slutfört och godkänt.",
       },
       {
         question: "Vad ansvarar Frilanshem för?",
-        answer: "Frilanshem ansvarar för att tillhandahålla plattformen, underlätta matchning och erbjuda kundservice vid frågor. Vi ansvarar inte för uppdragets utförande, kvalitet eller eventuella tvister mellan kund och frilansare, men vi kan bistå med medling via vår kundservice.",
+        answer: "Frilanshem ansvarar för att tillhandahålla plattformen, underlätta matchning och svara på frågor via vår support. Vi ansvarar inte för uppdragets utförande, kvalitet eller eventuella tvister mellan kund och frilansare, men vår support hjälper gärna till att underlätta dialogen.",
       },
     ],
   },
@@ -57,7 +57,7 @@ const faqCategories: FAQCategory[] = [
       },
       {
         question: "Vad händer om jag inte är nöjd med resultatet?",
-        answer: "Om du upplever avvikelser eller problem med leveransen, kontakta vår kundservice så hjälper vi dig. Vi kan bistå med medling, men det slutliga ansvaret för utförandet ligger hos frilansaren enligt ert avtal.",
+        answer: "Om du upplever problem med leveransen, ta först upp det med frilansaren. Vår support svarar gärna på frågor och hjälper till att underlätta dialogen, men ansvaret för utförandet ligger hos frilansaren enligt ert avtal.",
       },
     ],
   },
@@ -66,8 +66,8 @@ const faqCategories: FAQCategory[] = [
     description: "Information för dig som är eller vill bli frilansare",
     faqs: [
       {
-        question: "Är jag anställd av Frilanshem?",
-        answer: "Nej, du är inte anställd av Frilanshem. Du arbetar som självständig frilansare och fakturerar kunden direkt. Frilanshem är endast en förmedlingsplattform som hjälper dig hitta uppdrag.",
+        question: "Hur fungerar prenumerationen för frilansare?",
+        answer: "Som frilansare väljer du ett abonnemang för att söka och ta emot uppdrag. Du kan när som helst säga upp abonnemanget direkt i ditt konto.",
       },
       {
         question: "Hur fakturerar jag kunden?",
@@ -84,8 +84,8 @@ const faqCategories: FAQCategory[] = [
     ],
   },
   {
-    title: "Fakturering utan eget företag",
-    description: "Information om hur du kan fakturera utan F-skatt",
+    title: "Egenanställning",
+    description: "Fakturering utan eget företag",
     faqs: [
       {
         question: "Behöver jag ha eget företag eller F-skatt för att arbeta som frilansare?",
