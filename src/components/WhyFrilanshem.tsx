@@ -15,24 +15,20 @@ const WhyFrilanshem = () => {
           </h2>
 
           <motion.div
-            className="space-y-6 text-base md:text-lg text-muted-foreground leading-relaxed tracking-tight text-center font-medium"
+            className="max-w-2xl mx-auto space-y-5 text-center tracking-tight"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.6 }}
-            style={{ lineHeight: 1.7 }}
           >
-            <p>
-              Att hitta rätt frilansare tar tid – oavsett om du driver företag eller är privatperson. Ändlösa sökningar, osäkra avtal och onödig väntan stjäl fokus från det som faktiskt betyder något.
+            <p className="text-lg md:text-xl text-foreground font-semibold leading-snug">
+              Att hitta rätt kompetens ska inte ta veckor av sökande, osäkra avtal och krångel.
             </p>
-            <p>
-              <span className="text-foreground font-semibold">Frilanshem</span> samlar allt på ett ställe. Du beskriver ditt behov, vi matchar dig med frilansare som har rätt kompetens för just ditt uppdrag. Snabbt, tryggt och professionellt.
+            <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
+              Beskriv ditt uppdrag så matchas du med rätt frilansare i Sverige. Ni har direktkontakt, tydliga ramar från start och du godkänner alltid leveransen innan betalning.
             </p>
-            <p>
-              Med tydliga avtal, säker betalning och stöd i varje steg ser vi till att samarbetet fungerar – för båda parter.
-            </p>
-            <p className="text-foreground/80 font-semibold italic text-base md:text-lg pt-2">
-              Din tid är för värdefull för att lägga på att leta.
+            <p className="text-sm md:text-base text-foreground/80 font-medium pt-2">
+              Enkelt, tryggt och helt utan startavgifter.
             </p>
           </motion.div>
         </div>
