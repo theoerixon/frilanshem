@@ -1,0 +1,66 @@
+import Stripe from "https://esm.sh/stripe@18.5.0";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
+};
+
+const PRICES: Record<string, string> = {
+  bas: "price_1T0VTlGzrFFVywTFpMsWKPKk",
+  pro: "price_1T0VUuGzrFFVywTFqJkYvJZ1",
+  premium: "price_1T0VWhGzrFFVywTFggg2DC5M",
+};
+const RANK: Record<string, number> = { bas: 0, pro: 1, premium: 2 };
+
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+  try {
+    const stripeKey = Deno.env.get("STRIPE_SECRET_KEY");
+    if (!stripeKey) throw new Error("STRIPE_SECRET_KEY is not set");
+
+    const body = await req.json().catch(() => ({}));
+    const plan = typeof body?.plan === "string" ? body.plan : "";
+    if (!PRICES[plan]) return json({ error: "Ogiltig plan" }, 400);
+
+    const supabase = createClient(Deno.env.get("SUPABASE_URL") ?? "", Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "", { auth: { persistSession: false } });
+    const token = (req.headers.get("Authorization") ?? "").replace("Bearer ", "");
+    if (!token) return json({ error: "Not authenticated" }, 401);
+    const { data: userData, error: userError } = await supabase.auth.getUser(token);
+    if (userError || !userData.user?.email) return json({ error: "Not authenticated" }, 401);
+
+    const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
+    const customers = await stripe.customers.list({ email: userData.user.email, limit: 1 });
+    if (!customers.data.length) return json({ error: "Inget abonnemang hittades" }, 404);
+
+    const subs = await stripe.subscriptions.list({ customer: customers.data[0].id, limit: 10 });
+    const sub = subs.data.find((s) => s.status === "active" || s.status === "trialing");
+    if (!sub) return json({ error: "Inget aktivt abonnemang" }, 404);
+    if (sub.cancel_at_period_end) return json({ error: "Återaktivera abonnemanget innan du byter plan" }, 409);
+
+    const item = sub.items.data[0];
+    const currentPlan = Object.keys(PRICES).find((k) => PRICES[k] === item.price.id);
+    if (currentPlan === plan) return json({ error: "Du har redan den planen" }, 409);
+
+    const isUpgrade = currentPlan ? RANK[plan] > RANK[currentPlan] : true;
+    const trialing = sub.status === "trialing";
+
+    await stripe.subscriptions.update(sub.id, {
+      items: [{ id: item.id, price: PRICES[plan] }],
+      // Upgrade: charge the difference now. Downgrade: credit applied to next invoice.
+      proration_behavior: trialing ? "none" : isUpgrade ? "always_invoice" : "create_prorations",
+      payment_behavior: "pending_if_incomplete",
+      metadata: { ...sub.metadata, plan },
+    });
+
+    console.log(`[CHANGE-PLAN] ${userData.user.email}: ${currentPlan} -> ${plan}`);
+    return json({ success: true, plan, upgrade: isUpgrade });
+  } catch (error) {
+    const msg = error instanceof Error ? error.message : String(error);
+    console.error("[CHANGE-PLAN] Error:", msg);
+    return json({ error: "Kunde inte byta plan" }, 500);
+  }
+});
