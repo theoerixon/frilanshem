@@ -25,7 +25,6 @@ import AssignmentCard from "@/components/dashboard/AssignmentCard";
 import ProfileCard from "@/components/dashboard/ProfileCard";
 import EditableProfileCard from "@/components/dashboard/EditableProfileCard";
 import SubscriptionTab from "@/components/dashboard/SubscriptionTab";
-import CommunityChat from "@/components/dashboard/CommunityChat";
 import PremiumMapDashboard from "@/components/dashboard/PremiumMapDashboard";
 import NotificationPreferences from "@/components/dashboard/NotificationPreferences";
 import SubscriptionGate from "@/components/dashboard/SubscriptionGate";
@@ -579,7 +578,6 @@ const Dashboard = () => {
               { id: "archive", label: "Arkiv", icon: Archive },
               { id: "profile", label: "Profil", icon: User },
               { id: "subscription", label: "Abonnemang", icon: CreditCard },
-              ...(plan === "premium" ? [{ id: "community" as TabType, label: "Gemenskap", icon: MessageSquare }] : []),
             ];
             return (
               <div className="hidden md:flex gap-1.5 mb-10 p-1.5 bg-[#161618] rounded-2xl border border-[#2A2A2E] shadow-[0_1px_0_rgba(255,255,255,0.04)_inset,0_8px_24px_-12px_rgba(0,0,0,0.6)]">
@@ -821,21 +819,6 @@ const Dashboard = () => {
               </motion.div>
             )}
 
-            {activeTab === "community" && (
-              <motion.div
-                key="community"
-                custom={tabDirection}
-                variants={tabTransitionVariants}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={tabTransition}
-              >
-                <div className="premium-card p-5 md:p-6">
-                  <CommunityChat />
-                </div>
-              </motion.div>
-            )}
           </AnimatePresence>
           </div>
           {/* Bottom padding for mobile nav */}

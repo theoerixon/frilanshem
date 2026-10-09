@@ -18,7 +18,6 @@ const MobileBottomNav = ({ activeTab, onTabChange, showCommunity, pendingCount }
     { id: "archive", label: "Arkiv", icon: Archive },
     { id: "profile", label: "Profil", icon: User },
     { id: "subscription", label: "Plan", icon: CreditCard },
-    ...(showCommunity ? [{ id: "community" as TabType, label: "Chatt", icon: MessageSquare, premium: true }] : []),
   ];
 
   // Rendered through a portal on <body>: any animated/transformed ancestor
