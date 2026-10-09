@@ -13,6 +13,7 @@ import InvoicesList from "@/components/dashboard/InvoicesList";
 import EmbeddedSubscriptionCheckout from "@/components/subscription/EmbeddedSubscriptionCheckout";
 import { hasEmbeddedCheckout } from "@/lib/stripeClient";
 import { Receipt } from "lucide-react";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 
 const planStyles: Record<SubscriptionPlanId, {
   icon: typeof Rocket;
@@ -30,6 +31,7 @@ const SubscriptionTab = () => {
   const [showCancelDialog, setShowCancelDialog] = useState(false);
   const [isReactivating, setIsReactivating] = useState(false);
   const [checkoutPlan, setCheckoutPlan] = useState<SubscriptionPlanId | null>(null);
+  const [confirmPlan, setConfirmPlan] = useState<SubscriptionPlanId | null>(null);
 
   const handleReactivate = async () => {
     setIsReactivating(true);
@@ -57,6 +59,17 @@ const SubscriptionTab = () => {
       if (error) throw error;
       if (data?.url) window.open(data.url, "_blank");
     } catch { toast.error("Kunde inte starta betalningen. Försök igen."); } finally { setLoadingPlan(null); }
+  };
+
+  const handleChangePlan = async (planId: SubscriptionPlanId) => {
+    setConfirmPlan(null);
+    setLoadingPlan(planId);
+    try {
+      const { data, error } = await supabase.functions.invoke("change-subscription-plan", { body: { plan: planId } });
+      if (error || data?.error) throw error ?? new Error(data.error);
+      toast.success(`Du har nu ${SUBSCRIPTION_PLANS[planId].name}.`);
+      await refresh();
+    } catch { toast.error("Kunde inte byta plan. Försök igen."); } finally { setLoadingPlan(null); }
   };
 
   if (loading) {
@@ -197,13 +210,35 @@ const SubscriptionTab = () => {
             </ul>
           </div>
 
+          {!cancelAtPeriodEnd && (
+            <div className="space-y-3 mb-6">
+              <p className="text-sm font-medium text-[#A1A1A6]">Byt plan</p>
+              <div className="grid grid-cols-3 gap-2">
+                {planOrder.map((id) => {
+                  const p = SUBSCRIPTION_PLANS[id];
+                  const isCurrent = id === plan;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      disabled={isCurrent || !!loadingPlan}
+                      onClick={() => setConfirmPlan(id)}
+                      className={cn(
+                        "premium-subcard p-3 text-left transition-colors disabled:cursor-default",
+                        isCurrent ? "border border-[#F5F5F7]/60" : "hover:bg-white/5"
+                      )}
+                    >
+                      <p className="text-sm font-semibold text-[#F5F5F7]">{p.name}</p>
+                      <p className="text-xs text-[#A1A1A6]">{p.price} kr/mån</p>
+                      <p className="text-xs text-[#A1A1A6] mt-1">{isCurrent ? "Nuvarande" : p.monthlyLimit === -1 ? "Obegränsat" : `${p.monthlyLimit} uppdrag`}</p>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           <div className="flex flex-wrap gap-3">
-            {!cancelAtPeriodEnd && plan !== "premium" && (
-              <Button onClick={() => handleSelectPlan("premium")} disabled={!!loadingPlan} className="gap-2 bg-white text-black hover:bg-white/90">
-                {loadingPlan === "premium" ? <Loader2 className="w-4 h-4 animate-spin" /> : <Crown className="w-4 h-4" />}
-                Uppgradera till Premium
-              </Button>
-            )}
             {!cancelAtPeriodEnd && (
               <Button
                 onClick={() => setShowCancelDialog(true)}
@@ -222,6 +257,25 @@ const SubscriptionTab = () => {
             onConfirm={handleCancel}
             endDate={formattedEndDate}
           />
+
+          <AlertDialog open={!!confirmPlan} onOpenChange={(o) => !o && setConfirmPlan(null)}>
+            <AlertDialogContent className="bg-[#1C1C1E] border-[#2A2A2E]">
+              <AlertDialogHeader>
+                <AlertDialogTitle className="text-[#F5F5F7]">Byt till {confirmPlan ? SUBSCRIPTION_PLANS[confirmPlan].name : ""}?</AlertDialogTitle>
+                <AlertDialogDescription className="text-[#A1A1A6]">
+                  {confirmPlan && (isTrialing
+                    ? `Planen byts direkt. Efter provperioden kostar den ${SUBSCRIPTION_PLANS[confirmPlan].price} kr/månad.`
+                    : plan && SUBSCRIPTION_PLANS[confirmPlan].price > SUBSCRIPTION_PLANS[plan].price
+                      ? `Planen byts direkt och mellanskillnaden för resten av perioden debiteras nu. Därefter ${SUBSCRIPTION_PLANS[confirmPlan].price} kr/månad.`
+                      : `Planen byts direkt och mellanskillnaden dras av på nästa faktura. Därefter ${SUBSCRIPTION_PLANS[confirmPlan].price} kr/månad.`)}
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel className="bg-transparent border-[#2A2A2E] text-[#F5F5F7] hover:bg-white/5">Avbryt</AlertDialogCancel>
+                <AlertDialogAction onClick={() => confirmPlan && handleChangePlan(confirmPlan)} className="bg-white text-black hover:bg-white/90">Byt plan</AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         </div>
       </div>
 
