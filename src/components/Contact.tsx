@@ -30,6 +30,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import SectionHeader from "./SectionHeader";
+import { ContactSuccessDialog } from "./ContactSuccess";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
@@ -53,6 +54,7 @@ type ContactFormValues = z.infer<typeof contactSchema>;
 
 const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [sentEmail, setSentEmail] = useState<string | null>(null);
 
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
@@ -74,7 +76,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
 
       if (error) throw error;
 
-      toast.success("Tack för ditt meddelande! Vi återkommer så snart vi kan.");
+      setSentEmail(values.email);
       form.reset();
     } catch (error: any) {
       console.error("Contact form error:", error);
@@ -248,6 +250,11 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
           </div>
         </div>
       </div>
+      <ContactSuccessDialog
+        open={sentEmail !== null}
+        email={sentEmail ?? ""}
+        onClose={() => setSentEmail(null)}
+      />
     </section>
   );
 };
