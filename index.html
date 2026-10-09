@@ -204,8 +204,12 @@
         }
 
         function paintRecoveryFallback() {
-          var root = document.getElementById("root");
-          if (!root) return;
+          // Never touch #root (React owns it) — use a separate overlay.
+          if (document.getElementById("frilanshem-recovery-overlay")) return;
+          var root = document.createElement("div");
+          root.id = "frilanshem-recovery-overlay";
+          root.style.cssText = "position:fixed;inset:0;z-index:2147483647";
+          (document.body || document.documentElement).appendChild(root);
           root.innerHTML = '<div style="min-height:100vh;background:#0F0F10;color:#F5F5F7;display:flex;align-items:center;justify-content:center;padding:24px;font-family:-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;text-align:center"><div style="max-width:420px"><div style="width:40px;height:40px;margin:0 auto 18px;border:2px solid rgba(245,245,247,.22);border-top-color:#F5F5F7;border-radius:999px;animation:frilanshem-spin .8s linear infinite"></div><h1 style="font-size:22px;line-height:1.2;margin:0 0 10px;font-weight:650">Hämtar senaste versionen</h1><p style="margin:0 0 20px;color:rgba(245,245,247,.72);line-height:1.5">Sidan uppdateras automatiskt.</p><button type="button" onclick="window.location.replace(window.location.pathname + \'?refresh=\' + Date.now() + window.location.hash)" style="height:44px;padding:0 18px;border-radius:999px;background:#F5F5F7;color:#0F0F10;font-weight:650">Ladda om</button></div></div><style>@keyframes frilanshem-spin{to{transform:rotate(360deg)}}</style>';
         }
 
