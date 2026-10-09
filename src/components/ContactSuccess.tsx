@@ -67,7 +67,7 @@ interface ContactSuccessDialogProps {
 
 export const ContactSuccessDialog = ({ open, email, onClose }: ContactSuccessDialogProps) => (
   <Dialog open={open} onOpenChange={(v) => !v && onClose()}>
-    <DialogContent className="premium-card w-[calc(100%-2rem)] max-w-md max-h-[85dvh] overflow-y-auto p-0 rounded-2xl z-[200]">
+    <DialogContent className="premium-card !fixed w-[calc(100%-2rem)] max-w-md max-h-[85dvh] overflow-y-auto p-0 rounded-2xl z-[200]">
       <DialogTitle className="sr-only">Meddelande skickat</DialogTitle>
       <DialogDescription className="sr-only">Bekräftelse på ditt skickade meddelande.</DialogDescription>
       <ContactSuccessContent email={email} onDone={onClose} />

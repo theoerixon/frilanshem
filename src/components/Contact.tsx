@@ -168,7 +168,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel className="text-foreground/80 font-medium">Ämne</FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <Select onValueChange={field.onChange} value={field.value}>
                           <FormControl>
                             <SelectTrigger className="bg-secondary/50 border-border focus:border-foreground/30 text-foreground">
                               <SelectValue placeholder="Välj ämne" />
