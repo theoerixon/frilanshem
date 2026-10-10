@@ -2,16 +2,15 @@ import { Briefcase, User, CreditCard, MessageSquare, Filter, Archive } from "luc
 import { motion } from "framer-motion";
 import { createPortal } from "react-dom";
 
-type TabType = "map" | "assignments" | "archive" | "profile" | "subscription" | "community";
+type TabType = "map" | "assignments" | "archive" | "profile" | "subscription";
 
 interface MobileBottomNavProps {
   activeTab: TabType;
   onTabChange: (tab: TabType) => void;
-  showCommunity: boolean;
   pendingCount: number;
 }
 
-const MobileBottomNav = ({ activeTab, onTabChange, showCommunity, pendingCount }: MobileBottomNavProps) => {
+const MobileBottomNav = ({ activeTab, onTabChange, pendingCount }: MobileBottomNavProps) => {
   const tabs: { id: TabType; label: string; icon: React.ElementType; premium?: boolean }[] = [
     { id: "map", label: "Sök", icon: Filter },
     { id: "assignments", label: "Uppdrag", icon: Briefcase },
