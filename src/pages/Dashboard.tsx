@@ -74,7 +74,7 @@ const CATEGORY_LABELS: Record<string, string> = (() => {
   return map;
 })();
 
-const TAB_ORDER: TabType[] = ["map", "assignments", "archive", "profile", "subscription", "community"];
+const TAB_ORDER: TabType[] = ["map", "assignments", "archive", "profile", "subscription"];
 
 const tabTransitionVariants = {
   // Opacity-only + tiny vertical offset: no scale/x, which caused repaint
@@ -91,7 +91,7 @@ const tabTransition = {
 };
 
 
-type TabType = "map" | "assignments" | "archive" | "profile" | "subscription" | "community";
+type TabType = "map" | "assignments" | "archive" | "profile" | "subscription";
 
 const Dashboard = () => {
   const { user, profile, categories, loading, signOut, refreshProfile } = useAuth();
@@ -829,7 +829,6 @@ const Dashboard = () => {
         <MobileBottomNav
           activeTab={activeTab}
           onTabChange={handleTabChange}
-          showCommunity={plan === "premium"}
           pendingCount={acceptedAssignments.length}
         />
       </div>
