@@ -107,75 +107,7 @@ const SubscriptionTab = () => {
   const style = plan ? planStyles[plan] : planStyles.bas;
   const Icon = style.icon;
 
-  return (
-    <div className="space-y-6">
-      <div className="premium-card overflow-hidden">
-        <div className="relative p-6">
-          <div className="flex items-start justify-between mb-6">
-            <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-full bg-white/5 flex items-center justify-center">
-                <Icon className="w-7 h-7 text-[#F5F5F7]" />
-              </div>
-              <div>
-                <h3 className="text-xl font-semibold text-[#F5F5F7]">{currentPlan?.name || "Inget abonnemang"}</h3>
-                {subscribed && <p className="text-sm text-[#A1A1A6]">{currentPlan?.price} kr/månad</p>}
-              </div>
-            </div>
-            <div className="flex flex-col items-end gap-1">
-              <span className={cn(
-                "text-xs font-medium px-3 py-1.5 rounded-full border",
-                cancelAtPeriodEnd
-                  ? "bg-red-500/10 text-red-400 border-red-500/30"
-                  : "bg-white/10 text-[#F5F5F7] border-[#2A2A2E]"
-              )}>
-                {cancelAtPeriodEnd ? "Avslutas" : isTrialing ? "Provperiod" : "Aktiv"}
-              </span>
-              {daysLeft !== null && (
-                <span className="text-xs text-[#A1A1A6] font-medium">{daysLeft} {daysLeft === 1 ? "dag" : "dagar"} kvar</span>
-              )}
-            </div>
-          </div>
-
-          <div className="grid sm:grid-cols-2 gap-4 mb-6">
-            <div className="premium-subcard p-4">
-              <p className="text-sm text-[#A1A1A6] mb-1">{cancelAtPeriodEnd ? "Abonnemang avslutas" : isTrialing ? "Provperiod slutar" : "Nästa betalning"}</p>
-              <p className="font-medium text-[#F5F5F7]">{formattedEndDate}</p>
-            </div>
-            <div className="premium-subcard p-4">
-              <p className="text-sm text-[#A1A1A6] mb-1">Uppdrag denna månad</p>
-              <p className="font-medium text-[#F5F5F7]">{remainingText}</p>
-              {monthlyLimit > 0 && (
-                <div className="mt-2 h-1.5 rounded-full bg-white/10 overflow-hidden">
-                  <div
-                    className="h-full rounded-full bg-[#F5F5F7] transition-all duration-500"
-                    style={{ width: `${Math.min(100, (monthlyUsage / monthlyLimit) * 100)}%` }}
-                  />
-                </div>
-              )}
-            </div>
-          </div>
-
-          {cancelAtPeriodEnd && (
-            <div className="bg-gradient-to-r from-amber-500/10 to-orange-500/10 border border-amber-500/20 rounded-xl p-4 mb-6">
-              <div className="flex items-start gap-3">
-                <RotateCcw className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
-                <div className="flex-1">
-                  <p className="font-medium text-[#F5F5F7]">Ditt abonnemang avslutas snart</p>
-                  <p className="text-sm text-[#A1A1A6] mt-1 mb-3">
-                    Du har tillgång till alla funktioner fram till {formattedEndDate}. Ångra uppsägningen för att behålla ditt abonnemang.
-                  </p>
-                  <Button
-                    onClick={handleReactivate}
-                    disabled={isReactivating}
-                    size="sm"
-                    className="gap-2 bg-white text-black hover:bg-white/90"
-                  >
-                    {isReactivating ? <Loader2 className="w-4 h-4 animate-spin" /> : <RotateCcw className="w-4 h-4" />}
-                    Återaktivera abonnemang
-                  </Button>
-                </div>
-              </div>
-            </div>
+PLACEHOLDER
           )}
 
           {!cancelAtPeriodEnd && plan === "bas" && monthlyUsage >= 3 && (
