@@ -88,7 +88,7 @@ const CancelSubscriptionDialog = ({ open, onOpenChange, onConfirm, endDate }: Ca
 
   return (
     <AlertDialog open={open} onOpenChange={(v) => { if (!v) resetDialog(); else onOpenChange(v); }}>
-      <AlertDialogContent className="bg-[#1C1C1E] border-[#2A2A2E] max-w-md">
+      <AlertDialogContent className="bg-[#0F0F10] border-white/15 max-w-md max-h-[100dvh] overflow-y-auto">
         {step === "confirm" ? (
           <>
             <AlertDialogHeader>
@@ -119,63 +119,66 @@ const CancelSubscriptionDialog = ({ open, onOpenChange, onConfirm, endDate }: Ca
           </>
         ) : (
           <>
-            <AlertDialogHeader>
-              <div className="flex items-center gap-3 mb-2">
-                <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center">
-                  <MessageSquare className="w-5 h-5 text-[#F5F5F7]" />
-                </div>
-                <AlertDialogTitle className="text-[#F5F5F7]">
-                  Hjälp oss bli bättre
-                </AlertDialogTitle>
+            <AlertDialogHeader className="items-center text-center sm:text-center">
+              <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center mb-2">
+                <MessageSquare className="w-5 h-5 text-black" />
               </div>
-              <AlertDialogDescription className="text-[#A1A1A6] text-sm leading-relaxed">
-                Vi skulle uppskatta om du berättar varför du väljer att avsluta. Din feedback hjälper oss att förbättra plattformen.
+              <AlertDialogTitle className="text-white text-xl">
+                Hjälp oss bli bättre
+              </AlertDialogTitle>
+              <AlertDialogDescription className="text-white/70 text-sm leading-relaxed text-center">
+                Varför väljer du att avsluta? Välj ett eller flera alternativ.
               </AlertDialogDescription>
             </AlertDialogHeader>
 
-            <div className="space-y-3 my-4">
-              {FEEDBACK_OPTIONS.map((reason) => (
-                <label
-                  key={reason}
-                  className="flex items-center gap-3 p-3 rounded-xl bg-[#2A2A2E]/50 border border-[#2A2A2E] hover:border-[#3A3A3E] cursor-pointer transition-colors"
-                >
-                  <Checkbox
-                    checked={selectedReasons.includes(reason)}
-                    onCheckedChange={() => toggleReason(reason)}
-                    className="border-[#3A3A3E] data-[state=checked]:bg-white data-[state=checked]:text-black"
-                  />
-                  <span className="text-sm text-[#A1A1A6]">{reason}</span>
-                </label>
-              ))}
+            <div className="space-y-2 my-3">
+              {FEEDBACK_OPTIONS.map((reason) => {
+                const active = selectedReasons.includes(reason);
+                return (
+                  <label
+                    key={reason}
+                    className={`flex items-center gap-3 px-4 py-3 rounded-xl border cursor-pointer transition-colors ${
+                      active ? "bg-white border-white" : "bg-black border-white/20 hover:border-white/50"
+                    }`}
+                  >
+                    <Checkbox
+                      checked={active}
+                      onCheckedChange={() => toggleReason(reason)}
+                      className={active ? "border-black bg-black text-white data-[state=checked]:bg-black data-[state=checked]:text-white" : "border-white/60"}
+                    />
+                    <span className={`text-[15px] font-medium ${active ? "text-black" : "text-white"}`}>{reason}</span>
+                  </label>
+                );
+              })}
             </div>
 
             <Textarea
               value={feedbackText}
               onChange={(e) => setFeedbackText(e.target.value)}
-              placeholder="Övrig feedback (valfritt)..."
-              className="min-h-[80px] bg-[#2A2A2E]/50 border-[#2A2A2E] text-[#F5F5F7] placeholder:text-[#666] resize-none"
+              placeholder="Övrig feedback (valfritt)"
+              className="min-h-[80px] bg-black border-white/20 text-white placeholder:text-white/50 focus-visible:border-white resize-none rounded-xl"
               maxLength={500}
             />
 
-            <AlertDialogFooter className="mt-4">
-              <Button
-                variant="ghost"
-                onClick={handleSkipFeedback}
-                disabled={isSubmitting}
-                className="text-[#A1A1A6] hover:text-[#F5F5F7] hover:bg-[#2A2A2E]"
-              >
-                Hoppa över
-              </Button>
+            <AlertDialogFooter className="mt-3 flex-col sm:flex-col gap-2 sm:space-x-0">
               <Button
                 onClick={handleSubmitFeedback}
                 disabled={isSubmitting}
-                className="bg-white text-black hover:bg-white/90"
+                className="w-full h-12 rounded-full bg-white text-black font-semibold hover:bg-white/90"
               >
                 {isSubmitting ? (
                   <><Loader2 className="w-4 h-4 mr-2 animate-spin" />Skickar...</>
                 ) : (
                   "Skicka & avsluta"
                 )}
+              </Button>
+              <Button
+                variant="ghost"
+                onClick={handleSkipFeedback}
+                disabled={isSubmitting}
+                className="w-full text-white/70 hover:text-white hover:bg-white/10 rounded-full"
+              >
+                Hoppa över
               </Button>
             </AlertDialogFooter>
           </>

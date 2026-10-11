@@ -76,6 +76,15 @@ function protectGmailText(html: string): string {
 
 /** Freeze dark surfaces, force readable white text and retain white action-button accents. */
 export function preserveEmailColors(html: string): string {
+  // Gmail iOS inverts dark labels on light buttons into white-on-white; use outlined dark buttons instead.
+  html = html.replace(/<a(\s[^>]*?)style="([^"]*)"/gi, (full, pre: string, styles: string) => {
+    const bg = styles.match(BG_RE)?.[1];
+    if (!bg || lightness(bg) <= 0.6) return full;
+    const next = styles
+      .replace(/((?:^|;)\s*background(?:-color)?\s*:\s*)#[0-9a-f]{3,8}/i, "$1#1c1c1e")
+      .replace(/((?:^|;)\s*color\s*:\s*)#[0-9a-f]{3,8}/i, "$1#ffffff");
+    return `<a${pre}style="${next};border:1.5px solid #ffffff"`;
+  });
   html = html.replace(/style="([^"]*)"/gi, (_attribute, styles: string) => {
     let protectedStyles = styles;
     const background = styles.match(BG_RE)?.[1];
