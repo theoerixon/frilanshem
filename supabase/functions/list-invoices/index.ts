@@ -45,20 +45,23 @@ serve(async (req) => {
 
     const invoices = await stripe.invoices.list({ customer: customerId, limit: 24 });
 
-    const result = invoices.data.map((inv) => ({
-      id: inv.id,
-      number: inv.number,
-      created: inv.created,
-      amount_paid: inv.amount_paid,
-      amount_due: inv.amount_due,
-      currency: inv.currency,
-      status: inv.status,
-      hosted_invoice_url: inv.hosted_invoice_url,
-      invoice_pdf: inv.invoice_pdf,
-      period_start: inv.period_start,
-      period_end: inv.period_end,
-      description: inv.lines?.data?.[0]?.description ?? null,
-    }));
+    // Only real, paid charges — hide 0 kr trial/plan-change adjustments.
+    const result = invoices.data
+      .filter((inv) => inv.status === "paid" && (inv.amount_paid ?? 0) > 0)
+      .map((inv) => ({
+        id: inv.id,
+        number: inv.number,
+        created: inv.created,
+        amount_paid: inv.amount_paid,
+        amount_due: inv.amount_due,
+        currency: inv.currency,
+        status: inv.status,
+        hosted_invoice_url: inv.hosted_invoice_url,
+        invoice_pdf: inv.invoice_pdf,
+        period_start: inv.period_start,
+        period_end: inv.period_end,
+        description: inv.lines?.data?.[0]?.description ?? null,
+      }));
 
     return new Response(JSON.stringify({ invoices: result }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },

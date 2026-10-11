@@ -48,13 +48,32 @@ Deno.serve(async (req) => {
     const isUpgrade = currentPlan ? RANK[plan] > RANK[currentPlan] : true;
     const trialing = sub.status === "trialing";
 
-    await stripe.subscriptions.update(sub.id, {
-      items: [{ id: item.id, price: PRICES[plan] }],
-      // Upgrade: charge the difference now. Downgrade: credit applied to next invoice.
-      proration_behavior: trialing ? "none" : isUpgrade ? "always_invoice" : "create_prorations",
-      payment_behavior: "pending_if_incomplete",
-      metadata: { ...sub.metadata, plan },
-    });
+    if (trialing && plan === "premium") {
+      // Premium has no trial: end trial now and charge immediately. Fails (no change) if payment fails.
+      await stripe.subscriptions.update(sub.id, {
+        items: [{ id: item.id, price: PRICES[plan] }],
+        trial_end: "now",
+        proration_behavior: "none",
+        payment_behavior: "error_if_incomplete",
+        metadata: { ...sub.metadata, plan },
+      });
+    } else if (trialing) {
+      // Standard <-> Pro during trial: keep the original trial end date.
+      await stripe.subscriptions.update(sub.id, {
+        items: [{ id: item.id, price: PRICES[plan] }],
+        ...(sub.trial_end ? { trial_end: sub.trial_end } : {}),
+        proration_behavior: "none",
+        metadata: { ...sub.metadata, plan },
+      });
+    } else {
+      await stripe.subscriptions.update(sub.id, {
+        items: [{ id: item.id, price: PRICES[plan] }],
+        // Upgrade: charge the difference now. Downgrade: credit applied to next invoice.
+        proration_behavior: isUpgrade ? "always_invoice" : "create_prorations",
+        payment_behavior: "pending_if_incomplete",
+        metadata: { ...sub.metadata, plan },
+      });
+    }
 
     console.log(`[CHANGE-PLAN] ${userData.user.email}: ${currentPlan} -> ${plan}`);
     return json({ success: true, plan, upgrade: isUpgrade });
