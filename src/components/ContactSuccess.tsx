@@ -34,8 +34,8 @@ export const ContactSuccessContent = ({ email, onDone }: ContactSuccessContentPr
       <div className="flex items-start gap-3 bg-[#1C1C1E] border border-white/[0.06] rounded-xl p-3.5 text-left">
         <Mail className="w-5 h-5 text-[#F5F5F7] mt-0.5 shrink-0" />
         <div className="min-w-0">
-          <p className="font-medium text-sm text-[#F5F5F7]">Bekräftelse skickad</p>
-          <p className="text-sm text-[#A1A1A6] break-words">En bekräftelse har skickats till {email}</p>
+          <p className="font-medium text-sm text-[#F5F5F7]">Meddelandet är mottaget</p>
+          <p className="text-sm text-[#A1A1A6] break-words">Vi svarar till {email}</p>
         </div>
       </div>
       <div className="flex items-start gap-3 bg-[#1C1C1E] border border-white/[0.06] rounded-xl p-3.5 text-left">
