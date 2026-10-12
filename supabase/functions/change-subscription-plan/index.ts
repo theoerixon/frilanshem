@@ -35,11 +35,32 @@ Deno.serve(async (req) => {
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
     const customers = await stripe.customers.list({ email: userData.user.email, limit: 1 });
     if (!customers.data.length) return json({ error: "Inget abonnemang hittades" }, 404);
+    const customer = customers.data[0];
 
-    const subs = await stripe.subscriptions.list({ customer: customers.data[0].id, limit: 10 });
+    const subs = await stripe.subscriptions.list({ customer: customer.id, limit: 10 });
     const sub = subs.data.find((s) => s.status === "active" || s.status === "trialing");
     if (!sub) return json({ error: "Inget aktivt abonnemang" }, 404);
     if (sub.cancel_at_period_end) return json({ error: "Återaktivera abonnemanget innan du byter plan" }, 409);
+
+    // Step "setup": create a SetupIntent so the user can add a card in-app.
+    if (body?.step === "setup") {
+      const si = await stripe.setupIntents.create({
+        customer: customer.id,
+        payment_method_types: ["card"],
+        usage: "off_session",
+        metadata: { plan, purpose: "change_plan" },
+      });
+      return json({ clientSecret: si.client_secret, type: "setup", customerId: customer.id });
+    }
+
+    // Optional freshly saved card: must belong to this customer.
+    const pmId = typeof body?.paymentMethodId === "string" ? body.paymentMethodId : "";
+    if (pmId) {
+      const pm = await stripe.paymentMethods.retrieve(pmId);
+      if (pm.customer !== customer.id) return json({ error: "Ogiltigt betalkort" }, 400);
+      await stripe.customers.update(customer.id, { invoice_settings: { default_payment_method: pmId } });
+      await stripe.subscriptions.update(sub.id, { default_payment_method: pmId });
+    }
 
     const item = sub.items.data[0];
     const currentPlan = Object.keys(PRICES).find((k) => PRICES[k] === item.price.id);
@@ -47,6 +68,17 @@ Deno.serve(async (req) => {
 
     const isUpgrade = currentPlan ? RANK[plan] > RANK[currentPlan] : true;
     const trialing = sub.status === "trialing";
+
+    const hasPaymentMethod = Boolean(
+      pmId || sub.default_payment_method ||
+      (customer as Stripe.Customer).invoice_settings?.default_payment_method ||
+      (customer as Stripe.Customer).default_source,
+    );
+    const chargesNow = (trialing && plan === "premium") || (!trialing && isUpgrade);
+    if (chargesNow && !hasPaymentMethod) {
+      return json({ needsPaymentMethod: true });
+    }
+
 
     if (trialing && plan === "premium") {
       // Premium has no trial: end trial now and charge immediately. Fails (no change) if payment fails.

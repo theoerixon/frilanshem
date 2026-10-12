@@ -11,6 +11,8 @@ interface Props {
   plan: SubscriptionPlanId;
   freelancerName?: string;
   onBack: () => void;
+  /** When set, the form saves a card and switches the existing subscription instead of creating a new one. */
+  onPlanChanged?: () => void;
 }
 
 /** Dark, monochrome Stripe Elements appearance matching Frilanshems theme. */
@@ -35,7 +37,9 @@ function CheckoutForm({
   customerId,
   plan,
   onBack,
+  onPlanChanged,
 }: {
+  onPlanChanged?: () => void;
   clientSecret: string;
   type: "payment" | "setup";
   customerId?: string;
@@ -47,7 +51,8 @@ function CheckoutForm({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const details = SUBSCRIPTION_PLANS[plan];
-  const isTrial = plan === "bas" || plan === "pro";
+  const isChange = Boolean(onPlanChanged);
+  const isTrial = !isChange && (plan === "bas" || plan === "pro");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -112,6 +117,19 @@ function CheckoutForm({
           return;
         }
 
+        if (isChange) {
+          const { data, error: fnError } = await supabase.functions.invoke("change-subscription-plan", {
+            body: { plan, paymentMethodId: pmId },
+          });
+          if (fnError || data?.error || data?.needsPaymentMethod) {
+            setError("Betalningen kunde inte genomföras. Kontrollera kortet och försök igen.");
+            setLoading(false);
+          } else {
+            onPlanChanged?.();
+          }
+          return;
+        }
+
         const { data, error: fnError } = await supabase.functions.invoke("create-subscription", {
           body: {
             plan,
@@ -167,6 +185,8 @@ function CheckoutForm({
             <Loader2 className="w-4 h-4 animate-spin" />
             Bearbetar...
           </>
+        ) : isChange ? (
+          `Betala ${details.price} kr och byt plan`
         ) : isTrial ? (
           "Starta provperiod"
         ) : (
@@ -177,7 +197,7 @@ function CheckoutForm({
   );
 }
 
-const EmbeddedSubscriptionCheckout = ({ plan, freelancerName, onBack }: Props) => {
+const EmbeddedSubscriptionCheckout = ({ plan, freelancerName, onBack, onPlanChanged }: Props) => {
   const [clientSecret, setClientSecret] = useState<string | null>(null);
   const [type, setType] = useState<"payment" | "setup" | null>(null);
   const [customerId, setCustomerId] = useState<string | null>(null);
@@ -199,9 +219,11 @@ const EmbeddedSubscriptionCheckout = ({ plan, freelancerName, onBack }: Props) =
     let cancelled = false;
     const fetchSecret = async () => {
       try {
-        const { data, error: fnError } = await supabase.functions.invoke("create-subscription", {
-          body: { plan, freelancerName, embedded: true },
-        });
+        const { data, error: fnError } = onPlanChanged
+          ? await supabase.functions.invoke("change-subscription-plan", { body: { plan, step: "setup" } })
+          : await supabase.functions.invoke("create-subscription", {
+              body: { plan, freelancerName, embedded: true },
+            });
         if (cancelled) return;
         if (fnError || !data?.clientSecret) {
           setError(fnError?.message || data?.error || "Kunde inte starta betalningen.");
@@ -220,6 +242,7 @@ const EmbeddedSubscriptionCheckout = ({ plan, freelancerName, onBack }: Props) =
     };
     fetchSecret();
     return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plan, freelancerName]);
 
   const stripePromise = getStripe();
@@ -245,7 +268,7 @@ const EmbeddedSubscriptionCheckout = ({ plan, freelancerName, onBack }: Props) =
         <div className="text-right">
           <p className="text-sm font-medium text-foreground">{details.name}</p>
           <p className="text-xs text-muted-foreground">
-            {details.price} kr/månad{(plan === "bas" || plan === "pro") ? " · 30 dagar gratis" : ""}
+            {details.price} kr/månad{!onPlanChanged && (plan === "bas" || plan === "pro") ? " · 30 dagar gratis" : ""}
           </p>
         </div>
       </div>
@@ -276,6 +299,7 @@ const EmbeddedSubscriptionCheckout = ({ plan, freelancerName, onBack }: Props) =
               customerId={customerId || undefined}
               plan={plan}
               onBack={onBack}
+              onPlanChanged={onPlanChanged}
             />
           </Elements>
         )}
