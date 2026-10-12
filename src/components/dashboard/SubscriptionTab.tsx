@@ -32,6 +32,7 @@ const SubscriptionTab = () => {
   const [isReactivating, setIsReactivating] = useState(false);
   const [checkoutPlan, setCheckoutPlan] = useState<SubscriptionPlanId | null>(null);
   const [confirmPlan, setConfirmPlan] = useState<SubscriptionPlanId | null>(null);
+  const [cardPlan, setCardPlan] = useState<SubscriptionPlanId | null>(null);
 
   const handleReactivate = async () => {
     setIsReactivating(true);
@@ -67,6 +68,7 @@ const SubscriptionTab = () => {
     try {
       const { data, error } = await supabase.functions.invoke("change-subscription-plan", { body: { plan: planId } });
       if (error || data?.error) throw error ?? new Error(data.error);
+      if (data?.needsPaymentMethod) { setCardPlan(planId); return; }
       toast.success(`Du har nu ${SUBSCRIPTION_PLANS[planId].name}.`);
       await refresh();
     } catch { toast.error("Kunde inte byta plan. Försök igen."); } finally { setLoadingPlan(null); }
@@ -85,6 +87,21 @@ const SubscriptionTab = () => {
     ? "Obegränsat"
     : `${Math.max(0, monthlyLimit - monthlyUsage)} av ${monthlyLimit} kvar`;
   const planOrder: SubscriptionPlanId[] = ["bas", "pro", "premium"];
+
+  if (cardPlan) {
+    const target = cardPlan;
+    return (
+      <EmbeddedSubscriptionCheckout
+        plan={target}
+        onBack={() => setCardPlan(null)}
+        onPlanChanged={async () => {
+          setCardPlan(null);
+          toast.success(`Du har nu ${SUBSCRIPTION_PLANS[target].name}.`);
+          await refresh();
+        }}
+      />
+    );
+  }
 
   if (checkoutPlan) {
     return (
