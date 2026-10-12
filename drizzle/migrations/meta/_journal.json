@@ -29,6 +29,13 @@
       "when": 1791360532991,
       "tag": "0003_scope_attachment_uploads",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1791786247435,
+      "tag": "0004_server_enforced_claim_and_internal_cron",
+      "breakpoints": true
     }
   ]
 }

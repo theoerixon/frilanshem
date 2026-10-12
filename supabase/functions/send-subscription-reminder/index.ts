@@ -156,7 +156,7 @@ const handler = async (req: Request): Promise<Response> => {
         });
 
         if (!res.ok) {
-          console.error(`Failed ${reminder.type} to ${freelancer.email}:`, await res.text());
+          console.error(`Failed ${reminder.type}:`, res.status);
           continue;
         }
 
@@ -166,7 +166,7 @@ const handler = async (req: Request): Promise<Response> => {
         });
 
         totalSent++;
-        console.log(`${reminder.type} sent to ${freelancer.email}`);
+        console.log(`${reminder.type} sent`);
       }
     }
 

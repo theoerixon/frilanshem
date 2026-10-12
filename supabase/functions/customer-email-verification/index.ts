@@ -13,6 +13,9 @@ Deno.serve(async req => {
     const email = await customerEmailForCode(db, body.code);
     if (!email) return json({ error: "Not found" }, 404);
     if (body.action === "send") {
+      // One code per customer per minute prevents unwanted email floods.
+      const { count } = await db.from("customer_email_verifications").select("id", { count: "exact", head: true }).eq("email", email).gt("expires_at", new Date(Date.now() + 9 * 60000).toISOString());
+      if ((count ?? 0) > 0) return json({ error: "Vänta en minut innan du begär en ny kod." }, 429);
       const bytes = crypto.getRandomValues(new Uint32Array(1));
       // Rejection sampling avoids modulo bias.
       while (bytes[0] >= 4294000000) crypto.getRandomValues(bytes);
