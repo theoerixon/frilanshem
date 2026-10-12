@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Fixa vita knappar i kvittomejl, kontrollera Gmail-skyddet och driftsätt berörda mejlfunktioner.
+
 - [x] Fixa att abonnemangskorten under Plan inte blir blanka vid mobilscroll.
 - [x] Ge sektionerna på För frilansaren mer genomarbetad luft och rytm.
 - [x] Ta bort ”Kvalitetsgranskade” från alla mejl och samordna samtliga utskick till premiumstil.

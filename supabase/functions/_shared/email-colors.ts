@@ -11,6 +11,8 @@ html, body { margin: 0 !important; }
 [data-ogsc] .email-dark, [data-ogsb] .email-dark { background-color: #000000 !important; }
 u + .body .gmail-screen { background: #000000; mix-blend-mode: screen; }
 u + .body .gmail-difference { background: #000000; mix-blend-mode: difference; }
+.email-action { background-color: #000000 !important; background-image: linear-gradient(#000000, #000000) !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+[data-ogsc] .email-action, [data-ogsb] .email-action { background-color: #000000 !important; color: #ffffff !important; }
 `;
 
 const TEXT_WHITE = "#ffffff";
@@ -74,16 +76,28 @@ function protectGmailText(html: string): string {
   return html;
 }
 
-/** Freeze dark surfaces, force readable white text and retain white action-button accents. */
+/** Freeze dark surfaces and protect action labels from Gmail's forced inversion. */
 export function preserveEmailColors(html: string): string {
-  // Gmail iOS inverts dark labels on light buttons into white-on-white; use outlined dark buttons instead.
-  html = html.replace(/<a(\s[^>]*?)style="([^"]*)"/gi, (full, pre: string, styles: string) => {
+  // Normalize the whole action, including fills left by an earlier helper pass.
+  // A stale white gradient or text-fill overrides background/color in Gmail iOS.
+  html = html.replace(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi, (full, attrs: string, inner: string) => {
+    const styleMatch = attrs.match(/\bstyle\s*=\s*(["'])([\s\S]*?)\1/i);
+    const styles = styleMatch?.[2] ?? "";
     const bg = styles.match(BG_RE)?.[1];
-    if (!bg || lightness(bg) <= 0.6) return full;
-    const next = styles
-      .replace(/((?:^|;)\s*background(?:-color)?\s*:\s*)#[0-9a-f]{3,8}/i, "$1#1c1c1e")
-      .replace(/((?:^|;)\s*color\s*:\s*)#[0-9a-f]{3,8}/i, "$1#ffffff");
-    return `<a${pre}style="${next};border:1.5px solid #ffffff"`;
+    if (!bg && !/\bemail-action\b/i.test(attrs)) return full;
+    const retained = styles.split(";").filter((declaration) =>
+      !/^\s*(?:background(?:-[\w-]+)?|color|-webkit-text-fill-color|border(?:-color)?)\s*:/i.test(declaration)
+    ).join(";");
+    const next = `${retained};background-color:#000000;background-image:linear-gradient(#000000,#000000);color:#ffffff;-webkit-text-fill-color:#ffffff;border:1.5px solid #ffffff`;
+    let nextAttrs = styleMatch ? attrs.replace(styleMatch[0], `style="${next}"`) : `${attrs} style="${next}"`;
+    if (!/\bemail-action\b/i.test(nextAttrs)) {
+      nextAttrs = /\bclass\s*=\s*(["'])(.*?)\1/i.test(nextAttrs)
+        ? nextAttrs.replace(/\bclass\s*=\s*(["'])(.*?)\1/i, (_match: string, quote: string, classes: string) => `class=${quote}${classes} email-action${quote}`)
+        : `${nextAttrs} class="email-action"`;
+    }
+    const label = /gmail-screen/i.test(inner) ? inner :
+      `<span class="gmail-screen" style="display:block"><span class="gmail-difference" style="display:block;color:#ffffff;-webkit-text-fill-color:#ffffff">${inner}</span></span>`;
+    return `<a${nextAttrs}>${label}</a>`;
   });
   html = html.replace(/style="([^"]*)"/gi, (_attribute, styles: string) => {
     let protectedStyles = styles;
