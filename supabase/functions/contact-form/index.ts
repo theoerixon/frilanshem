@@ -91,7 +91,7 @@ serve(async (req) => {
       const safeMessage = esc(message).replace(/\n/g, "<br>");
 
       try {
-        // Send admin notification and customer confirmation in parallel
+        // Only the support inbox is emailed; never send to caller-supplied addresses.
         await Promise.all([
           resend.emails.send({
             from: "Frilanshem <noreply@frilanshem.se>",
@@ -113,36 +113,8 @@ serve(async (req) => {
                       `)}
             `,
           }),
-          resend.emails.send({
-            from: "Frilanshem <noreply@frilanshem.se>",
-            to: [email],
-            subject: "Vi har tagit emot ditt ärende – Frilanshem",
-            html: `
-              ${premiumEmail("", "", `
-                        <h1 style="font-size: 24px; color: #ffffff; margin: 0 0 8px; font-weight: 700;">Tack, ${safeName}!</h1>
-                        <p style="color: #b8b8bd; font-size: 15px; line-height: 1.7; margin: 0 0 28px;">
-                          Vi har mottagit ditt meddelande och vårt team arbetar med att hantera ditt ärende. Du kan förvänta dig ett svar inom <strong style="color: #ffffff;">24 timmar</strong> under vardagar.
-                        </p>
-                        
-                        <!-- Ärende-kort -->
-                        <div style="background: #1c1c1e; border: 1px solid #38383a; border-radius: 12px; padding: 24px; margin-bottom: 28px;">
-                          <p style="margin: 0 0 4px; color: #8e8e93; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Ditt ärende</p>
-                          <p style="margin: 0 0 12px; color: #ffffff; font-size: 17px; font-weight: 600;">${safeSubject}</p>
-                          <div style="border-top: 1px solid #38383a; padding-top: 12px;">
-                            <p style="margin: 0; color: #cccccc; font-size: 14px; line-height: 1.6;">${safeMessage}</p>
-                          </div>
-                        </div>
-                        
-                        <!-- CTA -->
-                        <p style="color: #b8b8bd; font-size: 14px; line-height: 1.6; margin: 0;">
-                          Har du kompletterande information? Svara gärna direkt på detta mail eller kontakta oss på
-                          <a href="mailto:support@frilanshem.se" style="color: #ffffff; font-weight: 600; text-decoration: none;">support@frilanshem.se</a>.
-                        </p>
-                      `)}
-            `,
-          }),
         ]);
-        console.log("Admin and confirmation emails sent successfully");
+        console.log("Admin notification sent");
       } catch (emailError) {
         console.error("Failed to send email(s):", emailError);
         // Don't fail the request if email fails - the submission is saved

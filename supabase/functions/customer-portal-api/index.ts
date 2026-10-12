@@ -108,7 +108,7 @@ const handler = async (req: Request): Promise<Response> => {
               id: requestData.id,
               requestId: requestData.request_id,
               customerName: requestData.customer_name,
-              customerEmail: requestData.customer_email,
+              customerEmail: String(requestData.customer_email || "").replace(/^(.).*(@.*)$/, "$1***$2"),
               status: requestData.status,
               createdAt: requestData.created_at,
               requestStatus: requestData.request_status,
