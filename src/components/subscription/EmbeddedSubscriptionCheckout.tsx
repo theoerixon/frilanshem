@@ -11,6 +11,8 @@ interface Props {
   plan: SubscriptionPlanId;
   freelancerName?: string;
   onBack: () => void;
+  /** When set, the form saves a card and switches the existing subscription instead of creating a new one. */
+  onPlanChanged?: () => void;
 }
 
 /** Dark, monochrome Stripe Elements appearance matching Frilanshems theme. */
