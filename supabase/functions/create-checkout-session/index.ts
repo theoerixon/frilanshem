@@ -1,3 +1,4 @@
+import { trustedOrigin } from "../_shared/trusted-origin.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
@@ -144,8 +145,8 @@ serve(async (req) => {
         },
       ],
       mode: "payment",
-      success_url: `${req.headers.get("origin")}/kund?code=${conversationCode}&payment=success`,
-      cancel_url: `${req.headers.get("origin")}/kund?code=${conversationCode}&payment=cancelled`,
+      success_url: `${trustedOrigin(req)}/kund?code=${conversationCode}&payment=success`,
+      cancel_url: `${trustedOrigin(req)}/kund?code=${conversationCode}&payment=cancelled`,
       metadata: {
         agreement_id: agreementId,
         conversation_id: conversation.id,

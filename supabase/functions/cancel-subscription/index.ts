@@ -50,7 +50,7 @@ serve(async (req) => {
       cancel_at_period_end: true,
     });
 
-    console.log(`[CANCEL-SUBSCRIPTION] Scheduled cancellation for ${activeSub.id} (${userData.user.email})`);
+    console.log(`[CANCEL-SUBSCRIPTION] Scheduled cancellation for ${activeSub.id}`);
 
     return new Response(
       JSON.stringify({

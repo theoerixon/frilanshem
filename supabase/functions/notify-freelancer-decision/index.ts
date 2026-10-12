@@ -77,7 +77,7 @@ const handler = async (req: Request): Promise<Response> => {
     const safeTitle = escapeHtml(assignmentTitle);
     const safeReason = reason ? escapeHtml(reason) : null;
 
-    console.log(`Sending ${decision} notification to: ${safeName} (${freelancer.email})`);
+    console.log(`Sending ${decision} notification`);
 
     const isApproved = decision === "approved";
     

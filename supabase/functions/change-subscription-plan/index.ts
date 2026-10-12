@@ -107,7 +107,7 @@ Deno.serve(async (req) => {
       });
     }
 
-    console.log(`[CHANGE-PLAN] ${userData.user.email}: ${currentPlan} -> ${plan}`);
+    console.log(`[CHANGE-PLAN] ${currentPlan} -> ${plan}`);
     return json({ success: true, plan, upgrade: isUpgrade });
   } catch (error) {
     const msg = error instanceof Error ? error.message : String(error);

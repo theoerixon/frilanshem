@@ -112,7 +112,7 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     if (!isValidEmail(data.customerEmail)) {
-      console.error("Invalid email format:", data.customerEmail);
+      console.error("Invalid customer email format");
       return new Response(
         JSON.stringify({ error: "Invalid email format" }),
         { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }

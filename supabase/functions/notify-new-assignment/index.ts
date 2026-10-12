@@ -142,7 +142,7 @@ serve(async (req) => {
           }
 
           if (!unsubscribeToken) {
-            console.error("Could not resolve unsubscribe token for", recipient);
+            console.error("Could not resolve unsubscribe token");
             continue;
           }
 
