@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AlertTriangle, Loader2, MessageSquare } from "lucide-react";
+import { AlertTriangle, Check, Loader2, MessageSquare } from "lucide-react";
 import {
   AlertDialog,
   AlertDialogContent,
@@ -119,35 +119,39 @@ const CancelSubscriptionDialog = ({ open, onOpenChange, onConfirm, endDate }: Ca
           </>
         ) : (
           <>
-            <AlertDialogHeader className="items-center text-center sm:text-center">
-              <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center mb-2">
-                <MessageSquare className="w-5 h-5 text-black" />
+            <AlertDialogHeader className="items-center text-center sm:text-center space-y-2">
+              <div className="w-14 h-14 rounded-2xl bg-[#1C1C1E] border border-white/10 flex items-center justify-center mb-2">
+                <MessageSquare className="w-6 h-6 text-white" strokeWidth={1.6} />
               </div>
-              <AlertDialogTitle className="text-white text-xl">
+              <AlertDialogTitle className="text-[#F5F5F7] text-2xl font-semibold tracking-tight">
                 Hjälp oss bli bättre
               </AlertDialogTitle>
-              <AlertDialogDescription className="text-white/70 text-sm leading-relaxed text-center">
-                Varför väljer du att avsluta? Välj ett eller flera alternativ.
+              <AlertDialogDescription className="text-[#A1A1A6] text-[15px] leading-relaxed text-center">
+                Varför väljer du att avsluta?
               </AlertDialogDescription>
             </AlertDialogHeader>
 
-            <div className="space-y-2 my-3">
+            <div className="my-4 rounded-2xl bg-[#1C1C1E] border border-white/10 overflow-hidden divide-y divide-white/[0.08]">
               {FEEDBACK_OPTIONS.map((reason) => {
                 const active = selectedReasons.includes(reason);
                 return (
-                  <label
+                  <button
+                    type="button"
                     key={reason}
-                    className={`flex items-center gap-3 px-4 py-3 rounded-xl border cursor-pointer transition-colors ${
-                      active ? "bg-white border-white" : "bg-black border-white/20 hover:border-white/50"
+                    onClick={() => toggleReason(reason)}
+                    className={`w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors ${
+                      active ? "bg-white/[0.07]" : "hover:bg-white/[0.04]"
                     }`}
                   >
-                    <Checkbox
-                      checked={active}
-                      onCheckedChange={() => toggleReason(reason)}
-                      className={active ? "border-black bg-black text-white data-[state=checked]:bg-black data-[state=checked]:text-white" : "border-white/60"}
-                    />
-                    <span className={`text-[15px] font-medium ${active ? "text-black" : "text-white"}`}>{reason}</span>
-                  </label>
+                    <span className={`text-[15px] ${active ? "text-white font-medium" : "text-[#E5E5EA]"}`}>{reason}</span>
+                    <span
+                      className={`w-[22px] h-[22px] shrink-0 rounded-full flex items-center justify-center transition-all ${
+                        active ? "bg-white" : "border border-white/30"
+                      }`}
+                    >
+                      {active && <Check className="w-3.5 h-3.5 text-black" strokeWidth={3} />}
+                    </span>
+                  </button>
                 );
               })}
             </div>
@@ -155,8 +159,8 @@ const CancelSubscriptionDialog = ({ open, onOpenChange, onConfirm, endDate }: Ca
             <Textarea
               value={feedbackText}
               onChange={(e) => setFeedbackText(e.target.value)}
-              placeholder="Övrig feedback (valfritt)"
-              className="min-h-[80px] bg-black border-white/20 text-white placeholder:text-white/50 focus-visible:border-white resize-none rounded-xl"
+              placeholder="Berätta gärna mer (valfritt)"
+              className="min-h-[88px] bg-[#1C1C1E] border-white/10 text-white placeholder:text-white/40 focus-visible:ring-0 focus-visible:border-white/40 resize-none rounded-2xl text-[15px]"
               maxLength={500}
             />
 

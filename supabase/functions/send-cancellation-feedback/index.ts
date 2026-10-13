@@ -36,19 +36,19 @@ serve(async (req) => {
     const { feedback, feedbackText } = await req.json();
     const email = userData.user.email;
     const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
-    const adminEmail = Deno.env.get("ADMIN_EMAIL") || "support@frilanshem.se";
+    const adminEmail = "theokjellstrom@frilanshem.se";
 
     // Send farewell email to freelancer
     await resend.emails.send({
       from: "Frilanshem <noreply@frilanshem.se>",
       to: [email],
-      subject: "Vi är ledsna att se dig gå – Frilanshem",
+      subject: "Ditt abonnemang har avslutats – Frilanshem",
       html: darkEmailWrapper(
-        "Vi är ledsna att se dig gå 😔",
-        "Det var tråkigt att höra att du har valt att avsluta ditt abonnemang hos oss.",
+        "Ditt abonnemang har avslutats",
+        "Tack för tiden hos Frilanshem. Din uppsägning är nu bekräftad.",
         `
         <p style="color: #a0a0a0; font-size: 15px; line-height: 1.7; margin: 0 0 24px;">
-          Vi vill tacka dig för den tid du har varit med oss på Frilanshem. Ditt abonnemang kommer att löpa ut vid slutet av din nuvarande betalningsperiod och du har tillgång till alla funktioner fram till dess.
+          Ditt abonnemang löper ut vid slutet av din nuvarande betalningsperiod. Fram till dess har du full tillgång till alla funktioner, och inga fler dragningar görs därefter.
         </p>
 
         <div style="background: #151515; border: 1px solid #2a2a2a; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
