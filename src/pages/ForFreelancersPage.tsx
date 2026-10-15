@@ -218,18 +218,18 @@ const ForFreelancersPage = () => {
                   {billingOptions.map((opt, index) => (
                     <motion.div
                       key={opt.title}
-                      className="text-left bg-gradient-to-b from-[#1C1C1E] to-[#161618] border border-[#2A2A2E] rounded-2xl p-6 md:p-7"
+                      className="relative text-left bg-card/80 border border-border rounded-2xl p-7 md:p-8 shadow-[0_0_40px_rgba(255,255,255,0.04)]"
                       initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.5, delay: index * 0.1 }}
                     >
-                      <div className="w-10 h-10 rounded-xl bg-white/[0.06] ring-1 ring-white/10 flex items-center justify-center mb-5">
-                        <opt.icon className="w-[18px] h-[18px] text-[#F5F5F7]" strokeWidth={1.75} />
+                      <div className="absolute top-7 right-7 md:top-8 md:right-8 w-16 h-16 md:w-[72px] md:h-[72px] rounded-full bg-foreground/10 ring-1 ring-foreground/20 shadow-[0_0_20px_rgba(255,255,255,0.06)] flex items-center justify-center">
+                        <opt.icon className="w-8 h-8 md:w-9 md:h-9 text-foreground" strokeWidth={1.5} />
                       </div>
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8E8E93] mb-2">{opt.label}</p>
-                      <h3 className="font-semibold text-[#F5F5F7] text-base md:text-lg mb-2">{opt.title}</h3>
-                      <p className="text-sm text-[#A1A1A6] leading-relaxed">{opt.text}</p>
+                      <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-foreground/60 h-16 md:h-[72px] flex items-center mb-4">{opt.label}</p>
+                      <h3 className="text-xl md:text-2xl font-bold tracking-tight text-foreground mb-3">{opt.title}</h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed font-medium">{opt.text}</p>
                     </motion.div>
                   ))}
                 </div>
@@ -249,17 +249,17 @@ const ForFreelancersPage = () => {
                   {benefits.map((b, index) => (
                     <motion.li
                       key={b.title}
-                      className="text-left bg-gradient-to-b from-[#1C1C1E] to-[#161618] border border-[#2A2A2E] p-6 md:p-7 rounded-2xl hover:border-white/15 transition-colors"
+                      className="relative text-left bg-card/80 border border-border p-7 md:p-8 rounded-2xl shadow-[0_0_40px_rgba(255,255,255,0.04)]"
                       initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.5, delay: index * 0.1, ease: "easeOut" }}
                     >
-                      <div className="w-10 h-10 rounded-xl bg-white/[0.06] ring-1 ring-white/10 flex items-center justify-center mb-5">
-                        <b.icon className="w-[18px] h-[18px] text-[#F5F5F7]" strokeWidth={1.75} />
+                      <div className="absolute top-7 right-7 md:top-8 md:right-8 w-16 h-16 md:w-[72px] md:h-[72px] rounded-full bg-foreground/10 ring-1 ring-foreground/20 shadow-[0_0_20px_rgba(255,255,255,0.06)] flex items-center justify-center">
+                        <b.icon className="w-8 h-8 md:w-9 md:h-9 text-foreground" strokeWidth={1.5} />
                       </div>
-                      <h3 className="font-semibold text-[#F5F5F7] text-base md:text-lg mb-1.5">{b.title}</h3>
-                      <p className="text-sm text-[#A1A1A6] leading-relaxed">{b.text}</p>
+                      <h3 className="text-xl md:text-2xl font-bold tracking-tight text-foreground mb-3 min-h-16 md:min-h-[72px] flex items-center pr-24">{b.title}</h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed font-medium">{b.text}</p>
                     </motion.li>
                   ))}
                 </ul>
