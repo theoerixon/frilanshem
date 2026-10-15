@@ -36,6 +36,21 @@ const benefits = [
   { icon: TrendingUp, title: "Återkommande kunder", text: "Bygg långsiktiga relationer och ett starkt rykte genom kundomdömen." },
 ];
 
+const PremiumHeading = ({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle: string }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 20 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.7, ease: "easeOut" }}
+  >
+    <p className="text-[11px] md:text-xs font-semibold uppercase tracking-[0.22em] text-foreground/50 mb-4">{eyebrow}</p>
+    <h2 className="heading-lg tracking-tight bg-gradient-to-b from-foreground to-foreground/70 bg-clip-text text-transparent">
+      {title}
+    </h2>
+    <p className="mt-4 max-w-md mx-auto text-base md:text-lg text-muted-foreground leading-relaxed">{subtitle}</p>
+  </motion.div>
+);
+
 const ForFreelancersPage = () => {
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
   const [videoLoaded, setVideoLoaded] = useState(false);
