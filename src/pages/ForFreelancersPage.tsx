@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import PageTransition from "@/components/PageTransition";
 import Header from "@/components/Header";
-import { CheckCircle, AlertTriangle } from "lucide-react";
+import { Building2, Wallet, Target, MessageSquare, Sparkles, TrendingUp } from "lucide-react";
 import { motion } from "framer-motion";
 import SubscriptionPlanCards from "@/components/SubscriptionPlanCards";
 import SEO from "@/components/SEO";
@@ -14,11 +14,26 @@ import RequestFreelancerModal from "@/components/RequestFreelancerModal";
 import freelancerHeroVideo from "@/assets/freelancer-hero-video-new.mp4";
 import freelancerHeroVideoWebm from "@/assets/freelancer-hero-video.webm";
 
+const billingOptions = [
+  {
+    icon: Building2,
+    label: "Med F-skatt",
+    title: "Fakturera via eget företag",
+    text: "Har du enskild firma eller aktiebolag fakturerar du kunden direkt med din F-skattsedel.",
+  },
+  {
+    icon: Wallet,
+    label: "Utan företag",
+    title: "Inget företag? Inga problem",
+    text: "Använd en egenanställningstjänst som fakturerar åt dig och betalar ut arvodet som lön.",
+  },
+];
+
 const benefits = [
-  "Bli en del av ett nätverk med frilansare",
-  "Få uppdrag som matchar din kompetens och erfarenhet",
-  "Fokusera på det du är bäst på – hitta relevanta uppdrag direkt via plattformen",
-  "Bygg långsiktiga relationer med återkommande kunder",
+  { icon: Target, title: "Relevanta uppdrag", text: "Matchas med uppdrag som passar din kompetens – från både företag och privatpersoner." },
+  { icon: MessageSquare, title: "Direktkontakt med kunden", text: "Tydliga ramar och dialog direkt i plattformen, från förfrågan till leverans." },
+  { icon: Sparkles, title: "30 dagar gratis", text: "Kom igång utan bindningstid. Byt plan eller avsluta när du vill." },
+  { icon: TrendingUp, title: "Återkommande kunder", text: "Bygg långsiktiga relationer och ett starkt rykte genom kundomdömen." },
 ];
 
 const ForFreelancersPage = () => {
@@ -199,24 +214,25 @@ const ForFreelancersPage = () => {
                   </motion.h2>
                 </div>
 
-                <motion.div 
-                  className="bg-gradient-to-b from-[#1C1C1E] to-[#161618] border border-[#2A2A2E] rounded-2xl p-7 md:p-10 text-center shadow-[0_10px_40px_-15px_rgba(0,0,0,0.5)]"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5 }}
-                >
-                  <div className="w-11 h-11 md:w-12 md:h-12 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-4 md:mb-5">
-                    <AlertTriangle className="w-4 h-4 md:w-5 md:h-5 text-[#A1A1A6]" />
-                  </div>
-                  <h3 className="font-semibold text-[#F5F5F7] mb-2 md:mb-3 text-base md:text-lg">Viktig information om fakturering</h3>
-                  <p className="text-xs md:text-sm text-white/80 mb-3 md:mb-4 leading-relaxed max-w-md mx-auto">
-                    Som frilansare på Frilanshem ansvarar du själv för att fakturera dina uppdrag via ditt eget företag med F-skattsedel.
-                  </p>
-                  <p className="text-xs md:text-sm text-white/80 leading-relaxed max-w-md mx-auto">
-                    <strong className="text-white">Saknar du företag eller F-skatt?</strong> Vi rekommenderar att du använder en faktureringspartner.
-                  </p>
-                </motion.div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
+                  {billingOptions.map((opt, index) => (
+                    <motion.div
+                      key={opt.title}
+                      className="text-left bg-gradient-to-b from-[#1C1C1E] to-[#161618] border border-[#2A2A2E] rounded-2xl p-6 md:p-7"
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.5, delay: index * 0.1 }}
+                    >
+                      <div className="w-10 h-10 rounded-xl bg-white/[0.06] ring-1 ring-white/10 flex items-center justify-center mb-5">
+                        <opt.icon className="w-[18px] h-[18px] text-[#F5F5F7]" strokeWidth={1.75} />
+                      </div>
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8E8E93] mb-2">{opt.label}</p>
+                      <h3 className="font-semibold text-[#F5F5F7] text-base md:text-lg mb-2">{opt.title}</h3>
+                      <p className="text-sm text-[#A1A1A6] leading-relaxed">{opt.text}</p>
+                    </motion.div>
+                  ))}
+                </div>
 
                 <div className="text-center mt-28 md:mt-40 mb-10 md:mb-14">
                   <motion.h2
@@ -230,19 +246,20 @@ const ForFreelancersPage = () => {
                   </motion.h2>
                 </div>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
-                  {benefits.map((benefit, index) => (
+                  {benefits.map((b, index) => (
                     <motion.li
-                      key={index}
-                      className="flex flex-col items-center text-center gap-3 md:gap-4 bg-gradient-to-b from-[#1C1C1E] to-[#161618] border border-[#2A2A2E] p-5 md:p-7 rounded-2xl hover:border-white/15 transition-colors shadow-[0_10px_30px_-15px_rgba(0,0,0,0.5)]"
+                      key={b.title}
+                      className="text-left bg-gradient-to-b from-[#1C1C1E] to-[#161618] border border-[#2A2A2E] p-6 md:p-7 rounded-2xl hover:border-white/15 transition-colors"
                       initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.5, delay: index * 0.1, ease: "easeOut" }}
                     >
-                      <div className="w-10 h-10 md:w-11 md:h-11 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0 ring-1 ring-white/10">
-                        <CheckCircle className="w-4 h-4 md:w-5 md:h-5 text-white" />
+                      <div className="w-10 h-10 rounded-xl bg-white/[0.06] ring-1 ring-white/10 flex items-center justify-center mb-5">
+                        <b.icon className="w-[18px] h-[18px] text-[#F5F5F7]" strokeWidth={1.75} />
                       </div>
-                      <span className="text-sm md:text-base font-medium text-white/85 leading-relaxed">{benefit}</span>
+                      <h3 className="font-semibold text-[#F5F5F7] text-base md:text-lg mb-1.5">{b.title}</h3>
+                      <p className="text-sm text-[#A1A1A6] leading-relaxed">{b.text}</p>
                     </motion.li>
                   ))}
                 </ul>
