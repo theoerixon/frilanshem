@@ -203,15 +203,11 @@ const ForFreelancersPage = () => {
             <div className="container-custom px-5 md:px-8">
               <div className="max-w-2xl mx-auto">
                 <div className="text-center mb-10 md:mb-14">
-                  <motion.h2
-                    className="heading-lg text-[#F5F5F7] bg-gradient-to-b from-[#F5F5F7] to-[#BCBCC4] bg-clip-text text-transparent"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.7, ease: "easeOut" }}
-                  >
-                    Gällande fakturering
-                  </motion.h2>
+                  <PremiumHeading
+                    eyebrow="Flexibelt arbetssätt"
+                    title="Fakturera på dina villkor"
+                    subtitle="Oavsett om du har eget företag eller fakturerar via egenanställning väljer du själv hur du tar betalt."
+                  />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
@@ -235,15 +231,11 @@ const ForFreelancersPage = () => {
                 </div>
 
                 <div className="text-center mt-28 md:mt-40 mb-10 md:mb-14">
-                  <motion.h2
-                    className="heading-lg text-[#F5F5F7] bg-gradient-to-b from-[#F5F5F7] to-[#BCBCC4] bg-clip-text text-transparent"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.7, ease: "easeOut" }}
-                  >
-                    Det här får du som frilansare
-                  </motion.h2>
+                  <PremiumHeading
+                    eyebrow="Fördelar"
+                    title="Allt du behöver för att växa"
+                    subtitle="Hitta rätt uppdragsgivare, slipp onödig administration och bygg en stabil kundbas i din egen takt."
+                  />
                 </div>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
                   {benefits.map((b, index) => (
@@ -271,9 +263,13 @@ const ForFreelancersPage = () => {
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.3 }}
                 >
-                  <h3 className="heading-lg text-[#F5F5F7] mb-6 md:mb-8 bg-gradient-to-b from-[#F5F5F7] to-[#BCBCC4] bg-clip-text text-transparent">
-                    Börja din frilansresa idag!
+                  <p className="text-[11px] md:text-xs font-semibold uppercase tracking-[0.22em] text-foreground/50 mb-4">Kom igång</p>
+                  <h3 className="heading-lg tracking-tight bg-gradient-to-b from-foreground to-foreground/70 bg-clip-text text-transparent">
+                    Redo att ta nästa uppdrag?
                   </h3>
+                  <p className="mt-4 mb-8 md:mb-10 max-w-md mx-auto text-base md:text-lg text-muted-foreground leading-relaxed">
+                    Skapa din profil på under två minuter. Helt utan bindningstid eller startavgifter.
+                  </p>
                   <Button 
                     asChild 
                     size="lg" 
