@@ -1,9 +1,8 @@
 import { useState, useRef, useEffect } from "react";
 import PageTransition from "@/components/PageTransition";
 import Header from "@/components/Header";
-import ScrollReveal from "@/components/ScrollReveal";
 import { motion } from "framer-motion";
-import { Handshake, Search, Shield, Star } from "lucide-react";
+import { Handshake, Search, Shield, Star, Building2, Briefcase, FileText, Users, CheckCircle2, type LucideIcon } from "lucide-react";
 import Footer from "@/components/Footer";
 import FreelancerSignupModal from "@/components/FreelancerSignupModal";
 import RequestFreelancerModal from "@/components/RequestFreelancerModal";
@@ -13,25 +12,58 @@ import aboutHeroVideoWebm from "@/assets/about-hero-video.webm";
 const coreValues = [
   {
     icon: Handshake,
-    title: "Vinnare på båda sidor",
+    label: "Rättvisa", title: "Vinnare på båda sidor",
     description: "Varje uppdrag ska vara en vinst för både kund och frilansare – rättvis ersättning, nöjda parter"
   },
   {
     icon: Search,
-    title: "Slipp leta",
+    label: "Enkelhet", title: "Slipp leta",
     description: "Vi matchar dig med rätt kompetens direkt – ni har direktkontakt och styr uppdraget själva"
   },
   {
     icon: Shield,
-    title: "Trygghet i varje steg",
+    label: "Trygghet", title: "Trygghet i varje steg",
     description: "Tydliga överenskommelser, direkt fakturering mellan parterna och full transparens genom hela processen"
   },
   {
     icon: Star,
-    title: "Kvalitet utan kompromiss",
+    label: "Kvalitet", title: "Kvalitet utan kompromiss",
     description: "Engagerade frilansare med fokus på att leverera ett bra resultat"
   }
 ];
+
+const audiences = [
+  { icon: Building2, label: "Uppdragsgivare", title: "Rätt kompetens direkt", text: "Slipp timmar av sökande. Berätta vad du behöver så matchas du med frilansare som passar ditt projekt." },
+  { icon: Briefcase, label: "Frilansare", title: "Uppdrag som värderas", text: "Inga budkrig eller osäkra villkor – bara rätt matchning, tydliga avtal och kunder som kommer tillbaka." },
+];
+
+const steps = [
+  { icon: FileText, title: "Beskriv projektet", text: "Berätta vad du behöver." },
+  { icon: Users, title: "Bli matchad", text: "Vi kopplar dig med rätt frilansare." },
+  { icon: CheckCircle2, title: "Tryggt levererat", text: "Godkänn leveransen innan betalning." },
+];
+
+const PremiumHeading = ({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle: string }) => (
+  <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: "easeOut" }}>
+    <p className="text-[11px] md:text-xs font-semibold uppercase tracking-[0.22em] text-foreground/50 mb-4">{eyebrow}</p>
+    <h2 className="heading-lg tracking-tight bg-gradient-to-b from-foreground to-foreground/70 bg-clip-text text-transparent">{title}</h2>
+    <p className="mt-4 max-w-md mx-auto text-base md:text-lg text-muted-foreground leading-relaxed">{subtitle}</p>
+  </motion.div>
+);
+
+const PremiumCard = ({ icon: Icon, label, title, text, index }: { icon: LucideIcon; label: string; title: string; text: string; index: number }) => (
+  <motion.div
+    className="relative text-left bg-card/80 border border-border rounded-2xl p-7 md:p-8 shadow-[0_0_40px_rgba(255,255,255,0.04)] h-full"
+    initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: index * 0.1 }}
+  >
+    <div className="absolute top-7 right-7 md:top-8 md:right-8 w-16 h-16 md:w-[72px] md:h-[72px] rounded-full bg-foreground/10 ring-1 ring-foreground/20 shadow-[0_0_20px_rgba(255,255,255,0.06)] flex items-center justify-center">
+      <Icon className="w-8 h-8 md:w-9 md:h-9 text-foreground" strokeWidth={1.5} />
+    </div>
+    <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-foreground/60 h-16 md:h-[72px] flex items-center mb-4">{label}</p>
+    <h3 className="text-xl md:text-2xl font-bold tracking-tight text-foreground mb-3">{title}</h3>
+    <p className="text-sm text-muted-foreground leading-relaxed font-medium">{text}</p>
+  </motion.div>
+);
 
 const AboutUs = () => {
   const [isSignupModalOpen, setIsSignupModalOpen] = useState(false);
@@ -166,190 +198,82 @@ const AboutUs = () => {
           </div>
         </section>
 
-        {/* Story Section */}
-        <section className="section-padding bg-[#0F0F10]">
-          <div className="container-custom">
-            <div className="max-w-4xl mx-auto">
-              <ScrollReveal variant="fadeUp">
-                <motion.h2
-                  className="text-2xl md:text-3xl font-semibold text-[#F5F5F7] text-center mb-6 tracking-tight"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.7, ease: "easeOut" }}
-                >
-                  Vår vision
-                </motion.h2>
-                <p className="text-lg md:text-xl text-[#A1A1A6] leading-relaxed text-center">
-                  Vi grundade Frilanshem för att vi själva upplevde hur tidskrävande och osäkert det var att hitta rätt kompetens. Oändliga sökningar, oseriösa anbud och oklara villkor – det var vardag. Därför byggde vi en plattform där matchningen sker åt dig och där varje uppdrag är utformat så att både kunden och frilansaren går ut som vinnare. Det är hela vår vision: en rättvis frilansmarknad där kvalitet och trygghet alltid kommer först.
-                </p>
-              </ScrollReveal>
+        {/* Vision */}
+        <section className="py-20 md:py-32 bg-[#0F0F10]">
+          <div className="container-custom px-5 md:px-8">
+            <div className="max-w-2xl mx-auto text-center">
+              <PremiumHeading
+                eyebrow="Vår vision"
+                title="En rättvis frilansmarknad"
+                subtitle="Vi upplevde själva hur tidskrävande och osäkert det var att hitta rätt kompetens. Därför byggde vi en plattform där matchningen sker åt dig – och där både kund och frilansare går ut som vinnare."
+              />
             </div>
           </div>
         </section>
 
-        {/* For Companies Section */}
-        <section className="section-padding">
-          <div className="container-custom">
-            <div className="max-w-3xl mx-auto">
-              <ScrollReveal variant="fadeUp" delay={0.1}>
-                <div className="space-y-6 text-center">
-                  <motion.h2
-                    className="text-2xl md:text-3xl font-semibold text-[#F5F5F7]"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.7, ease: "easeOut" }}
-                  >
-                    För uppdragsgivare
-                  </motion.h2>
-                   <p className="text-[#A1A1A6] leading-relaxed">
-                    Slipp timmar av sökande och jämförande. Berätta vad du behöver – vi matchar dig direkt med frilansare som passar just ditt projekt.
-                  </p>
-                  <div className="bg-[#1C1C1E] border border-[#2A2A2E] rounded-2xl p-6 space-y-3 max-w-lg mx-auto">
-                    <p className="font-medium text-[#F5F5F7]">Så enkelt fungerar det:</p>
-                    <ol className="space-y-2 text-[#A1A1A6]">
-                      <li className="flex items-start gap-3">
-                        <span className="flex-shrink-0 w-6 h-6 rounded-full bg-white text-black flex items-center justify-center text-sm font-medium">1</span>
-                        <span>Du beskriver ditt projekt – vi lyssnar</span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <span className="flex-shrink-0 w-6 h-6 rounded-full bg-white text-black flex items-center justify-center text-sm font-medium">2</span>
-                        <span>Vi matchar dig med de bästa kandidaterna</span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <span className="flex-shrink-0 w-6 h-6 rounded-full bg-white text-black flex items-center justify-center text-sm font-medium">3</span>
-                        <span>Du väljer – projektet levereras tryggt och smidigt</span>
-                      </li>
-                    </ol>
-                  </div>
-                </div>
-              </ScrollReveal>
-            </div>
-          </div>
-        </section>
+        {/* Audiences */}
+        <section className="py-24 md:py-36 bg-[#0F0F10] border-t border-[#2A2A2E]">
+          <div className="container-custom px-5 md:px-8">
+            <div className="max-w-2xl mx-auto">
+              <div className="text-center mb-10 md:mb-14">
+                <PremiumHeading
+                  eyebrow="För alla parter"
+                  title="Byggt för båda sidor"
+                  subtitle="Oavsett om du söker kompetens eller erbjuder den får du en enkel och trygg väg till rätt uppdrag."
+                />
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
+                {audiences.map((a, index) => (
+                  <PremiumCard key={a.title} icon={a.icon} label={a.label} title={a.title} text={a.text} index={index} />
+                ))}
+              </div>
 
-        {/* For Freelancers Section */}
-        <section className="section-padding bg-[#0F0F10]">
-          <div className="container-custom">
-            <div className="max-w-3xl mx-auto">
-              <ScrollReveal variant="fadeUp" delay={0.1}>
-                <div className="space-y-6 text-center">
-                  <motion.h2
-                    className="text-2xl md:text-3xl font-semibold text-[#F5F5F7]"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.7, ease: "easeOut" }}
-                  >
-                    För frilansare
-                  </motion.h2>
-                   <p className="text-[#A1A1A6] leading-relaxed">
-                    Hos oss får du seriösa, välbetalda uppdrag där din kompetens verkligen värderas. Inga budkrig, inga osäkra villkor – bara rätt matchning med kunder som förstår värdet av kvalitet.
-                  </p>
-                  <p className="text-[#A1A1A6] leading-relaxed">
-                    Vi vill att du ska gå ut som vinnare efter varje uppdrag – med rättvis ersättning, tydliga avtal och nöjda kunder som kommer tillbaka.
-                  </p>
-                  <div className="bg-[#1C1C1E] border border-[#2A2A2E] text-[#F5F5F7] rounded-2xl p-6 max-w-lg mx-auto">
-                    <p className="font-medium">
-                      Rätt matchning = bättre uppdrag, rättvis betalning och långsiktiga relationer.
-                    </p>
-                  </div>
-                </div>
-              </ScrollReveal>
-            </div>
-          </div>
-        </section>
+              <div className="text-center mt-28 md:mt-40 mb-10 md:mb-14">
+                <PremiumHeading
+                  eyebrow="Så fungerar det"
+                  title="Enkelt från start"
+                  subtitle="Tre steg från behov till levererat uppdrag."
+                />
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4">
+                {steps.map((s, index) => (
+                  <PremiumCard key={s.title} icon={s.icon} label={`Steg ${index + 1}`} title={s.title} text={s.text} index={index} />
+                ))}
+              </div>
 
-        {/* Core Values Section */}
-        <section className="section-padding bg-[#0F0F10]">
-          <div className="container-custom">
-            <div className="max-w-4xl mx-auto">
-              <ScrollReveal variant="fadeUp">
-                <motion.h2
-                  className="text-2xl md:text-3xl font-semibold text-[#F5F5F7] text-center mb-4"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.7, ease: "easeOut" }}
-                >
-                  Våra kärnpunkter
-                </motion.h2>
-                <p className="text-lg text-[#A1A1A6] text-center mb-8 tracking-wide">
-                  Fyra principer som genomsyrar allt vi gör – från hur vi matchar uppdrag till hur vi bygger långsiktiga relationer
-                </p>
-              </ScrollReveal>
-              
-              <div className="grid sm:grid-cols-2 gap-6">
-                {coreValues.map((value, index) => (
-                  <ScrollReveal key={value.title} variant="scale" delay={0.1 * index}>
-                    <motion.div 
-                      className="bg-background rounded-2xl p-6 flex items-start gap-4 h-full border border-border/50"
-                      whileHover={{ y: -4, boxShadow: "0 20px 40px -20px rgba(255,255,255,0.1)" }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center">
-                        <value.icon className="w-6 h-6 text-[#F5F5F7]" />
-                      </div>
-                      <div>
-                        <h3 className="font-semibold text-lg text-[#F5F5F7]">{value.title}</h3>
-                        <p className="text-[#A1A1A6] text-sm mt-1">{value.description}</p>
-                      </div>
-                    </motion.div>
-                  </ScrollReveal>
+              <div className="text-center mt-28 md:mt-40 mb-10 md:mb-14">
+                <PremiumHeading
+                  eyebrow="Kärnpunkter"
+                  title="Det vi står för"
+                  subtitle="Fyra principer som genomsyrar allt vi gör."
+                />
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
+                {coreValues.map((v, index) => (
+                  <PremiumCard key={v.title} icon={v.icon} label={v.label} title={v.title} text={v.description} index={index} />
                 ))}
               </div>
             </div>
           </div>
         </section>
 
-        {/* Closing Section */}
-        <section className="section-padding">
-          <div className="container-custom">
-            <div className="max-w-3xl mx-auto text-center">
-              <ScrollReveal variant="blur">
-                <p className="text-lg md:text-xl text-[#A1A1A6] leading-relaxed mb-8">
-                  Frilanshem finns för att göra frilansmarknaden rättvis för alla. Oavsett om du är ett företag som behöver rätt kompetens imorgon eller en frilansare som vill ha uppdrag där dina skills värderas – vi ser till att båda parter alltid går ut som vinnare.
-                </p>
-              </ScrollReveal>
-              <ScrollReveal variant="fadeUp" delay={0.2}>
-                <p className="text-2xl md:text-3xl font-semibold text-[#F5F5F7]">
-                  Välkommen till Frilanshem
-                </p>
-              </ScrollReveal>
-            </div>
-          </div>
-        </section>
-
-        {/* CTA Section */}
-        <section className="section-padding bg-gradient-to-br from-[#0F0F10] to-[#0A0A0B] text-[#F5F5F7] border-t border-[#2A2A2E]">
-          <div className="container-custom">
+        {/* CTA */}
+        <section className="py-24 md:py-36 bg-[#0F0F10] border-t border-[#2A2A2E]">
+          <div className="container-custom px-5 md:px-8">
             <div className="max-w-2xl mx-auto text-center">
-              <ScrollReveal variant="slideUp">
-                <motion.h2
-                  className="text-3xl md:text-4xl font-semibold mb-6"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.7, ease: "easeOut" }}
+              <PremiumHeading
+                eyebrow="Välkommen till Frilanshem"
+                title="Redo att komma igång?"
+                subtitle="Beskriv ditt uppdrag så matchar vi dig med rätt frilansare – helt utan kostnad."
+              />
+              <div className="mt-8 md:mt-10 flex justify-center">
+                <button
+                  onClick={() => setIsRequestModalOpen(true)}
+                  className="bg-white hover:bg-white/90 text-black font-semibold px-8 md:px-10 py-4 md:py-5 text-sm md:text-base rounded-full shadow-[0_0_40px_rgba(255,255,255,0.08)] transition-all duration-300"
                 >
-                  Redo att komma igång?
-                </motion.h2>
-                <p className="text-lg text-[#A1A1A6] mb-8">
-                  Oavsett om du söker en frilansare eller vill bli en del av vårt nätverk – 
-                  vi finns här för att hjälpa dig.
-                </p>
-                <div className="flex justify-center">
-                  <motion.button 
-                    onClick={() => setIsRequestModalOpen(true)}
-                    className="inline-flex items-center justify-center h-12 px-6 text-sm font-bold bg-white text-black rounded-full hover:bg-white/90 transition-all shadow-[0_4px_16px_rgba(255,255,255,0.15)]"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                  >
-                    Ansök gratis
-                  </motion.button>
-                </div>
-              </ScrollReveal>
+                  Ansök gratis
+                </button>
+              </div>
             </div>
           </div>
         </section>
