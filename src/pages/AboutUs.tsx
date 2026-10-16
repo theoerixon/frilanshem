@@ -161,7 +161,7 @@ const AboutUs = () => {
             <source src={aboutHeroVideoWebm} type="video/webm" />
           </video>
           {/* Dark overlay for contrast */}
-          <div className="absolute inset-0 bg-black/45" />
+          <div className="absolute inset-0 bg-black/65" />
           {/* Bottom fade into content */}
           <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[#0F0F10] via-[#0F0F10]/70 to-transparent" />
         </section>
@@ -176,7 +176,7 @@ const AboutUs = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, ease: "easeOut" }}
               >
-                Om oss
+                Om Frilanshem
               </motion.span>
               <motion.h1 
                 className="text-[2rem] leading-[1.1] md:text-5xl lg:text-[3.5rem] font-semibold tracking-[-0.03em] text-white mb-5 md:mb-7"
@@ -184,7 +184,7 @@ const AboutUs = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
               >
-                Om oss på Frilanshem
+                Rätt frilansare, utan sökandet
               </motion.h1>
               <motion.p 
                 className="text-[15px] md:text-lg font-normal text-[#BCBCC4] leading-[1.6] max-w-xl mx-auto"
@@ -192,7 +192,7 @@ const AboutUs = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.4 }}
               >
-                Vi skapade Frilanshem med ett enda mål: att du aldrig ska behöva lägga tid på att leta efter rätt frilansare igen. Vi matchar dig med rätt kompetens – snabbt, tryggt och med fokus på att alla parter går ut som vinnare.
+                Vi kopplar ihop uppdragsgivare och frilansare i hela Sverige – snabbt, enkelt och tryggt.
               </motion.p>
             </div>
           </div>
@@ -205,7 +205,7 @@ const AboutUs = () => {
               <PremiumHeading
                 eyebrow="Vår vision"
                 title="En rättvis frilansmarknad"
-                subtitle="Vi upplevde själva hur tidskrävande och osäkert det var att hitta rätt kompetens. Därför byggde vi en plattform där matchningen sker åt dig – och där både kund och frilansare går ut som vinnare."
+                subtitle="Vi upplevde själva hur tidskrävande och osäkert det var att hitta rätt kompetens. Därför byggde vi en plattform där matchningen sker åt dig och där båda parter får tydliga villkor från start."
               />
             </div>
           </div>
