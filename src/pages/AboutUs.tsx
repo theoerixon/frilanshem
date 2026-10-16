@@ -199,7 +199,7 @@ const AboutUs = () => {
         </section>
 
         {/* Vision */}
-        <section className="py-20 md:py-32 bg-[#0F0F10]">
+        <section className="pt-4 pb-16 md:pt-8 md:pb-24 bg-[#0F0F10]">
           <div className="container-custom px-5 md:px-8">
             <div className="max-w-2xl mx-auto text-center">
               <PremiumHeading
@@ -212,7 +212,7 @@ const AboutUs = () => {
         </section>
 
         {/* Audiences */}
-        <section className="py-24 md:py-36 bg-[#0F0F10] border-t border-[#2A2A2E]">
+        <section className="py-16 md:py-24 bg-[#0F0F10]">
           <div className="container-custom px-5 md:px-8">
             <div className="max-w-2xl mx-auto">
               <div className="text-center mb-10 md:mb-14">
@@ -258,7 +258,7 @@ const AboutUs = () => {
         </section>
 
         {/* CTA */}
-        <section className="py-24 md:py-36 bg-[#0F0F10] border-t border-[#2A2A2E]">
+        <section className="py-16 md:py-24 bg-[#0F0F10]">
           <div className="container-custom px-5 md:px-8">
             <div className="max-w-2xl mx-auto text-center">
               <PremiumHeading
