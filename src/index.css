@@ -114,6 +114,13 @@
     html { scroll-behavior: auto; }
   }
 
+  /* Touch devices (incl. Instagram/LinkedIn in-app browsers): native finger
+     scrolling only, and allow the host app's own overscroll gestures. */
+  @media (pointer: coarse) {
+    html { scroll-behavior: auto; overscroll-behavior-y: auto; }
+    body { overscroll-behavior-y: auto; }
+  }
+
   /* JS-driven instant jumps (tab switches) opt out of smooth scrolling */
   html.scroll-instant {
     scroll-behavior: auto !important;
