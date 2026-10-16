@@ -278,7 +278,6 @@ const AboutUs = () => {
           </div>
         </section>
       </main>
-      </main>
 
       <Footer />
       <FreelancerSignupModal 
