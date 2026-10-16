@@ -88,11 +88,11 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
   return (
     <section 
       ref={sectionRef} 
-      className="relative min-h-screen flex items-center overflow-hidden"
+      className="relative min-h-screen min-h-[100svh] flex items-center overflow-hidden"
       aria-label="Hjälte-sektion"
     >
       {/* Video backdrop */}
-      <div className="absolute inset-0 z-0 bg-[#0F0F10]">
+      <div className="absolute inset-0 z-0 bg-[#0F0F10] [transform:translateZ(0)]">
         {/* Video overlays poster when loaded */}
         <video
           ref={videoRef}
