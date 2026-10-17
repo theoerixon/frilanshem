@@ -43,10 +43,10 @@ const steps = [
   { icon: CheckCircle2, title: "Tryggt levererat", text: "Godkänn leveransen innan betalning." },
 ];
 
-const PremiumHeading = ({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle: string }) => (
+const PremiumHeading = ({ eyebrow, title, subtitle, as: Tag = "h2" }: { eyebrow: string; title: string; subtitle: string; as?: "h1" | "h2" }) => (
   <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: "easeOut" }}>
     <p className="text-[11px] md:text-xs font-semibold uppercase tracking-[0.22em] text-foreground/50 mb-4">{eyebrow}</p>
-    <h2 className="heading-lg tracking-tight bg-gradient-to-b from-foreground to-foreground/70 bg-clip-text text-transparent">{title}</h2>
+    <Tag className="heading-lg tracking-tight bg-gradient-to-b from-foreground to-foreground/70 bg-clip-text text-transparent">{title}</Tag>
     <p className="mt-4 max-w-md mx-auto text-base md:text-lg text-muted-foreground leading-relaxed">{subtitle}</p>
   </motion.div>
 );
