@@ -163,11 +163,11 @@ const AboutUs = () => {
           {/* Dark overlay for contrast */}
           <div className="absolute inset-0 bg-black/65" />
           {/* Bottom fade into content */}
-          <div className="absolute inset-x-0 bottom-0 h-40 md:h-56 bg-gradient-to-t from-[#0F0F10] via-[#0F0F10]/60 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[#0F0F10] via-[#0F0F10]/70 to-transparent" />
         </section>
 
         {/* Text Content overlapping video */}
-        <section className="relative z-10 -mt-6 md:-mt-20 pt-2 pb-16 md:pb-20">
+        <section className="relative z-10 -mt-36 md:-mt-44 pb-16 md:pb-20">
           <div className="container-custom px-5 md:px-8">
             <div className="max-w-3xl mx-auto text-center">
               <motion.span
