@@ -167,7 +167,7 @@ const AboutUs = () => {
         </section>
 
         {/* Vision */}
-        <section className="pt-4 pb-16 md:pt-8 md:pb-24 bg-[#0F0F10]">
+        <section className="pt-12 pb-16 md:pt-20 md:pb-24 bg-[#0F0F10]">
           <div className="container-custom px-5 md:px-8">
             <div className="max-w-2xl mx-auto text-center">
               <PremiumHeading
