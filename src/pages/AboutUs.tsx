@@ -172,6 +172,7 @@ const AboutUs = () => {
             <div className="max-w-2xl mx-auto text-center">
               <PremiumHeading
                 eyebrow="Vår vision"
+                as="h1"
                 title="En rättvis frilansmarknad"
                 subtitle="Vi upplevde själva hur tidskrävande och osäkert det var att hitta rätt kompetens. Därför byggde vi en plattform där matchningen sker åt dig och där båda parter får tydliga villkor från start."
               />
