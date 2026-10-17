@@ -179,12 +179,12 @@ const AboutUs = () => {
                 Om Frilanshem
               </motion.span>
               <motion.h1 
-                className="text-[1.625rem] leading-[1.1] md:text-5xl lg:text-[3.5rem] font-semibold tracking-[-0.03em] text-white mb-5 md:mb-7"
+                className="text-[1.75rem] leading-[1.1] md:text-5xl lg:text-[3.5rem] font-semibold tracking-[-0.03em] text-white mb-5 md:mb-7 md:whitespace-nowrap"
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
               >
-                Frilans på ett enklare sätt
+                Frilans utan krångel
               </motion.h1>
               <motion.p 
                 className="text-[15px] md:text-lg font-normal text-[#BCBCC4] leading-[1.6] max-w-xl mx-auto"
