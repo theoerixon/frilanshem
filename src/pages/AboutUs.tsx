@@ -166,38 +166,6 @@ const AboutUs = () => {
           <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[#0F0F10] via-[#0F0F10]/70 to-transparent" />
         </section>
 
-        {/* Text Content overlapping video */}
-        <section className="relative z-10 -mt-36 md:-mt-44 pb-16 md:pb-20">
-          <div className="container-custom px-5 md:px-8">
-            <div className="max-w-3xl mx-auto text-center">
-              <motion.span
-                className="inline-block text-[11px] md:text-xs font-semibold uppercase tracking-[0.25em] text-[#A1A1A6] mb-4 md:mb-6"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, ease: "easeOut" }}
-              >
-                Om Frilanshem
-              </motion.span>
-              <motion.h1 
-                className="text-[1.75rem] leading-[1.1] md:text-5xl lg:text-[3.5rem] font-semibold tracking-[-0.03em] text-white mb-5 md:mb-7 md:whitespace-nowrap"
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
-              >
-                Frilans utan krångel
-              </motion.h1>
-              <motion.p 
-                className="text-[15px] md:text-lg font-normal text-[#BCBCC4] leading-[1.6] max-w-xl mx-auto"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.4 }}
-              >
-                Vi kopplar ihop uppdragsgivare och frilansare i hela Sverige – snabbt, enkelt och tryggt.
-              </motion.p>
-            </div>
-          </div>
-        </section>
-
         {/* Vision */}
         <section className="pt-4 pb-16 md:pt-8 md:pb-24 bg-[#0F0F10]">
           <div className="container-custom px-5 md:px-8">
