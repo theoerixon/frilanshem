@@ -214,7 +214,7 @@ const ForFreelancersPage = () => {
           </section>
 
           {/* Billing Info */}
-          <section className="py-24 md:py-36 bg-[#0F0F10] border-t border-[#2A2A2E]">
+          <section className="pb-24 md:pb-36 bg-background">
             <div className="container-custom px-5 md:px-8">
               <div className="max-w-2xl mx-auto">
                 <div className="text-center mb-10 md:mb-14">
