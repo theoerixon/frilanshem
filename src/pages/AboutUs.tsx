@@ -145,7 +145,8 @@ const AboutUs = () => {
       
       <main>
         {/* Cinematic Video Header */}
-        <section className="relative w-full h-[65vh] md:h-[75vh] overflow-hidden bg-[#0F0F10]">
+        <section className="relative w-full h-[52vh] md:h-[70vh] overflow-hidden bg-[#0F0F10]">
+
           <video
             ref={videoRef}
             key="about-hero"
@@ -163,11 +164,13 @@ const AboutUs = () => {
           {/* Dark overlay for contrast */}
           <div className="absolute inset-0 bg-black/65" />
           {/* Bottom fade into content */}
-          <div className="absolute inset-x-0 bottom-0 h-72 md:h-80 bg-gradient-to-t from-[#0F0F10] via-[#0F0F10]/75 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-56 md:h-72 bg-gradient-to-t from-[#0F0F10] via-[#0F0F10]/95 via-25% to-transparent" />
         </section>
 
         {/* Vision */}
-        <section className="pt-12 pb-16 md:pt-20 md:pb-24 bg-[#0F0F10]">
+        <section className="relative z-10 -mt-14 md:-mt-24 pt-2 pb-16 md:pb-24 bg-transparent">
+
+
           <div className="container-custom px-5 md:px-8">
             <div className="max-w-2xl mx-auto text-center">
               <PremiumHeading
