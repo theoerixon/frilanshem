@@ -164,12 +164,12 @@ const AboutUs = () => {
           {/* Dark overlay for contrast */}
           <div className="absolute inset-0 bg-black/65" />
           {/* Bottom fade into content */}
-          <div className="absolute inset-x-0 bottom-0 h-56 md:h-72 bg-gradient-to-t from-[#0F0F10] via-[#0F0F10]/95 via-30% to-transparent" />
-
+          <div className="absolute inset-x-0 bottom-0 h-56 md:h-72 bg-gradient-to-t from-[#0F0F10] via-[#0F0F10]/95 via-25% to-transparent" />
         </section>
 
         {/* Vision */}
-        <section className="relative z-10 -mt-28 md:-mt-36 pt-2 pb-16 md:pb-24 bg-transparent">
+        <section className="relative z-10 -mt-14 md:-mt-24 pt-2 pb-16 md:pb-24 bg-transparent">
+
 
           <div className="container-custom px-5 md:px-8">
             <div className="max-w-2xl mx-auto text-center">
