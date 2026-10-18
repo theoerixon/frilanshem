@@ -1,7 +1,7 @@
 # Roadmap
 
 - [x] Fixa vita knappar i kvittomejl, kontrollera Gmail-skyddet och driftsätt berörda mejlfunktioner.
-- [ ] Slutkontrollera Om oss efter borttagen topptext och ta bort avdelaren före fakturering på För frilansare.
+- [x] Slutkontrollera Om oss efter borttagen topptext och ta bort avdelaren före fakturering på För frilansare.
 
 - [x] Fixa att abonnemangskorten under Plan inte blir blanka vid mobilscroll.
 - [x] Ge sektionerna på För frilansaren mer genomarbetad luft och rytm.
