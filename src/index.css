@@ -523,14 +523,13 @@ select:focus-visible {
     will-change: auto !important;
   }
 
-  .subscription-plan-card .animate-shimmer-white,
-  .subscription-plan-card .animate-shimmer-gold,
   .subscription-plan-card .metal-silver::before,
   .subscription-plan-card .metal-dark::before,
   .subscription-plan-card .metal-gold::before {
     animation: none !important;
     will-change: auto !important;
   }
+
 
   .subscription-plan-card .subscription-card-ambient {
     display: none;
