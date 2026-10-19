@@ -208,7 +208,9 @@ const ForFreelancersPage = () => {
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.7, ease: "easeOut" }}
               >
-                <SubscriptionPlanCards showSelectButton={false} />
+                <div className="plan-cards-gloss">
+                  <SubscriptionPlanCards showSelectButton={false} />
+                </div>
               </motion.div>
             </div>
           </section>
