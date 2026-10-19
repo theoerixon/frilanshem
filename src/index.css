@@ -530,6 +530,14 @@ select:focus-visible {
     will-change: auto !important;
   }
 
+  /* För frilansare: keep the gloss sweep running on mobile (lightweight,
+     clipped by the card's overflow:hidden). */
+  .plan-cards-gloss .subscription-plan-card .metal-silver::before { animation: silver-gloss 4s ease-in-out infinite !important; }
+  .plan-cards-gloss .subscription-plan-card .metal-dark::before { animation: dark-gloss 5s ease-in-out infinite !important; }
+  .plan-cards-gloss .subscription-plan-card .metal-gold::before { animation: gold-gloss 4.5s ease-in-out infinite !important; }
+
+
+
 
   .subscription-plan-card .subscription-card-ambient {
     display: none;
