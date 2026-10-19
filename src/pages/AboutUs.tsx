@@ -145,7 +145,7 @@ const AboutUs = () => {
       
       <main>
         {/* Cinematic Video Header */}
-        <section className="relative w-full h-[52vh] md:h-[70vh] overflow-hidden bg-[#0F0F10]">
+        <section className="relative w-full h-[calc(52vh+5rem)] md:h-[calc(70vh+5rem)] pt-20 overflow-hidden bg-[#0F0F10]">
 
           <video
             ref={videoRef}
