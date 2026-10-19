@@ -93,7 +93,7 @@ const SubscriptionPlanCards = ({
       >
         {/* Subtle silver shimmer border */}
         <div
-          className="absolute inset-0 rounded-2xl animate-shimmer-white opacity-70"
+          className="absolute inset-0 rounded-2xl card-beam card-beam-silver"
           style={{
             background: "linear-gradient(90deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.2) 25%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0.2) 75%, rgba(255,255,255,0.08) 100%)",
             backgroundSize: "200% 100%",
@@ -171,7 +171,7 @@ const SubscriptionPlanCards = ({
       >
         {/* White shimmer border */}
         <div
-          className="absolute inset-0 rounded-2xl animate-shimmer-white"
+          className="absolute inset-0 rounded-2xl card-beam card-beam-white"
           style={{
             background: "linear-gradient(90deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.12) 20%, rgba(255,255,255,0.28) 50%, rgba(255,255,255,0.12) 80%, rgba(255,255,255,0.04) 100%)",
             backgroundSize: "200% 100%",
@@ -255,7 +255,7 @@ const SubscriptionPlanCards = ({
       >
         {/* Golden shimmer border */}
         <div
-          className="absolute inset-0 rounded-2xl animate-shimmer-gold"
+          className="absolute inset-0 rounded-2xl card-beam card-beam-gold"
           style={{
             background: "linear-gradient(90deg, rgba(201,168,76,0.08) 0%, rgba(201,168,76,0.25) 20%, rgba(232,212,139,0.45) 50%, rgba(201,168,76,0.25) 80%, rgba(201,168,76,0.08) 100%)",
             backgroundSize: "200% 100%",
