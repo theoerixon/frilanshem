@@ -546,7 +546,7 @@ select:focus-visible {
 
 /* Border beam: a soft light travelling along the card edge */
 @property --beam-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
-.card-beam { animation: card-beam-spin 7s linear infinite; }
+.card-beam { animation: card-beam-spin 7s linear infinite !important; background-size: 100% 100% !important; opacity: 1 !important; }
 .card-beam-silver { background: conic-gradient(from var(--beam-angle), rgba(255,255,255,0.10) 0deg, rgba(255,255,255,0.10) 300deg, rgba(255,255,255,0.55) 340deg, rgba(255,255,255,0.10) 360deg) !important; }
 .card-beam-white { background: conic-gradient(from var(--beam-angle), rgba(255,255,255,0.14) 0deg, rgba(255,255,255,0.14) 300deg, rgba(255,255,255,0.9) 340deg, rgba(255,255,255,0.14) 360deg) !important; animation-delay: -2.3s; }
 .card-beam-gold { background: conic-gradient(from var(--beam-angle), rgba(212,175,55,0.22) 0deg, rgba(212,175,55,0.22) 300deg, rgba(255,226,140,1) 340deg, rgba(212,175,55,0.22) 360deg) !important; animation-delay: -4.6s; }
