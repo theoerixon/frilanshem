@@ -160,9 +160,10 @@ const SubscriptionPlanCards = ({
 
       {/* ── Pro Plan ── Deep Black Premium ── */}
       <motion.div
-        initial={isTouchViewport ? false : { opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={isTouchViewport ? { opacity: 0 } : { opacity: 0, y: 24 }}
+        animate={isTouchViewport ? { opacity: 1 } : { opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.1 }}
+
         className={cn(
           "subscription-plan-card relative rounded-2xl p-[1px]",
           selectedPlan === "pro" ? "ring-2 ring-white" : ""
