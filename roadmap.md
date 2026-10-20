@@ -8,5 +8,5 @@
 - [x] Ta bort ”Kvalitetsgranskade” från alla mejl och samordna samtliga utskick till premiumstil.
 - [x] Säkerställ svart mejltema för alla mottagare, skydda mot automatisk färginvertering och driftsätt berörda utskick (16 funktioner; kundmejl kontrollerade i ljust/mörkt visningsläge, faktisk inkorg ej tillgänglig).
 
-- [ ] Få alla fyra animationer i Steg 1–4 att alltid rulla i loop på mobil.
+- [x] Få alla fyra animationer i Steg 1–4 att alltid rulla i loop på mobil.
 - [ ] Första annonskampanjen: väntar på svar om mål och område.
