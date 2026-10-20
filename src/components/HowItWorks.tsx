@@ -1,43 +1,31 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import TypewriterText from "./TypewriterText";
-import step1Webm from "@/assets/step1-icon.webm";
-import step2Webm from "@/assets/step2-icon.webm";
-import step3Webm from "@/assets/step3-icon.webm";
-import step4Webm from "@/assets/step4-icon.webm";
-import step1Mp4 from "@/assets/step1-icon.mp4";
-import step2Mov from "@/assets/step2-icon.mov";
-import step3Mov from "@/assets/step3-icon.mov";
-import step4Mov from "@/assets/step4-icon.mov";
+import step1Loop from "@/assets/step1-icon-loop.webp";
+import step2Loop from "@/assets/step2-icon-loop.webp";
+import step3Loop from "@/assets/step3-icon-loop.webp";
+import step4Loop from "@/assets/step4-icon-loop.webp";
 
 const steps = [
   {
-    videoWebm: step1Webm,
-    videoFallback: step1Mp4,
-    fallbackType: "video/mp4" as const,
+    image: step1Loop,
     title: "Beskriv ditt uppdrag",
     description: "Fyll i vad du behöver hjälp med, tidsplan och budget. Det tar under en minut och är helt gratis.",
     bullets: [] as string[],
     descriptionAfter: "",
   },
   {
-    videoWebm: step2Webm,
-    videoFallback: step2Mov,
-    fallbackType: "video/quicktime" as const,
+    image: step2Loop,
     title: "En frilansare accepterar",
     description: "En matchande frilansare tackar ja till ditt uppdrag. Ni får direktkontakt, stämmer av detaljerna och bekräftar samarbetet.",
   },
   {
-    videoWebm: step3Webm,
-    videoFallback: step3Mov,
-    fallbackType: "video/quicktime" as const,
+    image: step3Loop,
     title: "Uppdraget utförs",
     description: "Frilansaren sätter igång. Ni samarbetar smidigt och du har full insyn under hela arbetets gång.",
   },
   {
-    videoWebm: step4Webm,
-    videoFallback: step4Mov,
-    fallbackType: "video/quicktime" as const,
+    image: step4Loop,
     title: "Godkänn och betala",
     description: "När arbetet är klart granskar du resultatet. Ingen förskottsbetalning – du betalar först när du är nöjd.",
   },
@@ -131,86 +119,9 @@ const isMobileViewport = () =>
     window.matchMedia("(pointer: coarse)").matches);
 
 const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, onHoverEnd }: StepCardProps) => {
-  const videoRef = useRef<HTMLVideoElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const mobile = useRef(isMobileViewport()).current;
   const [revealed, setRevealed] = useState(!mobile);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    // Safari requires muted to be set programmatically for autoplay
-    video.muted = true;
-    video.defaultMuted = true;
-    video.setAttribute("playsinline", "");
-    video.setAttribute("webkit-playsinline", "");
-
-    let visible = true;
-    let retryTimer: number | undefined;
-
-    // Mobile browsers (iOS Safari, Instagram/LinkedIn in-app) silently reject
-    // or suspend play() during momentum scrolling. Keep retrying while the
-    // video is on screen instead of giving up after the first failed attempt.
-    const tryPlay = (attempt = 0) => {
-      window.clearTimeout(retryTimer);
-      if (!visible || !video.paused) return;
-      const p = video.play();
-      if (p && typeof p.catch === "function") {
-        p.catch(() => {
-          if (attempt < 8) {
-            retryTimer = window.setTimeout(() => tryPlay(attempt + 1), 250 + attempt * 150);
-          }
-        });
-      }
-    };
-    const resume = () => tryPlay();
-
-    // If the browser pauses the clip on its own while it is visible, resume it.
-    const onPause = () => {
-      if (visible) retryTimer = window.setTimeout(resume, 150);
-    };
-    const onVisibility = () => {
-      if (document.visibilityState === "visible") resume();
-    };
-
-    video.addEventListener("pause", onPause);
-    video.addEventListener("stalled", resume);
-    video.addEventListener("suspend", resume);
-    video.addEventListener("canplay", resume);
-    document.addEventListener("visibilitychange", onVisibility);
-    // Retry after every touch/scroll gesture ends (iOS unblocks play then)
-    window.addEventListener("touchend", resume, { passive: true });
-    window.addEventListener("scrollend", resume, { passive: true });
-    window.addEventListener("pageshow", resume);
-
-    tryPlay();
-
-    // Play when visible, pause when scrolled far away (keeps mobile compositing calm)
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting;
-        if (visible) {
-          tryPlay();
-        } else if (mobile && !video.paused) {
-          video.pause();
-        }
-      },
-      { threshold: 0, rootMargin: "200px 0px" }
-    );
-    observer.observe(video);
-    return () => {
-      window.clearTimeout(retryTimer);
-      video.removeEventListener("pause", onPause);
-      video.removeEventListener("stalled", resume);
-      video.removeEventListener("suspend", resume);
-      video.removeEventListener("canplay", resume);
-      document.removeEventListener("visibilitychange", onVisibility);
-      window.removeEventListener("touchend", resume);
-      window.removeEventListener("scrollend", resume);
-      window.removeEventListener("pageshow", resume);
-      observer.disconnect();
-    };
-  }, [mobile]);
 
   // Mobile: simple one-time opacity reveal, no transforms.
   useEffect(() => {
@@ -252,20 +163,19 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
           }`}
         >
           {/* Sized instead of transform-scaled to avoid an extra compositing layer */}
-          <video
-            ref={videoRef}
-            autoPlay
-            loop
-            muted
-            playsInline
-            // @ts-ignore webkit-playsinline for iOS Safari
-            webkit-playsinline=""
-            preload="auto"
-            className="absolute inset-0 w-full h-full object-cover object-center"
-          >
-            <source src={step.videoWebm} type="video/webm" />
-            <source src={step.videoFallback} type={step.fallbackType} />
-          </video>
+          {/* Animated WebP loops natively in every browser (incl. iOS Low Power
+              Mode and in-app browsers), unlike autoplaying video. */}
+          <img
+            src={step.image}
+            alt=""
+            aria-hidden="true"
+            width={64}
+            height={64}
+            loading="lazy"
+            decoding="async"
+            draggable={false}
+            className="absolute inset-0 w-full h-full object-cover object-center select-none"
+          />
           
           {!mobile && (
             <AnimatePresence>
