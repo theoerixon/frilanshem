@@ -107,12 +107,16 @@ const AboutUs = () => {
     }
 
     // Fallback: retry on user interaction (iOS Safari)
-    const tryPlay = () => { if (video.paused) video.play().catch(() => {}); };
-    document.addEventListener("touchstart", tryPlay, { once: true });
+    let isVisible = true;
+    const tryPlay = () => { if (isVisible && video.paused) video.play().catch(() => {}); };
+    const tryPlayIfVisible = () => { window.setTimeout(tryPlay, 150); };
+    document.addEventListener("touchstart", tryPlay, { passive: true });
+    window.addEventListener("touchend", tryPlay, { passive: true });
+    video.addEventListener("pause", tryPlayIfVisible);
 
     // Fallback: retry when video becomes visible
     const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) tryPlay(); },
+      ([entry]) => { isVisible = entry.isIntersecting; if (isVisible) tryPlay(); },
       { threshold: 0.1 }
     );
     observer.observe(video);
@@ -126,6 +130,8 @@ const AboutUs = () => {
       video.removeEventListener("loadeddata", onReady);
       video.removeEventListener("error", onError);
       document.removeEventListener("touchstart", tryPlay);
+      window.removeEventListener("touchend", tryPlay);
+      video.removeEventListener("pause", tryPlayIfVisible);
       observer.disconnect();
       clearTimeout(timeout);
     };

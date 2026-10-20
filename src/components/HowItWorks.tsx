@@ -141,28 +141,73 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
     if (!video) return;
     // Safari requires muted to be set programmatically for autoplay
     video.muted = true;
+    video.defaultMuted = true;
     video.setAttribute("playsinline", "");
     video.setAttribute("webkit-playsinline", "");
-    video.load();
-    const tryPlay = () => {
-      if (video.paused) {
-        video.play().catch(() => {});
+
+    let visible = true;
+    let retryTimer: number | undefined;
+
+    // Mobile browsers (iOS Safari, Instagram/LinkedIn in-app) silently reject
+    // or suspend play() during momentum scrolling. Keep retrying while the
+    // video is on screen instead of giving up after the first failed attempt.
+    const tryPlay = (attempt = 0) => {
+      window.clearTimeout(retryTimer);
+      if (!visible || !video.paused) return;
+      const p = video.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {
+          if (attempt < 8) {
+            retryTimer = window.setTimeout(() => tryPlay(attempt + 1), 250 + attempt * 150);
+          }
+        });
       }
     };
+    const resume = () => tryPlay();
+
+    // If the browser pauses the clip on its own while it is visible, resume it.
+    const onPause = () => {
+      if (visible) retryTimer = window.setTimeout(resume, 150);
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") resume();
+    };
+
+    video.addEventListener("pause", onPause);
+    video.addEventListener("stalled", resume);
+    video.addEventListener("suspend", resume);
+    video.addEventListener("canplay", resume);
+    document.addEventListener("visibilitychange", onVisibility);
+    // Retry after every touch/scroll gesture ends (iOS unblocks play then)
+    window.addEventListener("touchend", resume, { passive: true });
+    window.addEventListener("scrollend", resume, { passive: true });
+    window.addEventListener("pageshow", resume);
+
     tryPlay();
-    // Fallback: retry on user interaction (iOS Safari)
-    document.addEventListener("touchstart", tryPlay, { once: true });
-    // Play when visible, pause when scrolled away (keeps mobile compositing calm)
+
+    // Play when visible, pause when scrolled far away (keeps mobile compositing calm)
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) tryPlay();
-        else if (mobile && !video.paused) video.pause();
+        visible = entry.isIntersecting;
+        if (visible) {
+          tryPlay();
+        } else if (mobile && !video.paused) {
+          video.pause();
+        }
       },
-      { threshold: 0.1 }
+      { threshold: 0, rootMargin: "200px 0px" }
     );
     observer.observe(video);
     return () => {
-      document.removeEventListener("touchstart", tryPlay);
+      window.clearTimeout(retryTimer);
+      video.removeEventListener("pause", onPause);
+      video.removeEventListener("stalled", resume);
+      video.removeEventListener("suspend", resume);
+      video.removeEventListener("canplay", resume);
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("touchend", resume);
+      window.removeEventListener("scrollend", resume);
+      window.removeEventListener("pageshow", resume);
       observer.disconnect();
     };
   }, [mobile]);
