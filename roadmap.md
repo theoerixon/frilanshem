@@ -9,4 +9,5 @@
 - [x] Säkerställ svart mejltema för alla mottagare, skydda mot automatisk färginvertering och driftsätt berörda utskick (16 funktioner; kundmejl kontrollerade i ljust/mörkt visningsläge, faktisk inkorg ej tillgänglig).
 
 - [x] Få alla fyra animationer i Steg 1–4 att alltid rulla i loop på mobil.
+- [x] UX-buggfixar: kundportalen nåbar via "Min förfrågan" i menyn, chatt-scroll, signatur/utkast återställs, godkännande syns direkt, felkort i dashboard, trimmad e-post vid inloggning.
 - [ ] Första annonskampanjen: väntar på svar om mål och område.
