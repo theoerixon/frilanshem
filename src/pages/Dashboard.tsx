@@ -107,6 +107,7 @@ const Dashboard = () => {
   const prevTabRef = useRef<TabType>("assignments");
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [loadingAssignments, setLoadingAssignments] = useState(true);
+  const [assignmentsLoadError, setAssignmentsLoadError] = useState(false);
   const [newAssignmentIds, setNewAssignmentIds] = useState<Set<string>>(new Set());
   const knownAssignmentIdsRef = useRef<Set<string>>(new Set());
   const notificationSoundRef = useRef<HTMLAudioElement | null>(null);
@@ -235,7 +236,14 @@ const Dashboard = () => {
       .neq("status", "expired")
       .order("created_at", { ascending: false });
 
-    if (!error && data) {
+    if (error) {
+      console.error("Fetch assignments error:", error);
+      setAssignmentsLoadError(true);
+      if (!opts.silent) {
+        toast({ title: "Kunde inte ladda uppdrag", description: "Kontrollera din internetanslutning och försök igen.", variant: "destructive" });
+      }
+    } else if (data) {
+      setAssignmentsLoadError(false);
       const now = new Date().toISOString();
       const filtered = data.filter((d: any) =>
         d.status !== "pending" || !d.expires_at || d.expires_at > now
@@ -668,6 +676,20 @@ const Dashboard = () => {
                   {loadingAssignments ? (
                     <div className="flex items-center justify-center py-16">
                       <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+                    </div>
+                  ) : assignmentsLoadError ? (
+                    <div className="premium-card text-center py-16 px-6">
+                      <AlertCircle className="w-12 h-12 text-[#A1A1A6] mx-auto mb-4" />
+                      <h3 className="text-lg font-medium mb-2 text-[#F5F5F7]">Kunde inte ladda uppdrag</h3>
+                      <p className="text-[#A1A1A6] text-sm leading-relaxed max-w-xs mx-auto mb-6">
+                        Kontrollera din internetanslutning och försök igen.
+                      </p>
+                      <button
+                        onClick={() => fetchAssignments()}
+                        className="h-11 px-6 rounded-full bg-white text-black text-sm font-semibold tracking-tight transition-opacity hover:opacity-90"
+                      >
+                        Försök igen
+                      </button>
                     </div>
                   ) : acceptedAssignments.length === 0 ? (
                     <div className="premium-card text-center py-16 px-6">
