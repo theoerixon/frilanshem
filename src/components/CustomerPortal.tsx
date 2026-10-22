@@ -128,14 +128,20 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
     const [portalMode, setPortalMode] = useState<PortalMode>("request");
     const messagesEndRef = useRef<HTMLDivElement>(null);
     const pollIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+    // Refs always point at the latest fetch functions, so memoized realtime
+    // callbacks never run with the first render's empty code/mode.
+    const fetchStatusRef = useRef<() => Promise<void>>(async () => {});
+    const fetchMessagesRef = useRef<() => Promise<void>>(async () => {});
+    // Only auto-scroll when a genuinely new message arrives, not on every poll.
+    const lastMessageIdRef = useRef<string | null>(null);
 
     // Real-time subscriptions
     const handleFreelancerAssigned = useCallback((freelancerName: string) => {
-      fetchStatus();
+      void fetchStatusRef.current();
     }, []);
 
     const handleNewMessage = useCallback(() => {
-      fetchMessages();
+      void fetchMessagesRef.current();
     }, []);
 
     useRealtimeAssignment({
@@ -175,7 +181,11 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
     }, [isConnected, requestStatus]);
 
     useEffect(() => {
-      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+      const lastId = messages[messages.length - 1]?.id ?? null;
+      if (lastId && lastId !== lastMessageIdRef.current) {
+        lastMessageIdRef.current = lastId;
+        messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+      }
     }, [messages]);
 
     const handleConnect = async () => {
@@ -269,6 +279,7 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
           if (!error && data?.request) {
             setRequestStatus(data.request);
           }
+          fetchStatusRef.current = fetchStatus;
         } else {
           const { data, error } = await supabase.functions.invoke("conversation-api", {
             body: { action: "get_conversation", code: code.trim() },
@@ -312,6 +323,7 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
     const fetchMessages = async () => {
       await fetchMessagesForMode(portalMode);
     };
+    fetchMessagesRef.current = fetchMessages;
 
     const fetchNegotiationStatusForMode = async (mode: PortalMode) => {
       try {
