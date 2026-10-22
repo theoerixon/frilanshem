@@ -98,8 +98,14 @@ export default function FreelancerChatPanel({
     };
   }, [open]);
 
+  // Only auto-scroll when a genuinely new message arrives, not on every poll.
+  const lastMessageIdRef = useRef<string | null>(null);
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    const lastId = messages[messages.length - 1]?.id ?? null;
+    if (lastId && lastId !== lastMessageIdRef.current) {
+      lastMessageIdRef.current = lastId;
+      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    }
   }, [messages]);
 
   const fetchMessages = async () => {

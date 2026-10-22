@@ -296,6 +296,7 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
         console.error("Fetch status error:", err);
       }
     };
+    fetchStatusRef.current = fetchStatus;
 
     const fetchMessagesForMode = async (mode: PortalMode) => {
       try {
@@ -418,6 +419,10 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
         }
 
         toast.success("Du har godkänt frilansaren!");
+        // Mark approval locally right away — in conversation mode fetchStatus
+        // only refreshes status fields, so the approve/decline controls would
+        // otherwise stay visible until reconnect.
+        setRequestStatus(prev => prev ? { ...prev, customerApproved: true } : prev);
         await fetchStatus();
       } catch (err) {
         console.error("Approve freelancer error:", err);
@@ -608,6 +613,12 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
       setMessages([]);
       setNegotiation(null);
       setReview(null);
+      setNewMessage("");
+      setProposedPrice("");
+      setShowPriceInput(false);
+      setShowSignature(false);
+      setSignatureData(null);
+      lastMessageIdRef.current = null;
       setActiveTab("status");
       setPortalMode("request");
       if (pollIntervalRef.current) {
@@ -1023,7 +1034,7 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
                             <AlertTriangle className="w-5 h-5 text-amber-500" />
                             Bindande avtal
                           </h3>
-                          <Button variant="ghost" size="sm" onClick={() => setShowSignature(false)}>
+                          <Button variant="ghost" size="sm" onClick={() => { setShowSignature(false); setSignatureData(null); }}>
                             <X className="w-4 h-4" />
                           </Button>
                         </div>
