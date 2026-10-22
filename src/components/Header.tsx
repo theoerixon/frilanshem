@@ -70,6 +70,14 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
             </motion.div>
 
             <div className="hidden md:flex items-center gap-3">
+              {onOpenCustomerPortal && (
+                <button
+                  onClick={onOpenCustomerPortal}
+                  className="inline-flex items-center justify-center h-10 px-4 text-sm font-semibold tracking-tight text-muted-foreground hover:text-foreground transition-colors duration-200"
+                >
+                  Min förfrågan
+                </button>
+              )}
               {user && profile ? (
                 <button
                   onClick={handleDashboardClick}
@@ -196,6 +204,23 @@ const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
                         Skapa konto
                       </Link>
                     </motion.div>
+                    {onOpenCustomerPortal && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.2 }}
+                      >
+                        <button
+                          onClick={() => {
+                            onOpenCustomerPortal();
+                            closeMobileMenu();
+                          }}
+                          className="w-full flex items-center justify-center h-12 text-sm font-medium border border-border text-foreground/80 rounded-xl hover:bg-secondary/50 hover:border-border transition-all duration-200"
+                        >
+                          Min förfrågan
+                        </button>
+                      </motion.div>
+                    )}
                   </div>
                 )}
               </nav>

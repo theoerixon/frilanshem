@@ -128,14 +128,20 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
     const [portalMode, setPortalMode] = useState<PortalMode>("request");
     const messagesEndRef = useRef<HTMLDivElement>(null);
     const pollIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+    // Refs always point at the latest fetch functions, so memoized realtime
+    // callbacks never run with the first render's empty code/mode.
+    const fetchStatusRef = useRef<() => Promise<void>>(async () => {});
+    const fetchMessagesRef = useRef<() => Promise<void>>(async () => {});
+    // Only auto-scroll when a genuinely new message arrives, not on every poll.
+    const lastMessageIdRef = useRef<string | null>(null);
 
     // Real-time subscriptions
     const handleFreelancerAssigned = useCallback((freelancerName: string) => {
-      fetchStatus();
+      void fetchStatusRef.current();
     }, []);
 
     const handleNewMessage = useCallback(() => {
-      fetchMessages();
+      void fetchMessagesRef.current();
     }, []);
 
     useRealtimeAssignment({
@@ -175,7 +181,11 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
     }, [isConnected, requestStatus]);
 
     useEffect(() => {
-      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+      const lastId = messages[messages.length - 1]?.id ?? null;
+      if (lastId && lastId !== lastMessageIdRef.current) {
+        lastMessageIdRef.current = lastId;
+        messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+      }
     }, [messages]);
 
     const handleConnect = async () => {
@@ -286,6 +296,7 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
         console.error("Fetch status error:", err);
       }
     };
+    fetchStatusRef.current = fetchStatus;
 
     const fetchMessagesForMode = async (mode: PortalMode) => {
       try {
@@ -312,6 +323,7 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
     const fetchMessages = async () => {
       await fetchMessagesForMode(portalMode);
     };
+    fetchMessagesRef.current = fetchMessages;
 
     const fetchNegotiationStatusForMode = async (mode: PortalMode) => {
       try {
@@ -407,6 +419,10 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
         }
 
         toast.success("Du har godkänt frilansaren!");
+        // Mark approval locally right away — in conversation mode fetchStatus
+        // only refreshes status fields, so the approve/decline controls would
+        // otherwise stay visible until reconnect.
+        setRequestStatus(prev => prev ? { ...prev, customerApproved: true } : prev);
         await fetchStatus();
       } catch (err) {
         console.error("Approve freelancer error:", err);
@@ -597,6 +613,12 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
       setMessages([]);
       setNegotiation(null);
       setReview(null);
+      setNewMessage("");
+      setProposedPrice("");
+      setShowPriceInput(false);
+      setShowSignature(false);
+      setSignatureData(null);
+      lastMessageIdRef.current = null;
       setActiveTab("status");
       setPortalMode("request");
       if (pollIntervalRef.current) {
@@ -1012,7 +1034,7 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
                             <AlertTriangle className="w-5 h-5 text-amber-500" />
                             Bindande avtal
                           </h3>
-                          <Button variant="ghost" size="sm" onClick={() => setShowSignature(false)}>
+                          <Button variant="ghost" size="sm" onClick={() => { setShowSignature(false); setSignatureData(null); }}>
                             <X className="w-4 h-4" />
                           </Button>
                         </div>
