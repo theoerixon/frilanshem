@@ -279,7 +279,6 @@ const CustomerPortal = React.forwardRef<HTMLDivElement, CustomerPortalProps>(
           if (!error && data?.request) {
             setRequestStatus(data.request);
           }
-          fetchStatusRef.current = fetchStatus;
         } else {
           const { data, error } = await supabase.functions.invoke("conversation-api", {
             body: { action: "get_conversation", code: code.trim() },
