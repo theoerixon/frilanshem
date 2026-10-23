@@ -1,4 +1,4 @@
-import { Calendar, Building2, Mail, Phone, DollarSign, CheckCircle2, XCircle, AlertTriangle, MessageCircle, Copy, CheckCircle, Clock, Truck, Info } from "lucide-react";
+import { Calendar, Building2, Mail, Phone, DollarSign, CheckCircle2, XCircle, AlertTriangle, CheckCircle, Clock, Truck, Info } from "lucide-react";
 import { useState, useEffect } from "react";
 import {
   Dialog,
@@ -11,7 +11,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import FreelancerChatPanel from "./FreelancerChatPanel";
 
 interface Assignment {
   id: string;
@@ -90,8 +89,6 @@ const AssignmentCard = ({
 }: AssignmentCardProps) => {
   const [confirmDialog, setConfirmDialog] = useState<"accept" | "decline" | "complete" | null>(null);
   const [conversation, setConversation] = useState<Conversation | null>(null);
-  const [isChatOpen, setIsChatOpen] = useState(false);
-  const [isLoadingConversation, setIsLoadingConversation] = useState(false);
   const [isCompleting, setIsCompleting] = useState(false);
 
   const statusConfig = STATUS_CONFIG[assignment.status as keyof typeof STATUS_CONFIG] || STATUS_CONFIG.pending;
@@ -123,11 +120,10 @@ const AssignmentCard = ({
     if (confirmDialog === "accept" && onAccept) {
       onAccept();
       
-      // Create conversation and send code after accepting
+      // Send the customer's contact email after accepting.
       if (freelancerId) {
-        setIsLoadingConversation(true);
         try {
-          const { data, error } = await supabase.functions.invoke("send-conversation-code", {
+          const { error } = await supabase.functions.invoke("send-conversation-code", {
             body: {
               assignmentId: assignment.id,
               freelancerId: freelancerId,
@@ -143,16 +139,14 @@ const AssignmentCard = ({
           });
 
           if (error) {
-            console.error("Error creating conversation:", error);
+            console.error("Error sending contact details:", error);
           } else {
-            toast.success("Konversationskod skickad till kunden!");
+            toast.success("Dina kontaktuppgifter har skickats till kunden!");
             // Fetch the new conversation
             setTimeout(fetchConversation, 1000);
           }
         } catch (err) {
-          console.error("Error sending conversation code:", err);
-        } finally {
-          setIsLoadingConversation(false);
+          console.error("Error sending contact details:", err);
         }
       }
     } else if (confirmDialog === "decline" && onDecline) {
@@ -209,13 +203,6 @@ const AssignmentCard = ({
       toast.error("Något gick fel");
     } finally {
       setIsCompleting(false);
-    }
-  };
-
-  const copyCode = () => {
-    if (conversation?.unique_code) {
-      navigator.clipboard.writeText(conversation.unique_code);
-      toast.success("Kod kopierad!");
     }
   };
 
@@ -282,45 +269,17 @@ const AssignmentCard = ({
           </div>
         )}
 
-        {/* Conversation section for accepted assignments */}
-        {isAccepted && conversation && (
-          <div className="mt-4 p-4 bg-primary/5 rounded-lg border border-primary/20">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-sm font-medium flex items-center gap-2">
-                <MessageCircle className="w-4 h-4 text-primary" />
-                Konversationskod
-              </span>
-              <Button variant="ghost" size="sm" onClick={copyCode}>
-                <Copy className="w-3.5 h-3.5 mr-1" />
-                Kopiera
-              </Button>
-            </div>
-            <div className="font-mono text-lg font-bold text-primary tracking-widest mb-3">
-              {conversation.unique_code}
-            </div>
-            <div className="flex gap-2">
-              <Button
-                size="sm"
-                onClick={() => setIsChatOpen(true)}
-                className="flex-1"
-              >
-                <MessageCircle className="w-4 h-4 mr-2" />
-                Öppna chatt
-              </Button>
-              
-              {/* Complete button - only show for accepted assignments */}
-              {assignment.status === "accepted" && (
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => setConfirmDialog("complete")}
-                  className="flex-1 border-green-500/30 text-green-400 hover:bg-green-500/10"
-                >
-                  <CheckCircle className="w-4 h-4 mr-2" />
-                  Markera som slutfört
-                </Button>
-              )}
-            </div>
+        {isAccepted && assignment.status === "accepted" && (
+          <div className="mt-4">
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => setConfirmDialog("complete")}
+              className="w-full"
+            >
+              <CheckCircle className="w-4 h-4 mr-2" />
+              Markera som slutfört
+            </Button>
           </div>
         )}
 
@@ -332,12 +291,6 @@ const AssignmentCard = ({
             <p className="text-xs text-green-400/70 mt-1">
               Kunden har fått en förfrågan om att lämna ett omdöme.
             </p>
-          </div>
-        )}
-
-        {isAccepted && !conversation && isLoadingConversation && (
-          <div className="mt-4 p-4 bg-muted rounded-lg text-center text-sm text-muted-foreground">
-            Skapar konversation...
           </div>
         )}
 
@@ -381,10 +334,10 @@ const AssignmentCard = ({
             <DialogDescription>
               {confirmDialog === "accept" ? (
                 <>
-                  <strong className="text-foreground">En unik kod skickas till kunden.</strong>
+                  <strong className="text-foreground">Dina kontaktuppgifter skickas till kunden.</strong>
                   <br /><br />
-                  Genom att acceptera detta uppdrag kommer kunden att få en unik konversationskod via e-post. 
-                  Ni kan sedan diskutera uppdraget och komma överens om ett pris.
+                  Kunden får din e-postadress och ditt telefonnummer via mejl.
+                  Ni kommer överens om uppdraget och priset direkt med varandra.
                   <br /><br />
                   <strong className="text-amber-500">OBS: Du kan endast ha ett aktivt uppdrag åt gången. Detta uppdrag måste slutföras innan du kan acceptera ett nytt.</strong>
                 </>
@@ -443,16 +396,6 @@ const AssignmentCard = ({
         </DialogContent>
       </Dialog>
 
-      {/* Chat Panel */}
-      {conversation && (
-        <FreelancerChatPanel
-          open={isChatOpen}
-          onOpenChange={setIsChatOpen}
-          conversation={conversation}
-          assignmentTitle={assignment.title}
-          freelancerName={freelancerName || "Du"}
-        />
-      )}
     </>
   );
 };
