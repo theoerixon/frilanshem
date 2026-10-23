@@ -113,7 +113,7 @@ const mobileSteps: MobileStep[] = [
   { fields: ["name"], title: "Vem är kontaktperson?", subtitle: "För- och efternamn på ansvarig", onlyIf: (v) => v.requester_type === "foretag" },
   { fields: ["name"], title: "Vad heter du?", subtitle: "Ditt för- och efternamn", onlyIf: (v) => v.requester_type !== "foretag" },
   { fields: ["email"], title: "Din e-post", subtitle: "Vi skickar bekräftelse hit" },
-  { fields: ["phone"], title: "Ditt telefonnummer", subtitle: "Så vi kan nå dig snabbt" },
+  { fields: ["phone"], title: "Ditt telefonnummer", subtitle: "Så att frilansaren kan nå dig via telefon" },
   { fields: ["category"], title: "Vad behöver du hjälp med?", subtitle: "Välj en kategori" },
   { fields: ["title"], title: "Ge uppdraget en titel", subtitle: "Kort och beskrivande" },
   { fields: ["description"], title: "Beskriv uppdraget", subtitle: "Ju mer detaljer, desto bättre matchning" },

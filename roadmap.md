@@ -11,3 +11,4 @@
 - [x] Få alla fyra animationer i Steg 1–4 att alltid rulla i loop på mobil.
 - [x] UX-buggfixar: kundportalen nåbar via "Min förfrågan" i menyn, chatt-scroll, signatur/utkast återställs, godkännande syns direkt, felkort i dashboard, trimmad e-post vid inloggning.
 - [ ] Första annonskampanjen: väntar på svar om mål och område.
+- [x] Ta bort "Min förfrågan"-knappen, kundportalen/kundchatten och koden ur kundmejlet; kontaktuppgifter direkt i acceptmejlet. Undertexten på telefonsteget: frilansaren når kunden via telefon.
