@@ -8,10 +8,9 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 interface HeaderProps {
   onRequestFreelancer: () => void;
-  onOpenCustomerPortal?: () => void;
 }
 
-const Header = ({ onRequestFreelancer, onOpenCustomerPortal }: HeaderProps) => {
+const Header = ({ onRequestFreelancer }: HeaderProps) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { user, profile } = useAuth();
   const navigate = useNavigate();
