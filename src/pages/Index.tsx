@@ -8,7 +8,7 @@ import SEO from "@/components/SEO";
 import Footer from "@/components/Footer";
 import RequestFreelancerModal from "@/components/RequestFreelancerModal";
 import FreelancerSignupModal from "@/components/FreelancerSignupModal";
-import CustomerPortal from "@/components/CustomerPortal";
+
 
 // Lazy load below-the-fold components
 const WhyFrilanshem = lazyWithRetry(() => import("@/components/WhyFrilanshem"));
