@@ -22,15 +22,11 @@ const StickyCTA = lazyWithRetry(() => import("@/components/StickyCTA"));
 const Index = () => {
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
   const [isSignupModalOpen, setIsSignupModalOpen] = useState(false);
-  const [isCustomerPortalOpen, setIsCustomerPortalOpen] = useState(false);
 
   const handleOpenRequestModal = () => {
     setIsRequestModalOpen(true);
   };
 
-  const handleOpenCustomerPortal = () => {
-    setIsCustomerPortalOpen(true);
-  };
 
   return (
     <PageTransition>
@@ -42,7 +38,6 @@ const Index = () => {
       <div className="min-h-screen relative z-10">
         <Header
           onRequestFreelancer={handleOpenRequestModal} 
-          onOpenCustomerPortal={handleOpenCustomerPortal}
         />
         <main>
           <Hero 
@@ -68,11 +63,6 @@ const Index = () => {
         <Suspense fallback={null}>
           <StickyCTA onRequestFreelancer={handleOpenRequestModal} />
         </Suspense>
-        
-        <CustomerPortal
-          open={isCustomerPortalOpen}
-          onOpenChange={setIsCustomerPortalOpen}
-        />
         
         <RequestFreelancerModal 
           open={isRequestModalOpen} 
