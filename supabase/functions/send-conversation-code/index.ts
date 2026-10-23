@@ -190,29 +190,21 @@ const handler = async (req: Request): Promise<Response> => {
                   <p style="margin: 0 0 4px; color: #8e8e93; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Ditt uppdrag</p>
                   <p style="margin: 0; color: #ffffff; font-size: 16px; font-weight: 600;">${safeAssignmentTitle}</p>
                 </div>
-                <div style="background: #1c1c1e; border: 2px solid #333; border-radius: 12px; padding: 28px; text-align: center; margin-bottom: 28px;">
-                  <p style="margin: 0 0 8px; color: #8e8e93; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Din unika konversationskod</p>
-                  <p style="margin: 0; color: #ffffff; font-size: 36px; font-weight: 800; letter-spacing: 6px; font-family: 'SF Mono', 'Monaco', 'Inconsolata', monospace;">${conversationCode}</p>
+                <div style="background: #1c1c1e; border: 1px solid #38383a; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
+                  <p style="margin: 0 0 4px; color: #8e8e93; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Kontaktuppgifter</p>
+                  ${safeFreelancerEmail ? `<p style="margin: 8px 0 0; color: #ffffff; font-size: 14px;">📧 <a href="mailto:${safeFreelancerEmail}" style="color: #ffffff; text-decoration: underline;">${safeFreelancerEmail}</a></p>` : ''}
+                  ${safeFreelancerPhone ? `<p style="margin: 8px 0 0; color: #ffffff; font-size: 14px;">📞 <a href="tel:${safeFreelancerPhone}" style="color: #ffffff; text-decoration: underline;">${safeFreelancerPhone}</a></p>` : ''}
                 </div>
-                <p style="color: #ffffff; font-size: 15px; font-weight: 600; margin: 0 0 16px;">Så här kommer du igång:</p>
-                <table cellpadding="0" cellspacing="0" style="width: 100%; margin-bottom: 24px;">
-                  <tr><td style="padding: 8px 0; vertical-align: top; width: 28px;"><div style="width: 24px; height: 24px; background: #ffffff; color: #000000; border-radius: 50%; text-align: center; line-height: 24px; font-weight: 700; font-size: 13px;">1</div></td><td style="padding: 8px 0 8px 12px; color: #b8b8bd; font-size: 14px;">Gå till <a href="https://frilanshem.lovable.app" style="color: #ffffff; text-decoration: none; font-weight: 600;">frilanshem.lovable.app</a></td></tr>
-                  <tr><td style="padding: 8px 0; vertical-align: top; width: 28px;"><div style="width: 24px; height: 24px; background: #ffffff; color: #000000; border-radius: 50%; text-align: center; line-height: 24px; font-weight: 700; font-size: 13px;">2</div></td><td style="padding: 8px 0 8px 12px; color: #b8b8bd; font-size: 14px;">Klicka på chattikonen längst ner till höger</td></tr>
-                  <tr><td style="padding: 8px 0; vertical-align: top; width: 28px;"><div style="width: 24px; height: 24px; background: #ffffff; color: #000000; border-radius: 50%; text-align: center; line-height: 24px; font-weight: 700; font-size: 13px;">3</div></td><td style="padding: 8px 0 8px 12px; color: #b8b8bd; font-size: 14px;">Skriv in din kod och börja diskutera uppdraget</td></tr>
-                </table>
-                <div style="text-align: center; margin-bottom: 24px;">
-                  <a href="https://frilanshem.lovable.app" style="display: inline-block; background: #ffffff; color: #000000; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px;">Starta konversationen →</a>
-                </div>
-                <div style="background: #1a1a0a; border: 1px solid #333300; border-radius: 8px; padding: 14px 18px;">
-                  <p style="margin: 0; color: #cccc88; font-size: 13px;">⚠️ <strong>Viktigt:</strong> Spara denna kod! Du behöver den för att fortsätta konversationen med din frilansare.</p>
-                </div>
+                <p style="color: #b8b8bd; font-size: 14px; line-height: 1.7; margin: 0;">
+                  Nästa steg är att ni tar kontakt direkt. Hör av dig till frilansaren via kontaktuppgifterna ovan för att komma överens om detaljerna.
+                </p>
               `)}
     `;
 
     const { error: emailError } = await resend.emails.send({
       from: "Frilanshem <noreply@frilanshem.se>",
       to: [customerEmail],
-      subject: `Din frilansare har accepterat - Kod: ${conversationCode}`,
+      subject: `Din frilansare har accepterat uppdraget "${safeAssignmentTitle}"`,
       html: customerHtml,
     });
 
