@@ -103,7 +103,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
           // @ts-ignore webkit-playsinline for iOS
           webkit-playsinline=""
           preload="auto"
-          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${videoLoaded ? 'opacity-100' : 'opacity-0'}`}
+          className={`absolute inset-0 w-full h-full object-cover md:object-[70%_center] xl:object-center transition-opacity duration-1000 ${videoLoaded ? 'opacity-100' : 'opacity-0'}`}
         >
           {isMobile ? (
             <>
@@ -119,12 +119,12 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
         </video>
         {/* Gradient overlays for readability */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#0F0F10] via-[#0F0F10]/50 to-[#0F0F10]/20" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0F0F10]/70 via-[#0F0F10]/30 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0F0F10]/70 via-[#0F0F10]/40 md:via-[#0F0F10]/50 to-transparent" />
       </div>
 
       {/* Content — left-aligned, bottom-anchored */}
-      <div className="relative z-10 w-full px-6 md:px-16 lg:px-24 pt-[var(--header-height)]">
-        <div className="max-w-2xl">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 lg:px-16 pt-[var(--header-height)]">
+        <div className="max-w-2xl md:max-w-[55%] lg:max-w-2xl">
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
