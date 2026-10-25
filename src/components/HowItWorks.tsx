@@ -80,7 +80,7 @@ const HowItWorks = ({ onRequestFreelancer }: HowItWorksProps) => {
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-8">
           {steps.map((step, index) => (
             <StepCard
               key={step.title}
