@@ -143,7 +143,7 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
 
   const highlighted = isActive || isCurrent;
 
-  const cardClassName = `relative bg-card/80 rounded-2xl p-6 md:p-8 border cursor-pointer transition-[border-color,box-shadow,opacity] duration-500 ${
+  const cardClassName = `relative h-full flex flex-col bg-card/80 rounded-2xl p-6 md:p-8 border cursor-pointer transition-[border-color,box-shadow,opacity] duration-500 ${
     highlighted
       ? "border-border shadow-[0_0_40px_rgba(255,255,255,0.04)]"
       : isHovered
@@ -241,7 +241,7 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
 
   if (mobile) {
     return (
-      <div className="relative group">
+      <div className="relative group h-full">
         <div
           ref={cardRef}
           className={cardClassName}
@@ -254,7 +254,7 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
   }
 
   return (
-    <div className="relative group">
+    <div className="relative group h-full">
       <motion.div 
         className={cardClassName}
         onHoverStart={onHoverStart}
