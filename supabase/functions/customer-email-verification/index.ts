@@ -2,6 +2,7 @@ import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 // Customer identity is derived from the stored request, never a submitted email.
 import { adminClient, customerEmailForCode, hashSecret, randomSecret } from "../_shared/customer-verification.ts";
 import { premiumCodeEmail } from "../_shared/premium-email.ts";
+import { EmailAPIError, sendLovableEmail } from "npm:@lovable.dev/email-js@0.4.0";
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
 Deno.serve(async req => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
@@ -23,21 +24,19 @@ Deno.serve(async req => {
       const id = crypto.randomUUID();
       const { error } = await db.from("customer_email_verifications").insert({ id, email, otp_hash: await hashSecret(`${id}:${otp}`), expires_at: new Date(Date.now() + 10 * 60000).toISOString() });
       if (error) throw error;
-      // Reuse transactional unsubscribe token required by the managed queue.
-      let { data: unsub } = await db.from("email_unsubscribe_tokens").select("token").eq("email", email).maybeSingle();
-      if (!unsub) {
-        await db.from("email_unsubscribe_tokens").upsert({ email, token: crypto.randomUUID() }, { onConflict: "email", ignoreDuplicates: true });
-        ({ data: unsub } = await db.from("email_unsubscribe_tokens").select("token").eq("email", email).single());
-      }
-      if (!unsub?.token) throw new Error("Email unavailable");
-      const messageId = crypto.randomUUID();
       const html = premiumCodeEmail("Bekräfta din e-postadress", "Ange koden i Frilanshem för att godkänna eller skriva under ditt uppdrag.", otp, "Koden gäller i 10 minuter. Dela den inte med någon.");
-      const { error: queued } = await db.rpc("enqueue_email", { queue_name: "transactional_emails", payload: {
-        message_id: messageId, idempotency_key: `customer-verification-${id}`, to: email, from: "Frilanshem <noreply@notify.frilanshem.se>",
-        subject: "Bekräfta din e-postadress – Frilanshem", html, text: `Din verifieringskod: ${otp}. Giltig i 10 minuter.`,
-        template_name: "customer_verification", unsubscribe_token: unsub.token,
-      } });
-      if (queued) throw queued;
+      const apiKey = Deno.env.get("LOVABLE_API_KEY");
+      if (!apiKey) throw new Error("Email unavailable");
+      try {
+        await sendLovableEmail({
+          to: email, from: "Frilanshem <noreply@notify.frilanshem.se>", sender_domain: "notify.frilanshem.se",
+          subject: "Bekräfta din e-postadress – Frilanshem", html, text: `Din verifieringskod: ${otp}. Giltig i 10 minuter.`,
+          purpose: "transactional", label: "customer_verification", idempotency_key: `customer-verification-${id}`,
+        }, { apiKey, sendUrl: Deno.env.get("LOVABLE_SEND_URL") });
+      } catch (e) {
+        if (e instanceof EmailAPIError && e.code === "recipient_suppressed") return json({ error: "Det gick inte att skicka mejl till din adress." }, 400);
+        throw e;
+      }
       return json({ challengeId: id });
     }
     if (body.action === "verify") {

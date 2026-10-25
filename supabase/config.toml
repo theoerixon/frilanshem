@@ -5,8 +5,6 @@ project_id = "erepyjwzrwhyvrnttale"
     verify_jwt = false
   [functions.delete-account]
     verify_jwt = true
-  [functions.process-email-queue]
-    verify_jwt = true
   [functions.chat]
     verify_jwt = false
   [functions.check-subscription]
@@ -51,3 +49,6 @@ project_id = "erepyjwzrwhyvrnttale"
     verify_jwt = false
   [functions.confirm-assignment]
     verify_jwt = false
+
+[functions.preview-transactional-email]
+verify_jwt = false

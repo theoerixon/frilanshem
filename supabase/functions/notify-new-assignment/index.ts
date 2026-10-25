@@ -2,8 +2,9 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { premiumEmail } from "../_shared/premium-email.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { isInternalRequest, forbidden } from "../_shared/auth.ts";
+import { EmailAPIError, sendLovableEmail } from "npm:@lovable.dev/email-js@0.4.0";
 
-const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
+const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY") ?? "";
 
 // Public branding only, not a public profile bucket.
 const logoUrl = "https://erepyjwzrwhyvrnttale.supabase.co/functions/v1/public-logo";
@@ -115,66 +116,37 @@ serve(async (req) => {
           const messageId = crypto.randomUUID();
           const recipient = String(profile.email).toLowerCase();
 
-          // Transactional emails require an unsubscribe token; reuse one per address.
-          let unsubscribeToken: string | undefined;
-          const { data: existingToken } = await supabase
-            .from("email_unsubscribe_tokens")
-            .select("token")
-            .eq("email", recipient)
-            .maybeSingle();
-          unsubscribeToken = existingToken?.token as string | undefined;
+          const log = async (status: string, error_message?: string) => {
+            const { error: logError } = await supabase.from("email_send_log").insert({
+              message_id: messageId, template_name: "assignment_watch", recipient_email: recipient, status, error_message,
+            });
+            if (logError) console.error("Failed to write email log", logError.code);
+          };
 
-          if (!unsubscribeToken) {
-            const newToken = crypto.randomUUID();
-            const { error: tokenInsertError } = await supabase
-              .from("email_unsubscribe_tokens")
-              .insert({ email: recipient, token: newToken });
-            if (tokenInsertError) {
-              const { data: racedToken } = await supabase
-                .from("email_unsubscribe_tokens")
-                .select("token")
-                .eq("email", recipient)
-                .maybeSingle();
-              unsubscribeToken = racedToken?.token as string | undefined;
-            } else {
-              unsubscribeToken = newToken;
+          try {
+            await sendLovableEmail(
+              {
+                to: recipient,
+                from: "Frilanshem <noreply@frilanshem.se>",
+                sender_domain: "notify.frilanshem.se",
+                subject: `Nytt uppdrag: ${data.title.slice(0, 120)}`,
+                html,
+                text,
+                purpose: "transactional",
+                label: "assignment_watch",
+                idempotency_key: `watch-${data.assignmentId}-${pref.id}`,
+              },
+              { apiKey: LOVABLE_API_KEY, sendUrl: Deno.env.get("LOVABLE_SEND_URL") },
+            );
+            await log("sent");
+          } catch (sendError) {
+            if (sendError instanceof EmailAPIError && sendError.code === "recipient_suppressed") {
+              await log("suppressed");
+              continue;
             }
-          }
-
-          if (!unsubscribeToken) {
-            console.error("Could not resolve unsubscribe token");
-            continue;
-          }
-
-          await supabase.from("email_send_log").insert({
-            message_id: messageId,
-            template_name: "assignment_watch",
-            recipient_email: recipient,
-            status: "pending",
-          });
-
-
-          const { error: enqueueError } = await supabase.rpc("enqueue_email", {
-            queue_name: "transactional_emails",
-            payload: {
-              message_id: messageId,
-              idempotency_key: `watch-${data.assignmentId}-${pref.id}`,
-              to: recipient,
-              from: "Frilanshem <noreply@frilanshem.se>",
-              sender_domain: "notify.frilanshem.se",
-              subject: `Nytt uppdrag: ${data.title.slice(0, 120)}`,
-              html,
-              text,
-              purpose: "transactional",
-              label: "assignment_watch",
-              unsubscribe_token: unsubscribeToken,
-              queued_at: new Date().toISOString(),
-
-            },
-          });
-
-          if (enqueueError) {
-            console.error("Failed to enqueue watch email", enqueueError);
+            const msg = sendError instanceof Error ? sendError.message : String(sendError);
+            await log("failed", msg.slice(0, 1000));
+            console.error("Failed to send watch email");
             continue;
           }
           sentCount++;
