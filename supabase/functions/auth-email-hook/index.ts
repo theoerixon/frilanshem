@@ -7,6 +7,19 @@ import { MagicLinkEmail } from '../_shared/email-templates/magic-link.tsx'
 import { RecoveryEmail } from '../_shared/email-templates/recovery.tsx'
 import { EmailChangeEmail } from '../_shared/email-templates/email-change.tsx'
 import { ReauthenticationEmail } from '../_shared/email-templates/reauthentication.tsx'
+import { preserveEmailColors } from '../_shared/email-colors.ts'
+
+// The managed sender accepts React elements, not HTML strings. Keep the complete
+// rendered document while applying the same protection used by app emails.
+async function renderProtectedEmail(element: React.ReactElement): Promise<React.ReactElement> {
+  const html = preserveEmailColors(await renderAsync(element))
+  const documentContents = html.replace(/^[\s\S]*?<html\b[^>]*>/i, '').replace(/<\/html>\s*$/i, '')
+  return React.createElement('html', {
+    lang: 'sv',
+    dir: 'ltr',
+    dangerouslySetInnerHTML: { __html: documentContents },
+  })
+}
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -112,7 +125,7 @@ async function handlePreview(req: Request): Promise<Response> {
   }
 
   const sampleData = SAMPLE_DATA[type] || {}
-  const html = await renderAsync(React.createElement(EmailTemplate, sampleData))
+  const html = preserveEmailColors(await renderAsync(React.createElement(EmailTemplate, sampleData)))
 
   return new Response(html, {
     status: 200,
@@ -129,55 +142,55 @@ const handler = createAuthEmailHandler({
   sendUrl: Deno.env.get('LOVABLE_SEND_URL'),
   emails: {
     signup: {
-      subject: 'Confirm your email',
+      subject: 'Verifiera din e-postadress – Frilanshem',
       render: (data) =>
-        React.createElement(SignupEmail, {
+        renderProtectedEmail(React.createElement(SignupEmail, {
           siteName: SITE_NAME,
           siteUrl: SITE_URL,
           recipient: data.email,
           confirmationUrl: data.url,
-        }),
+        })),
     },
     invite: {
-      subject: "You've been invited",
+      subject: 'Du är inbjuden – Frilanshem',
       render: (data) =>
-        React.createElement(InviteEmail, {
+        renderProtectedEmail(React.createElement(InviteEmail, {
           siteName: SITE_NAME,
           siteUrl: SITE_URL,
           confirmationUrl: data.url,
-        }),
+        })),
     },
     magiclink: {
-      subject: 'Your login link',
+      subject: 'Din inloggningslänk – Frilanshem',
       render: (data) =>
-        React.createElement(MagicLinkEmail, {
+        renderProtectedEmail(React.createElement(MagicLinkEmail, {
           siteName: SITE_NAME,
           confirmationUrl: data.url,
-        }),
+        })),
     },
     recovery: {
-      subject: 'Reset your password',
+      subject: 'Återställ ditt lösenord – Frilanshem',
       render: (data) =>
-        React.createElement(RecoveryEmail, {
+        renderProtectedEmail(React.createElement(RecoveryEmail, {
           siteName: SITE_NAME,
           confirmationUrl: data.url,
-        }),
+        })),
     },
     email_change: {
-      subject: 'Confirm your new email',
+      subject: 'Bekräfta din nya e-postadress – Frilanshem',
       render: (data) =>
-        React.createElement(EmailChangeEmail, {
+        renderProtectedEmail(React.createElement(EmailChangeEmail, {
           siteName: SITE_NAME,
           oldEmail: data.old_email ?? '',
           email: data.email,
           newEmail: data.new_email ?? '',
           confirmationUrl: data.url,
-        }),
+        })),
     },
     reauthentication: {
-      subject: 'Your verification code',
+      subject: 'Din säkerhetskod – Frilanshem',
       render: (data) =>
-        React.createElement(ReauthenticationEmail, { token: data.token ?? '' }),
+        renderProtectedEmail(React.createElement(ReauthenticationEmail, { token: data.token ?? '' })),
     },
   },
 })
