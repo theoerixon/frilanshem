@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Visa korrekt betalt abonnemangsval efter förbrukad provperiod och kontrollera betalningsrutan.
+
 - [x] Fixa vita knappar i kvittomejl, kontrollera Gmail-skyddet och driftsätt berörda mejlfunktioner.
 - [x] Slutkontrollera Om oss efter borttagen topptext och ta bort avdelaren före fakturering på För frilansare.
 
