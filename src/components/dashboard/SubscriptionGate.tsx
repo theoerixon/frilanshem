@@ -13,7 +13,7 @@ interface SubscriptionGateProps {
 }
 
 export default function SubscriptionGate({ children }: SubscriptionGateProps) {
-  const { subscribed, loading } = useSubscription();
+  const { subscribed, loading, trialEligible } = useSubscription();
   const { user } = useAuth();
   const [, setIsProcessing] = useState(false);
   const [checkoutPlan, setCheckoutPlan] = useState<"bas" | "pro" | "premium" | null>(null);
@@ -62,13 +62,13 @@ export default function SubscriptionGate({ children }: SubscriptionGateProps) {
     >
       <div className="text-center">
         <h2 className="text-xl md:text-2xl font-semibold text-[#F5F5F7] mb-1">
-          Aktivera ditt abonnemang
+          {trialEligible ? "Aktivera ditt abonnemang" : "Starta ett abonnemang för att fortsätta"}
         </h2>
         <p className="text-sm text-[#A1A1A6]">
-          Välj en plan för att få tillgång till uppdragen.
+          {trialEligible ? "Välj en plan för att få tillgång till uppdragen." : "Kontot är inte längre berättigat till en gratis provperiod. Välj en plan för att fortsätta ta uppdrag."}
         </p>
       </div>
-      <SubscriptionPlanCards onSelectPlan={(planId) => handleSubscribe(planId)} />
+      <SubscriptionPlanCards onSelectPlan={(planId) => handleSubscribe(planId)} trialEligible={trialEligible} />
     </motion.div>
   );
 }

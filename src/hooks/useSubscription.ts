@@ -13,6 +13,7 @@ interface SubscriptionStatus {
   renewsAt: string | null;
   trialEnd: string | null;
   isTrialing: boolean;
+  trialEligible: boolean;
   cancelAtPeriodEnd: boolean;
   loading: boolean;
   error: string | null;
@@ -31,6 +32,7 @@ export function useSubscription() {
     renewsAt: null,
     trialEnd: null,
     isTrialing: false,
+    trialEligible: false,
     cancelAtPeriodEnd: false,
     loading: true,
     error: null,
@@ -60,6 +62,7 @@ export function useSubscription() {
         renewsAt: data.renews_at ?? data.subscription_end ?? null,
         trialEnd: data.trial_end ?? null,
         isTrialing: data.is_trialing || false,
+        trialEligible: data.trial_eligible === true,
         cancelAtPeriodEnd: data.cancel_at_period_end || false,
         loading: false,
         error: null,

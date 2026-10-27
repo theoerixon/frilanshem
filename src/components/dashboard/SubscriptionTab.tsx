@@ -25,7 +25,7 @@ const planStyles: Record<SubscriptionPlanId, {
 };
 
 const SubscriptionTab = () => {
-  const { subscribed, plan, subscriptionEnd, monthlyUsage, monthlyLimit, isTrialing, cancelAtPeriodEnd, loading, cancelSubscription, reactivateSubscription, refresh } = useSubscription();
+  const { subscribed, plan, subscriptionEnd, monthlyUsage, monthlyLimit, isTrialing, trialEligible, cancelAtPeriodEnd, loading, cancelSubscription, reactivateSubscription, refresh } = useSubscription();
   const { user } = useAuth();
   const [loadingPlan, setLoadingPlan] = useState<string | null>(null);
   const [showCancelDialog, setShowCancelDialog] = useState(false);
@@ -113,10 +113,10 @@ const SubscriptionTab = () => {
     return (
       <div className="space-y-8">
         <div className="text-center mb-2 space-y-2">
-          <h3 className="text-xl font-semibold text-[#F5F5F7]">Välj ditt abonnemang</h3>
-          <p className="text-sm text-[#A1A1A6] max-w-md mx-auto leading-relaxed">Välj den plan som passar dig bäst för att börja ta emot uppdrag.</p>
+          <h3 className="text-xl font-semibold text-foreground">{trialEligible ? "Välj ditt abonnemang" : "Starta ett abonnemang för att fortsätta"}</h3>
+          <p className="text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">{trialEligible ? "Välj den plan som passar dig bäst för att börja ta emot uppdrag." : "Kontot är inte längre berättigat till en gratis provperiod. Välj en plan för att fortsätta ta uppdrag."}</p>
         </div>
-        <SubscriptionPlanCards onSelectPlan={handleSelectPlan} />
+        <SubscriptionPlanCards onSelectPlan={handleSelectPlan} trialEligible={trialEligible} />
       </div>
     );
   }
