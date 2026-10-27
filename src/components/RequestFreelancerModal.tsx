@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { OfferWarning } from "@/components/OfferWarning";
 import {
   Select,
   SelectContent,
@@ -612,6 +613,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                   {...field} 
                 />
               </FormControl>
+              <OfferWarning text={field.value} />
               <FormMessage />
             </FormItem>
           )} />
@@ -1006,6 +1008,7 @@ const RequestFreelancerModal = ({ open, onOpenChange, prefilledCategory }: Reque
                   <FormControl>
                     <Textarea placeholder="Beskriv vad du behöver hjälp med. Ju mer detaljer desto bättre kan vi matcha dig med rätt frilansare." className="min-h-[120px] resize-none rounded-xl" {...field} />
                   </FormControl>
+                  <OfferWarning text={field.value} />
                   <FormMessage />
                 </FormItem>
               )} />
