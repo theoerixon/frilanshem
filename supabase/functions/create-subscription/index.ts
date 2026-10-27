@@ -1,4 +1,5 @@
 import { trustedOrigin } from "../_shared/trusted-origin.ts";
+import { getTrialEligibility } from "../_shared/trial-eligibility.ts";
 // Never trust arbitrary checkout return destinations.
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
@@ -139,6 +140,7 @@ serve(async (req) => {
       }
 
       // Phase 1: Create SetupIntent for ALL plans.
+      const trialEligible = (plan === "bas" || plan === "pro") && await getTrialEligibility(supabaseAdmin, authUser.id);
       // For bas/pro: trial eligible → SetupIntent collects card, subscription created in Phase 2 with trial.
       // For premium: no trial → SetupIntent collects card, subscription created in Phase 2 without trial (charged immediately).
       const setupIntent = await stripe.setupIntents.create({
@@ -150,6 +152,7 @@ serve(async (req) => {
       return new Response(JSON.stringify({
         clientSecret: setupIntent.client_secret,
         type: "setup",
+        trialEligible,
         customerId,
         plan,
       }), {

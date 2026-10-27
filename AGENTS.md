@@ -1,5 +1,7 @@
 # Project architecture
 
+- Account trial offers must use the shared non-consuming eligibility check and checkout's server response; plan names and card collection alone never indicate trial eligibility, while the existing claim RPC remains authoritative.
+
 - All server-generated email shells must use `supabase/functions/_shared/premium-email.ts`; this keeps Frilanshem branding and email-client compatibility consistent.
 - Authentication email templates must compose `supabase/functions/_shared/email-templates/branded-layout.tsx`; this keeps account emails localized and visually aligned.
 - All outgoing email HTML must pass through the shared color-preservation helper, including rendered auth HTML; explicit surface and text fills reduce email-client color inversion.

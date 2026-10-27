@@ -13,6 +13,7 @@ interface SubscriptionPlanCardsProps {
   onSelectPlan?: (planId: SubscriptionPlanId) => void;
   currentPlan?: SubscriptionPlanId | null;
   showSelectButton?: boolean;
+  trialEligible?: boolean;
 }
 
 /** The prominent assignment-count highlight at the top of each card */
@@ -45,8 +46,8 @@ function AssignmentHighlight({ count, isDark }: { count: string; isDark: boolean
 }
 
 /** Simple feature list with checkmarks — as in the original card design */
-function FeatureList({ planId, isDark }: { planId: SubscriptionPlanId; isDark: boolean }) {
-  const features = SUBSCRIPTION_PLANS[planId].features;
+function FeatureList({ planId, isDark, trialEligible }: { planId: SubscriptionPlanId; isDark: boolean; trialEligible: boolean }) {
+  const features = SUBSCRIPTION_PLANS[planId].features.filter((_, index) => trialEligible || SUBSCRIPTION_PLANS[planId].trialDays === 0 || index !== 0);
   return (
     <ul className="space-y-3 mb-7">
       {features.map((feature, index) => (
@@ -76,6 +77,7 @@ const SubscriptionPlanCards = ({
   onSelectPlan,
   currentPlan,
   showSelectButton = true,
+  trialEligible = true,
 }: SubscriptionPlanCardsProps) => {
   return (
     <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
@@ -134,7 +136,7 @@ const SubscriptionPlanCards = ({
 
             <AssignmentHighlight count="3" isDark={false} />
 
-            <FeatureList planId="bas" isDark={false} />
+            <FeatureList planId="bas" isDark={false} trialEligible={trialEligible} />
 
             {showSelectButton && (
               <motion.button
@@ -220,7 +222,7 @@ const SubscriptionPlanCards = ({
 
             <AssignmentHighlight count="5" isDark={true} />
 
-            <FeatureList planId="pro" isDark={true} />
+            <FeatureList planId="pro" isDark={true} trialEligible={trialEligible} />
 
             {showSelectButton && (
               <motion.button
@@ -305,7 +307,7 @@ const SubscriptionPlanCards = ({
 
             <AssignmentHighlight count="∞" isDark={false} />
 
-            <FeatureList planId="premium" isDark={false} />
+            <FeatureList planId="premium" isDark={false} trialEligible={trialEligible} />
 
             {showSelectButton && (
               <motion.button

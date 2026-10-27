@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
+import { getTrialEligibility } from "../_shared/trial-eligibility.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -47,6 +48,7 @@ const UNSUBSCRIBED = {
   subscribed: false, plan: null, subscription_end: null,
   can_accept_assignments: false, monthly_usage: 0, monthly_limit: 0,
   is_trialing: false, cancel_at_period_end: false,
+  trial_eligible: false,
 };
 
 serve(async (req) => {
@@ -83,6 +85,7 @@ serve(async (req) => {
       });
     }
     const user = userData.user;
+    const trialEligible = await getTrialEligibility(supabaseClient, user.id);
     logStep("User authenticated", { userId: user.id, email: user.email });
 
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
@@ -90,7 +93,7 @@ serve(async (req) => {
 
     if (customers.data.length === 0) {
       logStep("No Stripe customer found");
-      return new Response(JSON.stringify(UNSUBSCRIBED), {
+      return new Response(JSON.stringify({ ...UNSUBSCRIBED, trial_eligible: trialEligible }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 200,
       });
     }
@@ -125,7 +128,7 @@ serve(async (req) => {
           .eq("freelancer_id", profile.id);
       }
 
-      return new Response(JSON.stringify(UNSUBSCRIBED), {
+      return new Response(JSON.stringify({ ...UNSUBSCRIBED, trial_eligible: trialEligible }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 200,
       });
     }
@@ -198,6 +201,7 @@ serve(async (req) => {
 
       return new Response(JSON.stringify({
         subscribed: true,
+        trial_eligible: false,
         plan,
         subscription_end: trialEnd || periodEnd,
         renews_at: periodEnd,
@@ -216,6 +220,7 @@ serve(async (req) => {
     // No profile found but subscription exists
     return new Response(JSON.stringify({
       subscribed: true,
+      trial_eligible: false,
       plan,
       subscription_end: trialEnd || periodEnd,
       renews_at: periodEnd,

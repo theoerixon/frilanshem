@@ -38,7 +38,9 @@ function CheckoutForm({
   plan,
   onBack,
   onPlanChanged,
+  trialEligible,
 }: {
+  trialEligible: boolean;
   onPlanChanged?: () => void;
   clientSecret: string;
   type: "payment" | "setup";
@@ -52,7 +54,7 @@ function CheckoutForm({
   const [error, setError] = useState<string | null>(null);
   const details = SUBSCRIPTION_PLANS[plan];
   const isChange = Boolean(onPlanChanged);
-  const isTrial = !isChange && (plan === "bas" || plan === "pro");
+  const isTrial = !isChange && trialEligible;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -175,7 +177,7 @@ function CheckoutForm({
         </div>
       )}
 
-      <button
+      <Button
         type="submit"
         disabled={loading || !stripe || !elements}
         className="w-full h-12 rounded-full font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 bg-white text-black hover:bg-white/95 shadow-[0_4px_16px_rgba(255,255,255,0.15)]"
@@ -190,9 +192,9 @@ function CheckoutForm({
         ) : isTrial ? (
           "Starta provperiod"
         ) : (
-          "Starta prenumeration"
+          `Starta abonnemang · ${details.price} kr/månad`
         )}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -202,6 +204,7 @@ const EmbeddedSubscriptionCheckout = ({ plan, freelancerName, onBack, onPlanChan
   const [type, setType] = useState<"payment" | "setup" | null>(null);
   const [customerId, setCustomerId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [trialEligible, setTrialEligible] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const details = SUBSCRIPTION_PLANS[plan];
 
@@ -231,6 +234,7 @@ const EmbeddedSubscriptionCheckout = ({ plan, freelancerName, onBack, onPlanChan
           return;
         }
         setClientSecret(data.clientSecret);
+        setTrialEligible(!onPlanChanged && data.trialEligible === true);
         setType(data.type);
         setCustomerId(data.customerId);
         setLoading(false);
@@ -268,7 +272,7 @@ const EmbeddedSubscriptionCheckout = ({ plan, freelancerName, onBack, onPlanChan
         <div className="text-right">
           <p className="text-sm font-medium text-foreground">{details.name}</p>
           <p className="text-xs text-muted-foreground">
-            {details.price} kr/månad{!onPlanChanged && (plan === "bas" || plan === "pro") ? " · 30 dagar gratis" : ""}
+            {details.price} kr/månad{!loading && trialEligible ? " · 30 dagar gratis" : ""}
           </p>
         </div>
       </div>
@@ -300,6 +304,7 @@ const EmbeddedSubscriptionCheckout = ({ plan, freelancerName, onBack, onPlanChan
               plan={plan}
               onBack={onBack}
               onPlanChanged={onPlanChanged}
+              trialEligible={trialEligible}
             />
           </Elements>
         )}
