@@ -143,12 +143,16 @@ serve(async (req) => {
       const trialEligible = (plan === "bas" || plan === "pro") && await getTrialEligibility(supabaseAdmin, authUser.id);
       // For bas/pro: trial eligible → SetupIntent collects card, subscription created in Phase 2 with trial.
       // For premium: no trial → SetupIntent collects card, subscription created in Phase 2 without trial (charged immediately).
-      const setupIntent = await stripe.setupIntents.create({
+      // Card (incl. Apple Pay / Google Pay) + Klarna; fall back to card if Klarna isn't enabled.
+      const createSi = (types: string[]) => stripe.setupIntents.create({
         customer: customerId,
-        // Card (incl. Apple Pay / Google Pay wallets) + Klarna for recurring billing
-        payment_method_types: ["card", "klarna"],
+        payment_method_types: types,
         usage: "off_session",
         metadata: { plan, freelancer_email: userEmail },
+      });
+      const setupIntent = await createSi(["card", "klarna"]).catch((e) => {
+        console.warn("Klarna unavailable, falling back to card:", e?.message);
+        return createSi(["card"]);
       });
 
       return new Response(JSON.stringify({
