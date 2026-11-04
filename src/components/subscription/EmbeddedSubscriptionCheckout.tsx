@@ -174,7 +174,7 @@ function CheckoutForm({
     <form onSubmit={handleSubmit} className="space-y-5">
       <PaymentElement
         options={{
-          layout: { type: "accordion", defaultCollapsed: false, radios: true, spacedAccordionItems: true },
+          layout: { type: "accordion", defaultCollapsed: false, radios: "always", spacedAccordionItems: true },
           wallets: { applePay: "auto", googlePay: "auto" },
           fields: {
             billingDetails: {
