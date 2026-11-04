@@ -1,5 +1,6 @@
 # Project architecture
 
+- Wallet payments (Apple Pay / Google Pay) must have every live origin registered as a Stripe payment-method domain; the site serves from the apex while www redirects to it, so registering only one host silently hides the wallet buttons.
 - Account trial offers must use the shared non-consuming eligibility check and checkout's server response; plan names and card collection alone never indicate trial eligibility, while the existing claim RPC remains authoritative.
 
 - All server-generated email shells must use `supabase/functions/_shared/premium-email.ts`; this keeps Frilanshem branding and email-client compatibility consistent.
