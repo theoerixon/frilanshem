@@ -44,11 +44,16 @@ Deno.serve(async (req) => {
 
     // Step "setup": create a SetupIntent so the user can add a card in-app.
     if (body?.step === "setup") {
-      const si = await stripe.setupIntents.create({
+      // Card (incl. Apple Pay / Google Pay) + Klarna; fall back to card if Klarna isn't enabled.
+      const createSi = (types: string[]) => stripe.setupIntents.create({
         customer: customer.id,
-        payment_method_types: ["card", "klarna"],
+        payment_method_types: types,
         usage: "off_session",
         metadata: { plan, purpose: "change_plan" },
+      });
+      const si = await createSi(["card", "klarna"]).catch((e) => {
+        console.warn("Klarna unavailable, falling back to card:", e?.message);
+        return createSi(["card"]);
       });
       return json({ clientSecret: si.client_secret, type: "setup", customerId: customer.id });
     }
