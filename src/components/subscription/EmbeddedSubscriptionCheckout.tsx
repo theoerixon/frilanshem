@@ -298,7 +298,7 @@ const EmbeddedSubscriptionCheckout = ({ plan, freelancerName, onBack, onPlanChan
           </div>
         )}
         {!loading && !error && clientSecret && stripePromise && type && (
-          <Elements key={clientSecret} stripe={stripePromise} options={{ clientSecret, appearance }}>
+          <Elements key={clientSecret} stripe={stripePromise} options={{ clientSecret, appearance, locale: "sv" }}>
             <CheckoutForm
               clientSecret={clientSecret}
               type={type}
