@@ -145,7 +145,9 @@ serve(async (req) => {
       // For premium: no trial → SetupIntent collects card, subscription created in Phase 2 without trial (charged immediately).
       const setupIntent = await stripe.setupIntents.create({
         customer: customerId,
-        payment_method_types: ["card"],
+        // Card (incl. Apple Pay / Google Pay wallets) + Klarna for recurring billing
+        payment_method_types: ["card", "klarna"],
+        usage: "off_session",
         metadata: { plan, freelancer_email: userEmail },
       });
 

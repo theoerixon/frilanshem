@@ -91,7 +91,7 @@ function CheckoutForm({
       }
     } else if (type === "setup") {
       // Confirm setup (save card), then create subscription in Phase 2
-      const returnUrl = `${window.location.origin}/prenumeration/tack?plan=${plan}&customer=${customerId}${isTrial ? "&trial=1" : ""}`;
+      const returnUrl = `${window.location.origin}/prenumeration/tack?plan=${plan}&customer=${customerId}${isTrial ? "&trial=1" : ""}${isChange ? "&change=1" : ""}`;
       const { error: confirmError, setupIntent } = await stripe.confirmSetup({
         elements,
         clientSecret,
@@ -157,6 +157,8 @@ function CheckoutForm({
     <form onSubmit={handleSubmit} className="space-y-5">
       <PaymentElement
         options={{
+          layout: { type: "tabs" },
+          wallets: { applePay: "auto", googlePay: "auto" },
           fields: {
             billingDetails: {
               name: "auto" as const,
