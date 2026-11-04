@@ -62,6 +62,12 @@ function CheckoutForm({
 
     setLoading(true);
     setError(null);
+    // Safety net: never leave the button stuck on "Bearbetar..." if a wallet sheet is dismissed silently.
+    const watchdog = window.setTimeout(() => {
+      setLoading(false);
+      setError("Betalningen avbröts eller tog för lång tid. Försök igen eller välj kort.");
+    }, 90000);
+    try {
 
     // Validate form data
     const { error: submitError } = await elements.submit();
@@ -149,7 +155,18 @@ function CheckoutForm({
           window.location.href = `/prenumeration/tack?plan=${plan}`;
         }
       }
-      // If setupIntent status is not "succeeded", Stripe is handling 3DS redirect
+      else if (setupIntent && setupIntent.status === "processing") {
+        window.location.href = returnUrl;
+      } else if (setupIntent) {
+        setError("Betalningen slutfördes inte. Försök igen eller välj ett annat betalsätt.");
+        setLoading(false);
+      }
+    }
+    } catch {
+      setError("Något gick fel. Försök igen.");
+      setLoading(false);
+    } finally {
+      window.clearTimeout(watchdog);
     }
   };
 
@@ -157,7 +174,7 @@ function CheckoutForm({
     <form onSubmit={handleSubmit} className="space-y-5">
       <PaymentElement
         options={{
-          layout: { type: "tabs" },
+          layout: { type: "accordion", defaultCollapsed: false, radios: true, spacedAccordionItems: true },
           wallets: { applePay: "auto", googlePay: "auto" },
           fields: {
             billingDetails: {
