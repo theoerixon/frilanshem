@@ -17,17 +17,16 @@ const SubscriptionSuccess = () => {
   const planParam = searchParams.get("plan") as keyof typeof SUBSCRIPTION_PLANS | null;
   const setupIntentId = searchParams.get("setup_intent");
   const customerId = searchParams.get("customer");
-  const trialFlag = searchParams.get("trial");
+  const changeFlag = searchParams.get("change");
   const redirectStatus = searchParams.get("redirect_status");
 
-  // Handle 3DS redirect for SetupIntent (trial flow)
-  // When Stripe redirects back after 3DS, we need to complete the subscription creation
+  // Complete the flow after a redirect-based SetupIntent (3DS, Klarna, wallets)
   useEffect(() => {
-    if (setupIntentId && trialFlag === "1" && customerId && redirectStatus === "succeeded") {
+    if (setupIntentId && customerId && redirectStatus === "succeeded") {
       setSetupStatus("processing");
       const planFromUrl = planParam as string;
-      supabase.functions.invoke("create-subscription", {
-        body: {
+      supabase.functions.invoke(changeFlag === "1" ? "change-subscription-plan" : "create-subscription", {
+        body: changeFlag === "1" ? { plan: planFromUrl, setupIntentId } : {
           plan: planFromUrl,
           embedded: true,
           step: "confirm",
@@ -47,7 +46,7 @@ const SubscriptionSuccess = () => {
     } else {
       setSetupStatus("success");
     }
-  }, [setupIntentId, trialFlag, customerId, redirectStatus, planParam]);
+  }, [setupIntentId, changeFlag, customerId, redirectStatus, planParam]);
 
   // Poll for subscription status
   useEffect(() => {

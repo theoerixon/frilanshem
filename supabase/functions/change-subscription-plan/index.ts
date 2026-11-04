@@ -46,15 +46,20 @@ Deno.serve(async (req) => {
     if (body?.step === "setup") {
       const si = await stripe.setupIntents.create({
         customer: customer.id,
-        payment_method_types: ["card"],
+        payment_method_types: ["card", "klarna"],
         usage: "off_session",
         metadata: { plan, purpose: "change_plan" },
       });
       return json({ clientSecret: si.client_secret, type: "setup", customerId: customer.id });
     }
 
-    // Optional freshly saved card: must belong to this customer.
-    const pmId = typeof body?.paymentMethodId === "string" ? body.paymentMethodId : "";
+    // Optional freshly saved payment method: must belong to this customer.
+    let pmId = typeof body?.paymentMethodId === "string" ? body.paymentMethodId : "";
+    if (!pmId && typeof body?.setupIntentId === "string" && body.setupIntentId) {
+      const si = await stripe.setupIntents.retrieve(body.setupIntentId);
+      if (si.customer !== customer.id || si.status !== "succeeded") return json({ error: "Ogiltig betalmetod" }, 400);
+      pmId = typeof si.payment_method === "string" ? si.payment_method : si.payment_method?.id ?? "";
+    }
     if (pmId) {
       const pm = await stripe.paymentMethods.retrieve(pmId);
       if (pm.customer !== customer.id) return json({ error: "Ogiltigt betalkort" }, 400);
