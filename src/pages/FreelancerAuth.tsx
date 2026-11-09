@@ -11,6 +11,7 @@ import PageTransition from "@/components/PageTransition";
 import SEO from "@/components/SEO";
 import PlanSelectionStep from "@/components/auth/PlanSelectionStep";
 import logo from "@/assets/logo.png";
+import { hasAuthLinkError } from "@/lib/authLinkError";
 
 const loginSchema = z.object({
   email: z.string().trim().email("Ogiltig e-postadress"),
@@ -49,8 +50,10 @@ const FreelancerAuth = () => {
   const subscriptionSuccess = searchParams.get("subscription_success") === "true";
   const subscriptionPlan = searchParams.get("plan");
   const modeParam = searchParams.get("mode");
+  const [linkFailed] = useState(() => hasAuthLinkError(window.location.search, window.location.hash));
 
   const getInitialViewMode = (): ViewMode => {
+    if (hasAuthLinkError(window.location.search, window.location.hash)) return "login";
     if (subscriptionSuccess) return "subscription-success";
     if (modeParam === "plan-selection") return "plan-selection";
     if (modeParam === "signup") return "signup";
@@ -102,6 +105,10 @@ const FreelancerAuth = () => {
   };
 
   useEffect(() => {
+    if (!loading && user?.email_confirmed_at && viewMode === "email-verification" && emailLinkType === "signup") {
+      navigate("/dashboard", { replace: true });
+      return;
+    }
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === "PASSWORD_RECOVERY" && session) { setRecoveryReady(true); setViewMode("reset-code"); }
     });
@@ -134,7 +141,7 @@ const FreelancerAuth = () => {
     if (!loading && user && viewMode !== "plan-selection" && viewMode !== "subscription-success" && viewMode !== "email-verification" && viewMode !== "reset-code") {
       navigate("/dashboard");
     }
-  }, [user, loading, navigate, viewMode, subscriptionSuccess]);
+  }, [user, loading, navigate, viewMode, subscriptionSuccess, emailLinkType]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -218,12 +225,15 @@ const FreelancerAuth = () => {
             description: userMessage,
             variant: "destructive",
           });
-        } else {
+        } else if (signUpData?.user) {
+          setFormData((current) => ({ ...current, email: result.data.email.toLowerCase(), password: "", confirmPassword: "" }));
           setEmailLinkType("signup");
           setViewMode("email-verification");
           setResendCooldown(60);
           toast({ title: "Kontrollera din inkorg", description: "Klicka på den säkra länken i mejlet för att verifiera kontot." });
 
+        } else {
+          toast({ title: "Kunde inte skapa kontot", description: "Försök igen om en stund.", variant: "destructive" });
         }
       } else if (viewMode === "forgot-password") {
         const result = resetSchema.safeParse({ email: formData.email });
@@ -250,6 +260,8 @@ const FreelancerAuth = () => {
         }
 
       }
+    } catch {
+      toast({ title: "Kunde inte slutföra", description: "Kontrollera din internetanslutning och försök igen.", variant: "destructive" });
     } finally {
       setIsSubmitting(false);
     }
@@ -265,6 +277,8 @@ const FreelancerAuth = () => {
         : await supabase.auth.resend({ type: "signup", email, options: { emailRedirectTo: `${window.location.origin}/frilansare/logga-in` } });
       if (error) toast({ title: "Kunde inte skicka länken", variant: "destructive" });
       else { setResendCooldown(60); toast({ title: emailLinkType === "recovery" ? "Ny återställningslänk skickad" : "Ny verifieringslänk skickad" }); }
+    } catch {
+      toast({ title: "Kunde inte skicka länken", description: "Kontrollera din internetanslutning och försök igen.", variant: "destructive" });
     } finally { setIsResending(false); }
   };
 
@@ -402,6 +416,11 @@ const FreelancerAuth = () => {
             </div>
 
             {/* Subscription Success View */}
+            {linkFailed && (
+              <div role="alert" className="mb-5 rounded-lg border border-destructive/40 bg-destructive/10 p-4 text-sm text-foreground">
+                Länken har gått ut eller har redan använts. Logga in om du redan verifierat kontot. Annars kan du begära en ny verifieringslänk efter ett inloggningsförsök.
+              </div>
+            )}
             {viewMode === "subscription-success" && (
               <div className="text-center space-y-6">
                 <div className="flex justify-center">
@@ -549,6 +568,8 @@ const FreelancerAuth = () => {
                       </label>
                       <input
                         id="fullName"
+                        name="name"
+                        autoComplete="name"
                         type="text"
                         value={formData.fullName}
                         onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
@@ -567,6 +588,8 @@ const FreelancerAuth = () => {
                     </label>
                     <input
                       id="email"
+                      name="email"
+                      autoComplete="email"
                       type="email"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -586,6 +609,8 @@ const FreelancerAuth = () => {
                       <div className="relative">
                         <input
                            id="password"
+                           name="password"
+                           autoComplete={viewMode === "signup" ? "new-password" : "current-password"}
                            type={showPassword ? "text" : "password"}
                            value={formData.password}
                            onChange={(e) => setFormData({ ...formData, password: e.target.value })}
@@ -614,6 +639,8 @@ const FreelancerAuth = () => {
                       </label>
                       <input
                         id="confirmPassword"
+                        name="confirm-password"
+                        autoComplete="new-password"
                         type="password"
                         value={formData.confirmPassword}
                         onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
