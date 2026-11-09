@@ -424,9 +424,9 @@ const FreelancerAuth = () => {
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={viewMode + "-title"}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
+                  initial={isMobile ? { opacity: 0 } : { opacity: 0, y: 6 }}
+                  animate={isMobile ? { opacity: 1 } : { opacity: 1, y: 0 }}
+                  exit={isMobile ? { opacity: 0 } : { opacity: 0, y: -6 }}
                   transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <h1 className="text-[1.65rem] font-semibold leading-tight md:heading-md mb-1.5 md:mb-2">{getTitle()}</h1>
@@ -575,9 +575,9 @@ const FreelancerAuth = () => {
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={viewMode}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
+                  initial={isMobile ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                  animate={isMobile ? { opacity: 1 } : { opacity: 1, y: 0 }}
+                  exit={isMobile ? { opacity: 0 } : { opacity: 0, y: -6 }}
                   transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                 >
                 {/* Form */}
@@ -597,7 +597,7 @@ const FreelancerAuth = () => {
                         type="text"
                         value={formData.fullName}
                         onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                        className="w-full h-11 md:h-12 px-4 rounded-lg border border-input bg-background text-white focus:outline-none focus:ring-2 focus:ring-ring"
+                        className="w-full h-12 px-4 text-base rounded-lg border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                         placeholder="Ditt namn"
                       />
                       {errors.fullName && (
@@ -623,7 +623,7 @@ const FreelancerAuth = () => {
                       type="email"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full h-11 md:h-12 px-4 rounded-lg border border-input bg-background text-white focus:outline-none focus:ring-2 focus:ring-ring"
+                      className="w-full h-12 px-4 text-base rounded-lg border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                       placeholder="din@email.se"
                     />
                     {errors.email && (
@@ -647,7 +647,7 @@ const FreelancerAuth = () => {
                            type={showPassword ? "text" : "password"}
                            value={formData.password}
                            onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                           className="w-full h-11 md:h-12 px-4 pr-12 rounded-lg border border-input bg-background text-white focus:outline-none focus:ring-2 focus:ring-ring"
+                           className="w-full h-12 px-4 pr-12 text-base rounded-lg border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                            placeholder="••••••••"
                          />
                         <Button variant="ghost" size="icon"
@@ -680,7 +680,7 @@ const FreelancerAuth = () => {
                         type="password"
                         value={formData.confirmPassword}
                         onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
-                        className="w-full h-11 md:h-12 px-4 rounded-lg border border-input bg-background text-white focus:outline-none focus:ring-2 focus:ring-ring"
+                        className="w-full h-12 px-4 text-base rounded-lg border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                         placeholder="••••••••"
                       />
                       {errors.confirmPassword && (
@@ -703,7 +703,7 @@ const FreelancerAuth = () => {
                             to="/villkor"
                             target="_blank"
                             onClick={(e) => e.stopPropagation()}
-                            className="text-white underline underline-offset-4 hover:text-white/80"
+                            className="inline-block min-h-8 text-foreground underline underline-offset-4 hover:text-foreground/80"
                           >
                             användarvillkor
                           </Link>{" "}
@@ -712,7 +712,7 @@ const FreelancerAuth = () => {
                             to="/integritetspolicy"
                             target="_blank"
                             onClick={(e) => e.stopPropagation()}
-                            className="text-white underline underline-offset-4 hover:text-white/80"
+                            className="inline-block min-h-8 text-foreground underline underline-offset-4 hover:text-foreground/80"
                           >
                             integritetspolicy
                           </Link>
