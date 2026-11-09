@@ -748,7 +748,7 @@ const FreelancerAuth = () => {
                         className="text-muted-foreground hover:text-foreground transition-colors text-sm"
                       >
                         Glömt lösenord?
-                      </button>
+                      </Button>
                       <p className="text-muted-foreground">
                         Inget konto?
                         <button
@@ -781,7 +781,7 @@ const FreelancerAuth = () => {
                   {viewMode === "signup" && (
                     <p className="text-muted-foreground">
                       Har du redan ett konto?
-                      <button
+                      <Button variant="link"
                         type="button"
                         onClick={() => {
                           setViewMode("login");
