@@ -613,7 +613,7 @@ select:focus-visible {
   mask-composite: exclude;
   animation: card-beam-spin 5.5s linear infinite;
 }
-.cta-beam-glow::before {
+.cta-beam-glow::after {
   content: "";
   position: absolute;
   inset: -10px;
