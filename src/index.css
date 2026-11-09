@@ -677,8 +677,8 @@ select:focus-visible {
     hsl(var(--destructive) / 0.25) 100%);
 }
 .consent-check {
-  border-color: hsl(var(--foreground) / 0.38);
-  background-color: hsl(var(--background) / 0.85);
+  border-color: hsl(var(--foreground) / 0.55);
+  background-color: hsl(var(--background) / 0.9);
   transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
 }
 .consent-check[data-state="checked"] {
@@ -695,7 +695,7 @@ select:focus-visible {
   padding: 0 0.625rem;
   font-size: 0.72rem;
   letter-spacing: 0.01em;
-  color: hsl(var(--foreground) / 0.78);
+  color: hsl(var(--foreground) / 0.88);
   transition: border-color 200ms ease, color 200ms ease, background-color 200ms ease;
 }
 .consent-link:hover {

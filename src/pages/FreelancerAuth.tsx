@@ -682,33 +682,27 @@ const FreelancerAuth = () => {
                       <div
                         data-checked={acceptedTerms}
                         data-invalid={!!errors.acceptedTerms}
-                        className="consent-card grid grid-cols-[2.75rem_minmax(0,1fr)] items-center pl-1 pr-3 py-1.5"
+                        className="consent-card px-3 py-1.5"
                       >
-                        <label htmlFor="acceptedTerms" className="flex min-h-11 cursor-pointer items-center justify-center">
-                          <Checkbox id="acceptedTerms" checked={acceptedTerms} onCheckedChange={(checked) => setAcceptedTerms(checked === true)} className="consent-check h-5 w-5 rounded-[0.45rem] focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-0" aria-label="Godkänn användarvillkor och integritetspolicy" />
+                        <label htmlFor="acceptedTerms" className="flex min-h-11 cursor-pointer items-center gap-3">
+                          <Checkbox id="acceptedTerms" checked={acceptedTerms} onCheckedChange={(checked) => setAcceptedTerms(checked === true)} className="consent-check h-5 w-5 shrink-0 rounded-[0.45rem] focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-0" aria-label="Godkänn användarvillkor och integritetspolicy" />
+                          <span className="text-sm font-medium leading-snug text-foreground">Jag godkänner villkoren</span>
                         </label>
-                        <div className="min-w-0">
-                          <label htmlFor="acceptedTerms" className="flex min-h-6 cursor-pointer items-center text-sm font-medium leading-snug text-foreground">
-                            Jag godkänner villkoren
-                          </label>
-                          <div className="flex flex-wrap items-center gap-2 pb-1 text-xs text-muted-foreground">
-                            <Link
-                              to="/villkor"
-                              target="_blank"
-                              onClick={(e) => e.stopPropagation()}
-                              className="consent-link inline-flex items-center"
-                            >
-                              användarvillkor
-                            </Link>
-                            <Link
-                              to="/integritetspolicy"
-                              target="_blank"
-                              onClick={(e) => e.stopPropagation()}
-                              className="consent-link inline-flex items-center"
-                            >
-                              integritetspolicy
-                            </Link>
-                          </div>
+                        <div className="flex flex-wrap items-center gap-2 pb-1 pl-8">
+                          <Link
+                            to="/villkor"
+                            target="_blank"
+                            className="consent-link inline-flex items-center"
+                          >
+                            användarvillkor
+                          </Link>
+                          <Link
+                            to="/integritetspolicy"
+                            target="_blank"
+                            className="consent-link inline-flex items-center"
+                          >
+                            integritetspolicy
+                          </Link>
                         </div>
                       </div>
                       {errors.acceptedTerms && (
