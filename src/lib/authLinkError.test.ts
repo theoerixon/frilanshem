@@ -1,12 +1,13 @@
-import { test, expect } from "bun:test";
+import { test } from "node:test";
+import { strict as assert } from "node:assert";
 import { hasAuthLinkError } from "./authLinkError";
 
 test("recognizes expired verification links in fragments and queries", () => {
-  expect(hasAuthLinkError("", "#error=access_denied&error_code=otp_expired")).toBe(true);
-  expect(hasAuthLinkError("?error_code=otp_expired", "")).toBe(true);
+  assert.equal(hasAuthLinkError("", "#error=access_denied&error_code=otp_expired"), true);
+  assert.equal(hasAuthLinkError("?error_code=otp_expired", ""), true);
 });
 
 test("does not treat valid signup or recovery links as failures", () => {
-  expect(hasAuthLinkError("?mode=signup", "")).toBe(false);
-  expect(hasAuthLinkError("?mode=recovery", "#type=recovery")).toBe(false);
+  assert.equal(hasAuthLinkError("?mode=signup", ""), false);
+  assert.equal(hasAuthLinkError("?mode=recovery", "#type=recovery"), false);
 });
