@@ -187,7 +187,7 @@ export function CheckoutForm({
           fields: {
             billingDetails: {
               name: "auto" as const,
-              email: "never" as const,
+              email: "auto" as const,
             },
           },
           defaultValues: {
