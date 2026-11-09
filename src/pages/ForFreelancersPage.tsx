@@ -237,7 +237,7 @@ const ForFreelancersPage = () => {
                   {billingOptions.map((opt, index) => (
                     <motion.div
                       key={opt.title}
-                      className="relative text-left bg-card/80 border border-border rounded-2xl p-7 md:p-8 shadow-[0_0_40px_rgba(255,255,255,0.04)]"
+                      className="step-border-beam relative text-left bg-card/80 border border-border rounded-2xl p-7 md:p-8 shadow-[0_0_40px_rgba(255,255,255,0.04)]"
                       initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
@@ -264,7 +264,7 @@ const ForFreelancersPage = () => {
                   {benefits.map((b, index) => (
                     <motion.li
                       key={b.title}
-                      className="relative text-left bg-card/80 border border-border p-7 md:p-8 rounded-2xl shadow-[0_0_40px_rgba(255,255,255,0.04)]"
+                      className="step-border-beam relative text-left bg-card/80 border border-border p-7 md:p-8 rounded-2xl shadow-[0_0_40px_rgba(255,255,255,0.04)]"
                       initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}

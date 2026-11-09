@@ -53,7 +53,7 @@ const PremiumHeading = ({ eyebrow, title, subtitle, as: Tag = "h2" }: { eyebrow:
 
 const PremiumCard = ({ icon: Icon, label, title, text, index }: { icon: LucideIcon; label: string; title: string; text: string; index: number }) => (
   <motion.div
-    className="relative text-left bg-card/80 border border-border rounded-2xl p-7 md:p-8 shadow-[0_0_40px_rgba(255,255,255,0.04)] h-full"
+    className="step-border-beam relative text-left bg-card/80 border border-border rounded-2xl p-7 md:p-8 shadow-[0_0_40px_rgba(255,255,255,0.04)] h-full"
     initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: index * 0.1 }}
   >
     <div className="absolute top-7 right-7 md:top-8 md:right-8 w-16 h-16 md:w-[72px] md:h-[72px] rounded-full bg-foreground/10 ring-1 ring-foreground/20 shadow-[0_0_20px_rgba(255,255,255,0.06)] flex items-center justify-center">
