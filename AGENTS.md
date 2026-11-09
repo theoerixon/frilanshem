@@ -7,6 +7,7 @@
 - Authentication email templates must compose `supabase/functions/_shared/email-templates/branded-layout.tsx`; this keeps account emails localized and visually aligned.
 - All outgoing email HTML must pass through the shared color-preservation helper, including rendered auth HTML; explicit surface and text fills reduce email-client color inversion.
 - Email action links are normalized by the shared color-preservation helper with dark fills and Gmail-protected labels; repeated rendering must not retain stale light gradients or text fills.
+- Gmail blend layers must carry inline screen/difference styles and must never receive frozen background gradients; their backgrounds need to invert with the text for contrast correction.
 - Customer approvals and signatures require a server-validated, email-verified session; portal codes alone remain sufficient only for reading and messaging, never signing.
 - Account confirmation and recovery use Cloud Auth single-use links; legacy short-code endpoints are retired to prevent privileged account takeover.
 - Private avatars and conversation-scoped attachments use expiring Storage signed URLs; only the fixed public-logo endpoint serves a public branding image.
