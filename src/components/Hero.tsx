@@ -163,14 +163,14 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
           </motion.p>
           
           <motion.div 
-            className="relative flex mt-8 will-change-transform cta-beam-glow"
+            className="relative flex mt-8 will-change-transform"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut", delay: 0.3 }}
           >
             <motion.button 
               onClick={onRequestFreelancer}
-              className="group relative cta-border-beam inline-flex items-center justify-center h-14 px-8 text-base font-bold tracking-tight bg-white text-black rounded-full transition-all duration-200 shadow-[0_0_30px_rgba(255,255,255,0.1)]"
+              className="group relative cta-border-beam cta-beam-glow inline-flex items-center justify-center h-14 px-8 text-base font-bold tracking-tight bg-white text-black rounded-full transition-all duration-200 shadow-[0_0_30px_rgba(255,255,255,0.1)]"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.97 }}
               transition={{ type: "spring", stiffness: 400, damping: 20 }}

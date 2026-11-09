@@ -613,7 +613,7 @@ select:focus-visible {
   mask-composite: exclude;
   animation: card-beam-spin 5.5s linear infinite;
 }
-.cta-beam-glow::before {
+.cta-beam-glow::after {
   content: "";
   position: absolute;
   inset: -10px;
@@ -629,7 +629,7 @@ select:focus-visible {
   animation: card-beam-spin 5.5s linear infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  .cta-border-beam::before, .cta-beam-glow::before { animation: none; }
+  .cta-border-beam::before, .cta-beam-glow::after { animation: none; }
 }
 
 /* Only the border beam animates on plan cards; no diagonal gloss sweep. */
