@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Gjort villkorsrutan vid frilansarkonto kompakt: en rad med inline-länkar, 29 px hög i mobil- och desktopvy; kryssruta centrerad, knappen låses upp vid godkännande.
+
 - [x] Lagt till Border Beam på "Ansök gratis" i hero och på den fasta knappen som kommer upp vid scrollning; ljus kant och mjuk glöd roterar runt båda knapparna, kontrollerat i mobil- och desktopvy.
 
 - [x] Åtgärdat registreringens verifieringsmejlgräns till 100/timme med mejlverifiering kvar; felmeddelandet förklarar nu mejlgränser och nästa steg. Tre tester och mobiltest av observerat 429-fel godkända.

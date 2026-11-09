@@ -688,20 +688,16 @@ select:focus-visible {
   box-shadow: 0 0 16px hsl(var(--foreground) / 0.35);
 }
 .consent-link {
-  min-height: 1.6rem;
-  border: 1px solid hsl(var(--foreground) / 0.18);
-  background-color: hsl(var(--background) / 0.55);
-  border-radius: 9999px;
-  padding: 0 0.625rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.01em;
-  color: hsl(var(--foreground) / 0.88);
-  transition: border-color 200ms ease, color 200ms ease, background-color 200ms ease;
+  color: hsl(var(--foreground) / 0.72);
+  text-decoration: underline;
+  text-underline-offset: 0.19rem;
+  text-decoration-thickness: 1px;
+  text-decoration-color: hsl(var(--foreground) / 0.32);
+  transition: color 200ms ease, text-decoration-color 200ms ease;
 }
 .consent-link:hover {
-  border-color: hsl(var(--foreground) / 0.45);
   color: hsl(var(--foreground));
-  background-color: hsl(var(--background) / 0.85);
+  text-decoration-color: hsl(var(--foreground) / 0.75);
 }
 @media (prefers-reduced-motion: reduce) {
   .consent-card, .consent-card::before, .consent-check, .consent-link { transition: none; }
