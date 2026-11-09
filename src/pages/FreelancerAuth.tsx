@@ -680,7 +680,6 @@ const FreelancerAuth = () => {
                   {viewMode === "signup" && (
                     <div>
                       <div
-                      <div
                         data-checked={acceptedTerms}
                         data-invalid={!!errors.acceptedTerms}
                         className="consent-card grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-2.5 px-3 py-1.5"
@@ -705,7 +704,6 @@ const FreelancerAuth = () => {
                             integritetspolicy
                           </Link>
                         </p>
-                      </div>
                       </div>
                       {errors.acceptedTerms && (
                         <p className="text-sm text-destructive mt-2">{errors.acceptedTerms}</p>
