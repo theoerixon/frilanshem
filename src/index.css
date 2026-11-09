@@ -677,8 +677,8 @@ select:focus-visible {
     hsl(var(--destructive) / 0.25) 100%);
 }
 .consent-check {
-  border-color: hsl(var(--border));
-  background-color: hsl(var(--background) / 0.6);
+  border-color: hsl(var(--foreground) / 0.38);
+  background-color: hsl(var(--background) / 0.85);
   transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
 }
 .consent-check[data-state="checked"] {
@@ -689,19 +689,19 @@ select:focus-visible {
 }
 .consent-link {
   min-height: 1.75rem;
-  border: 1px solid hsl(var(--border) / 0.7);
-  background-color: hsl(var(--background) / 0.45);
+  border: 1px solid hsl(var(--foreground) / 0.18);
+  background-color: hsl(var(--background) / 0.55);
   border-radius: 9999px;
   padding: 0 0.625rem;
   font-size: 0.72rem;
   letter-spacing: 0.01em;
-  color: hsl(var(--muted-foreground));
+  color: hsl(var(--foreground) / 0.78);
   transition: border-color 200ms ease, color 200ms ease, background-color 200ms ease;
 }
 .consent-link:hover {
-  border-color: hsl(var(--foreground) / 0.3);
+  border-color: hsl(var(--foreground) / 0.45);
   color: hsl(var(--foreground));
-  background-color: hsl(var(--background) / 0.75);
+  background-color: hsl(var(--background) / 0.85);
 }
 @media (prefers-reduced-motion: reduce) {
   .consent-card, .consent-card::before, .consent-check, .consent-link { transition: none; }
