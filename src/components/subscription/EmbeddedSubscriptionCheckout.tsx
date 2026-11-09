@@ -16,7 +16,7 @@ interface Props {
 }
 
 /** Dark, monochrome Stripe Elements appearance matching Frilanshems theme. */
-const appearance = {
+export const appearance = {
   theme: "night" as const,
   variables: {
     colorPrimary: "#F5F5F7",
@@ -31,7 +31,7 @@ const appearance = {
   },
 };
 
-function CheckoutForm({
+export function CheckoutForm({
   clientSecret,
   type,
   customerId,
@@ -39,8 +39,10 @@ function CheckoutForm({
   onBack,
   onPlanChanged,
   trialEligible,
+  onPaymentRequired,
 }: {
   trialEligible: boolean;
+  onPaymentRequired?: (secret: string) => void;
   onPlanChanged?: () => void;
   clientSecret: string;
   type: "payment" | "setup";
@@ -79,7 +81,7 @@ function CheckoutForm({
 
     if (type === "payment") {
       // Non-trial: confirm payment directly
-      const { error: confirmError } = await stripe.confirmPayment({
+      const { error: confirmError, paymentIntent } = await stripe.confirmPayment({
         elements,
         clientSecret,
         redirect: "if_required",
@@ -92,8 +94,12 @@ function CheckoutForm({
         setError(confirmError.message || "Betalningen kunde inte bekräftas.");
         setLoading(false);
       } else {
-        // Payment succeeded or redirecting (3DS)
-        window.location.href = `/prenumeration/tack?plan=${plan}`;
+        if (paymentIntent?.status === "succeeded" || paymentIntent?.status === "processing") {
+          window.location.href = `/prenumeration/tack?plan=${plan}`;
+        } else {
+          setError("Betalningen slutfördes inte. Försök igen eller välj ett annat betalsätt.");
+          setLoading(false);
+        }
       }
     } else if (type === "setup") {
       // Confirm setup (save card), then create subscription in Phase 2
@@ -145,19 +151,21 @@ function CheckoutForm({
             step: "confirm",
             customerId,
             paymentMethodId: pmId,
+            setupIntentId: setupIntent.id,
           },
         });
 
         if (fnError || data?.error) {
           setError(fnError?.message || data?.error || "Kunde inte skapa prenumeration.");
           setLoading(false);
+        } else if (data.requiresPayment && data.clientSecret) {
+          onPaymentRequired?.(data.clientSecret);
+          setLoading(false);
         } else {
           window.location.href = `/prenumeration/tack?plan=${plan}`;
         }
       }
-      else if (setupIntent && setupIntent.status === "processing") {
-        window.location.href = returnUrl;
-      } else if (setupIntent) {
+      else {
         setError("Betalningen slutfördes inte. Försök igen eller välj ett annat betalsätt.");
         setLoading(false);
       }
@@ -324,6 +332,7 @@ const EmbeddedSubscriptionCheckout = ({ plan, freelancerName, onBack, onPlanChan
               onBack={onBack}
               onPlanChanged={onPlanChanged}
               trialEligible={trialEligible}
+              onPaymentRequired={(secret) => { setClientSecret(secret); setType("payment"); setTrialEligible(false); }}
             />
           </Elements>
         )}

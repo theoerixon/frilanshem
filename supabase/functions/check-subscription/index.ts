@@ -179,12 +179,13 @@ serve(async (req) => {
         status: "active",
         updated_at: new Date().toISOString(),
       };
-      if (periodStartISO) upsertData.current_period_start = periodStartISO;
-      if (subscriptionEnd) upsertData.current_period_end = subscriptionEnd;
+      upsertData.current_period_start = periodStartISO || toISO((item as unknown as { current_period_start?: number }).current_period_start);
+      upsertData.current_period_end = trialEnd || periodEnd;
 
-      await supabaseClient
+      const { error: syncError } = await supabaseClient
         .from("freelancer_subscriptions")
         .upsert(upsertData, { onConflict: "freelancer_id" });
+      if (syncError) throw syncError;
 
       // Get monthly usage
       const currentMonth = new Date().toISOString().slice(0, 7);
