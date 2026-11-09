@@ -94,8 +94,8 @@ serve(async (req) => {
           .maybeSingle();
 
         if (profile) {
-          const periodStart = subscription.current_period_start;
-          const periodEnd = subscription.current_period_end;
+          const periodStart = subscription.current_period_start ?? subscription.items.data[0]?.current_period_start;
+          const periodEnd = subscription.current_period_end ?? subscription.items.data[0]?.current_period_end ?? subscription.trial_end;
           logStep("Raw period values from Stripe", { periodStart, periodEnd, typeStart: typeof periodStart, typeEnd: typeof periodEnd });
 
           let periodStartISO: string | null = null;
@@ -127,7 +127,7 @@ serve(async (req) => {
             plan: plan as "bas" | "pro" | "premium",
             stripe_customer_id: customerId,
             stripe_subscription_id: subscription.id,
-            status: isAccessible ? "active" : "cancelled",
+            status: isAccessible ? "active" : subscription.status,
             updated_at: new Date().toISOString(),
           };
           if (periodStartISO) upsertData.current_period_start = periodStartISO;
@@ -138,7 +138,7 @@ serve(async (req) => {
           logStep("Subscription record updated", { freelancerId: profile.id, plan });
 
           // Send welcome email for new subscriptions
-          if (event.type === "customer.subscription.created") {
+          if (event.type === "customer.subscription.created" && isAccessible) {
             const planLabel = plan === "premium" ? "Premium" : plan === "pro" ? "Pro" : "Standard";
             const isPriorityPlan = plan === "pro" || plan === "premium";
 

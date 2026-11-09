@@ -95,15 +95,19 @@ serve(async (req) => {
 
       // Phase 2: Create subscription after SetupIntent confirmation (trial flow)
       if (step === "confirm") {
-        let pmId = paymentMethodId;
-
-        // If setupIntentId provided (3DS redirect case), retrieve payment method
-        if (!pmId && setupIntentId) {
-          const setupIntent = await stripe.setupIntents.retrieve(setupIntentId);
-          pmId = setupIntent.payment_method as string;
+        if (typeof setupIntentId !== "string") throw new Error("En bekräftad betalmetod krävs");
+        const setupIntent = await stripe.setupIntents.retrieve(setupIntentId);
+        if (setupIntent.customer !== customerId || setupIntent.status !== "succeeded" || setupIntent.metadata.plan !== plan) {
+          throw new Error("Betalmetoden har inte bekräftats för detta konto och abonnemang");
         }
-
+        const pmId = typeof setupIntent.payment_method === "string" ? setupIntent.payment_method : setupIntent.payment_method?.id;
         if (!pmId) throw new Error("No payment method provided");
+
+        const existing = await stripe.subscriptions.list({ customer: customerId, status: "all", limit: 100 });
+        const active = existing.data.find(s => s.status === "active" || s.status === "trialing");
+        if (active) return new Response(JSON.stringify({ success: true, subscriptionId: active.id }), {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
 
         // Set default payment method on customer
         await stripe.customers.update(customerId, {
@@ -123,14 +127,24 @@ serve(async (req) => {
           customer: customerId,
           items: [{ price: selectedPlan.price_id, quantity: 1 }],
           default_payment_method: pmId,
+          payment_behavior: "default_incomplete",
+          payment_settings: { payment_method_types: ["card", "klarna"], save_default_payment_method: "on_subscription" },
+          expand: ["latest_invoice.confirmation_secret"],
           ...(trialDays ? { trial_period_days: trialDays } : {}),
           metadata: { plan, freelancer_email: userEmail },
-        });
+        }, { idempotencyKey: `subscription-${setupIntent.id}` });
 
         console.log("Subscription created (confirm step):", subscription.id, "trial:", trialDays || "none");
 
+        const invoice = subscription.latest_invoice as unknown as { confirmation_secret?: { client_secret?: string } } | null;
+        const paymentSecret = invoice?.confirmation_secret?.client_secret;
+        if (subscription.status !== "active" && subscription.status !== "trialing" && !paymentSecret) {
+          throw new Error("Betalningen har inte slutförts. Kontakta support innan du försöker igen.");
+        }
         return new Response(JSON.stringify({
           success: true,
+          requiresPayment: subscription.status !== "active" && subscription.status !== "trialing",
+          clientSecret: paymentSecret,
           subscriptionId: subscription.id,
           trialDays,
         }), {

@@ -427,8 +427,6 @@ const Dashboard = () => {
         return next;
       });
 
-      await supabase.rpc("increment_assignment_usage", { p_freelancer_id: profile.id });
-
       // Notify both parties with contact info (fire-and-forget)
       void supabase.functions.invoke("notify-assignment-accepted", {
         body: { assignmentId },
