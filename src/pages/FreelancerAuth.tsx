@@ -682,9 +682,9 @@ const FreelancerAuth = () => {
                       <div
                         data-checked={acceptedTerms}
                         data-invalid={!!errors.acceptedTerms}
-                        className="consent-card grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-2 px-2.5 py-1"
+                        className="consent-card grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2 px-2.5 py-1"
                       >
-                        <Checkbox id="acceptedTerms" checked={acceptedTerms} onCheckedChange={(checked) => setAcceptedTerms(checked === true)} className="consent-check mt-[1px] h-5 w-5 shrink-0 rounded-[0.45rem] focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-0" aria-label="Godkänn användarvillkor och integritetspolicy" />
+                        <Checkbox id="acceptedTerms" checked={acceptedTerms} onCheckedChange={(checked) => setAcceptedTerms(checked === true)} className="consent-check h-5 w-5 shrink-0 rounded-[0.45rem] focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-0" aria-label="Godkänn användarvillkor och integritetspolicy" />
                         <p className="text-[0.84rem] leading-[1.5] text-foreground">
                           <label htmlFor="acceptedTerms" className="cursor-pointer font-medium">Jag godkänner</label>
                           {" "}
