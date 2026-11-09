@@ -7,12 +7,16 @@ import { SUBSCRIPTION_PLANS } from "@/lib/subscriptionPlans";
 import { supabase } from "@/integrations/supabase/client";
 import PageTransition from "@/components/PageTransition";
 import SEO from "@/components/SEO";
+import { Elements } from "@stripe/react-stripe-js";
+import { getStripe } from "@/lib/stripeClient";
+import { appearance, CheckoutForm } from "@/components/subscription/EmbeddedSubscriptionCheckout";
 
 const SubscriptionSuccess = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { refresh, plan, subscribed } = useSubscription();
   const [refreshing, setRefreshing] = useState(true);
+  const [paymentSecret, setPaymentSecret] = useState<string | null>(null);
   const [setupStatus, setSetupStatus] = useState<"idle" | "processing" | "success" | "error">("idle");
   const planParam = searchParams.get("plan") as keyof typeof SUBSCRIPTION_PLANS | null;
   const setupIntentId = searchParams.get("setup_intent");
@@ -37,12 +41,17 @@ const SubscriptionSuccess = () => {
         if (error || data?.error) {
           console.error("Setup confirm error:", error || data?.error);
           setSetupStatus("error");
+        } else if (data?.requiresPayment && data.clientSecret) {
+          setPaymentSecret(data.clientSecret);
+          setSetupStatus("idle");
         } else {
           setSetupStatus("success");
         }
       }).catch(() => {
         setSetupStatus("error");
       });
+    } else if (setupIntentId) {
+      setSetupStatus("error");
     } else {
       setSetupStatus("success");
     }
@@ -75,7 +84,16 @@ const SubscriptionSuccess = () => {
     return () => clearInterval(interval);
   }, [refresh, subscribed, setupStatus]);
 
-  const displayPlan = planParam ? SUBSCRIPTION_PLANS[planParam] : plan ? SUBSCRIPTION_PLANS[plan] : null;
+  const displayPlan = plan ? SUBSCRIPTION_PLANS[plan] : null;
+
+  if (paymentSecret && planParam && SUBSCRIPTION_PLANS[planParam]) {
+    return <PageTransition><div className="min-h-screen bg-background px-5 py-12"><div className="mx-auto max-w-md space-y-6">
+      <h1 className="text-2xl font-semibold">Slutför betalningen</h1>
+      <Elements stripe={getStripe()} options={{ clientSecret: paymentSecret, appearance, locale: "sv" }}>
+        <CheckoutForm clientSecret={paymentSecret} type="payment" plan={planParam} trialEligible={false} onBack={() => navigate("/dashboard")} />
+      </Elements>
+    </div></div></PageTransition>;
+  }
 
   // 3DS redirect processing
   if (setupStatus === "processing") {
@@ -146,6 +164,14 @@ const SubscriptionSuccess = () => {
               <p className="text-muted-foreground">
                 Vänta medan vi bekräftar din betalning. Detta kan ta några sekunder.
               </p>
+            </>
+          ) : !subscribed ? (
+            <>
+              <AlertCircle className="w-12 h-12 mx-auto text-muted-foreground" />
+              <h1 className="text-2xl font-bold">Betalningen är inte bekräftad</h1>
+              <p className="text-muted-foreground">Ditt abonnemang är inte aktivt ännu. Kontrollera status innan du försöker betala igen.</p>
+              <Button onClick={() => { setRefreshing(true); void refresh(); }}>Kontrollera status</Button>
+              <Button variant="ghost" onClick={() => navigate("/dashboard")}>Tillbaka till mitt konto</Button>
             </>
           ) : (
             <>

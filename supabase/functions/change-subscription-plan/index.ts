@@ -112,7 +112,7 @@ Deno.serve(async (req) => {
         items: [{ id: item.id, price: PRICES[plan] }],
         // Upgrade: charge the difference now. Downgrade: credit applied to next invoice.
         proration_behavior: isUpgrade ? "always_invoice" : "create_prorations",
-        payment_behavior: "pending_if_incomplete",
+        payment_behavior: "error_if_incomplete",
         metadata: { ...sub.metadata, plan },
       });
     }

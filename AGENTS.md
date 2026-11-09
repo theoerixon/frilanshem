@@ -1,5 +1,8 @@
 # Project architecture
 
+- Assignment acceptance is serialized per freelancer and usage is incremented by database triggers in the same transaction; clients must never increment quotas separately.
+- Subscription creation requires an owned, succeeded SetupIntent and uses its ID as the idempotency key; incomplete first invoices must be confirmed before success is shown.
+
 - Mobile account forms use native autocomplete, accessible sibling consent controls, and first-error focus; avoid layout transforms during typing to preserve keyboard usability.
 
 - Auth link failures are parsed through the shared client helper; never display raw provider error descriptions, and keep failed links recoverable through login and resend.
