@@ -119,7 +119,7 @@ export default function SupportContactForm({ open, onOpenChange, profile }: Supp
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[#A1A1A6] text-sm">Namn</FormLabel>
+                      <FormLabel className="text-foreground text-[0.9375rem] font-medium tracking-[0.01em]">Namn</FormLabel>
                       <FormControl>
                         <Input
                           placeholder="Ditt namn"
@@ -136,7 +136,7 @@ export default function SupportContactForm({ open, onOpenChange, profile }: Supp
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[#A1A1A6] text-sm">E-post</FormLabel>
+                      <FormLabel className="text-foreground text-[0.9375rem] font-medium tracking-[0.01em]">E-post</FormLabel>
                       <FormControl>
                         <Input
                           type="email"
@@ -156,7 +156,9 @@ export default function SupportContactForm({ open, onOpenChange, profile }: Supp
                 name="phone"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-[#A1A1A6] text-sm">Telefonnummer (valfritt)</FormLabel>
+                    <FormLabel className="text-foreground text-[0.9375rem] font-medium tracking-[0.01em]">
+                      Telefonnummer <span className="font-normal text-[#A1A1A6]">· valfritt</span>
+                    </FormLabel>
                     <FormControl>
                       <Input
                         type="tel"
@@ -175,7 +177,7 @@ export default function SupportContactForm({ open, onOpenChange, profile }: Supp
                 name="subject"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-[#A1A1A6] text-sm">Ämne</FormLabel>
+                    <FormLabel className="text-foreground text-[0.9375rem] font-medium tracking-[0.01em]">Ämne</FormLabel>
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger className="bg-[#161618] border-[#2A2A2E] focus:border-[#F5F5F7]/30 text-[#F5F5F7] rounded-xl h-11">
@@ -214,7 +216,7 @@ export default function SupportContactForm({ open, onOpenChange, profile }: Supp
                 name="message"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-[#A1A1A6] text-sm">Meddelande</FormLabel>
+                    <FormLabel className="text-foreground text-[0.9375rem] font-medium tracking-[0.01em]">Meddelande</FormLabel>
                     <FormControl>
                       <Textarea
                         placeholder="Beskriv ditt ärende..."
