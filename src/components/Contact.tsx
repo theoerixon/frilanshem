@@ -118,7 +118,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
                           <FormControl>
                             <Input
                               placeholder="Ditt namn"
-                              className="bg-secondary/50 border-border focus:border-foreground/30 text-foreground placeholder:text-muted-foreground/50"
+                              className="bg-secondary/50 border-border focus:border-foreground/30 text-foreground placeholder:text-muted-foreground/70"
                               {...field}
                             />
                           </FormControl>
@@ -136,7 +136,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
                             <Input
                               type="email"
                               placeholder="din@email.se"
-                              className="bg-secondary/50 border-border focus:border-foreground/30 text-foreground placeholder:text-muted-foreground/50"
+                              className="bg-secondary/50 border-border focus:border-foreground/30 text-foreground placeholder:text-muted-foreground/70"
                               {...field}
                             />
                           </FormControl>
@@ -158,7 +158,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
                           <Input
                             type="tel"
                             placeholder="07X-XXX XX XX"
-                            className="bg-secondary/50 border-border focus:border-foreground/30 text-foreground placeholder:text-muted-foreground/50"
+                            className="bg-secondary/50 border-border focus:border-foreground/30 text-foreground placeholder:text-muted-foreground/70"
                             {...field}
                           />
                         </FormControl>
@@ -204,7 +204,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
                           <Textarea
                             placeholder="Beskriv ditt ärende..."
                             rows={5}
-                            className="bg-secondary/50 border-border focus:border-foreground/30 text-foreground placeholder:text-muted-foreground/50 resize-none"
+                            className="bg-secondary/50 border-border focus:border-foreground/30 text-foreground placeholder:text-muted-foreground/70 resize-none"
                             {...field}
                           />
                         </FormControl>
