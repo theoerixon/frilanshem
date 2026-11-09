@@ -105,10 +105,6 @@ const FreelancerAuth = () => {
   };
 
   useEffect(() => {
-    if (!loading && user?.email_confirmed_at && viewMode === "email-verification" && emailLinkType === "signup") {
-      navigate("/dashboard", { replace: true });
-      return;
-    }
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === "PASSWORD_RECOVERY" && session) { setRecoveryReady(true); setViewMode("reset-code"); }
     });
@@ -130,6 +126,10 @@ const FreelancerAuth = () => {
 
   useEffect(() => {
     // If user is logged in and subscription is successful, redirect to dashboard
+    if (!loading && user?.email_confirmed_at && viewMode === "email-verification" && emailLinkType === "signup") {
+      navigate("/dashboard", { replace: true });
+      return;
+    }
     if (!loading && user && subscriptionSuccess) {
       const timer = setTimeout(() => {
         navigate("/dashboard");
@@ -168,6 +168,10 @@ const FreelancerAuth = () => {
           sessionStorage.setItem("fh_show_welcome", "1");
         }
         if (error) {
+          if (error.message.includes("Email not confirmed")) {
+            setEmailLinkType("signup");
+            setViewMode("email-verification");
+          }
 
           const loginErrorMap: Record<string, string> = {
             "Invalid login credentials": "Felaktig e-post eller lösenord",
