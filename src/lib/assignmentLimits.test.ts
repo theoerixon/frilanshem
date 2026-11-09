@@ -1,4 +1,4 @@
-import { test } from "bun:test";
+import { test } from "node:test";
 import { strict as assert } from "node:assert";
 import { readFileSync } from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
