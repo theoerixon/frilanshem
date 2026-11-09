@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Tagit bort Border Beam från båda "Ansök gratis"-knapparna på startsidan (hero och fasta knappen vid scroll); ren vit pill utan roterande ljus, kontrollerat i mobilvy och bygget rent.
+
 - [x] Gjort villkorsrutan vid frilansarkonto kompakt: en rad med inline-länkar, 29 px hög i mobil- och desktopvy; kryssruta centrerad, knappen låses upp vid godkännande.
 
 - [x] Lagt till Border Beam på "Ansök gratis" i hero och på den fasta knappen som kommer upp vid scrollning; ljus kant och mjuk glöd roterar runt båda knapparna, kontrollerat i mobil- och desktopvy.
