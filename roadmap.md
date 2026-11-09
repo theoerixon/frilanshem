@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Kontrollera nyregistrering, verifieringslänkar och första inloggning; åtgärda bekräftade fel och verifiera utan köp.
+
 - [x] Visa korrekt betalt abonnemangsval efter förbrukad provperiod och kontrollera betalningsrutan på kontot utan betalning.
 
 - [x] Fixa vita knappar i kvittomejl, kontrollera Gmail-skyddet och driftsätt berörda mejlfunktioner.
