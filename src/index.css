@@ -584,6 +584,10 @@ select:focus-visible {
 #hur-det-fungerar .group:nth-child(2) .step-border-beam::before { animation-delay: -2.25s; }
 #hur-det-fungerar .group:nth-child(3) .step-border-beam::before { animation-delay: -4.5s; }
 #hur-det-fungerar .group:nth-child(4) .step-border-beam::before { animation-delay: -6.75s; }
+/* Sibling beam cards (Om oss, För frilansare, Kontakt) start out of phase. */
+.step-border-beam:nth-child(2)::before { animation-delay: -2.25s; }
+.step-border-beam:nth-child(3)::before { animation-delay: -4.5s; }
+.step-border-beam:nth-child(4)::before { animation-delay: -6.75s; }
 @media (prefers-reduced-motion: reduce) {
   .step-border-beam::before { animation: none; box-shadow: none; }
 }
