@@ -588,37 +588,6 @@ select:focus-visible {
   .step-border-beam::before { animation: none; box-shadow: none; }
 }
 
-/* CTA pills: the same travelling edge light as the step cards.
-   The ring is drawn on the button, the soft halo on its wrapper. */
-.cta-border-beam {
-  --cta-beam-track: hsl(var(--foreground) / 0.16);
-  --cta-beam-tail: hsl(var(--foreground) / 0.5);
-  --cta-beam-light: hsl(var(--foreground) / 1);
-}
-.cta-border-beam::before {
-  content: "";
-  position: absolute;
-  inset: -3px;
-  border-radius: inherit;
-  padding: 2.5px;
-  pointer-events: none;
-  background: conic-gradient(from var(--beam-angle),
-    var(--cta-beam-track) 0deg 265deg,
-    var(--cta-beam-tail) 315deg,
-    var(--cta-beam-light) 348deg,
-    var(--cta-beam-track) 360deg);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  /* Glow follows the beam exactly: drop-shadow of the masked ring itself. */
-  filter: drop-shadow(0 0 9px hsl(var(--foreground) / 0.5));
-  animation: card-beam-spin 5.5s linear infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .cta-border-beam::before { animation: none; }
-}
-
 /* Only the border beam animates on plan cards; no diagonal gloss sweep. */
 .metal-silver::before, .metal-dark::before, .metal-gold::before,
 .plan-cards-gloss .subscription-plan-card .metal-silver::before,
