@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Optimera mobilregistrering: större tryckytor, separata villkorslänkar, felfokus och tydlig mejladress vid verifiering; mobilkontroll i tre storlekar med simulerat registreringssvar. Verklig inkorg och telefonens tangentbord ej testade.
+
 - [x] Kontrollera nyregistrering och åtgärda fel i länkar/återkoppling; formulär och verifierad inloggning testade, verkliga nya registreringar bekräftade i loggar. Ny registrering genom inkorg ej testad.
 
 - [x] Visa korrekt betalt abonnemangsval efter förbrukad provperiod och kontrollera betalningsrutan på kontot utan betalning.
