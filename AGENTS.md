@@ -1,5 +1,7 @@
 # Project architecture
 
+- Mobile account forms use native autocomplete, accessible sibling consent controls, and first-error focus; avoid layout transforms during typing to preserve keyboard usability.
+
 - Auth link failures are parsed through the shared client helper; never display raw provider error descriptions, and keep failed links recoverable through login and resend.
 
 - Wallet payments (Apple Pay / Google Pay) must have every live origin registered as a Stripe payment-method domain; the site serves from the apex while www redirects to it, so registering only one host silently hides the wallet buttons.
