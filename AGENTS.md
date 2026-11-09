@@ -1,5 +1,7 @@
 # Project architecture
 
+- Signup and verification resend errors use the shared safe auth-error mapper so provider rate limits have recoverable explanations without exposing internal details.
+
 - Acceptance notifications derive both recipients and contact details from stored assignment/profile data; only report successful dispatch when both sends succeed.
 
 - Failed-payment emails link to the original Stripe-hosted invoice with a strict host allowlist; opening an email link must never initiate a charge or create another subscription.
