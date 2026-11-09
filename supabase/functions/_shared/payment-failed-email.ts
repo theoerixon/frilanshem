@@ -8,7 +8,7 @@ export function paymentRecoveryUrl(hostedInvoiceUrl: string | null | undefined):
       if (url.protocol === "https:" && url.hostname === "pay.stripe.com" && url.pathname.startsWith("/invoice/") && !url.username && !url.password) return url.href;
     } catch { /* Use the account page when no valid hosted invoice is available. */ }
   }
-  return "https://frilanshem.se/dashboard?tab=subscription";
+  return "https://frilanshem.se/dashboard";
 }
 
 export function paymentFailedEmail(hostedInvoiceUrl: string | null | undefined): string {

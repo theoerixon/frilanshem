@@ -10,6 +10,6 @@ test("Retry links open the original Stripe invoice rather than creating a subscr
 });
 test("Missing or untrusted payment links fall back to the signed-in account", () => {
   for (const url of [null, "javascript:alert(1)", "https://invoice.stripe.com.evil.example/i/test", "https://pay.stripe.com/other", "https://evil.example/"]) {
-    assert.equal(paymentRecoveryUrl(url), "https://frilanshem.se/dashboard?tab=subscription");
+    assert.equal(paymentRecoveryUrl(url), "https://frilanshem.se/dashboard");
   }
 });

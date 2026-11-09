@@ -1,5 +1,7 @@
 # Project architecture
 
+- Failed-payment emails link to the original Stripe-hosted invoice with a strict host allowlist; opening an email link must never initiate a charge or create another subscription.
+
 - Assignment acceptance is serialized per freelancer and usage is incremented by database triggers in the same transaction; clients must never increment quotas separately.
 - Subscription creation requires an owned, succeeded SetupIntent and uses its ID as the idempotency key; incomplete first invoices must be confirmed before success is shown.
 
