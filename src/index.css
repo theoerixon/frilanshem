@@ -688,12 +688,15 @@ select:focus-visible {
   box-shadow: 0 0 16px hsl(var(--foreground) / 0.35);
 }
 .consent-link {
-  min-height: 1.6rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.35rem;
+  vertical-align: -0.28rem;
   border: 1px solid hsl(var(--foreground) / 0.18);
   background-color: hsl(var(--background) / 0.55);
   border-radius: 9999px;
-  padding: 0 0.625rem;
-  font-size: 0.72rem;
+  padding: 0 0.5rem;
+  font-size: 0.68rem;
   letter-spacing: 0.01em;
   color: hsl(var(--foreground) / 0.88);
   transition: border-color 200ms ease, color 200ms ease, background-color 200ms ease;
