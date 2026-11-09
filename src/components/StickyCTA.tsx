@@ -41,7 +41,7 @@ const StickyCTA = ({ onRequestFreelancer }: StickyCTAProps) => {
     <AnimatePresence>
       {isVisible && (
         <motion.div
-          className="fixed bottom-6 left-1/2 z-50"
+          className="fixed bottom-6 left-1/2 z-50 cta-beam-glow"
           initial={{ opacity: 0, y: 20, x: "-50%" }}
           animate={{ opacity: 1, y: 0, x: "-50%" }}
           exit={{ opacity: 0, y: 20, x: "-50%" }}
@@ -49,7 +49,7 @@ const StickyCTA = ({ onRequestFreelancer }: StickyCTAProps) => {
         >
           <motion.button
             onClick={onRequestFreelancer}
-            className="inline-flex items-center gap-2 h-12 px-6 text-sm font-bold bg-foreground text-background rounded-full border border-foreground/20 shadow-[0_8px_30px_rgba(0,0,0,0.3)]"
+            className="relative inline-flex items-center gap-2 h-12 px-6 text-sm font-bold bg-foreground text-background rounded-full border border-foreground/20 shadow-[0_8px_30px_rgba(0,0,0,0.3)] cta-border-beam"
             whileHover={{ scale: 1.02, y: -2 }}
             whileTap={{ scale: 0.98 }}
             transition={{ type: "spring", stiffness: 400, damping: 20 }}
