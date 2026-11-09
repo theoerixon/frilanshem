@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Kontrollera ömsesidigt kontaktutbyte vid accepterat uppdrag och rätta mejlskick samt återkoppling.
+
 - [x] Kontrollera betalsätt och åtgärda falsk betalningsbekräftelse; kort/Klarna laddar i riktiga kassan, obetalt konto visar inte lyckad betalning. Atomiska uppdragsgränser 3/5/obegränsat samt en aktiv åt gången testade isolerat; fyra betalningsfunktioner driftsatta.
 - [ ] Verifiera verkliga köp med Apple Pay, Google Pay, Klarna och kort samt tillgång efter betalning; kräver betalningsgodkännande och kompatibla enheter.
 

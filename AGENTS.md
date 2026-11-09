@@ -1,5 +1,7 @@
 # Project architecture
 
+- Acceptance notifications derive both recipients and contact details from stored assignment/profile data; only report successful dispatch when both sends succeed.
+
 - Failed-payment emails link to the original Stripe-hosted invoice with a strict host allowlist; opening an email link must never initiate a charge or create another subscription.
 
 - Assignment acceptance is serialized per freelancer and usage is incremented by database triggers in the same transaction; clients must never increment quotas separately.
