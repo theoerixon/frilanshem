@@ -41,7 +41,7 @@ const StickyCTA = ({ onRequestFreelancer }: StickyCTAProps) => {
     <AnimatePresence>
       {isVisible && (
         <motion.div
-          className="fixed bottom-6 left-1/2 z-50 cta-beam-glow"
+          className="fixed bottom-6 left-1/2 z-50"
           initial={{ opacity: 0, y: 20, x: "-50%" }}
           animate={{ opacity: 1, y: 0, x: "-50%" }}
           exit={{ opacity: 0, y: 20, x: "-50%" }}
