@@ -12,6 +12,7 @@ import SEO from "@/components/SEO";
 import PlanSelectionStep from "@/components/auth/PlanSelectionStep";
 import logo from "@/assets/logo.png";
 import { hasAuthLinkError } from "@/lib/authLinkError";
+import { authErrorMessage } from "@/lib/authErrorMessage";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -225,20 +226,7 @@ const FreelancerAuth = () => {
 
         const { error, data: signUpData } = await signUp(result.data.email, formData.password, result.data.fullName);
         if (error) {
-          const signupErrorMap: Record<string, string> = {
-            "already registered": "Det finns redan ett konto med denna e-postadress",
-            "Password should be at least": "Lösenordet måste vara minst 6 tecken",
-            "Invalid email": "Ogiltig e-postadress",
-            "Too many requests": "För många försök. Försök igen senare",
-          };
-
-          let userMessage = "Ett fel uppstod vid registrering. Försök igen.";
-          for (const [pattern, message] of Object.entries(signupErrorMap)) {
-            if (error.message.includes(pattern)) {
-              userMessage = message;
-              break;
-            }
-          }
+          const userMessage = authErrorMessage(error, "Kontot kunde inte skapas just nu. Försök igen senare.");
 
           toast({
             title: "Fel vid registrering",
@@ -295,7 +283,7 @@ const FreelancerAuth = () => {
       const { error } = emailLinkType === "recovery"
         ? await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/frilansare/logga-in?mode=recovery` })
         : await supabase.auth.resend({ type: "signup", email, options: { emailRedirectTo: `${window.location.origin}/frilansare/logga-in` } });
-      if (error) toast({ title: "Kunde inte skicka länken", variant: "destructive" });
+      if (error) toast({ title: "Kunde inte skicka länken", description: authErrorMessage(error, "Mejlet kunde inte skickas just nu. Försök igen senare."), variant: "destructive" });
       else { setResendCooldown(60); toast({ title: emailLinkType === "recovery" ? "Ny återställningslänk skickad" : "Ny verifieringslänk skickad" }); }
     } catch {
       toast({ title: "Kunde inte skicka länken", description: "Kontrollera din internetanslutning och försök igen.", variant: "destructive" });

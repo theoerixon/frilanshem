@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Åtgärdat registreringens verifieringsmejlgräns till 100/timme med mejlverifiering kvar; felmeddelandet förklarar nu mejlgränser och nästa steg. Tre tester och mobiltest av observerat 429-fel godkända.
+- [ ] Kontrollera ny registrering genom verklig inkorg efter höjd mejlgräns; kräver mottagarens verifieringslänk.
+
 - [x] Rättat ömsesidigt kontaktutbyte: acceptmejlen använder aktivt mejlskick, rätt mottagare och kundens kontaktperson; bekräftelse först när båda utskick lyckats. Två tester godkända, funktionen driftsatt.
 - [ ] Verifiera kontaktutbytet med verkligt accepterat uppdrag och båda inkorgar; inga uppdrag finns för ett verkligt flödestest. Frilansarnas telefonnummer saknas i nuvarande profiler, så kundmejlet kan endast dela deras e-post tills telefon fyllts i.
 
