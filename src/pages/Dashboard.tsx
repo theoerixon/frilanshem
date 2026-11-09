@@ -427,14 +427,25 @@ const Dashboard = () => {
         return next;
       });
 
-      // Notify both parties with contact info (fire-and-forget)
-      void supabase.functions.invoke("notify-assignment-accepted", {
-        body: { assignmentId },
-      });
-
       toast({
         title: "Uppdrag accepterat!",
-        description: "Kontaktuppgifter har skickats till dig och uppdragsgivaren via mail.",
+        description: "Uppdragsgivarens kontaktuppgifter finns under Mina uppdrag.",
+      });
+      // Only confirm dispatch once the server confirms both party-specific sends.
+      void supabase.functions.invoke("notify-assignment-accepted", {
+        body: { assignmentId },
+      }).then(({ data, error }) => {
+        if (error || !data?.customerEmailSent || !data?.freelancerEmailSent) {
+          toast({
+            title: "Uppdraget är accepterat – mejlutskicket kunde inte bekräftas",
+            description: "Du hittar kundens kontaktuppgifter under Mina uppdrag och kan ta kontakt direkt.",
+            variant: "destructive",
+          });
+        } else {
+          toast({ title: "Kontaktuppgifter skickade", description: "Du och uppdragsgivaren har fått varandras kontaktuppgifter via mejl." });
+        }
+      }).catch(() => {
+        toast({ title: "Mejlutskicket kunde inte bekräftas", description: "Uppdraget är accepterat. Kontakta kunden via Mina uppdrag.", variant: "destructive" });
       });
       fetchAssignments({ silent: true });
       refreshSubscription();
