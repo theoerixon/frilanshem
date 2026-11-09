@@ -62,7 +62,7 @@ const Header = ({ onRequestFreelancer }: HeaderProps) => {
               <Link
                 to="/#kontakt"
                 onClick={closeMobileMenu}
-                className="inline-flex items-center justify-center h-9 md:h-10 px-3 md:px-5 text-sm font-semibold tracking-tight border border-border/60 text-foreground rounded-full transition-all duration-200 hover:bg-foreground hover:text-background hover:border-foreground hover:shadow-[0_4px_20px_rgba(255,255,255,0.1)]"
+                className="inline-flex items-center justify-center h-9 md:h-10 px-3 md:px-5 text-sm font-semibold tracking-tight border border-foreground/70 text-foreground rounded-full shadow-[0_0_12px_rgba(255,255,255,0.08)] transition-all duration-200 hover:bg-foreground hover:text-background hover:border-foreground hover:shadow-[0_4px_20px_rgba(255,255,255,0.15)]"
               >
                 Kontakta oss
               </Link>
