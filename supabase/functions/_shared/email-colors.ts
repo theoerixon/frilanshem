@@ -59,7 +59,7 @@ function hasLightSurface(html: string): boolean {
 /** Wrap leaf text blocks so Gmail's forced inversion is reversed back to the original colours. */
 function protectGmailText(html: string): string {
   const wrap = (inner: string) =>
-    `<span class="gmail-screen" style="display:block"><span class="gmail-difference" style="display:block">${inner}</span></span>`;
+    `<span class="gmail-screen" style="display:block;background:#000000;mix-blend-mode:screen"><span class="gmail-difference" style="display:block;background:#000000;mix-blend-mode:difference">${inner}</span></span>`;
   const eligible = (attrs: string, inner: string) => {
     const style = attrs.match(/style="([^"]*)"/i)?.[1] ?? "";
     const bg = style.match(BG_RE)?.[1];
@@ -96,7 +96,7 @@ export function preserveEmailColors(html: string): string {
         : `${nextAttrs} class="email-action"`;
     }
     const label = /gmail-screen/i.test(inner) ? inner :
-      `<span class="gmail-screen" style="display:block"><span class="gmail-difference" style="display:block;color:#ffffff;-webkit-text-fill-color:#ffffff">${inner}</span></span>`;
+      `<span class="gmail-screen" style="display:block;background:#000000;mix-blend-mode:screen"><span class="gmail-difference" style="display:block;background:#000000;mix-blend-mode:difference;color:#ffffff;-webkit-text-fill-color:#ffffff">${inner}</span></span>`;
     return `<a${nextAttrs}>${label}</a>`;
   });
   html = html.replace(/style="([^"]*)"/gi, (_attribute, styles: string) => {
@@ -110,7 +110,9 @@ export function preserveEmailColors(html: string): string {
       }
       if (!/-webkit-text-fill-color\s*:/i.test(styles)) protectedStyles += `;-webkit-text-fill-color:${readable}`;
     }
-    if (background && !/background-image\s*:/i.test(styles)) {
+    // Blend layers must invert together with Gmail's text. Freezing their black
+    // backgrounds with a gradient defeats the screen/difference correction.
+    if (background && !/background-image\s*:|mix-blend-mode\s*:/i.test(styles)) {
       protectedStyles += `;background-image:linear-gradient(${background},${background})`;
     }
     return `style="${protectedStyles}"`;
