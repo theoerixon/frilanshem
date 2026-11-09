@@ -170,7 +170,7 @@ const Hero = ({ onRequestFreelancer, onFreelancerSignup }: HeroProps) => {
           >
             <motion.button 
               onClick={onRequestFreelancer}
-              className="group relative cta-border-beam inline-flex items-center justify-center h-14 px-8 text-base font-bold tracking-tight bg-white text-black rounded-full transition-all duration-200 shadow-[0_0_30px_rgba(255,255,255,0.1)]"
+              className="group relative inline-flex items-center justify-center h-14 px-8 text-base font-bold tracking-tight bg-white text-black rounded-full transition-all duration-200 shadow-[0_0_30px_rgba(255,255,255,0.1)]"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.97 }}
               transition={{ type: "spring", stiffness: 400, damping: 20 }}
