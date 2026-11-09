@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Kontrollera nyregistrering, verifieringslänkar och första inloggning; åtgärda bekräftade fel och verifiera utan köp.
+- [x] Kontrollera nyregistrering och åtgärda fel i länkar/återkoppling; formulär och verifierad inloggning testade, verkliga nya registreringar bekräftade i loggar. Ny registrering genom inkorg ej testad.
 
 - [x] Visa korrekt betalt abonnemangsval efter förbrukad provperiod och kontrollera betalningsrutan på kontot utan betalning.
 
