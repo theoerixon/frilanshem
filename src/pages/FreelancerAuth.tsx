@@ -12,6 +12,9 @@ import SEO from "@/components/SEO";
 import PlanSelectionStep from "@/components/auth/PlanSelectionStep";
 import logo from "@/assets/logo.png";
 import { hasAuthLinkError } from "@/lib/authLinkError";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const loginSchema = z.object({
   email: z.string().trim().email("Ogiltig e-postadress"),
@@ -46,6 +49,7 @@ const resetPasswordSchema = z.object({
 type ViewMode = "login" | "signup" | "forgot-password" | "reset-code" | "reset-success" | "email-verification" | "plan-selection" | "subscription-success";
 
 const FreelancerAuth = () => {
+  const isMobile = useIsMobile();
   const [searchParams] = useSearchParams();
   const subscriptionSuccess = searchParams.get("subscription_success") === "true";
   const subscriptionPlan = searchParams.get("plan");
@@ -86,6 +90,18 @@ const FreelancerAuth = () => {
     confirmPassword: "",
   });
   const [acceptedTerms, setAcceptedTerms] = useState(false);
+
+  useEffect(() => {
+    const firstError = Object.keys(errors)[0];
+    if (!firstError) return;
+    const field = document.getElementById(firstError);
+    field?.focus({ preventScroll: true });
+    field?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, [errors]);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [viewMode]);
 
   const { user, signIn, signUp, loading } = useAuth();
   const navigate = useNavigate();
@@ -544,17 +560,18 @@ const FreelancerAuth = () => {
             {viewMode === "email-verification" && (
               <div className="space-y-5 text-center">
                 <Mail className="w-12 h-12 mx-auto text-foreground" />
-                <p className="text-muted-foreground">{emailLinkType === "recovery" ? "Återställ lösenordet med den säkra länken i mejlet." : "Verifieringen görs med en säker länk i din inkorg."}</p>
-                <button type="button" onClick={handleResendCode} disabled={isResending || resendCooldown > 0} className="w-full h-12 rounded-full bg-primary text-primary-foreground font-semibold disabled:opacity-50">
+                <p className="break-words text-foreground">{formData.email}</p>
+                <Button type="button" onClick={handleResendCode} disabled={isResending || resendCooldown > 0} className="w-full h-12 rounded-full font-semibold">
+                  {isResending && <Loader2 className="h-4 w-4 animate-spin" />}
                   {resendCooldown > 0 ? `Ny länk om ${resendCooldown}s` : emailLinkType === "recovery" ? "Skicka ny återställningslänk" : "Skicka ny verifieringslänk"}
-                </button>
-                <button type="button" onClick={() => setViewMode("login")} className="text-sm text-muted-foreground">Tillbaka till inloggning</button>
+                </Button>
+                <Button type="button" variant="ghost" onClick={() => setViewMode("login")} className="min-h-11 text-muted-foreground">Tillbaka till inloggning</Button>
               </div>
             )}
 
             {/* Login/Signup/Forgot Password Forms */}
             {(viewMode === "login" || viewMode === "signup" || viewMode === "forgot-password") && (
-              <motion.div layout transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}>
+              <motion.div layout={!isMobile} transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}>
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={viewMode}
@@ -564,7 +581,7 @@ const FreelancerAuth = () => {
                   transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                 >
                 {/* Form */}
-                <form onSubmit={handleSubmit} className="space-y-3 md:space-y-4">
+                <form onSubmit={handleSubmit} noValidate className="space-y-3 md:space-y-4">
                   {viewMode === "signup" && (
                     <div>
                       <label htmlFor="fullName" className="block text-sm font-medium mb-1.5 md:mb-2">
@@ -574,6 +591,9 @@ const FreelancerAuth = () => {
                         id="fullName"
                         name="name"
                         autoComplete="name"
+                        enterKeyHint="next"
+                        aria-invalid={!!errors.fullName}
+                        aria-describedby={errors.fullName ? "fullName-error" : undefined}
                         type="text"
                         value={formData.fullName}
                         onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
@@ -581,7 +601,7 @@ const FreelancerAuth = () => {
                         placeholder="Ditt namn"
                       />
                       {errors.fullName && (
-                        <p className="text-sm text-destructive mt-1">{errors.fullName}</p>
+                        <p id="fullName-error" role="alert" className="text-sm text-destructive mt-1">{errors.fullName}</p>
                       )}
                     </div>
                   )}
@@ -594,6 +614,12 @@ const FreelancerAuth = () => {
                       id="email"
                       name="email"
                       autoComplete="email"
+                      autoCapitalize="none"
+                      spellCheck={false}
+                      inputMode="email"
+                      enterKeyHint={viewMode === "forgot-password" ? "send" : "next"}
+                      aria-invalid={!!errors.email}
+                      aria-describedby={errors.email ? "email-error" : undefined}
                       type="email"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -601,7 +627,7 @@ const FreelancerAuth = () => {
                       placeholder="din@email.se"
                     />
                     {errors.email && (
-                      <p className="text-sm text-destructive mt-1">{errors.email}</p>
+                      <p id="email-error" role="alert" className="text-sm text-destructive mt-1">{errors.email}</p>
                     )}
                   </div>
 
@@ -615,23 +641,26 @@ const FreelancerAuth = () => {
                            id="password"
                            name="password"
                            autoComplete={viewMode === "signup" ? "new-password" : "current-password"}
+                           enterKeyHint={viewMode === "signup" ? "next" : "go"}
+                           aria-invalid={!!errors.password}
+                           aria-describedby={errors.password ? "password-error" : undefined}
                            type={showPassword ? "text" : "password"}
                            value={formData.password}
                            onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                            className="w-full h-11 md:h-12 px-4 pr-12 rounded-lg border border-input bg-background text-white focus:outline-none focus:ring-2 focus:ring-ring"
                            placeholder="••••••••"
                          />
-                        <button
+                        <Button variant="ghost" size="icon"
                           type="button"
                           onClick={() => setShowPassword(!showPassword)}
                           aria-label={showPassword ? "Dölj lösenord" : "Visa lösenord"}
-                          className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                          className="absolute right-0 top-0 h-12 w-12 text-muted-foreground hover:text-foreground"
                         >
                           {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-                        </button>
+                        </Button>
                       </div>
                       {errors.password && (
-                        <p className="text-sm text-destructive mt-1">{errors.password}</p>
+                        <p id="password-error" role="alert" className="text-sm text-destructive mt-1">{errors.password}</p>
                       )}
                     </div>
                   )}
@@ -645,6 +674,9 @@ const FreelancerAuth = () => {
                         id="confirmPassword"
                         name="confirm-password"
                         autoComplete="new-password"
+                        enterKeyHint="done"
+                        aria-invalid={!!errors.confirmPassword}
+                        aria-describedby={errors.confirmPassword ? "confirmPassword-error" : undefined}
                         type="password"
                         value={formData.confirmPassword}
                         onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
@@ -652,34 +684,21 @@ const FreelancerAuth = () => {
                         placeholder="••••••••"
                       />
                       {errors.confirmPassword && (
-                        <p className="text-sm text-destructive mt-1">{errors.confirmPassword}</p>
+                        <p id="confirmPassword-error" role="alert" className="text-sm text-destructive mt-1">{errors.confirmPassword}</p>
                       )}
                     </div>
                   )}
 
                   {viewMode === "signup" && (
                     <div>
-                      <button
-                        type="button"
-                        onClick={() => setAcceptedTerms(!acceptedTerms)}
-                        aria-pressed={acceptedTerms}
-                        className={`w-full flex items-start gap-2.5 text-left rounded-xl md:rounded-2xl border px-3 py-2.5 md:p-4 transition-all duration-200 ${
-                          acceptedTerms
-                            ? "border-white/25 bg-white/[0.06] shadow-[0_8px_30px_rgba(0,0,0,0.35)]"
-                            : "border-white/10 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.04]"
-                        }`}
-                      >
-                        <span
-                          className={`mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-md border transition-all duration-200 ${
-                            acceptedTerms
-                              ? "border-white bg-white"
-                              : "border-white/30 bg-transparent"
-                          }`}
-                        >
-                          {acceptedTerms && <Check className="h-3.5 w-3.5 text-black" strokeWidth={3} />}
-                        </span>
-                        <span className="text-xs leading-relaxed text-white/80 md:text-sm">
+                      <div className="flex items-start gap-1 rounded-lg border border-border bg-card px-2 py-2">
+                        <label htmlFor="acceptedTerms" className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center">
+                          <Checkbox id="acceptedTerms" checked={acceptedTerms} onCheckedChange={(checked) => setAcceptedTerms(checked === true)} className="h-5 w-5" aria-label="Godkänn användarvillkor och integritetspolicy" />
+                        </label>
+                        <div className="py-2 text-sm leading-relaxed text-foreground">
+                        <label htmlFor="acceptedTerms" className="cursor-pointer">
                           Jag godkänner Frilanshems{" "}
+                        </label>
                           <Link
                             to="/villkor"
                             target="_blank"
@@ -698,24 +717,24 @@ const FreelancerAuth = () => {
                             integritetspolicy
                           </Link>
                           .
-                        </span>
-                      </button>
+                        </div>
+                      </div>
                       {errors.acceptedTerms && (
                         <p className="text-sm text-destructive mt-2">{errors.acceptedTerms}</p>
                       )}
                     </div>
                   )}
 
-                  <button
+                  <Button
                     type="submit"
                     disabled={isSubmitting || (viewMode === "signup" && !acceptedTerms)}
-                    className="w-full h-11 md:h-12 bg-white text-black rounded-full font-medium hover:bg-white/95 transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(255,255,255,0.15)]"
+                    className="w-full h-12 rounded-full font-medium disabled:cursor-not-allowed"
                   >
                     {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
                     {viewMode === "login" && "Logga in"}
                     {viewMode === "signup" && "Skapa konto"}
                     {viewMode === "forgot-password" && "Skicka återställningslänk"}
-                  </button>
+                  </Button>
                 </form>
 
                 {/* Toggle and forgot password */}
