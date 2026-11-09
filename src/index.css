@@ -554,6 +554,40 @@ select:focus-visible {
 @keyframes card-beam-spin { to { --beam-angle: 360deg; } }
 @media (prefers-reduced-motion: reduce) { .card-beam { animation: none; box-shadow: none; } }
 
+/* Step cards: a silver highlight restricted to the edge, never over the copy.
+   Animate the gradient angle rather than transforming mobile card layers. */
+.step-border-beam {
+  --step-beam-track: hsl(var(--foreground) / 0.06);
+  --step-beam-tail: hsl(var(--foreground) / 0.25);
+  --step-beam-light: hsl(var(--foreground) / 0.9);
+  --step-beam-halo: hsl(var(--foreground) / 0.05);
+}
+.step-border-beam::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 2px;
+  pointer-events: none;
+  background: conic-gradient(from var(--beam-angle),
+    var(--step-beam-track) 0deg 275deg,
+    var(--step-beam-tail) 315deg,
+    var(--step-beam-light) 345deg,
+    var(--step-beam-track) 360deg);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: card-beam-spin 9s linear infinite;
+  box-shadow: 0 0 18px var(--step-beam-halo);
+}
+#hur-det-fungerar .group:nth-child(2) .step-border-beam::before { animation-delay: -2.25s; }
+#hur-det-fungerar .group:nth-child(3) .step-border-beam::before { animation-delay: -4.5s; }
+#hur-det-fungerar .group:nth-child(4) .step-border-beam::before { animation-delay: -6.75s; }
+@media (prefers-reduced-motion: reduce) {
+  .step-border-beam::before { animation: none; box-shadow: none; }
+}
+
 /* Only the border beam animates on plan cards; no diagonal gloss sweep. */
 .metal-silver::before, .metal-dark::before, .metal-gold::before,
 .plan-cards-gloss .subscription-plan-card .metal-silver::before,

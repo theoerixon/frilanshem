@@ -111,8 +111,8 @@ interface StepCardProps {
 
 // Mobile WebKit keeps stale composited snapshots of transformed/infinitely
 // animated elements while scrolling, which shows up as cards appearing twice.
-// On touch/small screens we therefore avoid transforms and looping animations
-// entirely and reveal cards with a plain opacity transition instead.
+// On touch/small screens we avoid transformed looping layers and reveal cards
+// with opacity; the border beam only paints a narrow, masked edge.
 const isMobileViewport = () =>
   typeof window !== "undefined" &&
   (window.matchMedia("(max-width: 1023px)").matches ||
@@ -143,7 +143,7 @@ const StepCard = ({ step, index, isActive, isCurrent, isHovered, onHoverStart, o
 
   const highlighted = isActive || isCurrent;
 
-  const cardClassName = `relative h-full flex flex-col bg-card/80 rounded-2xl p-6 md:p-8 border cursor-pointer transition-[border-color,box-shadow,opacity] duration-500 ${
+  const cardClassName = `step-border-beam relative h-full flex flex-col bg-card/80 rounded-2xl p-6 md:p-8 border cursor-pointer transition-[border-color,box-shadow,opacity] duration-500 ${
     highlighted
       ? "border-border shadow-[0_0_40px_rgba(255,255,255,0.04)]"
       : isHovered
