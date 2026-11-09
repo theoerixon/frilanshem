@@ -686,23 +686,11 @@ const FreelancerAuth = () => {
                       >
                         <Checkbox id="acceptedTerms" checked={acceptedTerms} onCheckedChange={(checked) => setAcceptedTerms(checked === true)} className="consent-check mt-[1px] h-5 w-5 shrink-0 rounded-[0.45rem] focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-0" aria-label="Godkänn användarvillkor och integritetspolicy" />
                         <p className="text-sm leading-[1.4] text-foreground">
-                          <label htmlFor="acceptedTerms" className="cursor-pointer font-medium">Jag godkänner villkoren</label>
+                          <label htmlFor="acceptedTerms" className="cursor-pointer font-medium">Jag godkänner</label>
                           {" "}
-                          <Link
-                            to="/villkor"
-                            target="_blank"
-                            className="consent-link"
-                          >
-                            användarvillkor
-                          </Link>
-                          {" "}
-                          <Link
-                            to="/integritetspolicy"
-                            target="_blank"
-                            className="consent-link"
-                          >
-                            integritetspolicy
-                          </Link>
+                          <Link to="/villkor" target="_blank" className="consent-link">användarvillkor</Link>
+                          {" "}och{" "}
+                          <Link to="/integritetspolicy" target="_blank" className="consent-link">integritetspolicy</Link>
                         </p>
                       </div>
                       {errors.acceptedTerms && (

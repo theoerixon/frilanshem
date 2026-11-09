@@ -692,8 +692,8 @@ select:focus-visible {
   align-items: center;
   min-height: 1.2rem;
   vertical-align: -0.25rem;
-  border: 1px solid hsl(var(--foreground) / 0.18);
-  background-color: hsl(var(--background) / 0.55);
+  border: 1px solid hsl(var(--foreground) / 0.28);
+  background-color: hsl(var(--background) / 0.7);
   border-radius: 9999px;
   padding: 0 0.45rem;
   font-size: 0.68rem;
