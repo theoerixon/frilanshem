@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Kontrollera betalsätt, åtgärda felaktig betalningsbekräftelse och säkerställ atomiska uppdragsgränser 3/5/obegränsat.
+- [x] Kontrollera betalsätt och åtgärda falsk betalningsbekräftelse; kort/Klarna laddar i riktiga kassan, obetalt konto visar inte lyckad betalning. Atomiska uppdragsgränser 3/5/obegränsat samt en aktiv åt gången testade isolerat; fyra betalningsfunktioner driftsatta.
 - [ ] Verifiera verkliga köp med Apple Pay, Google Pay, Klarna och kort samt tillgång efter betalning; kräver betalningsgodkännande och kompatibla enheter.
 
 - [x] Optimera mobilregistrering: större tryckytor, separata villkorslänkar, felfokus och tydlig mejladress vid verifiering; mobilkontroll i tre storlekar med simulerat registreringssvar. Verklig inkorg och telefonens tangentbord ej testade.
