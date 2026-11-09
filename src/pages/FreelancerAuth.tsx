@@ -679,32 +679,30 @@ const FreelancerAuth = () => {
 
                   {viewMode === "signup" && (
                     <div>
-                      <div className={`grid grid-cols-[2.75rem_minmax(0,1fr)] items-center rounded-lg border pl-1 pr-3 py-1 transition-colors ${acceptedTerms ? "border-foreground/40 bg-secondary" : "border-border bg-card"}`}>
-                        <label htmlFor="acceptedTerms" className="flex min-h-11 cursor-pointer items-center justify-center">
-                          <Checkbox id="acceptedTerms" checked={acceptedTerms} onCheckedChange={(checked) => setAcceptedTerms(checked === true)} className="h-5 w-5 rounded" aria-label="Godkänn användarvillkor och integritetspolicy" />
+                      <div
+                        data-checked={acceptedTerms}
+                        data-invalid={!!errors.acceptedTerms}
+                        className="consent-card px-3 py-1"
+                      >
+                        <label htmlFor="acceptedTerms" className="flex min-h-10 cursor-pointer items-center gap-3">
+                          <Checkbox id="acceptedTerms" checked={acceptedTerms} onCheckedChange={(checked) => setAcceptedTerms(checked === true)} className="consent-check h-5 w-5 shrink-0 rounded-[0.45rem] focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-0" aria-label="Godkänn användarvillkor och integritetspolicy" />
+                          <span className="text-sm font-medium leading-snug text-foreground">Jag godkänner villkoren</span>
                         </label>
-                        <div className="min-w-0">
-                          <label htmlFor="acceptedTerms" className="flex min-h-6 cursor-pointer items-center text-sm font-medium leading-snug text-foreground">
-                            Jag godkänner villkoren
-                          </label>
-                        <div className="flex flex-wrap items-center gap-x-3 text-xs text-muted-foreground">
+                        <div className="flex flex-wrap items-center gap-2 pb-0.5 pl-8">
                           <Link
                             to="/villkor"
                             target="_blank"
-                            onClick={(e) => e.stopPropagation()}
-                            className="inline-flex min-h-8 items-center underline underline-offset-4 hover:text-foreground"
+                            className="consent-link inline-flex items-center"
                           >
                             användarvillkor
                           </Link>
                           <Link
                             to="/integritetspolicy"
                             target="_blank"
-                            onClick={(e) => e.stopPropagation()}
-                            className="inline-flex min-h-8 items-center underline underline-offset-4 hover:text-foreground"
+                            className="consent-link inline-flex items-center"
                           >
                             integritetspolicy
                           </Link>
-                        </div>
                         </div>
                       </div>
                       {errors.acceptedTerms && (

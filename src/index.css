@@ -627,3 +627,82 @@ select:focus-visible {
   display: none !important;
   animation: none !important;
 }
+
+/* Consent card: premium hairline surface for the terms acknowledgement */
+.consent-card {
+  position: relative;
+  border-radius: 0.875rem;
+  background: linear-gradient(180deg,
+    hsl(var(--card) / 0.95) 0%,
+    hsl(var(--secondary) / 0.55) 100%);
+  transition: box-shadow 300ms ease;
+}
+.consent-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(160deg,
+    hsl(var(--foreground) / 0.28) 0%,
+    hsl(var(--foreground) / 0.06) 42%,
+    hsl(var(--foreground) / 0.14) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  transition: background 300ms ease;
+}
+.consent-card::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(180deg, hsl(var(--foreground) / 0.05), hsl(var(--foreground) / 0) 45%);
+}
+.consent-card[data-checked="true"] {
+  box-shadow: 0 10px 30px -18px hsl(var(--foreground) / 0.45);
+}
+.consent-card[data-checked="true"]::before {
+  background: linear-gradient(160deg,
+    hsl(var(--foreground) / 0.6) 0%,
+    hsl(var(--foreground) / 0.16) 45%,
+    hsl(var(--foreground) / 0.34) 100%);
+}
+.consent-card[data-invalid="true"]::before {
+  background: linear-gradient(160deg,
+    hsl(var(--destructive) / 0.7) 0%,
+    hsl(var(--destructive) / 0.25) 100%);
+}
+.consent-check {
+  border-color: hsl(var(--foreground) / 0.65);
+  background-color: hsl(var(--background) / 0.9);
+  transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+.consent-check[data-state="checked"] {
+  background-color: hsl(var(--foreground));
+  border-color: hsl(var(--foreground));
+  color: hsl(var(--background));
+  box-shadow: 0 0 16px hsl(var(--foreground) / 0.35);
+}
+.consent-link {
+  min-height: 1.6rem;
+  border: 1px solid hsl(var(--foreground) / 0.18);
+  background-color: hsl(var(--background) / 0.55);
+  border-radius: 9999px;
+  padding: 0 0.625rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.01em;
+  color: hsl(var(--foreground) / 0.88);
+  transition: border-color 200ms ease, color 200ms ease, background-color 200ms ease;
+}
+.consent-link:hover {
+  border-color: hsl(var(--foreground) / 0.45);
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--background) / 0.85);
+}
+@media (prefers-reduced-motion: reduce) {
+  .consent-card, .consent-card::before, .consent-check, .consent-link { transition: none; }
+}
