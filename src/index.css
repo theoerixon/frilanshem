@@ -598,9 +598,9 @@ select:focus-visible {
 .cta-border-beam::before {
   content: "";
   position: absolute;
-  inset: -2px;
+  inset: -3px;
   border-radius: inherit;
-  padding: 2px;
+  padding: 2.5px;
   pointer-events: none;
   background: conic-gradient(from var(--beam-angle),
     var(--cta-beam-track) 0deg 265deg,
@@ -616,16 +616,16 @@ select:focus-visible {
 .cta-beam-glow::before {
   content: "";
   position: absolute;
-  inset: -9px;
+  inset: -10px;
   border-radius: 9999px;
   z-index: -1;
   pointer-events: none;
   background: conic-gradient(from var(--beam-angle),
     transparent 0deg 265deg,
-    hsl(var(--foreground) / 0.26) 315deg,
-    hsl(var(--foreground) / 0.46) 348deg,
+    hsl(var(--foreground) / 0.34) 315deg,
+    hsl(var(--foreground) / 0.6) 348deg,
     transparent 360deg);
-  filter: blur(12px);
+  filter: blur(13px);
   animation: card-beam-spin 5.5s linear infinite;
 }
 @media (prefers-reduced-motion: reduce) {
