@@ -677,7 +677,7 @@ select:focus-visible {
     hsl(var(--destructive) / 0.25) 100%);
 }
 .consent-check {
-  border-color: hsl(var(--foreground) / 0.55);
+  border-color: hsl(var(--foreground) / 0.65);
   background-color: hsl(var(--background) / 0.9);
   transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
 }
@@ -688,7 +688,7 @@ select:focus-visible {
   box-shadow: 0 0 16px hsl(var(--foreground) / 0.35);
 }
 .consent-link {
-  min-height: 1.75rem;
+  min-height: 1.6rem;
   border: 1px solid hsl(var(--foreground) / 0.18);
   background-color: hsl(var(--background) / 0.55);
   border-radius: 9999px;
