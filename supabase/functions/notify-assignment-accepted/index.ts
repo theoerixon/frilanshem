@@ -2,8 +2,8 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.2";
 import { getAuthUser, isInternalRequest, unauthorized, forbidden } from "../_shared/auth.ts";
 import { premiumEmail } from "../_shared/premium-email.ts";
-
-const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
+import { EmailAPIError, sendLovableEmail } from "npm:@lovable.dev/email-js@0.4.0";
+import { assignmentContacts } from "../_shared/assignment-contacts.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -50,29 +50,22 @@ const assignmentCard = (title: string, description: string) => `
     <p style="margin:0;color:#a0a0a0;font-size:14px;line-height:1.6;white-space:pre-wrap;">${escapeHtml(description)}</p>
   </div>`;
 
-async function sendMail(to: string, subject: string, html: string) {
-  if (!RESEND_API_KEY) {
-    console.error("RESEND_API_KEY not configured");
+async function sendMail(to: string, subject: string, html: string, text: string, eventId: string, party: string) {
+  try {
+    const apiKey = Deno.env.get("LOVABLE_API_KEY");
+    if (!apiKey) throw new Error("Email unavailable");
+    await sendLovableEmail({
+      from: "Frilanshem <noreply@frilanshem.se>", to,
+      sender_domain: "notify.frilanshem.se", subject, html, text,
+      purpose: "transactional", label: `assignment-accepted-${party}`,
+      idempotency_key: `assignment-accepted-${eventId}-${party}`,
+    }, { apiKey, sendUrl: Deno.env.get("LOVABLE_SEND_URL") });
+    return { ok: true };
+  } catch (error) {
+    if (error instanceof EmailAPIError && error.code === "recipient_suppressed") return { ok: false };
+    console.error("Acceptance email failed:", error instanceof Error ? error.message : "Unknown error");
     return { ok: false };
   }
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${RESEND_API_KEY}`,
-    },
-    body: JSON.stringify({
-      from: "Frilanshem <noreply@frilanshem.se>",
-      to: [to],
-      subject,
-      html,
-    }),
-  });
-  if (!res.ok) {
-    console.error("Resend error:", await res.text());
-    return { ok: false };
-  }
-  return { ok: true };
 }
 
 const handler = async (req: Request): Promise<Response> => {
@@ -99,7 +92,7 @@ const handler = async (req: Request): Promise<Response> => {
 
     const { data: assignment, error: aErr } = await supabase
       .from("assignments")
-      .select("id, title, description, company_name, contact_email, contact_phone, assigned_freelancer_id")
+      .select("id, title, description, company_name, contact_person, contact_email, contact_phone, assigned_freelancer_id, status, accepted_at")
       .eq("id", assignmentId)
       .single();
 
@@ -110,7 +103,7 @@ const handler = async (req: Request): Promise<Response> => {
       });
     }
 
-    if (!assignment.assigned_freelancer_id) {
+    if (!assignment.assigned_freelancer_id || assignment.status !== "accepted") {
       return new Response(JSON.stringify({ error: "Assignment not accepted yet" }), {
         status: 400,
         headers: { "Content-Type": "application/json", ...corsHeaders },
@@ -118,10 +111,11 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     if (!internal) {
+      if (!authUser) return unauthorized(corsHeaders);
       const { data: callerProfile } = await supabase
         .from("freelancer_profiles")
         .select("id")
-        .eq("user_id", authUser!.id)
+        .eq("user_id", authUser.id)
         .maybeSingle();
 
       if (!callerProfile || callerProfile.id !== assignment.assigned_freelancer_id) {
@@ -164,9 +158,10 @@ const handler = async (req: Request): Promise<Response> => {
       }
     }
 
-    const customerName = assignment.company_name || "Uppdragsgivare";
-    const customerEmail = assignment.contact_email;
-    const customerPhone = assignment.contact_phone || null;
+    const contacts = assignmentContacts(assignment, freelancer);
+    const customerName = contacts.customer.name || "Uppdragsgivare";
+    const customerEmail = contacts.customer.email;
+    const customerPhone = contacts.customer.phone;
     const title = assignment.title || "Uppdrag";
     const description = assignment.description || "";
 
@@ -177,7 +172,7 @@ const handler = async (req: Request): Promise<Response> => {
       <p style="color:#a0a0a0;font-size:15px;line-height:1.7;margin:0 0 24px;">
         Hej <strong style="color:#fff;">${escapeHtml(customerName)}</strong>, vi har goda nyheter — <strong style="color:#fff;">${escapeHtml(freelancer.full_name)}</strong> har accepterat ditt uppdrag och är redo att sätta igång.
       </p>
-      ${contactCard("Din frilansare", freelancer.full_name, freelancer.email, freelancer.phone)}
+      ${contactCard("Din frilansare", contacts.freelancer.name, contacts.freelancer.email, contacts.freelancer.phone)}
       ${(freelancer.bio && String(freelancer.bio).trim()) || cvLink ? presentationCard(freelancer.full_name, String(freelancer.bio ?? "").trim(), cvLink, cvLabel) : ""}
       ${assignmentCard(title, description)}
       <div style="background:#0f1a12;border:1px solid #1f3a26;border-radius:10px;padding:14px 18px;margin-bottom:24px;">
@@ -193,7 +188,7 @@ const handler = async (req: Request): Promise<Response> => {
       "✓ Du har accepterat uppdraget",
       `
       <p style="color:#a0a0a0;font-size:15px;line-height:1.7;margin:0 0 24px;">
-        Hej <strong style="color:#fff;">${escapeHtml(freelancer.full_name)}</strong>, ett bindande avtal har nu uppstått. Här är uppdragsgivarens kontaktuppgifter — ta gärna kontakt så snart som möjligt.
+        Hej <strong style="color:#fff;">${escapeHtml(freelancer.full_name)}</strong>, du har accepterat uppdraget. Här är uppdragsgivarens kontaktuppgifter — ta gärna kontakt så snart som möjligt.
       </p>
       ${contactCard("Uppdragsgivarens kontaktuppgifter", customerName, customerEmail, customerPhone)}
       ${assignmentCard(title, description)}
@@ -205,14 +200,15 @@ const handler = async (req: Request): Promise<Response> => {
       </div>`
     );
 
+    const eventId = `${assignment.id}-${assignment.assigned_freelancer_id}-${assignment.accepted_at || "accepted"}`;
     const [customerRes, freelancerRes] = await Promise.all([
-      customerEmail ? sendMail(customerEmail, `Din frilansare är matchad – ${title}`, customerHtml) : Promise.resolve({ ok: false }),
-      freelancer.email ? sendMail(freelancer.email, `Kontaktuppgifter för "${title}"`, freelancerHtml) : Promise.resolve({ ok: false }),
+      customerEmail ? sendMail(customerEmail, `Din frilansare är matchad – ${title}`, customerHtml, `Din frilansare har accepterat ${title}. ${contacts.freelancer.name}: ${contacts.freelancer.email}${contacts.freelancer.phone ? `, ${contacts.freelancer.phone}` : ""}. Kontakta varandra för att gå vidare med uppdraget.`, eventId, "customer") : Promise.resolve({ ok: false }),
+      freelancer.email ? sendMail(freelancer.email, `Kontaktuppgifter för "${title}"`, freelancerHtml, `Du har accepterat ${title}. Uppdragsgivare: ${customerName}, ${customerEmail}${customerPhone ? `, ${customerPhone}` : ""}. Kontakta uppdragsgivaren för att gå vidare.`, eventId, "freelancer") : Promise.resolve({ ok: false }),
     ]);
 
     return new Response(
       JSON.stringify({
-        success: true,
+        success: customerRes.ok && freelancerRes.ok,
         customerEmailSent: customerRes.ok,
         freelancerEmailSent: freelancerRes.ok,
       }),
