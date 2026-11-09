@@ -581,7 +581,7 @@ const FreelancerAuth = () => {
                   transition={{ duration: isMobile ? 0.18 : 0.5, ease: [0.22, 1, 0.36, 1] }}
                 >
                 {/* Form */}
-                <form onSubmit={handleSubmit} noValidate className="space-y-3 md:space-y-4">
+                <form onSubmit={handleSubmit} noValidate className="space-y-4 md:space-y-5">
                   {viewMode === "signup" && (
                     <div>
                       <label htmlFor="fullName" className="block text-sm font-medium mb-1.5 md:mb-2">
@@ -597,7 +597,7 @@ const FreelancerAuth = () => {
                         type="text"
                         value={formData.fullName}
                         onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                        className="w-full h-12 px-4 text-base rounded-lg border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                        className="w-full h-12 px-4 text-base rounded-lg border border-border bg-card text-foreground placeholder:text-muted-foreground/60 transition-colors focus:border-foreground/50 focus:outline-none focus:ring-2 focus:ring-ring/20 aria-[invalid=true]:border-destructive"
                         placeholder="Ditt namn"
                       />
                       {errors.fullName && (
@@ -623,7 +623,7 @@ const FreelancerAuth = () => {
                       type="email"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full h-12 px-4 text-base rounded-lg border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                      className="w-full h-12 px-4 text-base rounded-lg border border-border bg-card text-foreground placeholder:text-muted-foreground/60 transition-colors focus:border-foreground/50 focus:outline-none focus:ring-2 focus:ring-ring/20 aria-[invalid=true]:border-destructive"
                       placeholder="din@email.se"
                     />
                     {errors.email && (
@@ -647,8 +647,8 @@ const FreelancerAuth = () => {
                            type={showPassword ? "text" : "password"}
                            value={formData.password}
                            onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                           className="w-full h-12 px-4 pr-12 text-base rounded-lg border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
-                           placeholder="••••••••"
+                           className="w-full h-12 px-4 pr-12 text-base rounded-lg border border-border bg-card text-foreground placeholder:text-muted-foreground/60 transition-colors focus:border-foreground/50 focus:outline-none focus:ring-2 focus:ring-ring/20 aria-[invalid=true]:border-destructive"
+                           placeholder={viewMode === "signup" ? "Minst 6 tecken" : "Ditt lösenord"}
                          />
                         <Button variant="ghost" size="icon"
                           type="button"
@@ -677,11 +677,11 @@ const FreelancerAuth = () => {
                         enterKeyHint="done"
                         aria-invalid={!!errors.confirmPassword}
                         aria-describedby={errors.confirmPassword ? "confirmPassword-error" : undefined}
-                        type="password"
+                        type={showPassword ? "text" : "password"}
                         value={formData.confirmPassword}
                         onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
-                        className="w-full h-12 px-4 text-base rounded-lg border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
-                        placeholder="••••••••"
+                        className="w-full h-12 px-4 text-base rounded-lg border border-border bg-card text-foreground placeholder:text-muted-foreground/60 transition-colors focus:border-foreground/50 focus:outline-none focus:ring-2 focus:ring-ring/20 aria-[invalid=true]:border-destructive"
+                        placeholder="Upprepa lösenordet"
                       />
                       {errors.confirmPassword && (
                         <p id="confirmPassword-error" role="alert" className="text-sm text-destructive mt-1">{errors.confirmPassword}</p>
@@ -691,32 +691,30 @@ const FreelancerAuth = () => {
 
                   {viewMode === "signup" && (
                     <div>
-                      <div className="flex items-start gap-1 rounded-lg border border-border bg-card px-2 py-2">
-                        <label htmlFor="acceptedTerms" className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center">
-                          <Checkbox id="acceptedTerms" checked={acceptedTerms} onCheckedChange={(checked) => setAcceptedTerms(checked === true)} className="h-5 w-5" aria-label="Godkänn användarvillkor och integritetspolicy" />
-                        </label>
-                        <div className="py-2 text-sm leading-relaxed text-foreground">
-                        <label htmlFor="acceptedTerms" className="cursor-pointer">
-                          Jag godkänner Frilanshems{" "}
-                        </label>
+                      <div className={`rounded-lg border px-4 py-3 transition-colors ${acceptedTerms ? "border-foreground/40 bg-secondary" : "border-border bg-card"}`}>
+                        <div className="flex items-center gap-3">
+                          <Checkbox id="acceptedTerms" checked={acceptedTerms} onCheckedChange={(checked) => setAcceptedTerms(checked === true)} className="h-6 w-6 rounded-md" aria-label="Godkänn användarvillkor och integritetspolicy" />
+                          <label htmlFor="acceptedTerms" className="flex min-h-11 flex-1 cursor-pointer items-center text-sm font-medium leading-snug text-foreground">
+                            Jag godkänner villkoren
+                          </label>
+                        </div>
+                        <div className="ml-9 flex flex-wrap items-center gap-x-3 text-xs text-muted-foreground">
                           <Link
                             to="/villkor"
                             target="_blank"
                             onClick={(e) => e.stopPropagation()}
-                            className="inline-block min-h-8 text-foreground underline underline-offset-4 hover:text-foreground/80"
+                            className="inline-flex min-h-8 items-center underline underline-offset-4 hover:text-foreground"
                           >
                             användarvillkor
-                          </Link>{" "}
-                          och{" "}
+                          </Link>
                           <Link
                             to="/integritetspolicy"
                             target="_blank"
                             onClick={(e) => e.stopPropagation()}
-                            className="inline-block min-h-8 text-foreground underline underline-offset-4 hover:text-foreground/80"
+                            className="inline-flex min-h-8 items-center underline underline-offset-4 hover:text-foreground"
                           >
                             integritetspolicy
                           </Link>
-                          .
                         </div>
                       </div>
                       {errors.acceptedTerms && (
@@ -741,7 +739,7 @@ const FreelancerAuth = () => {
                 <div className="mt-4 md:mt-6 text-center space-y-2 md:space-y-3">
                   {viewMode === "login" && (
                     <>
-                      <button
+                      <Button variant="link"
                         type="button"
                         onClick={() => {
                           setViewMode("forgot-password");
@@ -750,7 +748,7 @@ const FreelancerAuth = () => {
                         className="text-muted-foreground hover:text-foreground transition-colors text-sm"
                       >
                         Glömt lösenord?
-                      </button>
+                      </Button>
                       <p className="text-muted-foreground">
                         Inget konto?
                         <button
@@ -783,16 +781,16 @@ const FreelancerAuth = () => {
                   {viewMode === "signup" && (
                     <p className="text-muted-foreground">
                       Har du redan ett konto?
-                      <button
+                      <Button variant="link"
                         type="button"
                         onClick={() => {
                           setViewMode("login");
                           resetForm();
                         }}
-                        className="ml-2 text-foreground font-medium hover:underline"
+                        className="ml-1 min-h-11 px-2 text-foreground font-medium"
                       >
                         Logga in
-                      </button>
+                      </Button>
                     </p>
                   )}
                 </div>
