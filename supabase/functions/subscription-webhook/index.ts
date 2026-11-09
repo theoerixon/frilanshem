@@ -3,6 +3,7 @@ import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 import { Resend } from "https://esm.sh/resend@4.0.0";
 import { premiumEmail } from "../_shared/premium-email.ts";
+import { paymentFailedEmail } from "../_shared/payment-failed-email.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -323,16 +324,7 @@ serve(async (req) => {
             from: "Frilanshem <noreply@frilanshem.se>",
             to: [email],
             subject: "Betalning misslyckades – Frilanshem",
-            html: darkEmailWrapper(
-              "Betalning misslyckades",
-              "Vi kunde tyvärr inte genomföra betalningen för ditt Frilanshem-abonnemang.",
-              `
-              <p style="color: #a0a0a0; font-size: 15px; line-height: 1.7; margin: 0 0 16px;">
-                Vänligen uppdatera din betalningsmetod för att fortsätta använda tjänsten. Kontakta oss på
-                <a href="mailto:support@frilanshem.se" style="color: #ffffff; font-weight: 600; text-decoration: none;">support@frilanshem.se</a> om du behöver hjälp.
-              </p>
-              `
-            ),
+            html: paymentFailedEmail(invoice.hosted_invoice_url),
           });
           logStep("Payment failed email sent", { email });
         }
