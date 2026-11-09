@@ -37,6 +37,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 import { Button } from "./ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "./ui/form";
 
+// Fältnamn: ren vit text med tydlig vikt – samma premiumkänsla i hela formuläret.
+const fieldLabelCls = "text-foreground text-[0.9375rem] font-medium tracking-[0.01em]";
+
 interface ContactProps {
   onRequestFreelancer: () => void;
   onFreelancerSignup: () => void;
@@ -111,7 +114,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
                       name="name"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-foreground/80 font-medium">Namn</FormLabel>
+                          <FormLabel className={fieldLabelCls}>Namn</FormLabel>
                           <FormControl>
                             <Input
                               placeholder="Ditt namn"
@@ -128,7 +131,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
                       name="email"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-foreground/80 font-medium">E-post</FormLabel>
+                          <FormLabel className={fieldLabelCls}>E-post</FormLabel>
                           <FormControl>
                             <Input
                               type="email"
@@ -148,7 +151,9 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
                     name="phone"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-foreground/80 font-medium">Telefonnummer (valfritt)</FormLabel>
+                        <FormLabel className={fieldLabelCls}>
+                          Telefonnummer <span className="font-normal text-muted-foreground">· valfritt</span>
+                        </FormLabel>
                         <FormControl>
                           <Input
                             type="tel"
@@ -167,7 +172,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
                     name="subject"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-foreground/80 font-medium">Ämne</FormLabel>
+                        <FormLabel className={fieldLabelCls}>Ämne</FormLabel>
                         <Select onValueChange={field.onChange} value={field.value}>
                           <FormControl>
                             <SelectTrigger className="bg-secondary/50 border-border focus:border-foreground/30 text-foreground">
@@ -194,7 +199,7 @@ const Contact = ({ onRequestFreelancer, onFreelancerSignup }: ContactProps) => {
                     name="message"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-foreground/80 font-medium">Meddelande</FormLabel>
+                        <FormLabel className={fieldLabelCls}>Meddelande</FormLabel>
                         <FormControl>
                           <Textarea
                             placeholder="Beskriv ditt ärende..."
