@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Gjort fältnamnen i kontaktformulären tydligare: ren vit text, 15 px, medium vikt och lätt letter-spacing; "valfritt" som dämpad undertext och platshållare med högre kontrast. Kontrollerat i mobil- och desktopvy.
+
 - [x] Tagit bort Border Beam från båda "Ansök gratis"-knapparna på startsidan (hero och fasta knappen vid scroll); ren vit pill utan roterande ljus, kontrollerat i mobilvy och bygget rent.
 
 - [x] Gjort villkorsrutan vid frilansarkonto kompakt: en rad med inline-länkar, 29 px hög i mobil- och desktopvy; kryssruta centrerad, knappen låses upp vid godkännande.
