@@ -680,30 +680,32 @@ const FreelancerAuth = () => {
                   {viewMode === "signup" && (
                     <div>
                       <div
+                      <div
                         data-checked={acceptedTerms}
                         data-invalid={!!errors.acceptedTerms}
-                        className="consent-card px-3 py-1"
+                        className="consent-card grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-2.5 px-3 py-1.5"
                       >
-                        <label htmlFor="acceptedTerms" className="flex min-h-10 cursor-pointer items-center gap-3">
-                          <Checkbox id="acceptedTerms" checked={acceptedTerms} onCheckedChange={(checked) => setAcceptedTerms(checked === true)} className="consent-check h-5 w-5 shrink-0 rounded-[0.45rem] focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-0" aria-label="Godkänn användarvillkor och integritetspolicy" />
-                          <span className="text-sm font-medium leading-snug text-foreground">Jag godkänner villkoren</span>
-                        </label>
-                        <div className="flex flex-wrap items-center gap-2 pb-0.5 pl-8">
+                        <Checkbox id="acceptedTerms" checked={acceptedTerms} onCheckedChange={(checked) => setAcceptedTerms(checked === true)} className="consent-check mt-[2px] h-5 w-5 shrink-0 rounded-[0.45rem] focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-0" aria-label="Godkänn användarvillkor och integritetspolicy" />
+                        <p className="text-sm leading-[1.45] text-foreground">
+                          <label htmlFor="acceptedTerms" className="cursor-pointer font-medium">Jag godkänner villkoren</label>
+                          {" "}
                           <Link
                             to="/villkor"
                             target="_blank"
-                            className="consent-link inline-flex items-center"
+                            className="consent-link"
                           >
                             användarvillkor
                           </Link>
+                          {" "}
                           <Link
                             to="/integritetspolicy"
                             target="_blank"
-                            className="consent-link inline-flex items-center"
+                            className="consent-link"
                           >
                             integritetspolicy
                           </Link>
-                        </div>
+                        </p>
+                      </div>
                       </div>
                       {errors.acceptedTerms && (
                         <p className="text-sm text-destructive mt-2">{errors.acceptedTerms}</p>
