@@ -392,7 +392,7 @@ const FreelancerAuth = () => {
         description="Logga in eller registrera ditt frilansarkonto på Frilanshem. Få uppdrag, hantera profil och prenumeration på ett ställe."
         canonical="/frilansare/logga-in"
       />
-      <div className="min-h-screen bg-background flex flex-col">
+      <div className="min-h-[100dvh] bg-background flex flex-col">
         {/* Header */}
         <header className="px-5 pt-4 pb-2 md:px-12 md:py-6">
           <motion.div
@@ -412,7 +412,7 @@ const FreelancerAuth = () => {
         </header>
 
         {/* Main content */}
-        <div className="flex-1 flex items-start justify-center px-5 pt-2 pb-6 md:items-center md:px-6 md:pt-0 md:pb-12">
+        <div className="flex-1 flex items-start justify-center px-5 pt-2 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:items-center md:px-6 md:pt-0 md:pb-12">
           <div className="w-full max-w-md">
             {/* Logo */}
             <div className="flex justify-center mb-3 md:mb-8">
@@ -427,7 +427,7 @@ const FreelancerAuth = () => {
                   initial={isMobile ? { opacity: 0 } : { opacity: 0, y: 6 }}
                   animate={isMobile ? { opacity: 1 } : { opacity: 1, y: 0 }}
                   exit={isMobile ? { opacity: 0 } : { opacity: 0, y: -6 }}
-                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: isMobile ? 0.18 : 0.5, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <h1 className="text-[1.65rem] font-semibold leading-tight md:heading-md mb-1.5 md:mb-2">{getTitle()}</h1>
                   <p className="text-sm leading-snug text-muted-foreground md:text-base md:leading-relaxed">{getDescription()}</p>
@@ -578,7 +578,7 @@ const FreelancerAuth = () => {
                   initial={isMobile ? { opacity: 0 } : { opacity: 0, y: 8 }}
                   animate={isMobile ? { opacity: 1 } : { opacity: 1, y: 0 }}
                   exit={isMobile ? { opacity: 0 } : { opacity: 0, y: -6 }}
-                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: isMobile ? 0.18 : 0.5, ease: [0.22, 1, 0.36, 1] }}
                 >
                 {/* Form */}
                 <form onSubmit={handleSubmit} noValidate className="space-y-3 md:space-y-4">
