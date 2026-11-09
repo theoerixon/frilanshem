@@ -691,14 +691,15 @@ const FreelancerAuth = () => {
 
                   {viewMode === "signup" && (
                     <div>
-                      <div className={`rounded-lg border px-4 py-3 transition-colors ${acceptedTerms ? "border-foreground/40 bg-secondary" : "border-border bg-card"}`}>
-                        <div className="flex items-center gap-3">
-                          <Checkbox id="acceptedTerms" checked={acceptedTerms} onCheckedChange={(checked) => setAcceptedTerms(checked === true)} className="h-6 w-6 rounded-md" aria-label="Godkänn användarvillkor och integritetspolicy" />
-                          <label htmlFor="acceptedTerms" className="flex min-h-11 flex-1 cursor-pointer items-center text-sm font-medium leading-snug text-foreground">
+                      <div className={`grid grid-cols-[2.75rem_minmax(0,1fr)] items-center rounded-lg border pl-1 pr-3 py-1 transition-colors ${acceptedTerms ? "border-foreground/40 bg-secondary" : "border-border bg-card"}`}>
+                        <label htmlFor="acceptedTerms" className="flex min-h-11 cursor-pointer items-center justify-center">
+                          <Checkbox id="acceptedTerms" checked={acceptedTerms} onCheckedChange={(checked) => setAcceptedTerms(checked === true)} className="h-5 w-5 rounded" aria-label="Godkänn användarvillkor och integritetspolicy" />
+                        </label>
+                        <div className="min-w-0">
+                          <label htmlFor="acceptedTerms" className="flex min-h-6 cursor-pointer items-center text-sm font-medium leading-snug text-foreground">
                             Jag godkänner villkoren
                           </label>
-                        </div>
-                        <div className="ml-9 flex flex-wrap items-center gap-x-3 text-xs text-muted-foreground">
+                        <div className="flex flex-wrap items-center gap-x-3 text-xs text-muted-foreground">
                           <Link
                             to="/villkor"
                             target="_blank"
@@ -715,6 +716,7 @@ const FreelancerAuth = () => {
                           >
                             integritetspolicy
                           </Link>
+                        </div>
                         </div>
                       </div>
                       {errors.acceptedTerms && (
