@@ -233,6 +233,15 @@ const FreelancerAuth = () => {
             description: userMessage,
             variant: "destructive",
           });
+        } else if (signUpData?.user && Array.isArray(signUpData.user.identities) && signUpData.user.identities.length === 0) {
+          // Address already registered: the backend hides this and sends no email.
+          setFormData((current) => ({ ...current, email: result.data.email.toLowerCase(), password: "", confirmPassword: "" }));
+          setViewMode("login");
+          toast({
+            title: "E-postadressen har redan ett konto",
+            description: "Logga in i stället, eller välj Glömt lösenord om du inte kommer ihåg det.",
+            variant: "destructive",
+          });
         } else if (signUpData?.user) {
           setFormData((current) => ({ ...current, email: result.data.email.toLowerCase(), password: "", confirmPassword: "" }));
           setEmailLinkType("signup");
